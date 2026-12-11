@@ -1,0 +1,796 @@
+[
+  {
+    "id": "html-ch4-q1",
+    "subject": "Web Application Development",
+    "chapter": "Box Model, Sizing and Backgrounds",
+    "section": "1. Margin, Padding and Box-Sizing",
+    "topic": "box-sizing: border-box vs content-box",
+    "order": 1,
+    "marks": null,
+    "prerequisites": ["html-ch3-q11"],
+    "question": "Which declaration makes the width of an element include its padding and border?\na) box-sizing: content-box\nb) width: auto\nc) box-sizing: border-box\nd) display: block",
+    "simple_explanation": "By default (`content-box`), `width: 200px` ONLY sets the inner text area—then padding and border get tacked ON TOP, making the real box wider than 200px! Switching to `box-sizing: border-box` locks the ENTIRE outer border box to 200px so padding and border shrink inward instead of breaking your layout!",
+    "missing_basics": [
+      {
+        "term": "The 4 Layers of the CSS Box Model",
+        "explanation": "From inside out: Content -> Padding -> Border -> Margin. Margin is always outside the border."
+      }
+    ],
+    "real_life_example": "Two 50%-width columns with `padding: 16px` ONLY fit side-by-side cleanly when `box-sizing: border-box` is enabled; under `content-box` they total 100% + 64px and wrap!",
+    "funny_example": "`content-box` is like buying a '200cm' sofa only to find out the armrests add 30cm more and it won't fit through the door! `border-box` includes the armrests in the 200cm!",
+    "exam_answer": "Correct Option: c) box-sizing: border-box\n\nComparison:\n- content-box (default): width/height apply only to the content area; padding and border add extra size outside.\n- border-box: width/height include content + padding + border (margin remains outside).",
+    "key_points": [
+      "Default is box-sizing: content-box (padding + border add to width).",
+      "box-sizing: border-box includes content, padding, and border inside width.",
+      "Margin is ALWAYS outside the box width."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "A box has width: 200px, padding: 10px, border: 5px solid, and box-sizing: border-box. What is its total rendered width (excluding margin)?",
+        "options": ["230px", "200px", "215px", "170px"],
+        "answer_index": 1,
+        "explanation": "With border-box, 200px IS the total width including padding and border (content shrinks to 170px)."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "box-sizing: border-box includes margin inside the element's width.",
+        "answer": false,
+        "explanation": "False! Margin is always outside the border, even with border-box."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "The default CSS value of box-sizing is _____.",
+        "acceptable_answers": ["content-box"],
+        "hint": "Sizes only the inner content.",
+        "explanation": "content-box is the browser default."
+      }
+    ],
+    "video_file": "",
+    "video_title": "content-box vs border-box (Sofa Analogy)",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Two 200px boxes with 10px padding + 5px border: content-box swells to 230px and overflows; border-box stays locked at 200px.\nVoiceover: Why do two 50%-width boxes suddenly wrap onto two lines? Because CSS defaults to box-sizing: content-box! That means width only measures the inside text—padding and border pile on extra width outside! Switch to box-sizing: border-box, and your 200px width INCLUDES padding and border, locking the outer size so layouts never break!"
+  },
+  {
+    "id": "html-ch4-q2",
+    "subject": "Web Application Development",
+    "chapter": "Box Model, Sizing and Backgrounds",
+    "section": "1. Margin, Padding and Box-Sizing",
+    "topic": "Centering a Fixed-Width Block with margin: 20px auto",
+    "order": 2,
+    "marks": null,
+    "prerequisites": ["html-ch4-q1"],
+    "question": "A <div> with width: 600px must sit in the horizontal centre of its parent and also have 20px of space above and below it. Which single declaration does this?\na) margin: auto 20px\nb) margin: 20px auto\nc) padding: 20px auto\nd) text-align: center",
+    "simple_explanation": "In 2-value margin shorthand, the FIRST value is Top & Bottom (`20px`) and the SECOND value is Left & Right (`auto`)! Setting left/right margin to `auto` on a block with an explicit width splits remaining space equally on both sides—centring it cleanly!",
+    "missing_basics": [
+      {
+        "term": "Margin Shorthand Order (Clockwise)",
+        "explanation": "2 values: [top/bottom] [left/right]. 3 values: [top] [left/right] [bottom]. 4 values: [top] [right] [bottom] [left]."
+      }
+    ],
+    "real_life_example": "Main page containers use `max-width: 1100px; margin: 0 auto;` on almost every website on the internet.",
+    "funny_example": "Watch the order: `margin: auto 20px` puts `auto` on top/bottom (which does nothing!) and `20px` on the sides—flip it to `20px auto` like 'Vertical First, Horizontal Second'!",
+    "exam_answer": "Correct Option: b) margin: 20px auto\n\nExplanation:\n- 2-value margin shorthand: top/bottom = 20px, left/right = auto.\n- auto left/right splits leftover horizontal space equally to centre a fixed-width block.\n- Note: text-align: center centres inline text inside a box, not the block itself; padding does not accept auto.",
+    "key_points": [
+      "margin: [vertical] [horizontal] -> 20px top/bottom, auto left/right.",
+      "margin: auto requires a constrained width (like width or max-width) on a block element.",
+      "padding does NOT support auto."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "In margin: 10px 30px 25px, the left and right margins are _____px.",
+        "acceptable_answers": ["30", "30px"],
+        "hint": "3-value order: top | left/right | bottom.",
+        "explanation": "The middle value (30px) sets both left and right."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "padding: 20px auto centres a block element inside its parent.",
+        "answer": false,
+        "explanation": "False! Only margin accepts auto for centering; padding cannot be auto."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "Which property centres a <div> itself horizontally (not just text inside it)?",
+        "options": ["text-align: center", "margin: 0 auto", "padding: 0 auto", "vertical-align: middle"],
+        "answer_index": 1,
+        "explanation": "margin: 0 auto splits leftover horizontal margin equally."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Center Any Box With margin: 20px auto",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: 600px box inside a 1000px container receives margin: 20px auto; 20px gaps appear top/bottom and 200px auto-margins center it left/right.\nVoiceover: Need to center a 600px box horizontally with 20px space above and below? Use margin: 20px auto! Remember 2-value shorthand: first number is TOP and BOTTOM, second is LEFT and RIGHT. Setting left and right margin to auto splits the leftover space 50-50, snapping your box dead center!"
+  },
+  {
+    "id": "html-ch4-q3",
+    "subject": "Web Application Development",
+    "chapter": "Box Model, Sizing and Backgrounds",
+    "section": "1. Margin, Padding and Box-Sizing",
+    "topic": "Box Math: %, Shorthand & When height: % Fails",
+    "order": 3,
+    "marks": null,
+    "prerequisites": ["html-ch4-q1", "html-ch4-q2"],
+    "question": "A parent <div> is 1000px wide. Inside it is .box (content-box, no border) with: width: 60%; margin: 10px auto 30px; padding: 5px 15px;\n(a) Write the margin and padding value for each of the four sides.\n(b) Find the content width, total width including padding, and left/right margin sizes.\n(c) Explain what percentage width and percentage height measure against, and when percentage height fails.",
+    "simple_explanation": "Break down the math cleanly! Content width = 60% of 1000px = 600px. Because `content-box` is active, padding (15px left + 15px right = 30px) adds OUTSIDE -> total width = 630px! That leaves 1000 - 630 = 370px of free space, so `auto` splits it in half: **185px** left margin, **185px** right margin! And remember: `%` height fails whenever the parent's height is `auto` (depends on its children—circular math!).",
+    "missing_basics": [
+      {
+        "term": "Why height: 50% Often Does Nothing",
+        "explanation": "If a parent has height: auto, its height depends on the child, so the child's height cannot depend on the parent—browser ignores % height!"
+      }
+    ],
+    "real_life_example": "Understanding why `height: 100%` collapses when `html, body` lack explicit heights saves hours of CSS debugging.",
+    "funny_example": "Asking a child div to be '50% of its parent's height' while the parent's height is 'auto (whatever fits the child)' is like asking 'How tall am I? Half as tall as my hat! How tall is my hat? Twice as tall as me!'",
+    "exam_answer": "(a) Four sides:\n    - Margin: top 10px, right auto, bottom 30px, left auto.\n    - Padding: top 5px, right 15px, bottom 5px, left 15px.\n\n(b) Widths & Margins (parent = 1000px, content-box):\n    - Content width = 60% of 1000px = 600px.\n    - Total width including padding = 600 + 15 + 15 = 630px.\n    - Free space = 1000 - 630 = 370px.\n    - Left margin = 185px, Right margin = 185px (auto splits free space equally).\n\n(c) Percentage width vs percentage height:\n    - Percentage width measures against the parent's content width.\n    - Percentage height measures against the parent's explicit height; if the parent's height is auto (content-driven), percentage height is ignored/treated as auto.",
+    "key_points": [
+      "3-value margin: top | left/right | bottom; 2-value padding: top/bottom | left/right.",
+      "Content = 600px, + 30px horizontal padding = 630px total -> 185px auto margins each side.",
+      "% height only works when the parent has a definite height (not auto)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "With total box width 630px inside a 1000px parent, margin: auto sets each side margin to _____px.",
+        "acceptable_answers": ["185", "185px"],
+        "hint": "(1000 - 630) / 2.",
+        "explanation": "370 / 2 = 185px on left and 185px on right."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "When does height: 50% on a child element fail to take effect?",
+        "options": [
+          "When width is in px",
+          "When the parent's height is auto (not explicitly set)",
+          "When padding is 0",
+          "Always in Chrome"
+        ],
+        "answer_index": 1,
+        "explanation": "Percentage heights require an explicit parent height."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "In margin: 10px auto 30px, the bottom margin is 10px.",
+        "answer": false,
+        "explanation": "False! 3-value shorthand is top (10px), left/right (auto), bottom (30px)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Box Math Worked Out (185px Margins & % Height)",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: 1000px parent box splits into 185px left margin | 15px pad | 600px content | 15px pad | 185px right margin.\nVoiceover: Let's crunch the box model math! Parent is 1000px wide. .box has width 60%—that's 600px content. With content-box, add left and right padding (15 + 15 = 30px) to get 630px total! Subtract from 1000: 370px left over, so margin auto gives 185px on each side. And remember: % height ONLY works if the parent has an explicit height—otherwise height: 50% is ignored!"
+  },
+  {
+    "id": "html-ch4-q4",
+    "subject": "Web Application Development",
+    "chapter": "Box Model, Sizing and Backgrounds",
+    "section": "1. Margin, Padding and Box-Sizing",
+    "topic": "Universal border-box Reset (* { box-sizing: border-box; })",
+    "order": 4,
+    "marks": null,
+    "prerequisites": ["html-ch4-q1"],
+    "question": "Explain the CSS box-sizing property with the difference between content-box and border-box, and describe how the universal selector (*) is used to apply border-box to all elements, with a code example.",
+    "simple_explanation": "Nobody wants to calculate `width - padding - border` by hand on 50 elements! Putting `*, *::before, *::after { box-sizing: border-box; }` right at the top of your stylesheet switches EVERY element (and pseudo-element!) on the entire website to sane `border-box` sizing automatically!",
+    "missing_basics": [
+      {
+        "term": "Why Include *::before, *::after",
+        "explanation": "The universal * alone doesn't match ::before and ::after pseudo-elements, so listing all three ensures every decorative box behaves identically."
+      }
+    ],
+    "real_life_example": "Almost every modern CSS framework (Tailwind, Bootstrap, resets) puts this 3-line border-box reset at line 1 of its CSS.",
+    "funny_example": "Starting a CSS file without `*, *::before, *::after { box-sizing: border-box; }` is like driving a car with square wheels—you CAN, but why suffer?",
+    "exam_answer": "Comparison (for width: 200px; padding: 10px; border: 5px solid;):\n- content-box (default): Content = 200px; Total rendered box = 200 + 2(10) + 2(5) = 230px.\n- border-box: Total rendered box = 200px; Content shrinks to 200 - 20 - 10 = 170px.\n\nUniversal Reset Code:\n*, *::before, *::after {\n  box-sizing: border-box;\n}\n.card {\n  width: 200px;\n  padding: 10px;\n  border: 5px solid #333;\n  /* Rendered total width stays exactly 200px */\n}",
+    "key_points": [
+      "content-box: 200px width + 20px padding + 10px border = 230px total.",
+      "border-box: 200px total width (content becomes 170px).",
+      "Use *, *::before, *::after { box-sizing: border-box; } globally."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "With width: 200px, padding: 10px, border: 5px solid, and border-box, the inner content width shrinks to _____px.",
+        "acceptable_answers": ["170", "170px"],
+        "hint": "200 - 2(10) - 2(5).",
+        "explanation": "200 - 20 (padding) - 10 (border) = 170px."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Using * { box-sizing: border-box; } applies border-box to every HTML element on the page.",
+        "answer": true,
+        "explanation": "True! Adding *::before, *::after covers pseudo-elements too."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "With the SAME 200px width, 10px padding, 5px border under content-box, what is the total box width?",
+        "options": ["170px", "200px", "215px", "230px"],
+        "answer_index": 3,
+        "explanation": "200 + 20 + 10 = 230px."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Line 1 of Every CSS File: Universal border-box",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Side-by-side 200px cards: content-box expands to 230px; universal *, *::before, *::after { box-sizing: border-box; } snaps card cleanly to 200px (170px content).\nVoiceover: Want the number-one CSS life hack? Put *, *::before, *::after { box-sizing: border-box; } at the very top of every CSS file! With content-box, a 200px box plus 10px padding and 5px border balloons to 230px. With border-box, the outer box stays 200px and the content adjusts to 170px automatically!"
+  },
+  {
+    "id": "html-ch4-q5",
+    "subject": "Web Application Development",
+    "chapter": "Box Model, Sizing and Backgrounds",
+    "section": "2. Sizing and Overflow",
+    "topic": "min-width vs max-width vs width",
+    "order": 5,
+    "marks": null,
+    "prerequisites": ["html-ch4-q1"],
+    "question": "A product card must never become narrower than 200px, even on very small screens, but may grow wider on large screens. Which declaration should be used?\na) max-width: 200px\nb) min-width: 200px\nc) width: 200px\nd) overflow: 200px",
+    "simple_explanation": "Read the words literally: 'never narrower than 200px' sets a **floor** (`min-width: 200px`)—it can grow to 300px or 500px on wide screens, just never below 200px! `max-width: 200px` sets a ceiling, and `width: 200px` locks it forever.",
+    "missing_basics": [
+      {
+        "term": "Combining width + min-width + max-width",
+        "explanation": "You can write width: 25%; min-width: 200px; max-width: 350px; so a box stays fluid between safe bounds!"
+      }
+    ],
+    "real_life_example": "Responsive sidebars and product cards use `min-width` to avoid squished 1-letter-per-line columns on small viewports.",
+    "funny_example": "`min-width` is the minimum height sign at a theme-park ride ('You must be AT LEAST 200px wide'), while `max-width` is a low bridge ('NO taller than 1200px')!",
+    "exam_answer": "Correct Option: b) min-width: 200px\n\nComparison:\n- min-width: 200px -> Sets the lower bound (never narrower than 200px, free to grow wider).\n- max-width: 200px -> Sets the upper bound (never wider than 200px).\n- width: 200px -> Fixes width at 200px (won't grow wider).",
+    "key_points": [
+      "min-width sets the floor (minimum allowed width).",
+      "max-width sets the ceiling (maximum allowed width).",
+      "Use both together around a % width for safe fluid layouts."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "To prevent a reading container from ever stretching wider than 800px, set _____: 800px.",
+        "acceptable_answers": ["max-width"],
+        "hint": "Upper limit on width.",
+        "explanation": "max-width caps how wide an element can grow."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Setting width: 200px allows a card to grow wider on large monitors.",
+        "answer": false,
+        "explanation": "False! width: 200px locks it at 200px; use min-width: 200px to allow growth."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "If width: 50%; min-width: 200px; is set inside a 300px parent, how wide is the box?",
+        "options": ["150px", "200px", "300px", "100px"],
+        "answer_index": 1,
+        "explanation": "50% of 300px is 150px, which is below the 200px floor, so min-width: 200px wins!"
+      }
+    ],
+    "video_file": "",
+    "video_title": "min-width vs max-width Floor & Ceiling",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: Card shrinks smoothly until hitting a solid wall at 200px (min-width), then expands smoothly on desktop.\nVoiceover: Want a card that expands on big screens without ever getting squished below 200px? Use min-width: 200px! Think of min-width as a floor and max-width as a ceiling. Plain width: 200px locks the size completely; min-width lets it grow freely while blocking it from shrinking past 200px!"
+  },
+  {
+    "id": "html-ch4-q6",
+    "subject": "Web Application Development",
+    "chapter": "Box Model, Sizing and Backgrounds",
+    "section": "2. Sizing and Overflow",
+    "topic": "overflow: scroll vs auto vs hidden vs visible",
+    "order": 6,
+    "marks": null,
+    "prerequisites": ["html-ch4-q5"],
+    "question": "A notice board <div> has a fixed height. The designer wants its scrollbar to be visible all the time, even when only one short notice is posted, so the layout never jumps when more notices are added. Which declaration does this?\na) overflow: visible\nb) overflow: hidden\nc) overflow: scroll\nd) overflow: auto",
+    "simple_explanation": "`overflow: scroll` ALWAYS draws the scrollbar track—even if there's only 1 line of text—so your layout width never suddenly shifts when a scrollbar pops in later! `overflow: auto` only shows scrollbars when content actually overflows.",
+    "missing_basics": [
+      {
+        "term": "The 4 Values of overflow",
+        "explanation": "visible (default, spills outside), hidden (clips extra content), scroll (always shows scrollbars), auto (shows scrollbars only when needed)."
+      }
+    ],
+    "real_life_example": "Chat windows usually use `overflow-y: auto` for clean UX, while fixed-grid notice boards or code viewers sometimes use `overflow: scroll` to avoid layout shift.",
+    "funny_example": "`overflow: visible` lets tall text spill right over the footer like soup overflowing a tiny bowl; `hidden` chops the spill off; `scroll` bolts on a permanent drainpipe; `auto` only opens the drainpipe when needed!",
+    "exam_answer": "Correct Option: c) overflow: scroll\n\nComparison:\n- visible (default): Content spills outside the box.\n- hidden: Clips overflowing content with no scrollbar.\n- scroll: Scrollbars are ALWAYS visible, preventing layout shift.\n- auto: Scrollbars appear ONLY when content overflows.",
+    "key_points": [
+      "overflow: scroll always displays scrollbars even for short content.",
+      "overflow: auto displays scrollbars only when content overflows.",
+      "overflow: hidden clips excess content; visible lets it spill out."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each overflow value to its behaviour",
+        "pairs": [
+          { "left": "visible", "right": "Spills outside box (default)" },
+          { "left": "hidden", "right": "Clips extra content" },
+          { "left": "scroll", "right": "Always shows scrollbars" },
+          { "left": "auto", "right": "Shows scrollbars only if needed" }
+        ],
+        "explanation": "Four core overflow modes in CSS."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "overflow: auto keeps scrollbars permanently visible even when there is nothing to scroll.",
+        "answer": false,
+        "explanation": "False! That's overflow: scroll. auto hides scrollbars until content overflows."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "To clip overflowing text without any scrollbar, set overflow: _____.",
+        "acceptable_answers": ["hidden"],
+        "hint": "Hides the overflow.",
+        "explanation": "overflow: hidden clips anything beyond the box bounds."
+      }
+    ],
+    "video_file": "",
+    "video_title": "CSS overflow: visible, hidden, scroll & auto",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: 4 boxes with long text: visible spills out, hidden chops it, scroll always shows scrollbar even with 1 line, auto shows scrollbar only when text overflows.\nVoiceover: What happens when text outgrows a fixed-height box? Four overflow options! Default `visible` lets it spill outside. `hidden` slices off the extra cleanly. `auto` adds a scrollbar ONLY when needed. And `scroll` keeps the scrollbar visible all the time—even for one short line—so your layout never jumps!"
+  },
+  {
+    "id": "html-ch4-q7",
+    "subject": "Web Application Development",
+    "chapter": "Box Model, Sizing and Backgrounds",
+    "section": "2. Sizing and Overflow",
+    "topic": "Responsive Images, Bounded Sidebars & Scrollable Chat",
+    "order": 7,
+    "marks": null,
+    "prerequisites": ["html-ch4-q5", "html-ch4-q6"],
+    "question": "Solve three layout problems with CSS:\n(a) Chat window stays 300px tall and scrolls only when too many messages exist.\n(b) Large photos shrink to fit mobile screens without stretching larger than real size.\n(c) Sidebar is 25% wide, bounded between 200px and 350px; notice box is at least 80px tall.\nAlso list the four main values of overflow.",
+    "simple_explanation": "Three golden responsive CSS patterns to memorize for life! (a) Chat: `height: 300px; overflow-y: auto;`. (b) Responsive images: `max-width: 100%; height: auto;` (note `max-width`, NOT `width: 100%`, so small icons don't stretch blurry!). (c) Clamped sidebar: `width: 25%; min-width: 200px; max-width: 350px;` + `min-height: 80px;`!",
+    "missing_basics": [
+      {
+        "term": "max-width: 100% vs width: 100% on Images",
+        "explanation": "width: 100% forces a tiny 100px icon to blow up to 1200px blurry! max-width: 100%; height: auto; shrinks big photos cleanly while preserving natural max size."
+      }
+    ],
+    "real_life_example": "Every responsive CSS stylesheet includes `img { max-width: 100%; height: auto; }` right near the top reset.",
+    "funny_example": "Putting `width: 100%` on a tiny 32x32 smiley emoji turns it into a giant pixelated monster on desktop—`max-width: 100%` lets small images stay crisp!",
+    "exam_answer": "(a) Scrollable chat window:\n.chat {\n  height: 300px;\n  overflow-y: auto;\n}\n\n(b) Responsive non-upscaling images:\narticle img {\n  max-width: 100%;\n  height: auto;\n}\n\n(c) Bounded sidebar & minimum-height notice:\n.sidebar {\n  width: 25%;\n  min-width: 200px;\n  max-width: 350px;\n}\n.notice {\n  min-height: 80px;\n}\n\nFour main overflow values:\n- visible: spills out (default)\n- hidden: clipped\n- scroll: scrollbars always shown\n- auto: scrollbars shown only when content overflows",
+    "key_points": [
+      "height: 300px + overflow-y: auto gives scrollbars only when needed.",
+      "img { max-width: 100%; height: auto; } shrinks on mobile without stretching small images.",
+      "Combine width: 25% with min-width and max-width for safe fluid sidebars.",
+      "min-height ensures a minimum height while allowing growth."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Why do we write max-width: 100% instead of width: 100% on article images?",
+        "options": [
+          "To crop the photo",
+          "So small images never stretch larger than their natural size",
+          "To remove alt text",
+          "To make height fixed"
+        ],
+        "answer_index": 1,
+        "explanation": "max-width: 100% shrinks wide photos on small screens without enlarging small images."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "To keep an image's aspect ratio intact when max-width: 100% shrinks it, set height: _____.",
+        "acceptable_answers": ["auto"],
+        "hint": "Automatic proportional height.",
+        "explanation": "height: auto scales height proportionally with width."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "overflow-y: auto scrolls vertically only when content exceeds the box height.",
+        "answer": true,
+        "explanation": "True! overflow-y targets vertical overflow specifically."
+      }
+    ],
+    "video_file": "",
+    "video_title": "3 Everyday Responsive CSS Snippets",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Chat box scrolls cleanly at 300px, large photo shrinks inside phone screen without stretching small icons, sidebar clamps between 200px and 350px.\nVoiceover: Three must-know CSS fixes! One: scrollable 300px chat? Set height: 300px and overflow-y: auto. Two: stop photos overflowing mobile without stretching tiny icons? Use max-width: 100% and height: auto—never width: 100%! Three: fluid sidebar between 200 and 350px? Write width: 25%, min-width: 200px, max-width: 350px!"
+  },
+  {
+    "id": "html-ch4-q8",
+    "subject": "Web Application Development",
+    "chapter": "Box Model, Sizing and Backgrounds",
+    "section": "3. Backgrounds and Gradients",
+    "topic": "radial-gradient vs linear-gradient",
+    "order": 8,
+    "marks": null,
+    "prerequisites": ["html-ch3-q3"],
+    "question": "Which value creates a background where white at the centre spreads outward in a circle and fades into blue at the edges?\na) linear-gradient(to right, white, blue)\nb) radial-gradient(circle, white, blue)\nc) linear-gradient(45deg, white, blue)\nd) circle-gradient(white, blue)",
+    "simple_explanation": "Colors fading in a straight line use `linear-gradient(...)`. Colors spreading outward from a centre point in a circle/ellipse use `radial-gradient(circle, white, blue)`! (Note: `circle-gradient` doesn't exist in CSS!)",
+    "missing_basics": [
+      {
+        "term": "Gradients Are background-image Values",
+        "explanation": "CSS treats linear-gradient() and radial-gradient() as generated images, so use them on background-image (or background), NOT background-color!"
+      }
+    ],
+    "real_life_example": "Spotlights, glowing avatar halos, and radial button highlights use `radial-gradient(circle, ...)`.",
+    "funny_example": "Putting `linear-gradient(...)` on `background-color` does nothing—CSS thinks gradients are pictures, so ALWAYS use `background-image` (or `background`)!",
+    "exam_answer": "Correct Option: b) radial-gradient(circle, white, blue)\n\nExplanation:\n- radial-gradient(shape, inner-color, outer-color) radiates outward from the centre.\n- linear-gradient() fades along a straight line (e.g. to right, 45deg).\n- circle-gradient() is not a valid CSS function.",
+    "key_points": [
+      "radial-gradient(circle, white, blue) spreads outward from centre to edges.",
+      "linear-gradient() moves along a straight direction/angle.",
+      "Gradients belong in background-image (or background), not background-color."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Which CSS property accepts linear-gradient() and radial-gradient()?",
+        "options": ["color", "background-color", "background-image", "border-color"],
+        "answer_index": 2,
+        "explanation": "Gradients are CSS image values, so they apply via background-image (or background shorthand)."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "circle-gradient(white, blue) is a standard CSS function.",
+        "answer": false,
+        "explanation": "False! The valid CSS function is radial-gradient(circle, white, blue)."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "To make a spotlight fade outward in a circle from white to black, write _____(circle, white, black).",
+        "acceptable_answers": ["radial-gradient"],
+        "hint": "Radiates outward from the center.",
+        "explanation": "radial-gradient(circle, white, black) creates a circular spotlight."
+      }
+    ],
+    "video_file": "",
+    "video_title": "linear-gradient vs radial-gradient",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: Left box shows a straight left-to-right linear fade; right box shows a circular white-to-blue radial glow.\nVoiceover: Straight-line color fades use linear-gradient. Center-outward spotlight glows use radial-gradient(circle, white, blue)! Don't invent 'circle-gradient'—and remember CSS treats every gradient as a background-image, NOT a background-color!"
+  },
+  {
+    "id": "html-ch4-q9",
+    "subject": "Web Application Development",
+    "chapter": "Box Model, Sizing and Backgrounds",
+    "section": "3. Backgrounds and Gradients",
+    "topic": "background-size: cover vs contain",
+    "order": 9,
+    "marks": null,
+    "prerequisites": ["html-ch4-q8"],
+    "question": "Which background-size value scales a background image so that it completely fills the element, cropping parts of the image if needed?\na) contain\nb) cover\nc) auto\nd) fill",
+    "simple_explanation": "`cover` works like a full-bleed phone wallpaper: it stretches/shrinks the image until ZERO empty gaps remain, cropping edges if aspect ratios don't match. `contain` works like a framed painting: it keeps 100% of the image visible inside, leaving empty bars if needed!",
+    "missing_basics": [
+      {
+        "term": "object-fit vs background-size",
+        "explanation": "background-size: cover/contain works on CSS background images; object-fit: cover/contain does the exact same thing for <img> tags!"
+      }
+    ],
+    "real_life_example": "Full-screen hero banners use `background-size: cover` so there are never awkward blank margins.",
+    "funny_example": "Want a giant cinema poster (`cover`)? Edges get trimmed to fill the whole wall. Want the ENTIRE painting inside the frame (`contain`)? You keep every corner, even if strips show on the sides!",
+    "exam_answer": "Correct Option: b) cover\n\nComparison:\n- cover: Scales proportionally to completely cover the container; may crop edges.\n- contain: Scales proportionally so the ENTIRE image fits inside; may leave empty gaps.\n- auto: Uses the image's natural size.\n- fill: Not a valid background-size keyword (fill belongs to object-fit).",
+    "key_points": [
+      "cover fills 100% of the element cleanly, cropping edges if needed.",
+      "contain shows 100% of the image, leaving empty strips if ratios differ.",
+      "Neither cover nor contain squishes/distorts the image's aspect ratio."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "To show the ENTIRE logo image inside a box without cropping any part of it, set background-size: _____.",
+        "acceptable_answers": ["contain"],
+        "hint": "Contained completely inside.",
+        "explanation": "contain guarantees the whole image stays visible."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "background-size: cover stretches the image unevenly and distorts faces.",
+        "answer": false,
+        "explanation": "False! cover preserves aspect ratio and crops excess edges instead of stretching unevenly."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "Which CSS property uses cover/contain on a normal <img> element instead of a CSS background?",
+        "options": ["background-size", "object-fit", "image-size", "box-fit"],
+        "answer_index": 1,
+        "explanation": "object-fit: cover/contain works on <img> and <video>."
+      }
+    ],
+    "video_file": "",
+    "video_title": "cover vs contain: Never Crop by Accident",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Landscape photo placed in a tall phone frame: `cover` zooms to fill top-to-bottom (cropping sides); `contain` shrinks to show full width (leaving top/bottom bars).\nVoiceover: Background-size cover vs contain—which one do you want? `cover` fills the ENTIRE box with zero blank edges, cropping off the sides if needed—perfect for hero banners. `contain` fits the ENTIRE image inside without cropping a single pixel—perfect for logos! Neither one stretches or squishes!"
+  },
+  {
+    "id": "html-ch4-q10",
+    "subject": "Web Application Development",
+    "chapter": "Box Model, Sizing and Backgrounds",
+    "section": "3. Backgrounds and Gradients",
+    "topic": "Writing Linear, Diagonal, Radial & Hard-Stop Gradients",
+    "order": 10,
+    "marks": null,
+    "prerequisites": ["html-ch4-q8"],
+    "question": "Write the CSS background-image value for each design:\n(a) banner from dark blue on left to light blue on right;\n(b) button diagonally at 135 degrees from orange to pink;\n(c) spotlight: white at centre fading in a circle to black at edges;\n(d) progress bar solid green for first 70% then changing sharply (no blending) to grey.\nState two differences between linear and radial gradients.",
+    "simple_explanation": "All 4 are super clean: (a) `linear-gradient(to right, darkblue, lightblue)`, (b) `linear-gradient(135deg, orange, pink)`, (c) `radial-gradient(circle, white, black)`, and (d) the hard-stop trick: put BOTH colors at the SAME `70%` mark (`linear-gradient(to right, green 70%, grey 70%)`) so there's zero blur zone between them!",
+    "missing_basics": [
+      {
+        "term": "Hard Color Stops",
+        "explanation": "When stop 1 ends at 70% and stop 2 ALSO starts at 70%, the fade distance is 0%—creating a crisp sharp line!"
+      }
+    ],
+    "real_life_example": "Progress bars, striped badges, and diagonal split hero backgrounds use sharp gradient stops with zero extra HTML tags.",
+    "funny_example": "Think of gradient blending like an escalator between two floors—set green to stop at 70% and grey to start at 70%, and the escalator vanishes into a crisp step!",
+    "exam_answer": "(a) linear-gradient(to right, darkblue, lightblue)\n(b) linear-gradient(135deg, orange, pink)\n(c) radial-gradient(circle, white, black)\n(d) linear-gradient(to right, green 70%, grey 70%)\n\nTwo differences (Linear vs Radial):\n1. Path: Linear blends along a straight line; Radial spreads outward from a centre point.\n2. Parameters: Linear takes direction/angle (to right, 135deg); Radial takes shape/size/position (circle, ellipse, at center).",
+    "key_points": [
+      "Linear direction uses keywords (to right) or angles (135deg).",
+      "Radial uses shape (circle/ellipse) radiating from centre.",
+      "Hard sharp split: place consecutive color stops at the same % (green 70%, grey 70%)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "How do you create a sharp (non-blended) transition from green to grey at 70%?",
+        "options": [
+          "linear-gradient(to right, green 0%, grey 70%)",
+          "linear-gradient(to right, green 70%, grey 70%)",
+          "linear-gradient(sharp, green, grey)",
+          "radial-gradient(green 70%, grey)"
+        ],
+        "answer_index": 1,
+        "explanation": "Matching stops (green 70%, grey 70%) leave zero transition distance."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "For a diagonal gradient at 135 degrees from orange to pink, write linear-gradient(_____, orange, pink).",
+        "acceptable_answers": ["135deg"],
+        "hint": "Number followed by deg.",
+        "explanation": "135deg tilts the gradient line diagonally."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "A radial-gradient takes an angle like 135deg as its first argument.",
+        "answer": false,
+        "explanation": "False! Linear gradients take angles/directions; radial gradients take shape/size/position (like circle)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "4 CSS Gradients + The Crisp 70% Hard-Stop Trick",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Four swatches render live: left-to-right blue, 135deg orange-pink, radial white-black spotlight, and a sharp 70% green/grey progress bar.\nVoiceover: Four gradient recipes! Left-to-right banner: linear-gradient(to right, darkblue, lightblue). Diagonal button: linear-gradient(135deg, orange, pink). Circular spotlight: radial-gradient(circle, white, black). And a sharp progress bar with NO blending at 70%? Put both colors at the exact same stop: linear-gradient(to right, green 70%, grey 70%)!"
+  },
+  {
+    "id": "html-ch4-q11",
+    "subject": "Web Application Development",
+    "chapter": "Box Model, Sizing and Backgrounds",
+    "section": "3. Backgrounds and Gradients",
+    "topic": "Background Properties & Shorthand Hero Banner",
+    "order": 11,
+    "marks": null,
+    "prerequisites": ["html-ch4-q9"],
+    "question": "Explain background-color, background-image, background-repeat, background-position, background-size and background-attachment. Write CSS for a full-width hero showing hero.jpg once, centred, covering the whole section, with a dark fallback color, plus the background shorthand.",
+    "simple_explanation": "Six properties control every background image: fallback `color`, `image` file, `repeat: no-repeat` (stops wallpaper tiling!), `position: center`, `size: cover`, and `attachment: scroll/fixed`. And in `background` shorthand, remember one golden syntax rule: put a slash `/` between position and size (`center / cover`)!",
+    "missing_basics": [
+      {
+        "term": "Slash / Between Position and Size",
+        "explanation": "In `background` shorthand, writing `center cover` without `/` is a syntax error—always write `center / cover`!"
+      }
+    ],
+    "real_life_example": "Hero banners always set a dark `background-color` alongside `hero.jpg` so white hero text stays readable during the split-second before the photo finishes loading.",
+    "funny_example": "Forgetting `background-repeat: no-repeat` on a small icon makes the browser tile 400 copies of it across your screen like bathroom wallpaper!",
+    "exam_answer": "Six Properties:\n- background-color: Fallback solid color behind/instead of image.\n- background-image: url(\"...\") or gradient.\n- background-repeat: repeat (default), no-repeat, repeat-x, repeat-y.\n- background-position: center, top, 50% 50%, etc.\n- background-size: cover, contain, auto, or dimensions.\n- background-attachment: scroll (default) or fixed (parallax-like).\n\nLong Form Hero CSS:\n.hero {\n  height: 400px;\n  background-color: #222222;\n  background-image: url(\"hero.jpg\");\n  background-repeat: no-repeat;\n  background-position: center;\n  background-size: cover;\n}\n\nShorthand:\n.hero {\n  height: 400px;\n  background: #222222 url(\"hero.jpg\") no-repeat center / cover;\n}",
+    "key_points": [
+      "Always provide a fallback background-color in case the image loads slowly or fails.",
+      "Use no-repeat, center, and cover for hero banners.",
+      "In shorthand, separate position and size with a slash: center / cover."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "In CSS background shorthand, how MUST position and size be separated?",
+        "options": ["With a comma: center, cover", "With a slash: center / cover", "With a dash: center - cover", "With a colon: center: cover"],
+        "answer_index": 1,
+        "explanation": "Shorthand requires `position / size` (e.g. `center / cover`)."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "To stop a small background image from tiling repeatedly, set background-repeat: _____.",
+        "acceptable_answers": ["no-repeat"],
+        "hint": "No tiling.",
+        "explanation": "no-repeat draws the image only once."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "background-color should be omitted when background-image is set.",
+        "answer": false,
+        "explanation": "False! Keep a fallback background-color so text stays readable if the image is slow or missing."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Hero Background Shorthand & The Slash Rule",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Hero banner removes tiling with no-repeat, centers photo, covers box, adds #222 fallback, and collapses 5 lines into one shorthand line highlighting `center / cover`.\nVoiceover: Six lines for a clean hero banner—or ONE shorthand line! Start with a dark fallback color #222222, add url('hero.jpg'), stop tiling with no-repeat, and center-cover it. Watch the syntax trap in shorthand: you MUST put a forward slash between position and size—`center / cover`—otherwise the browser throws away the whole line!"
+  },
+  {
+    "id": "html-ch4-q12",
+    "subject": "Web Application Development",
+    "chapter": "Box Model, Sizing and Backgrounds",
+    "section": "4. Display and Borders",
+    "topic": "display: none vs visibility: hidden vs opacity: 0",
+    "order": 12,
+    "marks": null,
+    "prerequisites": ["html-ch4-q1"],
+    "question": "Which declaration hides an element and removes the space it occupied, so that the elements after it move up?\na) visibility: hidden\nb) display: none\nc) opacity: 0\nd) overflow: hidden",
+    "simple_explanation": "`display: none` completely removes the element from layout—everything below slides up to fill the gap! By contrast, `visibility: hidden` and `opacity: 0` just make the element invisible like Harry Potter's invisibility cloak: it's still standing there taking up empty space!",
+    "missing_basics": [
+      {
+        "term": "visibility: hidden vs opacity: 0",
+        "explanation": "Both reserve space on screen, but opacity: 0 elements STILL respond to clicks/taps, whereas visibility: hidden elements don't!"
+      }
+    ],
+    "real_life_example": "Accordions, closed modals, and mobile dropdown menus toggle `display: none` so hidden panels don't leave giant blank holes on screen.",
+    "funny_example": "`display: none` fires the person from the room (seat opens up!). `visibility: hidden` puts an invisibility cloak on them—you can't see them, yet their chair is STILL taken!",
+    "exam_answer": "Correct Option: b) display: none\n\nComparison:\n- display: none -> Hidden AND removed from document flow (no space reserved; siblings shift up).\n- visibility: hidden -> Invisible, but space remains reserved (not clickable).\n- opacity: 0 -> Fully transparent, space remains reserved (still clickable).\n- overflow: hidden -> Only clips overflowing child content.",
+    "key_points": [
+      "display: none hides the element AND collapses its space.",
+      "visibility: hidden and opacity: 0 keep the element's space reserved.",
+      "opacity: 0 stays interactive/clickable; visibility: hidden does not."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Which property makes an element invisible while STILL keeping its empty box space on screen?",
+        "options": ["display: none", "visibility: hidden", "position: static", "box-sizing: none"],
+        "answer_index": 1,
+        "explanation": "visibility: hidden hides visuals while keeping layout space intact."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "With display: none, elements below move up into the vacated space.",
+        "answer": true,
+        "explanation": "True! display: none removes the element from layout flow."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "An element with _____: 0 is completely transparent, reserves its space, and still receives clicks.",
+        "acceptable_answers": ["opacity"],
+        "hint": "Transparency from 0 to 1.",
+        "explanation": "opacity: 0 renders transparently while remaining interactive."
+      }
+    ],
+    "video_file": "",
+    "video_title": "display: none vs visibility: hidden",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: 3 stacked cards: Card 2 gets display: none -> Card 3 snaps up; Card 2 gets visibility: hidden -> Card 2 turns invisible leaving a blank hole.\nVoiceover: Want an element gone AND its space collapsed? Use display: none! Elements below snap right up. Watch what visibility: hidden or opacity: 0 do instead—they turn the card invisible like a magic cloak, leaving an awkward empty hole behind!"
+  },
+  {
+    "id": "html-ch4-q13",
+    "subject": "Web Application Development",
+    "chapter": "Box Model, Sizing and Backgrounds",
+    "section": "4. Display and Borders",
+    "topic": "display: block vs inline vs inline-block",
+    "order": 13,
+    "marks": null,
+    "prerequisites": ["html-ch4-q12"],
+    "question": "Differentiate between display: block, display: inline and display: inline-block, with one example element for each.",
+    "simple_explanation": "`block` (like `<div>`, `<p>`, `<h1>`) hogs the whole row on a new line and respects width/height. `inline` (like `<span>`, `<a>`, `<b>`) sits nicely side-by-side inside a sentence, EXCEPT it completely ignores `width`, `height`, and top/bottom `margin`! `inline-block` (like `<button>`, `<input>`) gives you the best of both worlds: sits side-by-side AND respects width/height/margins!",
+    "missing_basics": [
+      {
+        "term": "Why Nav Links Often Use inline-block",
+        "explanation": "Plain <a> links are inline, so padding/width on top/bottom misbehaves until you set display: inline-block (or flex)."
+      }
+    ],
+    "real_life_example": "Horizontal nav pills or button groups use `display: inline-block` (or Flexbox) so buttons sit side-by-side with full clickable height.",
+    "funny_example": "`block` is a bus taking the whole lane; `inline` is a motorcycle weaving inside text that refuses width/height orders; `inline-block` is a compact car sitting side-by-side while obeying width & height!",
+    "exam_answer": "Comparison:\n1. display: block (e.g. <div>, <p>, <h1>, <section>)\n   - Starts on a new line, stretches full parent width by default.\n   - Respects width, height, margin, and padding on all 4 sides.\n\n2. display: inline (e.g. <span>, <a>, <strong>)\n   - Flows side-by-side on the same line (no line break).\n   - Ignores width, height, and top/bottom margin.\n\n3. display: inline-block (e.g. <button>, <input>, <select>)\n   - Flows side-by-side like inline, BUT respects width, height, and all 4 margins/paddings like block.\n\nExample: nav a { display: inline-block; width: 120px; padding: 10px; text-align: center; }",
+    "key_points": [
+      "block: new line + full width + respects width/height (<div>, <p>).",
+      "inline: same line + ignores width/height & top/bottom margin (<span>, <a>).",
+      "inline-block: same line + respects width/height/all margins (<button>, <input>)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each display mode to its default HTML element & behaviour",
+        "pairs": [
+          { "left": "block (<div>, <p>)", "right": "New line; respects width & height" },
+          { "left": "inline (<span>, <a>)", "right": "Same line; ignores width & height" },
+          { "left": "inline-block (<button>)", "right": "Same line; respects width & height" }
+        ],
+        "explanation": "inline-block combines side-by-side flow with full box sizing."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Setting width: 200px; height: 60px; works directly on a plain display: inline <span>.",
+        "answer": false,
+        "explanation": "False! inline elements ignore width and height unless changed to inline-block or block."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "To make <a> links sit side by side while respecting width and vertical padding, set display: _____.",
+        "acceptable_answers": ["inline-block"],
+        "hint": "Hybrid of inline and block.",
+        "explanation": "display: inline-block allows side-by-side sizing."
+      }
+    ],
+    "video_file": "",
+    "video_title": "block vs inline vs inline-block in 40s",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: <div> spans full width on new lines; <span> flows inline ignoring width/height; <button> sits inline-block side by side obeying 120px width.\nVoiceover: Three CSS display modes you must know! `block`—like <div> and <p>—starts on a new line and obeys width and height. `inline`—like <span> and <a>—flows inside text on one line, but ignores width, height, and vertical margin! Need buttons or nav links side-by-side WITH custom width and padding? Use `inline-block`!"
+  },
+  {
+    "id": "html-ch4-q14",
+    "subject": "Web Application Development",
+    "chapter": "Box Model, Sizing and Backgrounds",
+    "section": "4. Display and Borders",
+    "topic": "border Shorthand & Circular Avatar (border-radius: 50%)",
+    "order": 14,
+    "marks": null,
+    "prerequisites": ["html-ch4-q1"],
+    "question": "Explain the border shorthand and the border-radius property. Write CSS to turn a 120px x 120px profile image into a circle with a 4px solid green border.",
+    "simple_explanation": "`border` combines 3 pieces in one clean line: `4px solid green` (width, style, color—remember `style` like `solid`/`dashed`/`dotted` is REQUIRED, or no border draws!). Then `border-radius: 50%` rounds every corner to half the box—turning a 120x120 square into a perfect circle! Add `object-fit: cover` so photos don't squish!",
+    "missing_basics": [
+      {
+        "term": "Why border: 4px green Draws Nothing",
+        "explanation": "border-style defaults to 'none'! Without a style keyword (solid, dashed, dotted, double), the border stays invisible."
+      }
+    ],
+    "real_life_example": "Every social media profile avatar, story ring, and status dot uses a square size + `border-radius: 50%` + `object-fit: cover`.",
+    "funny_example": "Using `border-radius: 50%` on a wide rectangle (`200px x 100px`) doesn't give a circle—it gives an egg/oval! Always make width === height for a true circle!",
+    "exam_answer": "1. border shorthand: border: <width> <style> <color>;\n   - Example: border: 4px solid green; (style like solid/dashed/dotted is required).\n\n2. border-radius: Rounds the corners of the box.\n   - Using 50% on a square element turns it into a circle.\n\nProfile Image CSS:\n.profile {\n  width: 120px;\n  height: 120px;\n  border: 4px solid green;\n  border-radius: 50%;\n  object-fit: cover;\n}",
+    "key_points": [
+      "border shorthand order: width, style, color (e.g. 4px solid green).",
+      "border-style (solid, dashed, etc.) is mandatory for a border to appear.",
+      "border-radius: 50% on a square (120px x 120px) creates a circle.",
+      "Add object-fit: cover so rectangular photos crop cleanly without squishing."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "To turn a 120px x 120px square avatar into a circle, set border-radius: _____.",
+        "acceptable_answers": ["50%"],
+        "hint": "Half of each edge in percentage.",
+        "explanation": "border-radius: 50% makes a square perfectly circular."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "border: 4px green; (without specifying solid/dashed) still draws a 4px green border.",
+        "answer": false,
+        "explanation": "False! border-style defaults to none, so omitting solid/dashed draws nothing."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "Which property stops a rectangular portrait photo from looking squished inside a 120px x 120px circle?",
+        "options": ["background-repeat: no-repeat", "object-fit: cover", "display: inline", "overflow: visible"],
+        "answer_index": 1,
+        "explanation": "object-fit: cover crops smoothly while preserving aspect ratio."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Circular Profile Avatar With border-radius: 50%",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: 120x120 photo gets a 4px solid green border, corners curve at border-radius: 50%, and object-fit: cover fixes stretching.\nVoiceover: Want a crisp circular profile pic? First, make it a true square: width 120px, height 120px—a rectangle gives an oval! Add border: 4px solid green—remember, never skip `solid` or no border shows! Next, border-radius: 50% rounds it into a circle. Bonus pro tip: add object-fit: cover so faces never look stretched!"
+  }
+]

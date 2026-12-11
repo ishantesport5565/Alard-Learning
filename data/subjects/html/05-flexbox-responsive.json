@@ -1,0 +1,571 @@
+[
+  {
+    "id": "html-ch5-q1",
+    "subject": "Web Application Development",
+    "chapter": "Flexbox and Responsive Design",
+    "section": "1. Flex Container Properties",
+    "topic": "justify-content (Main Axis) vs align-items (Cross Axis)",
+    "order": 1,
+    "marks": null,
+    "prerequisites": ["html-ch4-q13"],
+    "question": "Which Flexbox property aligns flex items along the main axis?\na) align-items\nb) justify-content\nc) flex-wrap\nd) align-self",
+    "simple_explanation": "In Flexbox, ALWAYS ask two questions: 'Which way is the main axis?' (default `row` = horizontal) and 'Which property controls it?' `justify-content` ALWAYS moves items along the **main axis**; `align-items` (and `align-self`) ALWAYS move items along the **cross axis**!",
+    "missing_basics": [
+      {
+        "term": "Main Axis vs Cross Axis",
+        "explanation": "With flex-direction: row (default), main axis is horizontal and cross axis is vertical. Flip to column, and the axes swap!"
+      }
+    ],
+    "real_life_example": "Centring a button row horizontally uses `justify-content: center`; centring items vertically in a navbar uses `align-items: center`.",
+    "funny_example": "Remember: **J**ustify-content = **J**ourney along the main road; **A**lign-items = **A**cross the road (cross axis)!",
+    "exam_answer": "Correct Option: b) justify-content\n\nFlexbox Alignment Summary:\n- justify-content: Aligns items along the MAIN axis (flex-start, center, flex-end, space-between, space-around, space-evenly).\n- align-items: Aligns items along the CROSS axis.\n- align-self: Overrides align-items on one individual flex child (cross axis).\n- flex-wrap: Controls wrapping onto multiple lines.",
+    "key_points": [
+      "justify-content aligns along the MAIN axis.",
+      "align-items and align-self align along the CROSS axis.",
+      "Default flex-direction is row (main = horizontal, cross = vertical)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Which property lets ONE single flex child override the container's align-items on the cross axis?",
+        "options": ["justify-self", "align-self", "flex-order", "cross-align"],
+        "answer_index": 1,
+        "explanation": "align-self overrides align-items for a single child."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "justify-content always means horizontal alignment, even when flex-direction is column.",
+        "answer": false,
+        "explanation": "False! justify-content follows the MAIN axis—when flex-direction is column, the main axis is vertical!"
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "To spread flex items so the first touches left, the last touches right, and gaps between are equal, set justify-content: _____.",
+        "acceptable_answers": ["space-between"],
+        "hint": "Space between items only.",
+        "explanation": "space-between pushes outer items to the edges with equal gaps between."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Main Axis vs Cross Axis (justify vs align)",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Flex row arrow points right (Main -> justify-content) and down (Cross -> align-items); switching to column rotates both arrows 90°.\nVoiceover: Never guess between justify-content and align-items! `justify-content` ALWAYS controls the MAIN axis—horizontal in a row, vertical in a column. `align-items` ALWAYS controls the CROSS axis—perpendicular to the main axis. Remember: Justify = main road, Align = across!"
+  },
+  {
+    "id": "html-ch5-q2",
+    "subject": "Web Application Development",
+    "chapter": "Flexbox and Responsive Design",
+    "section": "1. Flex Container Properties",
+    "topic": "Default flex-wrap: nowrap & Flex Shrinking",
+    "order": 2,
+    "marks": null,
+    "prerequisites": ["html-ch5-q1"],
+    "question": "Six cards, each 250px wide, are placed in a 900px-wide flex container without setting any wrapping property. What is the default value of flex-wrap, and what happens to the cards?\na) wrap - the cards move onto two lines\nb) nowrap - all cards stay on one line and shrink to fit\nc) wrap-reverse - the cards wrap upwards\nd) auto - the browser decides",
+    "simple_explanation": "By default, Flexbox sets `flex-wrap: nowrap` AND gives every item `flex-shrink: 1`! So all 6 cards (6 x 250 = 1500px!) refuse to wrap to line 2—instead they squeeze into 900px, shrinking down to ~150px each on a single line! Add `flex-wrap: wrap` whenever you want cards to wrap cleanly!",
+    "missing_basics": [
+      {
+        "term": "Default Flex Item Settings",
+        "explanation": "Every flex child starts with flex-grow: 0, flex-shrink: 1, flex-basis: auto—so items shrink automatically to stay on 1 row unless flex-wrap: wrap is set."
+      }
+    ],
+    "real_life_example": "Card grids built with Flexbox MUST include `flex-wrap: wrap` or all cards squish into skinny unreadable strips on mobile.",
+    "funny_example": "Default Flexbox is like 6 friends cramming onto a 3-person sofa (`nowrap` + `flex-shrink: 1`)—nobody gets up to sit on row 2 until you explicitly say `flex-wrap: wrap`!",
+    "exam_answer": "Correct Option: b) nowrap - all cards stay on one line and shrink to fit\n\nExplanation:\n- Default flex-wrap is nowrap, and default flex-shrink on items is 1.\n- 6 x 250px = 1500px > 900px container, so Flexbox keeps all 6 cards on one row and shrinks each card to 900 / 6 = 150px.\n- Setting flex-wrap: wrap allows cards to wrap onto multiple lines.",
+    "key_points": [
+      "Default flex-wrap is nowrap (single line).",
+      "Default flex-shrink is 1, so items shrink to fit the container (900 / 6 = 150px).",
+      "Add flex-wrap: wrap for multi-row card layouts."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "When six 250px cards shrink equally into a 900px nowrap flex row, each card becomes _____px wide.",
+        "acceptable_answers": ["150", "150px"],
+        "hint": "900 / 6.",
+        "explanation": "900px divided equally across 6 cards = 150px each."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "flex-wrap defaults to wrap in CSS Flexbox.",
+        "answer": false,
+        "explanation": "False! flex-wrap defaults to nowrap."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "Which declaration lets overflowing flex cards move cleanly onto a second row?",
+        "options": ["flex-flow: nowrap", "flex-wrap: wrap", "flex-shrink: 1", "display: block"],
+        "answer_index": 1,
+        "explanation": "flex-wrap: wrap enables multi-line wrapping."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Why 6 Cards Cram Onto 1 Row (nowrap)",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Six 250px cards inside 900px container squish to 150px each under default nowrap, then snap into two neat rows under flex-wrap: wrap.\nVoiceover: Drop six 250px cards into a 900px flex box and... wait, why didn't they wrap?! Because Flexbox defaults to flex-wrap: nowrap and flex-shrink: 1! All 6 cards squeeze down to 150px each on ONE row! Want neat rows? Always add flex-wrap: wrap!"
+  },
+  {
+    "id": "html-ch5-q3",
+    "subject": "Web Application Development",
+    "chapter": "Flexbox and Responsive Design",
+    "section": "1. Flex Container Properties",
+    "topic": "flex-direction, justify-content, align-items & flex-wrap",
+    "order": 3,
+    "marks": null,
+    "prerequisites": ["html-ch5-q1", "html-ch5-q2"],
+    "question": "Explain the main axis and cross axis in Flexbox, and how flex-direction, justify-content, align-items and flex-wrap arrange flex items.",
+    "simple_explanation": "Set `display: flex` on a parent container and four properties control everything: `flex-direction` picks the road direction (`row`, `row-reverse`, `column`, `column-reverse`), `justify-content` spaces items along that main road, `align-items` aligns them across the perpendicular cross road, and `flex-wrap` decides whether extra items squish (`nowrap`) or wrap onto new lines (`wrap`)!",
+    "missing_basics": [
+      {
+        "term": "gap Works in Both Flexbox and Grid",
+        "explanation": "Instead of messy margins on every item, gap: 12px puts clean spacing ONLY between flex items."
+      }
+    ],
+    "real_life_example": "Toolbars, navbars, tag pills, and card rows all combine `display: flex`, `justify-content`, `align-items`, `flex-wrap`, and `gap`.",
+    "funny_example": "Changing `flex-direction` from `row` to `column` is like rotating your street grid 90 degrees—suddenly `justify-content` moves things up-and-down while `align-items` moves them left-and-right!",
+    "exam_answer": "Axes in Flexbox:\n- Main axis: Direction items flow (set by flex-direction).\n- Cross axis: Perpendicular to the main axis.\n\nFour Container Properties:\n1. flex-direction: row (default L->R), row-reverse, column (top->bottom), column-reverse.\n2. justify-content (main axis): flex-start, center, flex-end, space-between, space-around, space-evenly.\n3. align-items (cross axis): stretch (default), flex-start, center, flex-end, baseline.\n4. flex-wrap: nowrap (default), wrap, wrap-reverse.\n\nExample Toolbar:\n.toolbar {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}",
+    "key_points": [
+      "flex-direction sets the main axis (row vs column) and cross axis.",
+      "justify-content aligns along the main axis; align-items along the cross axis.",
+      "flex-wrap: wrap lets items break onto multiple lines instead of shrinking."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each flex container property to what it controls",
+        "pairs": [
+          { "left": "flex-direction", "right": "Direction of the main axis" },
+          { "left": "justify-content", "right": "Spacing along the main axis" },
+          { "left": "align-items", "right": "Alignment along the cross axis" },
+          { "left": "flex-wrap", "right": "Single line vs multi-line wrapping" }
+        ],
+        "explanation": "The 4 core Flexbox container properties."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "By default, align-items uses the value _____ (making items fill the container's cross height when no height is set).",
+        "acceptable_answers": ["stretch"],
+        "hint": "Pulls items to full height.",
+        "explanation": "align-items defaults to stretch."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "display: flex is placed on the parent container to turn its direct children into flex items.",
+        "answer": true,
+        "explanation": "True! Flex properties like justify-content apply to the flex container."
+      }
+    ],
+    "video_file": "",
+    "video_title": "The 4 Core Flexbox Container Properties",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: .toolbar flex box animates flex-direction (row/column), justify-content (space-between), align-items (center), and flex-wrap (wrap).\nVoiceover: Four container properties unlock 90% of Flexbox! Turn it on with display: flex. Pick direction with flex-direction: row or column. Space items along that main axis using justify-content. Align them across the perpendicular cross axis using align-items. And wrap onto new lines with flex-wrap: wrap!"
+  },
+  {
+    "id": "html-ch5-q4",
+    "subject": "Web Application Development",
+    "chapter": "Flexbox and Responsive Design",
+    "section": "1. Flex Container Properties",
+    "topic": "Tracing column vs row Axis Swap (A, B, C Boxes)",
+    "order": 4,
+    "marks": null,
+    "prerequisites": ["html-ch5-q3"],
+    "question": "A 400px-tall, 600px-wide .panel holds three 100px x 50px boxes A, B, C with: display: flex; flex-direction: column; justify-content: center; align-items: flex-end;\n(a) Which direction is main axis and which is cross axis?\n(b) Where do A, B, C appear?\n(c) If only flex-direction changes to row, where do they appear now and why?\n(d) In row layout, what does flex-wrap: wrap change if width is only 250px?",
+    "simple_explanation": "Trace the axes carefully! With `column`, main axis is VERTICAL, so `justify-content: center` puts A-B-C in the vertical middle (125px space top & bottom), and `align-items: flex-end` pushes them to the RIGHT edge! Flip ONLY `flex-direction` to `row` and the axes swap: now `justify-content: center` centres them HORIZONTALLY (150px left & right), and `align-items: flex-end` drops them to the BOTTOM edge!",
+    "missing_basics": [
+      {
+        "term": "Exact Pixel Gap Check",
+        "explanation": "Vertical stack of three 50px boxes = 150px in 400px -> (400-150)/2 = 125px top & bottom. Horizontal row of three 100px boxes = 300px in 600px -> (600-300)/2 = 150px left & right."
+      }
+    ],
+    "real_life_example": "Switching a card toolbar from mobile `column` to desktop `row` flips which axis `justify-content` and `align-items` control!",
+    "funny_example": "Same `justify-content: center; align-items: flex-end;` rules—flip `column` to `row`, and the boxes teleport from Middle-Right to Bottom-Center!",
+    "exam_answer": "(a) In column layout:\n    - Main axis: Vertical (top to bottom).\n    - Cross axis: Horizontal (left to right).\n\n(b) Position in column layout (400px tall x 600px wide):\n    - A, B, C stack vertically (total height 3 x 50 = 150px), centred vertically (125px top and bottom gap), and pushed to the RIGHT edge (align-items: flex-end).\n\n(c) Changed to flex-direction: row:\n    - Main axis becomes horizontal; cross axis becomes vertical.\n    - A, B, C sit side by side (total width 3 x 100 = 300px), centred horizontally (150px left and right gap), and pushed to the BOTTOM edge.\n\n(d) In row layout at 250px wide:\n    - With default nowrap, all 3 shrink to ~83.3px wide on 1 row.\n    - With flex-wrap: wrap, A and B (200px) stay on row 1 and C (100px) wraps to row 2.",
+    "key_points": [
+      "column: main = vertical (center -> middle height), cross = horizontal (flex-end -> right edge).",
+      "row: main = horizontal (center -> middle width), cross = vertical (flex-end -> bottom edge).",
+      "At 250px wide with flex-wrap: wrap, A & B fit on row 1 (200px) and C wraps to row 2."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "With flex-direction: column, justify-content: center, align-items: flex-end, where do the stacked boxes sit?",
+        "options": [
+          "Bottom-center",
+          "Middle-right",
+          "Top-left",
+          "Middle-left"
+        ],
+        "answer_index": 1,
+        "explanation": "justify-content: center centres vertically (middle); align-items: flex-end pushes to cross end (right)."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "When flex-direction switches to row (keeping justify-content: center, align-items: flex-end), where do they sit?",
+        "options": ["Middle-right", "Bottom-center", "Top-right", "Bottom-left"],
+        "answer_index": 1,
+        "explanation": "Horizontal center + vertical bottom = bottom-center."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "In a 250px-wide row with flex-wrap: wrap, three 100px boxes place _____ boxes on row 1.",
+        "acceptable_answers": ["2", "two"],
+        "hint": "2 x 100 = 200 <= 250, while 3 x 100 = 300 > 250.",
+        "explanation": "A and B fit (200px); C wraps to row 2."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Row vs Column Teleport Trick (A, B, C Boxes)",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: 600x400 box shows A, B, C stacked at Middle-Right under column, then sliding to Bottom-Center when switched to row, then wrapping C to row 2 at 250px width.\nVoiceover: Watch how swapping column to row teleports boxes! With column, main axis is vertical—so justify-content: center puts A, B, C vertically centered, and align-items: flex-end pushes them to the right edge. Now change ONLY flex-direction to row! The axes rotate: justify-content centers horizontally, and align-items pushes them to the bottom! And at 250px wide with flex-wrap: wrap, A and B stay on row 1 while C wraps down!"
+  },
+  {
+    "id": "html-ch5-q5",
+    "subject": "Web Application Development",
+    "chapter": "Flexbox and Responsive Design",
+    "section": "1. Flex Container Properties",
+    "topic": "Flex Navbar: space-between, align-self & Responsive order",
+    "order": 5,
+    "marks": null,
+    "prerequisites": ["html-ch5-q3"],
+    "question": "A header.bar has logo, nav.menu, and button.login. Using Flexbox:\n(a) put all three in one row with logo far left, Login far right, menu in between;\n(b) centre vertically in the 70px header, except logo sticking to the top;\n(c) below 600px, stack vertically with Login appearing first without changing HTML.",
+    "simple_explanation": "Three super handy Flexbox tools! (a) `justify-content: space-between` pins logo to the left and Login to the right with menu centred between. (b) `align-items: center` centres all three vertically, then `.logo { align-self: flex-start; }` overrides ONLY the logo to stick at the top! (c) Under `@media (max-width: 599px)`, switch to `flex-direction: column` and give `.login { order: -1; }` (since default `order` is `0`, `-1` moves Login first without touching HTML!)",
+    "missing_basics": [
+      {
+        "term": "Flex order Property (Default 0)",
+        "explanation": "Every flex item defaults to order: 0. Setting order: -1 moves an item before all 0 items visually without changing HTML order."
+      }
+    ],
+    "real_life_example": "Responsive headers use `space-between`, `align-items: center`, `align-self`, and mobile `flex-direction: column` with `order`.",
+    "funny_example": "Default `order` is 0 for every kid in line—hand Login a `-1` VIP pass (`order: -1`) and it cuts right to the front on small screens!",
+    "exam_answer": ".bar {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  height: 70px;\n  padding: 0 16px;\n}\n.logo {\n  align-self: flex-start;\n  height: 40px;\n}\n@media (max-width: 599px) {\n  .bar {\n    flex-direction: column;\n    height: auto;\n    gap: 12px;\n  }\n  .login {\n    order: -1;\n  }\n}",
+    "key_points": [
+      "justify-content: space-between spreads logo (left), menu (middle), login (right).",
+      "align-self: flex-start overrides align-items: center for the logo only.",
+      "order: -1 moves Login to the top on <600px screens without editing HTML."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "Since default flex item order is 0, setting order: _____ on .login moves it before logo and menu.",
+        "acceptable_answers": ["-1"],
+        "hint": "Any negative integer smaller than 0.",
+        "explanation": "order: -1 places .login before items with default order 0."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "Which property pins ONLY the logo to the top while keeping menu and login vertically centred?",
+        "options": ["align-items: flex-start", "align-self: flex-start", "justify-self: start", "vertical-align: top"],
+        "answer_index": 1,
+        "explanation": "align-self overrides container align-items on a single child."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "justify-content: space-between puts extra space before the first item and after the last item.",
+        "answer": false,
+        "explanation": "False! space-between puts first and last items flush against the edges."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Navbar Tricks: space-between, align-self & order",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: 70px header aligns logo/menu/login with space-between; logo pops to top via align-self: flex-start; below 600px it stacks vertically with Login jumping to #1 via order: -1.\nVoiceover: Build a smart responsive header! Put logo left, Login right, menu in the middle with justify-content: space-between and align-items: center. Want ONLY the logo pinned to the top? Add align-self: flex-start on .logo! On narrow phones under 600px, switch to flex-direction: column and give .login `order: -1`—since default order is 0, -1 cuts straight to the front without touching HTML!"
+  },
+  {
+    "id": "html-ch5-q6",
+    "subject": "Web Application Development",
+    "chapter": "Flexbox and Responsive Design",
+    "section": "2. Flex Item Sizing",
+    "topic": "flex-grow, flex-shrink & flex-basis Math",
+    "order": 6,
+    "marks": null,
+    "prerequisites": ["html-ch5-q2"],
+    "question": "Explain flex-grow, flex-shrink and flex-basis, and show with an example how they control the size of flex items.",
+    "simple_explanation": "Think of `flex-basis` as an item's starting width BEFORE leftovers are shared. If the container has EXTRA space, `flex-grow` splits that leftover space by ratio (e.g., 1 : 1 : 2 shares 200px extra as +50, +50, +100!). If the container is TOO SMALL, `flex-shrink` decides who squishes (`0` = refuse to shrink!). And `flex: 1` is shorthand for `1 1 0%` (equal widths ignoring content length!).",
+    "missing_basics": [
+      {
+        "term": "Why flex: 1 Uses flex-basis: 0%",
+        "explanation": "flex: 1 expands to flex-grow: 1; flex-shrink: 1; flex-basis: 0% — dividing total space into equal columns regardless of text length."
+      }
+    ],
+    "real_life_example": "A 3-column dashboard where the main panel grows twice as fast as side panels uses `flex: 1`, `flex: 2`, `flex: 1`.",
+    "funny_example": "Notice the classic exam trap: `flex-grow: 2` does NOT make an item twice as wide TOTAL—it only gives it TWICE as much of the EXTRA leftover space!",
+    "exam_answer": "Three Flex Item Sizing Properties:\n- flex-basis: Starting size along main axis before grow/shrink (auto or e.g. 200px, 0%).\n- flex-grow: Share of POSITIVE leftover space (default 0 = don't grow).\n- flex-shrink: Share of NEGATIVE overflow shrinkage (default 1; 0 = never shrink).\n- Shorthand: flex: <grow> <shrink> <basis> (flex: 1 == 1 1 0%).\n\nWorked Example (3 items with flex-basis: 200px):\n1. Growing in 800px container (grow 1, 1, 2):\n   - Initial sum = 600px -> Extra space = 200px (split 1+1+2 = 4 parts = 50px/part).\n   - Final widths: 250px, 250px, 300px.\n2. Shrinking in 500px container (3rd has flex-shrink: 0; others 1):\n   - Overflow = 100px -> only items 1 & 2 shrink (-50px each).\n   - Final widths: 150px, 150px, 200px.",
+    "key_points": [
+      "flex-basis = initial size before extra space or overflow is distributed.",
+      "flex-grow splits EXTRA space (not total width) by ratio.",
+      "flex-shrink: 0 prevents an item from shrinking below flex-basis.",
+      "flex: 1 means 1 1 0% (equal-width flexible items)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "Three items have flex-basis: 200px inside an 800px row, with flex-grow values 1, 1, 2. The third item's final width is _____px.",
+        "acceptable_answers": ["300", "300px"],
+        "hint": "200px basis + 2/4 of 200px extra.",
+        "explanation": "Extra = 200px split into 4 parts (50px each). Item 3 gets 200 + 2(50) = 300px!"
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Setting flex-grow: 2 always makes an item twice as wide as an item with flex-grow: 1.",
+        "answer": false,
+        "explanation": "False unless flex-basis is 0! Grow splits only the leftover space above flex-basis."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "What does the shorthand flex: 1 expand to?",
+        "options": ["1 0 auto", "1 1 0%", "0 1 auto", "1 1 100%"],
+        "answer_index": 1,
+        "explanation": "flex: 1 sets flex-grow: 1, flex-shrink: 1, flex-basis: 0%."
+      }
+    ],
+    "video_file": "",
+    "video_title": "flex-grow, shrink & basis Math in 50s",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: Three 200px bars sit in an 800px box leaving 200px empty; grow 1:1:2 splits that 200px as +50, +50, +100 -> 250, 250, 300px.\nVoiceover: Big Flexbox myth: flex-grow: 2 does NOT double an item's total width—it only doubles its share of the EXTRA space! Three 200px items in an 800px box use 600px, leaving 200px extra. With grow 1, 1, and 2—4 parts total, 50px per part—items become 250, 250, and 300px! Need an item never to squish? Set flex-shrink: 0!"
+  },
+  {
+    "id": "html-ch5-q7",
+    "subject": "Web Application Development",
+    "chapter": "Flexbox and Responsive Design",
+    "section": "3. Media Queries",
+    "topic": "max-width vs min-width in @media Queries",
+    "order": 7,
+    "marks": null,
+    "prerequisites": ["html-ch1-q2"],
+    "question": "Which media query applies its styles only on screens that are 600px wide or narrower?\na) @media (min-width: 600px)\nb) @media (max-width: 600px)\nc) @media (orientation: portrait)\nd) @media (min-height: 600px)",
+    "simple_explanation": "Read `max-width: 600px` as 'width is AT MOST 600px' (0px up to 600px — narrow screens/phones!). Read `min-width: 600px` as 'width is AT LEAST 600px' (600px and wider — tablets/desktops!).",
+    "missing_basics": [
+      {
+        "term": "Inclusive Boundaries",
+        "explanation": "Both min-width: 600px and max-width: 600px INCLUDE exactly 600px!"
+      }
+    ],
+    "real_life_example": "Desktop-first CSS uses `@media (max-width: ...)` to shrink layouts for phones; mobile-first CSS uses `@media (min-width: ...)` to expand for tablets/laptops.",
+    "funny_example": "`max-width: 600px` means '600px is the MAXIMUM allowed width'—so anyone 600px or smaller gets in!",
+    "exam_answer": "Correct Option: b) @media (max-width: 600px)\n\nExplanation:\n- max-width: 600px matches viewport widths <= 600px (600px or narrower).\n- min-width: 600px matches viewport widths >= 600px (600px or wider).\n- orientation: portrait checks height >= width.",
+    "key_points": [
+      "max-width: 600px targets screens <= 600px wide.",
+      "min-width: 600px targets screens >= 600px wide.",
+      "600px itself satisfies BOTH (boundaries are inclusive)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "To apply styles ONLY on screens 768px wide or WIDER, write @media (_____: 768px).",
+        "acceptable_answers": ["min-width"],
+        "hint": "Minimum width 768px.",
+        "explanation": "min-width: 768px matches >= 768px."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "A screen that is exactly 600px wide matches @media (max-width: 600px).",
+        "answer": true,
+        "explanation": "True! max-width is inclusive (<= 600px)."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "Which media query detects when a phone is taller than it is wide?",
+        "options": ["orientation: landscape", "orientation: portrait", "max-height: 100%", "min-width: 0"],
+        "answer_index": 1,
+        "explanation": "portrait means viewport height >= width."
+      }
+    ],
+    "video_file": "",
+    "video_title": "max-width vs min-width in @media Queries",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: Slider drags viewport width bar across 600px: 0-600px glows green for max-width: 600px; 600px+ glows cyan for min-width: 600px.\nVoiceover: Never flip min-width and max-width in media queries! `max-width: 600px` means 600px is the MAXIMUM—so it matches screens 600px or NARROWER. `min-width: 600px` means 600px is the MINIMUM—matching screens 600px or WIDER!"
+  },
+  {
+    "id": "html-ch5-q8",
+    "subject": "Web Application Development",
+    "chapter": "Flexbox and Responsive Design",
+    "section": "3. Media Queries",
+    "topic": "Media Types, Features, Logical Operators & Breakpoints",
+    "order": 8,
+    "marks": null,
+    "prerequisites": ["html-ch5-q7"],
+    "question": "Explain media queries with media types, media features and logical operators, and how breakpoints make a page responsive.",
+    "simple_explanation": "A media query is an `if`-statement in CSS! It checks a **media type** (`all`, `screen`, `print`), tests **media features** in parentheses like `(min-width: 768px)` or `(orientation: landscape)`, and combines them with **logical operators** (`and`, comma `,` for OR, `not`, `only`). Breakpoints (like 576px, 768px, 992px) are the screen widths where your layout adapts smoothly!",
+    "missing_basics": [
+      {
+        "term": "Space Required Around 'and'",
+        "explanation": "In @media screen and (min-width: 768px), always leave spaces around 'and'—writing and(min-width...) breaks the rule!"
+      }
+    ],
+    "real_life_example": "Print stylesheets (`@media print`) hide navbars and dark backgrounds so students don't waste ink printing notes.",
+    "funny_example": "In CSS media queries, OR isn't written `or`—it's just a plain comma `,` (`screen and (max-width: 479px), print`)!",
+    "exam_answer": "Syntax: @media [not|only] <media-type> and (<media-feature>) { ... }\n\n1. Media Types: all (default), screen (displays), print (printing/PDF).\n2. Media Features: min-width, max-width, min-height, orientation (portrait/landscape).\n3. Logical Operators:\n   - and: Both conditions must hold.\n   - , (comma): Logical OR (either condition triggers).\n   - not: Negates the whole media query (requires a media type).\n   - only: Hides modern queries from very old browsers.\n4. Breakpoints:\n   Viewport widths (e.g. 576px, 768px, 992px) where columns, font sizes, or nav layouts step up cleanly.",
+    "key_points": [
+      "Media types: all, screen, print.",
+      "Media features: min-width, max-width, orientation.",
+      "Operators: and (AND), comma ',' (OR), not (NOT), only.",
+      "Breakpoints trigger layout adjustments across phone, tablet, and desktop widths."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Which symbol acts as logical OR between two conditions inside a @media rule?",
+        "options": ["||", "or", ", (comma)", "+"],
+        "answer_index": 2,
+        "explanation": "A comma-separated list in @media acts as logical OR."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "@media print applies styles when a user prints the page or saves it as PDF.",
+        "answer": true,
+        "explanation": "True! @media print targets print preview and paper output."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "To combine screen type with a width check, use the _____ keyword: @media screen _____ (min-width: 768px).",
+        "acceptable_answers": ["and"],
+        "hint": "Logical conjunction keyword.",
+        "explanation": "and requires both screen and min-width: 768px."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Anatomy of a CSS Media Query",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: @media screen and (min-width: 768px) splits into Type (screen), Operator (and), Feature (min-width: 768px), plus comma OR and @media print preview.\nVoiceover: Think of a CSS media query as an if-statement! Pick a media type—screen or print. Test a feature in parentheses like (min-width: 768px) or (orientation: landscape). Combine conditions with `and`, use a comma `,` for OR, or `not` to negate. Pick clean breakpoints like 576px, 768px, 992px so your page adapts seamlessly!"
+  },
+  {
+    "id": "html-ch5-q9",
+    "subject": "Web Application Development",
+    "chapter": "Flexbox and Responsive Design",
+    "section": "3. Media Queries",
+    "topic": "5 Media Query Recipes & Why Viewport Meta Tag Matters",
+    "order": 9,
+    "marks": null,
+    "prerequisites": ["html-ch1-q2", "html-ch5-q8"],
+    "question": "Write one media query for each requirement:\n(a) hide nav and .ads when printed;\n(b) 18px font-size only on screens between 600px and 900px inclusive;\n(c) two-column layout only on screens >= 768px AND landscape;\n(d) reduce padding when screen < 480px OR when printed;\n(e) show .swipe-hint on everything except printers.\nAlso explain why a responsive page needs the viewport meta tag.",
+    "simple_explanation": "Five real-world media queries in one shot! Notice the tiny details: `(b)` chains `screen and (min-width: 600px) and (max-width: 900px)`. `(d)` uses comma `,` for OR and `479px` for strictly '< 480px'. `(e)` uses `not print`! And NEVER forget `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">`—without it, phones lie and pretend they are 980px wide, so your mobile queries NEVER even fire!",
+    "missing_basics": [
+      {
+        "term": "The 980px Mobile Illusion",
+        "explanation": "Without viewport meta, mobile browsers render desktop layouts in a virtual ~980px window and zoom out—breaking all your mobile media queries!"
+      }
+    ],
+    "real_life_example": "Forgetting the viewport meta tag is the #1 beginner reason why `@media (max-width: 600px)` works in desktop DevTools resize yet fails on an actual phone!",
+    "funny_example": "Testing responsive CSS without `<meta name=\"viewport\">` is like wearing binoculars backwards—your 390px phone puts on a 980px trenchcoat and tricks your CSS!",
+    "exam_answer": "(a) Hide nav & ads on print:\n    @media print { nav, .ads { display: none; } }\n\n(b) 18px font on screens 600px to 900px:\n    @media screen and (min-width: 600px) and (max-width: 900px) { body { font-size: 18px; } }\n\n(c) Two columns >= 768px AND landscape:\n    @media screen and (min-width: 768px) and (orientation: landscape) { .content { display: grid; grid-template-columns: 1fr 1fr; } }\n\n(d) Reduce padding < 480px OR print:\n    @media screen and (max-width: 479px), print { .container { padding: 8px; } }\n\n(e) Show hint on everything except printers:\n    @media not print { .swipe-hint { display: block; } }\n\nWhy viewport meta tag is essential:\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\nWithout it, phones pretend their viewport is ~980px wide and shrink the page tiny, preventing mobile breakpoints from triggering accurately.",
+    "key_points": [
+      "Chain ranges with `and`: (min-width: 600px) and (max-width: 900px).",
+      "Use comma `,` for OR: @media screen and (max-width: 479px), print.",
+      "Use `@media not print` to exclude printers.",
+      "Viewport meta tag forces mobile browsers to report true device-width instead of ~980px."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "What happens on a real smartphone if you forget the <meta name=\"viewport\"> tag?",
+        "options": [
+          "CSS stops loading completely",
+          "The phone pretends its viewport is ~980px wide and zooms out",
+          "Images turn upside down",
+          "min-width becomes max-width"
+        ],
+        "answer_index": 1,
+        "explanation": "Phones default to a ~980px virtual viewport without the viewport meta tag."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "To target everything EXCEPT printers, write @media _____ print { ... }.",
+        "acceptable_answers": ["not"],
+        "hint": "Negation operator.",
+        "explanation": "@media not print excludes print media."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "@media screen and (min-width: 600px) and (max-width: 900px) includes both 600px and 900px.",
+        "answer": true,
+        "explanation": "True! Both min-width and max-width bounds are inclusive."
+      }
+    ],
+    "video_file": "",
+    "video_title": "5 Media Queries + Why Viewport Meta Is Mandatory",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: 5 media query cards snap into place, then a phone screen shrinks from broken 980px zoom to crisp 390px layout when <meta name='viewport'> drops into <head>.\nVoiceover: Five rapid-fire media queries! Hide nav on print: @media print. Range 600 to 900: chain `and` between min-width and max-width. Landscape tablet: combine min-width: 768px and orientation: landscape. Under 480px OR print: separate with a comma! Everything except printers: @media not print. And NEVER forget the viewport meta tag—without it, phones fake a 980px screen and ignore your mobile styles!"
+  },
+  {
+    "id": "html-ch5-q10",
+    "subject": "Web Application Development",
+    "chapter": "Flexbox and Responsive Design",
+    "section": "4. Mobile-First Design",
+    "topic": "Rewriting Desktop-First CSS to Mobile-First Flexbox",
+    "order": 10,
+    "marks": null,
+    "prerequisites": ["html-ch5-q2", "html-ch5-q9"],
+    "question": "Rewrite a desktop-first .features layout to mobile-first so it shows 1 feature per row on phones, 2 per row from 768px, and 3 per row from 1024px, with images never overflowing. List the steps, what goes in <head>, and why mobile-first is preferred.",
+    "simple_explanation": "Desktop-first starts wide and uses `max-width` to undo styles on phones. **Mobile-first** flips that! Write the simple 1-column phone layout FIRST with zero media queries (`flex-wrap: wrap; gap: 16px; .feature { flex: 0 0 100%; }`), then progressively enhance using `min-width`: at `768px` -> 2 per row (`calc(50% - 8px)`), at `1024px` -> 3 per row (`calc(33.333% - 11px)`). Don't forget viewport meta and `img { max-width: 100%; height: auto; }`!",
+    "missing_basics": [
+      {
+        "term": "Why Subtract Gap in calc(50% - 8px)?",
+        "explanation": "With gap: 16px between 2 cards, 50% + 50% + 16px > 100%, which would wrap card 2 onto row 2! Subtracting half the gap (8px) makes both fit on 1 row cleanly."
+      }
+    ],
+    "real_life_example": "Over 60% of web traffic is mobile—mobile-first CSS ensures phones run the simplest, lightest base CSS without extra overrides.",
+    "funny_example": "Desktop-first packs a 3-column mansion and tries cramming it into a tent with overrides; mobile-first builds a solid 1-column tent first, then adds rooms as screen space grows!",
+    "exam_answer": "In HTML <head>:\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\nMobile-First CSS:\n* { box-sizing: border-box; }\n.features {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n.feature {\n  flex: 0 0 100%; /* 1 per row on phones */\n}\n.feature img {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}\n@media (min-width: 768px) {\n  .feature { flex: 0 0 calc(50% - 8px); } /* 2 per row */\n}\n@media (min-width: 1024px) {\n  .feature { flex: 0 0 calc(33.333% - 11px); } /* 3 per row */\n}\n\nWhy mobile-first is preferred:\n1. Majority of users browse on phones -> fast, simple base CSS with zero override bloat.\n2. Forces clean content prioritization.\n3. Progressive enhancement (adding columns via min-width) is cleaner than stripping desktop layouts down.",
+    "key_points": [
+      "Include <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> in <head>.",
+      "Base styles = phone (1 column, flex-wrap: wrap); scale up with @media (min-width: ...).",
+      "Account for gap with calc(50% - 8px) and calc(33.333% - 11px).",
+      "Prevent image overflow with max-width: 100%; height: auto;."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Which media query pattern does mobile-first CSS use to add columns on larger screens?",
+        "options": ["@media (max-width: ...)", "@media (min-width: ...)", "@media (max-height: ...)", "@media print"],
+        "answer_index": 1,
+        "explanation": "Mobile-first starts at phone width and adds enhancements via min-width."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "With gap: 16px and 2 cards per row, we subtract half the gap from 50%: calc(50% - _____px).",
+        "acceptable_answers": ["8", "8px"],
+        "hint": "Half of 16px.",
+        "explanation": "Two cards share one 16px gap, so each subtracts 8px."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Mobile-first CSS writes the 3-column desktop layout as the base rule and shrinks it for phones.",
+        "answer": false,
+        "explanation": "False! That's desktop-first. Mobile-first writes the 1-column phone layout as the base rule."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Mobile-First Refactoring With min-width & calc()",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: Layout smoothly expands from 1 column (phone) -> 2 columns at 768px -> 3 columns at 1024px, showing calc(50% - 8px) accounting for the 16px gap.\nVoiceover: How do you convert desktop-first CSS to mobile-first? Flip the order! Step 1: put the viewport meta tag in <head>. Step 2: write the phone 1-column layout as your base—flex-wrap: wrap, gap: 16px, .feature at 100%, and images at max-width: 100%. Step 3: scale UP using min-width: 768px for 2 columns and 1024px for 3 columns, subtracting gap with calc()! Simpler base CSS, faster on phones!"
+  }
+]

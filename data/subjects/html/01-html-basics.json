@@ -1,0 +1,474 @@
+[
+  {
+    "id": "html-ch1-q1",
+    "subject": "Web Application Development",
+    "chapter": "HTML Basics, Links and Lists",
+    "section": "Part 1: Document Structure",
+    "topic": "HTML5 <!DOCTYPE html> & Standards Mode",
+    "order": 1,
+    "marks": null,
+    "prerequisites": [],
+    "question": "Which line must appear at the very top of an HTML5 document so that the browser renders the page in standards mode?\na) <html lang=\"en\">\nb) <!DOCTYPE html>\nc) <meta charset=\"UTF-8\">\nd) <head>",
+    "simple_explanation": "<!DOCTYPE html> is the very first line in any HTML5 page. It draws nothing on screen—it simply tells Chrome, Edge, or Safari: 'Use modern HTML5 rules (standards mode), not old 1990s guesswork (quirks mode)!'",
+    "missing_basics": [
+      {
+        "term": "Standards Mode vs Quirks Mode",
+        "explanation": "Old browsers had quirky layout bugs. Missing <!DOCTYPE html> forces browsers into 'quirks mode' to mimic 1990s pages, breaking modern CSS spacing and box sizing."
+      }
+    ],
+    "real_life_example": "Adding <!DOCTYPE html> on line 1 is like stamping 'Metric Units Only' at the top of a building blueprint so every contractor measures consistently.",
+    "funny_example": "Skipping <!DOCTYPE html> is like walking into a restaurant without saying which menu you want—the chef panics and serves you 1998 soup in a shoe!",
+    "exam_answer": "Correct Option: b) <!DOCTYPE html>\n\nExplanation:\n- <!DOCTYPE html> is the HTML5 document type declaration (not an HTML element, so it has no closing tag).\n- Placing it on line 1 triggers Standards Mode across modern browsers.\n- <html> is the root element that follows immediately after <!DOCTYPE html>.",
+    "key_points": [
+      "<!DOCTYPE html> must sit on line 1 before <html>.",
+      "It enables browser Standards Mode instead of Quirks Mode.",
+      "It is a declaration (not a tag), so it has no closing tag."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "What happens if you omit <!DOCTYPE html> from an HTML page?",
+        "options": [
+          "The page refuses to open",
+          "The browser may switch to quirks mode",
+          "Images stop loading",
+          "JavaScript deletes the body"
+        ],
+        "answer_index": 1,
+        "explanation": "Without <!DOCTYPE html>, browsers fall back to quirks mode with legacy layout rules."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "<!DOCTYPE html> requires a matching </DOCTYPE> closing tag at the bottom of the file.",
+        "answer": false,
+        "explanation": "False! <!DOCTYPE html> is a declaration, not an element, so it has no closing tag."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "To trigger standards mode in HTML5, line 1 must be _____.",
+        "acceptable_answers": ["<!DOCTYPE html>", "<!doctype html>"],
+        "hint": "Starts with <!DOCTYPE ...",
+        "explanation": "<!DOCTYPE html> activates HTML5 standards mode."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Why Line 1 Is Always <!DOCTYPE html>",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Browser icon looking confused with crooked boxes ('Quirks Mode'), then <!DOCTYPE html> snaps onto line 1 and all boxes align cleanly ('Standards Mode').\nVoiceover: Ever wonder why every HTML file starts with <!DOCTYPE html>? It's not a tag—it doesn't even have a closing tag. Think of it like handing a chef the updated 2026 recipe book before they start cooking. Without it, browsers slip into 'quirks mode' mimicking weird 1990s layout bugs. One short line at the very top tells every browser: 'Use modern HTML5 rules!' Always put it on line 1, right above <html>."
+  },
+  {
+    "id": "html-ch1-q2",
+    "subject": "Web Application Development",
+    "chapter": "HTML Basics, Links and Lists",
+    "section": "Part 1: Document Structure",
+    "topic": "HTML5 Skeleton & Head Tags Explained",
+    "order": 2,
+    "marks": null,
+    "prerequisites": ["html-ch1-q1"],
+    "question": "Write the basic structure of an HTML5 document and explain the role of <!DOCTYPE html>, <html>, <head>, <meta charset>, the viewport <meta> tag, <title>, <link> and <body>.",
+    "simple_explanation": "Think of an HTML page like a human letter: <!DOCTYPE html> is the paper standard, <html> wraps the whole page, <head> is the invisible envelope with settings (character encoding, mobile viewport zoom, browser tab title, linked CSS), and <body> is everything the user actually sees on screen!",
+    "missing_basics": [
+      {
+        "term": "Viewport Meta Tag",
+        "explanation": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> tells phones to match screen width instead of zooming out to fake 980px desktop width."
+      }
+    ],
+    "real_life_example": "Every modern web page—from login portals to shopping sites—uses this exact 10-line skeleton as its starting template.",
+    "funny_example": "Putting visible headings inside <head> or forgetting <meta name='viewport'> on mobile is like writing your essay on the envelope and squeezing a billboard onto a postage stamp!",
+    "exam_answer": "Basic HTML5 Document Structure:\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>My First Page</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>Welcome</h1>\n  <p>This is my first web page.</p>\n</body>\n</html>\n\nRoles:\n- <!DOCTYPE html>: Triggers HTML5 standards mode.\n- <html lang=\"en\">: Root element; lang helps screen readers & search engines.\n- <head>: Container for metadata (not rendered on page).\n- <meta charset=\"UTF-8\">: Supports all characters, symbols, and emojis.\n- <meta name=\"viewport\" ...>: Makes mobile layouts fit the device width cleanly.\n- <title>: Sets browser tab & bookmark title.\n- <link rel=\"stylesheet\" href=\"style.css\">: Attaches an external CSS stylesheet.\n- <body>: Holds all visible page content.",
+    "key_points": [
+      "<head> holds metadata (charset, viewport, title, CSS link); <body> holds visible content.",
+      "<meta charset=\"UTF-8\"> prevents garbled text symbols.",
+      "Viewport meta prevents tiny zoomed-out mobile pages.",
+      "<link rel=\"stylesheet\" href=\"...\"> connects external CSS."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each HTML5 structural tag to its role",
+        "pairs": [
+          { "left": "<title>", "right": "Text shown in the browser tab" },
+          { "left": "<meta charset=\"UTF-8\">", "right": "Character encoding support" },
+          { "left": "<link rel=\"stylesheet\">", "right": "Loads external CSS" },
+          { "left": "<body>", "right": "Visible page content" }
+        ],
+        "explanation": "Each tag serves a clear structural job in the HTML5 skeleton."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Content inside <title> is displayed inside the main white page area alongside <h1>.",
+        "answer": false,
+        "explanation": "False! <title> appears on the browser tab/bookmark bar, not inside <body>."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "The root element wrapping both <head> and <body> is _____.",
+        "acceptable_answers": ["<html>", "html"],
+        "hint": "Placed right below <!DOCTYPE html>.",
+        "explanation": "<html> is the root element of every HTML document."
+      }
+    ],
+    "video_file": "",
+    "video_title": "The 10-Line HTML5 Skeleton Tour",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: Code skeleton highlights <!DOCTYPE html>, <html>, <head> (tab title, UTF-8, viewport, CSS link), and <body> rendering 'Welcome' on screen.\nVoiceover: Every website starts with the same 10-line HTML5 skeleton! Line 1: <!DOCTYPE html> turns on modern mode. Then <html> wraps everything in two halves. Top half is <head>—invisible settings: UTF-8 for characters, viewport so phones don't zoom out, <title> for the browser tab, and <link> for CSS. Bottom half is <body>—everything your user actually sees!"
+  },
+  {
+    "id": "html-ch1-q3",
+    "subject": "Web Application Development",
+    "chapter": "HTML Basics, Links and Lists",
+    "section": "Part 2: Elements, Images and Lists",
+    "topic": "Ordered (<ol>) vs Unordered (<ul>) Lists",
+    "order": 3,
+    "marks": null,
+    "prerequisites": ["html-ch1-q2"],
+    "question": "Which HTML element creates a numbered (ordered) list?\na) <ul>\nb) <ol>\nc) <li>\nd) <dl>",
+    "simple_explanation": "Easy memory trick: 'O' in <ol> stands for Ordered (1, 2, 3...), 'U' in <ul> stands for Unordered (bullet points), 'L' in <li> is each List Item inside them, and 'D' in <dl> is a Description List (term + definition)!",
+    "missing_basics": [
+      {
+        "term": "Parent List + Child <li>",
+        "explanation": "<ol> and <ul> are list containers; every item inside them MUST be wrapped in an <li>...</li> tag."
+      }
+    ],
+    "real_life_example": "A cooking recipe uses <ol> (Step 1, Step 2, Step 3), while a feature checklist uses <ul> (bullet points).",
+    "funny_example": "Put your morning routine in <ul> and brushing BEFORE waking up sounds fine—put it in <ol> so steps happen in the right order!",
+    "exam_answer": "Correct Option: b) <ol>\n\nList Elements Summary:\n- <ol> (Ordered List): Numbers items automatically (1, 2, 3...).\n- <ul> (Unordered List): Displays bullet points.\n- <li> (List Item): Defines each individual item inside <ol> or <ul>.\n- <dl> (Description List): Pairs terms (<dt>) with descriptions (<dd>).",
+    "key_points": [
+      "<ol> = Ordered (numbered) list.",
+      "<ul> = Unordered (bulleted) list.",
+      "<li> = Individual list item inside <ol> or <ul>.",
+      "<dl> = Description list."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each HTML list tag to its purpose",
+        "pairs": [
+          { "left": "<ol>", "right": "Numbered list" },
+          { "left": "<ul>", "right": "Bulleted list" },
+          { "left": "<li>", "right": "One item inside a list" },
+          { "left": "<dl>", "right": "Term-description list" }
+        ],
+        "explanation": "O = Ordered, U = Unordered, L = List item, D = Description."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "<li> is used inside both <ul> and <ol>.",
+        "answer": true,
+        "explanation": "True! Both list containers wrap their items with <li>."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "To display bullet points without numbers, wrap <li> items inside _____.",
+        "acceptable_answers": ["<ul>", "ul"],
+        "hint": "Unordered list tag.",
+        "explanation": "<ul> creates a bulleted unordered list."
+      }
+    ],
+    "video_file": "",
+    "video_title": "<ol> vs <ul> vs <li> in 30 Seconds",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: Recipe steps numbered 1, 2, 3 under <ol> next to grocery bullets under <ul>, with <li> tags highlighting each row.\nVoiceover: Need a numbered list in HTML? Think 'O' for Ordered: <ol>! Need plain bullets where order doesn't matter? 'U' for Unordered: <ul>! And every single row inside either list goes in an <li> tag—List Item. Easy!"
+  },
+  {
+    "id": "html-ch1-q4",
+    "subject": "Web Application Development",
+    "chapter": "HTML Basics, Links and Lists",
+    "section": "Part 2: Elements, Images and Lists",
+    "topic": "Void Elements, <img> Attributes & list-style-type",
+    "order": 4,
+    "marks": null,
+    "prerequisites": ["html-ch1-q3"],
+    "question": "Explain void elements, the <img> element with its attributes, and ordered and unordered lists along with the list-style-type property.",
+    "simple_explanation": "Most HTML tags wrap text like <p>Hi</p>. Void elements (like <img>, <br>, <hr>, <input>, <meta>, <link>) carry NO inner text—they just drop an object or break right onto the page, so they never have a closing tag! For <img>, src gives the image file and alt describes it if it fails to load (and for blind users' screen readers). And CSS list-style-type lets you swap bullets to squares or numbers to Roman numerals!",
+    "missing_basics": [
+      {
+        "term": "Why alt on <img> Is Crucial",
+        "explanation": "alt text shows up when an image URL breaks AND is read aloud by screen readers for accessibility."
+      }
+    ],
+    "real_life_example": "Online stores set alt=\"Blue running shoes\" on product photos so visually impaired shoppers and search engines know what the photo shows.",
+    "funny_example": "Writing </img></img> is like opening and closing an empty pizza box with nothing inside—HTML void elements have no content, so one tag does the whole job!",
+    "exam_answer": "1. Void Elements:\n- Elements that cannot contain child content or end tags.\n- Examples: <img>, <br>, <hr>, <input>, <meta>, <link>.\n\n2. <img> Element & Attributes:\n- src: Path/URL of the image file.\n- alt: Alternative text shown if image fails & read by screen readers.\n- width / height: Display dimensions in pixels (helps prevent layout shift).\n- title: Optional hover tooltip.\nExample: <img src=\"campus.jpg\" alt=\"College campus\" width=\"400\" height=\"250\">\n\n3. Lists & CSS list-style-type:\n- <ul> values: disc (default), circle, square, none.\n- <ol> values: decimal (default 1,2,3), lower-alpha (a,b,c), upper-alpha (A,B,C), lower-roman (i,ii,iii), upper-roman (I,II,III), none.\nExample CSS:\n  ol.roman { list-style-type: upper-roman; }\n  ul.box { list-style-type: square; }",
+    "key_points": [
+      "Void elements (<img>, <br>, <hr>, <input>, <meta>, <link>) have no content and no end tag.",
+      "<img> needs src (path) and alt (fallback + accessibility description), plus optional width/height/title.",
+      "list-style-type controls markers: disc/circle/square/none for <ul>; decimal/alpha/roman/none for <ol>."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Which of these is NOT a void element?",
+        "options": ["<img>", "<br>", "<p>", "<hr>"],
+        "answer_index": 2,
+        "explanation": "<p> wraps paragraph text and requires </p>; <img>, <br>, and <hr> are void elements."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "To display Roman numerals (I, II, III) on an <ol>, set list-style-type: _____.",
+        "acceptable_answers": ["upper-roman"],
+        "hint": "Uppercase Roman.",
+        "explanation": "list-style-type: upper-roman renders I, II, III..."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "The alt attribute on <img> only appears as a mouse-hover tooltip.",
+        "answer": false,
+        "explanation": "False! title shows on hover; alt is read by screen readers and displayed when the image fails to load."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Void Elements, <img> & Custom List Markers",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: Tags <img>, <br>, <hr> appear with no closing tags; an <img> swaps between photo and alt text; CSS list-style-type flips bullets to squares and numbers to I, II, III.\nVoiceover: Most tags wrap text with a start and end tag. Void elements—like <img>, <br>, <hr>, <input>, <meta>, and <link>—hold nothing inside, so they never have an end tag! On <img>, always pass src for the file and alt for screen readers or broken-image fallback. Want custom list markers? Use CSS list-style-type: square for bullets, or upper-roman for I, II, III!"
+  },
+  {
+    "id": "html-ch1-q5",
+    "subject": "Web Application Development",
+    "chapter": "HTML Basics, Links and Lists",
+    "section": "Part 2: Elements, Images and Lists",
+    "topic": "Anatomy of an Element, Void Tags, <img> & List Choice",
+    "order": 5,
+    "marks": null,
+    "prerequisites": ["html-ch1-q4"],
+    "question": "Look at this line of HTML: <p class=\"intro\">Welcome to <b>our</b> college</p>\n(a) Name each part of the paragraph element: start tag, attribute (name and value), content and end tag. Which element is nested inside it?\n(b) Explain why elements such as <img> and <br> are written without an end tag.\n(c) Write an <img> tag for a photo team.png with suitable alternative text and a width of 300 pixels.\n(d) Write a shopping list (order does not matter) and the steps to make tea (order matters), and explain which list element you chose for each.",
+    "simple_explanation": "This question tests 4 everyday HTML skills at once: dissecting tag anatomy (<p class=\"intro\"> is start tag, class=\"intro\" is attribute name+value, text+<b> is content, </p> is end tag, <b> is nested), knowing void tags have no content so no end tag, writing a clean <img src=\"team.png\" alt=\"...\" width=\"300\">, and picking <ul> for shopping vs <ol> for tea steps!",
+    "missing_basics": [
+      {
+        "term": "Nested Elements",
+        "explanation": "An HTML element placed completely inside another element's content (here <b>our</b> sits inside <p>...</p>)."
+      }
+    ],
+    "real_life_example": "Inspecting any real webpage in Chrome DevTools shows nested elements, attributes, and images structured just like this.",
+    "funny_example": "Making tea with <ul> instead of <ol> means your browser doesn't care if you drink cold water before boiling it—always use <ol> when sequence matters!",
+    "exam_answer": "(a) Anatomy of <p class=\"intro\">Welcome to <b>our</b> college</p>:\n    - Start tag: <p class=\"intro\">\n    - Attribute name: class | Attribute value: \"intro\"\n    - Content: Welcome to <b>our</b> college\n    - End tag: </p>\n    - Nested element: <b>our</b> (<b>)\n\n(b) Why <img> and <br> have no end tag:\n    They are void elements—they cannot hold inner text or child elements, so HTML forbids an end tag.\n\n(c) Image tag:\n    <img src=\"team.png\" alt=\"Our project team standing together\" width=\"300\">\n\n(d) Lists:\n    Shopping list (order does not matter -> <ul>):\n    <ul>\n      <li>Milk</li>\n      <li>Sugar</li>\n      <li>Tea powder</li>\n    </ul>\n\n    Steps to make tea (order matters -> <ol>):\n    <ol>\n      <li>Boil water in a pan.</li>\n      <li>Add tea powder and sugar.</li>\n      <li>Pour in milk and simmer.</li>\n      <li>Strain into a cup and serve.</li>\n    </ol>",
+    "key_points": [
+      "Start tag holds attributes (class=\"intro\"); content sits between start and end tags.",
+      "Void elements (<img>, <br>) cannot hold content, so no end tag.",
+      "<img> needs src, meaningful alt, and width=\"300\".",
+      "Use <ul> when order doesn't matter; <ol> when order matters."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each part of <p class=\"intro\">Welcome to <b>our</b> college</p>",
+        "pairs": [
+          { "left": "class", "right": "Attribute name" },
+          { "left": "\"intro\"", "right": "Attribute value" },
+          { "left": "<b>our</b>", "right": "Nested element" },
+          { "left": "</p>", "right": "End tag" }
+        ],
+        "explanation": "Attributes live inside the start tag; nested elements live inside the content."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "Which <img> tag is written best for team.png at 300px wide?",
+        "options": [
+          "<img href=\"team.png\" width=\"300\"></img>",
+          "<img src=\"team.png\" alt=\"Our project team\" width=\"300\">",
+          "<image src=\"team.png\" title=\"team\">",
+          "<img src=\"team.png\" width=\"300px\">"
+        ],
+        "answer_index": 1,
+        "explanation": "<img> is void (no </img>), uses src (not href), includes meaningful alt, and HTML width attribute takes numeric 300."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Steps to make tea should use <ul> because tea ingredients can go in any order.",
+        "answer": false,
+        "explanation": "False! Step-by-step instructions depend on sequence, so <ol> is the right choice."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Tag Anatomy, Void Tags & Choosing <ol> vs <ul>",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Line <p class='intro'>Welcome to <b>our</b> college</p> breaks into color-coded labels; <img> builds with src, alt, width; tea steps appear in <ol>.\nVoiceover: Let's dissect one line of HTML! Start tag: <p class='intro'>. Inside it, class is the attribute name, 'intro' is its value. Everything up to </p> is content, with <b>our</b> nested inside. Why no </img> on images? Because void elements hold no content! Write <img src='team.png' alt='Our team' width='300'>. Finally, use <ul> for shopping items and <ol> for ordered tea steps!"
+  },
+  {
+    "id": "html-ch1-q6",
+    "subject": "Web Application Development",
+    "chapter": "HTML Basics, Links and Lists",
+    "section": "Part 3: Hyperlinks",
+    "topic": "Anchor Tag href vs src vs target",
+    "order": 6,
+    "marks": null,
+    "prerequisites": ["html-ch1-q2"],
+    "question": "Which attribute of the <a> tag gives the destination URL of a hyperlink?\na) src\nb) href\nc) link\nd) target",
+    "simple_explanation": "In an <a> (anchor) link tag, href ('Hypertext REFerence') holds the destination address! Don't mix it up with src (used on <img>, <video>, <script> to pull media into the current page) or target (decides WHERE the link opens, like _blank for a new tab).",
+    "missing_basics": [
+      {
+        "term": "href vs src",
+        "explanation": "href links/navigates to another resource (<a>, <link>); src embeds a resource right into the page (<img>, <video>, <audio>)."
+      }
+    ],
+    "real_life_example": "<a href=\"about.html\">About Us</a> lets users click to navigate to another page of your site.",
+    "funny_example": "Putting src=\"page.html\" on an <a> tag makes a dead link that clicks nowhere—<a> ONLY listens to href ('Hypertext Reference')!",
+    "exam_answer": "Correct Option: b) href\n\nExplanation:\n- href (Hypertext Reference) specifies the destination URL or page fragment for <a>.\n- target decides where the link opens (_self same tab, _blank new tab).\n- src is used by embedded media elements like <img> and <video>, not <a>.",
+    "key_points": [
+      "<a> uses href for its destination URL.",
+      "target controls where the link opens (_self or _blank).",
+      "src belongs to <img>, <video>, <audio>, not <a>."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "To make a link go to contact.html, write <a _____=\"contact.html\">Contact</a>.",
+        "acceptable_answers": ["href"],
+        "hint": "Stands for Hypertext Reference.",
+        "explanation": "href specifies the anchor's destination."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "The target attribute on <a> sets the URL address of the link.",
+        "answer": false,
+        "explanation": "False! href sets the URL; target sets where it opens (e.g. _blank)."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "Which tag uses src instead of href?",
+        "options": ["<a>", "<link>", "<img>", "All of these"],
+        "answer_index": 2,
+        "explanation": "<img> uses src; <a> and <link> use href."
+      }
+    ],
+    "video_file": "",
+    "video_title": "href vs src vs target on <a> Links",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: <a href='...' target='_blank'> highlights href pointing to destination URL and target opening a new tab, while src is shown on <img>.\nVoiceover: Classic HTML mix-up: does an <a> link use src or href? Always href—Hypertext Reference! Use src when embedding media like <img> or <video>. Use href when linking with <a>. And what's target for? It only picks WHERE the link opens, like _blank for a new tab!"
+  },
+  {
+    "id": "html-ch1-q7",
+    "subject": "Web Application Development",
+    "chapter": "HTML Basics, Links and Lists",
+    "section": "Part 3: Hyperlinks",
+    "topic": "Types of href, target=\"_blank\", Same-Page Jump & Image Links",
+    "order": 7,
+    "marks": null,
+    "prerequisites": ["html-ch1-q4", "html-ch1-q6"],
+    "question": "Explain HTML hyperlinks using the anchor element and its href and target attributes. Show with examples how to jump to another part of the same page and how to make an image work as a link.",
+    "simple_explanation": "The <a> tag is super versatile! Its href can be a full external URL (https://...), a local file (about.html), or a #section-id to jump down the SAME page! Add target=\"_blank\" rel=\"noopener\" to open safely in a new tab. And to turn any logo or photo into a clickable link, simply wrap <img> inside <a>...</a>!",
+    "missing_basics": [
+      {
+        "term": "Why rel=\"noopener\" with target=\"_blank\"",
+        "explanation": "Prevents the newly opened tab from accessing window.opener on your original page (security + performance best practice)."
+      }
+    ],
+    "real_life_example": "Clicking a website's top-left logo almost always wraps <img src=\"logo.png\"> inside <a href=\"index.html\"> to take you home.",
+    "funny_example": "To make a page jump to #contact, remember BOTH sides: the link says href=\"#contact\" (with the #), and the target section says id=\"contact\" (NO # in the id!)!",
+    "exam_answer": "1. Anchor Attributes:\n- href types:\n  * Absolute URL: href=\"https://example.com\"\n  * Relative URL: href=\"courses.html\"\n  * Fragment (same page): href=\"#contact\"\n- target:\n  * _self (default, same tab)\n  * _blank (new tab; pair with rel=\"noopener\")\n\n2. Same-Page Jump Example:\n  <nav>\n    <a href=\"#about\">About</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n  <section id=\"about\">...</section>\n  <section id=\"contact\">...</section>\n\n3. Image as a Link:\n  <a href=\"index.html\">\n    <img src=\"logo.png\" alt=\"Site Home\" width=\"120\">\n  </a>",
+    "key_points": [
+      "href supports relative paths, absolute URLs, and #id page fragments.",
+      "Use target=\"_blank\" rel=\"noopener\" for new-tab links.",
+      "Same-page jump: <a href=\"#id\"> links to an element with id=\"id\".",
+      "Image link: nest <img> inside <a>...</a> with descriptive alt text."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "To jump to <section id=\"courses\"> on the same page, set href=\"_____\".",
+        "acceptable_answers": ["#courses"],
+        "hint": "Include the hash symbol before the id.",
+        "explanation": "Fragment links prefix the target id with #: href=\"#courses\"."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "Which HTML turns logo.png into a clickable link to home.html?",
+        "options": [
+          "<img src=\"logo.png\" href=\"home.html\">",
+          "<a href=\"home.html\"><img src=\"logo.png\" alt=\"Home\"></a>",
+          "<a src=\"logo.png\" href=\"home.html\"></a>",
+          "<link href=\"home.html\"><img src=\"logo.png\"></link>"
+        ],
+        "answer_index": 1,
+        "explanation": "Wrap the <img> inside <a>...</a>!"
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "When writing the target element <section id=\"#about\">, you must include # inside the id attribute too.",
+        "answer": false,
+        "explanation": "False! Only href uses #about; the element's attribute is id=\"about\" without #."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Page Jumps, New Tabs & Clickable Image Logos",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Clicking <a href='#contact'> scrolls smoothly down to <section id='contact'>; clicking <a href='index.html'><img ...></a> highlights the clickable logo.\nVoiceover: Three anchor tricks in 40 seconds! First, open in a new tab with target='_blank' plus rel='noopener' for safety. Second, jump inside the same page: put id='contact' on a section—no hash—and link to it with href='#contact'—with the hash! Third, want a clickable logo? Just wrap <img> right inside <a>...</a>!"
+  },
+  {
+    "id": "html-ch1-q8",
+    "subject": "Web Application Development",
+    "chapter": "HTML Basics, Links and Lists",
+    "section": "Part 3: Hyperlinks",
+    "topic": "Building a One-Page College Profile (Nav, Logo Link, <hr>, <br>)",
+    "order": 8,
+    "marks": null,
+    "prerequisites": ["html-ch1-q7"],
+    "question": "You are building a one-page profile of a college with three parts: About, Courses and Contact. Write the HTML for:\n(a) a menu at the top whose links jump to each of the three parts;\n(b) a link to https://admissions.example.edu that opens in a new tab;\n(c) the college logo logo.png that takes the user to home.html when clicked;\n(d) the college address on three separate lines without using three paragraphs, and a horizontal line separating Courses from Contact.",
+    "simple_explanation": "Combine everything you learned in Chapter 1! Wrap logo.png inside <a href=\"home.html\">. Build a <nav> with #about, #courses, #contact plus the admissions link using target=\"_blank\" rel=\"noopener\". Put a clean <hr> divider between Courses and Contact, and use <br> inside one <address> (or <p>) to break the address into 3 lines without 3 separate paragraphs!",
+    "missing_basics": [
+      {
+        "term": "<br> vs <p> and <hr>",
+        "explanation": "<br> breaks a line inside one block (great for addresses/poems); <hr> draws a thematic horizontal divider line."
+      }
+    ],
+    "real_life_example": "Landing pages and college profile microsites use #section menus, clickable header logos, and <address> with <br> in their footer.",
+    "funny_example": "Using 3 separate <p> tags for a 3-line postal address puts huge blank gaps between every line like a poem with social distancing—<br> keeps the address lines snug together!",
+    "exam_answer": "<header>\n  <a href=\"home.html\">\n    <img src=\"logo.png\" alt=\"College Logo\" width=\"120\">\n  </a>\n  <nav>\n    <a href=\"#about\">About</a> |\n    <a href=\"#courses\">Courses</a> |\n    <a href=\"#contact\">Contact</a> |\n    <a href=\"https://admissions.example.edu\" target=\"_blank\" rel=\"noopener\">Apply Online</a>\n  </nav>\n</header>\n\n<section id=\"about\"><h2>About</h2><p>...</p></section>\n<section id=\"courses\"><h2>Courses</h2><p>...</p></section>\n<hr>\n<section id=\"contact\">\n  <h2>Contact</h2>\n  <address>\n    Alard College Campus,<br>\n    Marunji Road, Hinjewadi,<br>\n    Pune 411057\n  </address>\n</section>",
+    "key_points": [
+      "Logo link: <a href=\"home.html\"><img src=\"logo.png\" alt=\"...\"></a>.",
+      "In-page nav uses #about, #courses, #contact matching section ids.",
+      "New tab uses target=\"_blank\" rel=\"noopener\".",
+      "<br> breaks address lines cleanly inside one block; <hr> draws a horizontal divider."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Which void tag separates Courses from Contact with a horizontal line?",
+        "options": ["<br>", "<hr>", "<line>", "<divider>"],
+        "answer_index": 1,
+        "explanation": "<hr> (horizontal rule) creates a thematic horizontal line."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "To break an address onto 3 lines inside a single element without creating 3 paragraphs, use the _____ tag.",
+        "acceptable_answers": ["<br>", "br"],
+        "hint": "Line break void element.",
+        "explanation": "<br> inserts a single line break."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "target=\"_blank\" should be paired with rel=\"noopener\" for security.",
+        "answer": true,
+        "explanation": "True! rel=\"noopener\" protects the opening page from tab-nabbing."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Mini Project: One-Page College Profile HTML",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: Wireframe builds piece by piece: clickable logo -> #about/#courses/#contact nav -> external Apply link -> <hr> divider -> 3-line <address> with <br>.\nVoiceover: Let's assemble a clean college profile page! Top-left: wrap logo.png inside <a href='home.html'>. Next, a <nav> with #about, #courses, #contact jumping to matching section ids, plus an admissions link with target='_blank' rel='noopener'. Drop an <hr> line before Contact, and break your 3-line address inside one <address> tag using <br> instead of three roomy paragraphs!"
+  }
+]

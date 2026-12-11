@@ -1,0 +1,946 @@
+[
+  {
+    "id": "html-ch6-q1",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "1. Grid Basics",
+    "topic": "Calculating Column Widths with fr Units",
+    "order": 1,
+    "marks": null,
+    "prerequisites": ["html-ch5-q3"],
+    "question": "A grid container is 800px wide, has no gap, and uses grid-template-columns: 1fr 3fr;. How wide is the second column?\na) 200px\nb) 400px\nc) 600px\nd) 800px",
+    "simple_explanation": "`fr` stands for 'fraction of free space'! Total shares = `1 + 3 = 4` parts. Divide 800px by 4 = `200px` per `1fr`. So the first column gets `1 x 200 = 200px`, and the second column gets `3 x 200 = 600px`!",
+    "missing_basics": [
+      {
+        "term": "The fr Unit",
+        "explanation": "fr divides REMAINING free space in a grid container after fixed pixel tracks and gaps are subtracted."
+      }
+    ],
+    "real_life_example": "Sidebar + main content layouts use `1fr 3fr` so the main area is always 3x wider than the sidebar on any screen size.",
+    "funny_example": "Think of `1fr 3fr` like splitting an 8-slice pizza 1-to-3: you eat 2 slices (`200px`), your friend eats 6 slices (`600px`)!",
+    "exam_answer": "Correct Option: c) 600px\n\nWorking:\n- Total fraction units = 1fr + 3fr = 4fr.\n- Container width (with 0 gap) = 800px.\n- 1fr = 800px / 4 = 200px.\n- Second column (3fr) = 3 x 200px = 600px.",
+    "key_points": [
+      "fr splits remaining container space proportionally.",
+      "Total shares = sum of all fr values (1 + 3 = 4).",
+      "With 0 gap in 800px: 1fr = 200px, 3fr = 600px."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "In a 900px container with no gap and grid-template-columns: 1fr 2fr;, 1fr equals _____px.",
+        "acceptable_answers": ["300", "300px"],
+        "hint": "900 / (1 + 2).",
+        "explanation": "1 + 2 = 3 parts; 900 / 3 = 300px."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "fr stands for 'frame rate' in CSS Grid.",
+        "answer": false,
+        "explanation": "False! fr stands for a 'fraction' of free space in the grid container."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "If a 932px container has gap: 16px and repeat(3, 1fr), how much width is left for the 3fr tracks BEFORE dividing by 3?",
+        "options": ["932px", "916px", "900px", "884px"],
+        "answer_index": 2,
+        "explanation": "3 columns have 2 gaps between them: 932 - 2(16) = 900px, so each 1fr = 300px!"
+      }
+    ],
+    "video_file": "",
+    "video_title": "CSS Grid fr Units in 30 Seconds",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: 800px grid splits into 4 equal 200px chunks; 1 chunk goes to column 1 (200px) and 3 chunks merge into column 2 (600px).\nVoiceover: What does `1fr 3fr` mean in CSS Grid? Think of `fr` as shares of leftover space! Total shares: 1 plus 3 equals 4. Divide 800px by 4 to get 200px per share. Column one gets 1 share (200px); column two gets 3 shares (600px)! If there's a gap, subtract gaps first—fr shares the rest!"
+  },
+  {
+    "id": "html-ch6-q2",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "1. Grid Basics",
+    "topic": "Middle Column Twice as Wide (1fr 2fr 1fr)",
+    "order": 2,
+    "marks": null,
+    "prerequisites": ["html-ch6-q1"],
+    "question": "Which declaration creates three columns in which the middle column is twice as wide as each of the side columns?\na) grid-template-columns: 1fr 1fr 2fr;\nb) grid-template-columns: 1fr 2fr 1fr;\nc) grid-template-columns: repeat(3, 2fr);\nd) grid-template-columns: 2fr 1fr 2fr;",
+    "simple_explanation": "Read the column widths left-to-right! Left = `1fr`, Middle = `2fr` (twice as wide!), Right = `1fr`. Together: `1fr 2fr 1fr` (creating 25% | 50% | 25% automatically!).",
+    "missing_basics": [
+      {
+        "term": "Space-Separated Track List",
+        "explanation": "The number of values in grid-template-columns directly sets the number of columns (3 values = 3 columns)."
+      }
+    ],
+    "real_life_example": "Three-column app shells (left nav, wide central feed, right activity bar) use `1fr 2fr 1fr`.",
+    "funny_example": "Option c) `repeat(3, 2fr)` is the sneaky trap—giving ALL three columns `2fr` makes them EQUAL (`2:2:2` is the same as `1:1:1`), not twice as wide in the middle!",
+    "exam_answer": "Correct Option: b) grid-template-columns: 1fr 2fr 1fr;\n\nExplanation:\n- Three values define 3 columns.\n- Left = 1fr (25%), Middle = 2fr (50%, twice each side), Right = 1fr (25%).\n- Option c) repeat(3, 2fr) creates three EQUAL columns.",
+    "key_points": [
+      "Each value in grid-template-columns defines one column track.",
+      "1fr 2fr 1fr creates 25% | 50% | 25% proportions.",
+      "repeat(3, 2fr) makes all three columns equal width."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "What column widths does grid-template-columns: repeat(3, 2fr); create in a 600px gapless container?",
+        "options": ["150px, 300px, 150px", "200px, 200px, 200px", "2px, 2px, 2px", "100px, 200px, 300px"],
+        "answer_index": 1,
+        "explanation": "Equal fr values (2fr, 2fr, 2fr) divide space equally: 200px each."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "In grid-template-columns: 1fr 2fr 1fr;, the middle column takes _____% of a gapless container.",
+        "acceptable_answers": ["50", "50%"],
+        "hint": "2 out of 4 shares.",
+        "explanation": "2 / (1 + 2 + 1) = 2/4 = 50%."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "grid-template-columns: 1fr 2fr 1fr; creates 4 columns because 1 + 2 + 1 = 4.",
+        "answer": false,
+        "explanation": "False! It creates 3 columns (one per value listed), sized in 1:2:1 ratio."
+      }
+    ],
+    "video_file": "",
+    "video_title": "1fr 2fr 1fr Classic 3-Column Proportions",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: 3-column layout shows left 1fr (25%), wide middle 2fr (50%), right 1fr (25%), contrasted with equal repeat(3, 2fr).\nVoiceover: Need 3 columns where the middle is twice as wide as the sides? Write them left-to-right: `grid-template-columns: 1fr 2fr 1fr;`! That splits space into 25%, 50%, 25%. Don't fall for `repeat(3, 2fr)`—three identical 2fr columns just give three equal thirds!"
+  },
+  {
+    "id": "html-ch6-q3",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "1. Grid Basics",
+    "topic": "Grid gap Shorthand (row-gap then column-gap)",
+    "order": 3,
+    "marks": null,
+    "prerequisites": ["html-ch6-q1"],
+    "question": "Which declaration on a grid container gives 10px of space between rows and 30px of space between columns?\na) gap: 30px 10px;\nb) gap: 10px 30px;\nc) margin: 10px 30px;\nd) padding: 10px 30px;",
+    "simple_explanation": "Remember `gap: <row-gap> <column-gap>;` — **Rows first, Columns second**! So `gap: 10px 30px;` puts `10px` between rows and `30px` between columns (without adding extra margin around the outer container edges!).",
+    "missing_basics": [
+      {
+        "term": "gap vs margin/padding",
+        "explanation": "gap ONLY adds space BETWEEN adjacent grid/flex items—never around the outer container walls."
+      }
+    ],
+    "real_life_example": "Card grids often use tight vertical spacing (`10px`) or generous horizontal gutters (`30px`) with `gap: 10px 30px`.",
+    "funny_example": "Rows come before columns in `gap: 10px 30px`—just like saying 'row i, column j' in matrices!",
+    "exam_answer": "Correct Option: b) gap: 10px 30px;\n\nExplanation:\n- 2-value gap shorthand: gap: <row-gap> <column-gap>;\n- First value (10px) = space between rows.\n- Second value (30px) = space between columns.",
+    "key_points": [
+      "gap: <row-gap> <column-gap> (Row first, Column second).",
+      "Single value (e.g. gap: 16px) sets both row and column gaps.",
+      "gap only puts space BETWEEN items, not on outer edges."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "In gap: 12px 24px;, the space between COLUMNS is _____px.",
+        "acceptable_answers": ["24", "24px"],
+        "hint": "Row first, column second.",
+        "explanation": "The second value (24px) is column-gap."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "gap: 20px adds 20px of padding around the outside edges of the grid container too.",
+        "answer": false,
+        "explanation": "False! gap only creates gutters BETWEEN tracks, not outside."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "Which property replaces the older grid-gap name in modern CSS (and works in Flexbox too)?",
+        "options": ["spacing", "gutter", "gap", "track-gap"],
+        "answer_index": 2,
+        "explanation": "gap works in both CSS Grid and CSS Flexbox."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Grid gap Order: Row First, Column Second",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: 2x2 card grid shows 10px horizontal gap bars between rows and 30px vertical gap bars between columns, with gap: 10px 30px.\nVoiceover: Two-value `gap` in CSS Grid—which comes first, rows or columns? Think matrix order: Row first, Column second! So 10px between rows and 30px between columns is `gap: 10px 30px;`. And remember, `gap` only puts gutters BETWEEN cards, never on the outer walls!"
+  },
+  {
+    "id": "html-ch6-q4",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "1. Grid Basics",
+    "topic": "Grid Lines, span 2 & Full-Width 1 / -1",
+    "order": 4,
+    "marks": null,
+    "prerequisites": ["html-ch6-q2"],
+    "question": "In a grid with grid-template-columns: repeat(4, 1fr);, explain what each of these does to an item:\ngrid-column: 1 / 3;\ngrid-column: span 2;\ngrid-column: 1 / -1;",
+    "simple_explanation": "CSS Grid numbers the **vertical divider lines**, NOT the boxes! A 4-column grid has **5 divider lines**: `1, 2, 3, 4, 5` (or counting backwards from the right end: `-1` is the far-right line!). So `1 / 3` stretches from line 1 to line 3 (covering columns 1 and 2!). `span 2` spans 2 columns wherever it lands. And `1 / -1` stretches all the way from line 1 to the very last line—spanning the full width!",
+    "missing_basics": [
+      {
+        "term": "4 Columns = 5 Grid Lines",
+        "explanation": "Grid lines wrap both sides of every column: [1] Col1 [2] Col2 [3] Col3 [4] Col4 [5 / -1]."
+      }
+    ],
+    "real_life_example": "Using `grid-column: 1 / -1` makes a banner or footer span 100% of any grid—even if you change from 2 columns to 4 columns in a media query!",
+    "funny_example": "Think of fence posts: 4 panels need 5 fence posts! `1 / 3` goes from post 1 to post 3 (2 panels wide), and `-1` is ALWAYS the last post on the right!",
+    "exam_answer": "In a 4-column grid (vertical grid lines 1, 2, 3, 4, 5, where 5 is also -1):\n1. grid-column: 1 / 3;\n   Places the item starting at line 1 and ending at line 3 -> occupies columns 1 and 2.\n\n2. grid-column: span 2;\n   Keeps the item's auto-placed starting column and stretches it across 2 columns.\n\n3. grid-column: 1 / -1;\n   Starts at the first grid line (1) and ends at the last grid line (-1) -> spans ALL 4 columns (full row width regardless of column count).",
+    "key_points": [
+      "Grid line numbers count divider lines (4 columns = lines 1 to 5).",
+      "grid-column: 1 / 3 spans columns 1 and 2 (lines 1 to 3).",
+      "grid-column: span 2 spans 2 columns from its auto-placed position.",
+      "grid-column: 1 / -1 spans from the very first line to the very last line (full width)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "In a 4-column grid, how many columns does grid-column: 1 / 3; occupy?",
+        "options": ["3 columns", "2 columns (cols 1 and 2)", "1 column", "4 columns"],
+        "answer_index": 1,
+        "explanation": "From line 1 to line 3 spans 2 columns (columns 1 and 2)."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "To make a grid item ALWAYS stretch across the entire row regardless of column count, write grid-column: _____.",
+        "acceptable_answers": ["1 / -1", "1/-1"],
+        "hint": "Start line 1 to negative last line.",
+        "explanation": "1 / -1 always spans from first to last line."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "A 4-column CSS Grid has 4 vertical grid lines.",
+        "answer": false,
+        "explanation": "False! A 4-column grid has 5 vertical grid lines (1 through 5)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Grid Line Fence Posts & The 1 / -1 Full-Width Trick",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: 4-column grid labels vertical divider lines 1, 2, 3, 4, 5 (and -1 at line 5); highlights 1/3 covering cols 1-2, span 2 shifting automatically, and 1/-1 filling the whole row.\nVoiceover: Big Grid secret: line numbers count the divider LINES, not the boxes! Four columns have FIVE lines: 1, 2, 3, 4, 5—and counting from the right, line 5 is `-1`. So `1 / 3` runs from line 1 to line 3—two columns! `span 2` takes 2 columns wherever it lands. And `1 / -1` stretches from start to finish across ANY number of columns!"
+  },
+  {
+    "id": "html-ch6-q5",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "1. Grid Basics",
+    "topic": "Grid Columns, Rows, gap, fr & repeat() Example",
+    "order": 5,
+    "marks": null,
+    "prerequisites": ["html-ch6-q3", "html-ch6-q4"],
+    "question": "Explain CSS Grid: grid-template-columns, grid-template-rows, gap, the fr unit and the repeat() function, with an example layout.",
+    "simple_explanation": "CSS Grid builds true **2D rows + columns**! Set `display: grid`, define columns with `grid-template-columns: repeat(3, 1fr)` (cleaner than typing `1fr 1fr 1fr`!), set row heights with `grid-template-rows: 200px 200px`, and space tracks cleanly with `gap: 16px`!",
+    "missing_basics": [
+      {
+        "term": "Explicit vs Implicit Rows",
+        "explanation": "grid-template-rows sizes explicit rows; extra items create implicit rows sized by grid-auto-rows (or content height)."
+      }
+    ],
+    "real_life_example": "Photo galleries, dashboards, and product grids use `repeat(3, 1fr)` + `gap: 16px` cleanly in 4 lines of CSS.",
+    "funny_example": "Typing `1fr 1fr 1fr 1fr 1fr 1fr` by hand looks silly—`repeat(6, 1fr)` says the exact same thing in 12 characters!",
+    "exam_answer": "Five Core Grid Features:\n- grid-template-columns: Sets column count & track widths.\n- grid-template-rows: Sets explicit row heights.\n- gap: Space between rows & columns.\n- fr: Fraction of remaining free space after fixed sizes & gaps.\n- repeat(count, pattern): Shorthand to repeat column/row patterns.\n\nExample 3-Column Photo Gallery (932px container):\n.gallery {\n  display: grid;\n  width: 932px;\n  grid-template-columns: repeat(3, 1fr);\n  grid-template-rows: 200px 200px;\n  gap: 16px;\n}\n/* 2 gaps x 16px = 32px -> 900px / 3 = 300px per column */",
+    "key_points": [
+      "display: grid enables 2D row + column layouts.",
+      "repeat(3, 1fr) is shorthand for 1fr 1fr 1fr.",
+      "In 932px with gap: 16px, two gaps take 32px, leaving 300px per 1fr column."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "The shorthand for grid-template-columns: 1fr 1fr 1fr 1fr; is grid-template-columns: _____;",
+        "acceptable_answers": ["repeat(4, 1fr)", "repeat(4,1fr)"],
+        "hint": "Use repeat(count, size).",
+        "explanation": "repeat(4, 1fr) creates 4 equal 1fr columns."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "In a 932px 3-column grid with gap: 16px, there are 3 column gaps totaling 48px.",
+        "answer": false,
+        "explanation": "False! 3 columns have only 2 gaps between them (2 x 16 = 32px)."
+      },
+      {
+        "id": "g3",
+        "type": "match",
+        "prompt": "Match each CSS Grid tool to its role",
+        "pairs": [
+          { "left": "grid-template-columns", "right": "Defines column tracks" },
+          { "left": "grid-template-rows", "right": "Defines row heights" },
+          { "left": "repeat(3, 1fr)", "right": "3 equal fractional columns" },
+          { "left": "gap: 16px", "right": "Space between tracks" }
+        ],
+        "explanation": "Core building blocks of a 2D CSS Grid."
+      }
+    ],
+    "video_file": "",
+    "video_title": "4-Line CSS Grid Gallery (With repeat() & gap)",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: 932px gallery with repeat(3, 1fr), two 200px rows, and 16px gaps calculates 932 - 32 = 900 -> 300px per photo.\nVoiceover: Build a 3-column photo gallery in 4 lines of CSS Grid! Set display: grid. Instead of writing 1fr three times, write repeat(3, 1fr). Set row heights with grid-template-rows: 200px 200px, and gap: 16px. Inside a 932px box, 2 gaps take 32px, leaving 900px split cleanly into three 300px columns!"
+  },
+  {
+    "id": "html-ch6-q6",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "2. Responsive Grid",
+    "topic": "Mobile-First Product Grid & Featured Deal Span",
+    "order": 6,
+    "marks": null,
+    "prerequisites": ["html-ch5-q10", "html-ch6-q5"],
+    "question": "An online store's product list must show 1 per row below 600px, 2 per row from 600px to 1023px, 4 per row from 1024px, with 20px gap. On large screens, the first product (.deal) is twice as wide (2 cols). Write mobile-first CSS and find how many rows 10 products need on a large screen.",
+    "simple_explanation": "Mobile-first Grid is super clean: base = `1fr` (1 column). At `600px` -> `repeat(2, 1fr)`. At `1024px` -> `repeat(4, 1fr)` plus `.products .deal { grid-column: span 2; }`! Now count cells for 10 products on a 4-column large screen: `.deal` takes **2 cells** + the other 9 products take **9 cells** = **11 cells total**! Since 2 rows hold only 8 cells, `11 / 4 = 2.75` -> **3 rows** needed (row 3 has 3 products and 1 empty slot)!",
+    "missing_basics": [
+      {
+        "term": "Counting Cells When One Item Spans 2",
+        "explanation": "Total grid cells occupied = sum of spans: 1 item x 2 cols + 9 items x 1 col = 11 cells. Divide 11 by 4 columns and round UP -> 3 rows."
+      }
+    ],
+    "real_life_example": "E-commerce sites highlight a 'Deal of the Day' card at 2x width on desktop grids using a single `grid-column: span 2` rule.",
+    "funny_example": "Ten products in 4 columns sounds like `ceil(10/4) = 3`—wait, what if `.deal` took 2 slots? `2 + 9 = 11` cells, STILL 3 rows (row 1: Deal + 2 items, row 2: 4 items, row 3: 3 items)!",
+    "exam_answer": "Mobile-First Grid CSS:\n.products {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 20px;\n}\n@media (min-width: 600px) {\n  .products { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1024px) {\n  .products { grid-template-columns: repeat(4, 1fr); }\n  .products .deal { grid-column: span 2; }\n}\n\nRow count for 10 products on large screens (4 cols):\n- .deal takes 2 cells; 9 normal products take 9 cells -> 2 + 9 = 11 cells.\n- 2 rows hold 8 cells; 3 rows hold 12 cells -> 3 rows needed (row 3 has 3 items).",
+    "key_points": [
+      "Mobile-first progression: 1fr -> 600px repeat(2, 1fr) -> 1024px repeat(4, 1fr).",
+      "Put .deal { grid-column: span 2; } inside the >=1024px media query only.",
+      "10 products (1 wide + 9 normal) occupy 11 cells -> 3 rows on a 4-column grid."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "With 1 double-wide .deal card + 9 normal cards (11 cells total) in a 4-column grid, how many rows are needed? _____",
+        "acceptable_answers": ["3", "three"],
+        "hint": "2 rows hold 8 cells; 3 rows hold 12 cells.",
+        "explanation": "11 cells require 3 rows (last row has 3 items)."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "Why should .deal { grid-column: span 2; } sit INSIDE @media (min-width: 1024px) instead of base CSS?",
+        "options": [
+          "span 2 doesn't work on phones",
+          "On a 1-column phone grid, span 2 would force an accidental 2nd column and horizontal scroll",
+          "Media queries make it load faster",
+          "grid-column only works above 1024px"
+        ],
+        "answer_index": 1,
+        "explanation": "Putting span 2 on a 1-column mobile grid creates an unwanted implicit 2nd column!"
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "When the screen is 800px wide, .products shows 2 columns per row.",
+        "answer": true,
+        "explanation": "True! 800px >= 600px and < 1024px, so repeat(2, 1fr) applies."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Responsive Store Grid + Deal Card Span",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Store grid grows 1 -> 2 -> 4 columns; at 1024px, Card 1 (.deal) widens across 2 slots and 10 products pack into 3 rows (11 cells total).\nVoiceover: Build a mobile-first store grid! Base is 1 column: `1fr` with 20px gap. At 600px, switch to `repeat(2, 1fr)`. At 1024px, switch to `repeat(4, 1fr)` and widen the Deal card with `grid-column: span 2`—keep that inside the 1024px query so phones don't overflow! How many rows for 10 products? Deal takes 2 cells plus 9 others = 11 cells, fitting neatly into 3 rows!"
+  },
+  {
+    "id": "html-ch6-q7",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "2. Responsive Grid",
+    "topic": "grid-template-areas & auto-fit with minmax()",
+    "order": 7,
+    "marks": null,
+    "prerequisites": ["html-ch6-q6"],
+    "question": "Explain how grid-template-areas, auto-fit and minmax() are used to build a responsive grid layout.",
+    "simple_explanation": "Two superpowers of CSS Grid! (1) `grid-template-areas` lets you draw an ASCII map of your page (`\"header header\" \"main aside\" \"footer footer\"`) and drop elements into named spots via `grid-area: header`! (2) `repeat(auto-fit, minmax(250px, 1fr))` makes cards wrap responsively across ANY screen width with **ZERO media queries**—each card stays at least 250px wide, and extra room stretches them evenly!",
+    "missing_basics": [
+      {
+        "term": "auto-fit vs auto-fill",
+        "explanation": "When there are only 2 cards on a wide row, auto-fit collapses empty trailing tracks so the 2 cards stretch full width; auto-fill keeps empty tracks reserved."
+      }
+    ],
+    "real_life_example": "Card dashboards use `repeat(auto-fit, minmax(250px, 1fr))` so cards adapt from phones to 4K monitors without writing breakpoints.",
+    "funny_example": "`grid-template-areas` literally lets you draw your webpage layout in quotes like ASCII pixel art—if you want an empty cell, just type a dot `.`!",
+    "exam_answer": "1. grid-template-areas:\n- Assign names to children via grid-area: header / nav / main / aside / footer.\n- Draw rows as quoted strings in the container; use '.' for an empty cell.\n- Re-arranging mobile -> desktop only rewrites the area map in a media query.\n\n2. Responsive Grid Without Media Queries:\n.card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 16px;\n}\n- minmax(250px, 1fr): Each column is at least 250px wide and shares extra space equally.\n- auto-fit: Packs as many >=250px columns as fit and collapses empty tracks so cards fill the row.",
+    "key_points": [
+      "grid-template-areas maps named regions visually ('.' = empty cell).",
+      "repeat(auto-fit, minmax(250px, 1fr)) creates responsive columns without media queries.",
+      "auto-fit collapses empty tracks; auto-fill preserves empty tracks."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "In grid-template-areas, a single _____ character (e.g. \"header .\") leaves a grid cell empty.",
+        "acceptable_answers": [".", "dot", "period"],
+        "hint": "One punctuation mark.",
+        "explanation": "A dot (.) denotes an empty grid area cell."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "What does grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); do?",
+        "options": [
+          "Fixes columns at 250px forever",
+          "Automatically fits as many >=250px columns as space allows without media queries",
+          "Always shows 4 columns",
+          "Requires Flexbox"
+        ],
+        "answer_index": 1,
+        "explanation": "auto-fit + minmax() dynamically computes column count from available width."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "In grid-template-areas, grid-area: header; puts quotes around header.",
+        "answer": false,
+        "explanation": "False! grid-area: header; takes an unquoted name; quotes are only around row strings in grid-template-areas."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Responsive Grid With Zero Media Queries (auto-fit + minmax)",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Card grid resizes smoothly from 4 cols down to 1 col with `repeat(auto-fit, minmax(250px, 1fr))`—zero media queries—alongside a visual `grid-template-areas` ASCII map.\nVoiceover: Want a responsive card grid with ZERO media queries? Memorize one magic line: `grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));`! Every card stays at least 250px wide and stretches to fill leftover space, wrapping automatically as the screen shrinks! And for full page layouts, `grid-template-areas` lets you draw your layout right in quotes!"
+  },
+  {
+    "id": "html-ch6-q8",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "3. Positioning and z-index",
+    "topic": "Default position: static",
+    "order": 8,
+    "marks": null,
+    "prerequisites": ["html-ch4-q1"],
+    "question": "What is the default value of the position property?\na) relative\nb) absolute\nc) fixed\nd) static",
+    "simple_explanation": "Every HTML element starts with `position: static`! Static elements sit politely in normal document flow, and completely IGNORE `top`, `right`, `bottom`, `left`, and `z-index` until you change `position` to `relative`, `absolute`, `fixed`, or `sticky`!",
+    "missing_basics": [
+      {
+        "term": "What Makes an Element 'Positioned'?",
+        "explanation": "An element is 'positioned' if its position is ANYTHING other than static (relative, absolute, fixed, or sticky)."
+      }
+    ],
+    "real_life_example": "When `z-index: 10` or `top: 5px` mysteriously does nothing in CSS, 90% of the time the element is still `position: static`!",
+    "funny_example": "`position: static` has its ears plugged—yell `top: 20px; z-index: 999;` at it all day and it won't budge a single pixel until you set `position: relative` (or absolute/fixed/sticky)!",
+    "exam_answer": "Correct Option: d) static\n\nExplanation:\n- Every element defaults to position: static (normal document flow).\n- Static elements ignore top, right, bottom, left, and z-index.\n- Setting relative, absolute, fixed, or sticky makes an element 'positioned'.",
+    "key_points": [
+      "Default CSS position is static.",
+      "Static elements ignore top/right/bottom/left and z-index.",
+      "Any non-static value makes an element 'positioned'."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "By default, every HTML element has position: _____.",
+        "acceptable_answers": ["static"],
+        "hint": "Normal flow, doesn't respond to top/left.",
+        "explanation": "position defaults to static."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "z-index works on an element whose position is static.",
+        "answer": false,
+        "explanation": "False! z-index only works on positioned elements (and flex/grid items)."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "Which values make an element 'positioned'?",
+        "options": [
+          "Only absolute and fixed",
+          "relative, absolute, fixed, or sticky",
+          "Only static",
+          "block and inline"
+        ],
+        "answer_index": 1,
+        "explanation": "Any position value other than static makes an element positioned."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Why top & z-index Fail on position: static",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: Box with default position: static ignores top: 20px and z-index: 10 until switched to position: relative.\nVoiceover: Why does `z-index: 999` or `top: 10px` sometimes do NOTHING? Because every element defaults to `position: static`! Static elements sit in normal flow and completely ignore offsets and z-index. Switch to relative, absolute, fixed, or sticky to wake them up!"
+  },
+  {
+    "id": "html-ch6-q9",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "3. Positioning and z-index",
+    "topic": "position: fixed Anchor (Browser Viewport)",
+    "order": 9,
+    "marks": null,
+    "prerequisites": ["html-ch6-q8"],
+    "question": "A 'Help' button has position: fixed; bottom: 20px; right: 20px;. Its offsets are measured from the edges of which box?\na) its parent element\nb) the nearest positioned ancestor\nc) the browser viewport (visible window)\nd) the top-left corner of the whole document",
+    "simple_explanation": "`position: fixed` pins an element directly to the **browser viewport** (your visible screen window)! Even as the user scrolls down a 50-page article, `bottom: 20px; right: 20px;` keeps that Help button glued 20px from the bottom-right corner of the screen!",
+    "missing_basics": [
+      {
+        "term": "fixed vs absolute Anchor",
+        "explanation": "fixed measures from the viewport (stays put when scrolling); absolute measures from the nearest positioned ancestor (scrolls with the page)."
+      }
+    ],
+    "real_life_example": "Floating 'Back to Top' buttons, chat widgets, and sticky top navigation bars use `position: fixed`.",
+    "funny_example": "`position: fixed` tapes a Post-it note straight onto your monitor glass—scroll the webpage behind it all you want, the Post-it stays in place!",
+    "exam_answer": "Correct Option: c) the browser viewport (visible window)\n\nExplanation:\n- position: fixed removes the element from normal flow and positions it relative to the browser viewport.\n- It stays fixed in place during page scrolling.\n- Option b) describes position: absolute.",
+    "key_points": [
+      "position: fixed anchors to the browser viewport.",
+      "Fixed elements stay in place when scrolling and leave normal flow.",
+      "position: absolute anchors to the nearest positioned ancestor instead."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "What does position: absolute measure its top/left offsets from?",
+        "options": [
+          "The browser viewport always",
+          "The nearest positioned ancestor (or initial containing block)",
+          "Its first child element",
+          "The bottom of the screen"
+        ],
+        "answer_index": 1,
+        "explanation": "absolute anchors to the nearest ancestor with position != static."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "A position: fixed button stays visible in the bottom-right corner even when scrolling down.",
+        "answer": true,
+        "explanation": "True! Fixed elements stay pinned to the viewport."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "A fixed element is positioned relative to the browser _____.",
+        "acceptable_answers": ["viewport", "window", "screen"],
+        "hint": "Visible window area.",
+        "explanation": "Fixed positioning anchors to the browser viewport."
+      }
+    ],
+    "video_file": "",
+    "video_title": "position: fixed = Glued to the Viewport",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: Page scrolls vertically while a bottom-right 'Help' button (position: fixed; bottom: 20px; right: 20px;) stays locked to the screen corner.\nVoiceover: Want a 'Help' or 'Chat' button that stays floating in the corner while the user scrolls? Use `position: fixed; bottom: 20px; right: 20px;`! Fixed elements ignore their parent completely and measure straight from the browser viewport—glued to your visible window!"
+  },
+  {
+    "id": "html-ch6-q10",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "3. Positioning and z-index",
+    "topic": "position: sticky Hybrid Behaviour",
+    "order": 10,
+    "marks": null,
+    "prerequisites": ["html-ch6-q9"],
+    "question": "Which position value lets a table header scroll normally with the page until it reaches top: 0, and then keeps it stuck there while its table is still on screen?\na) relative\nb) fixed\nc) sticky\nd) absolute",
+    "simple_explanation": "`position: sticky` is the awesome hybrid of `relative` + `fixed`! First it scrolls normally like `relative` without overlapping anything; the instant it hits your threshold (like `top: 0`), it turns `fixed` and sticks there—until its parent table scrolls off screen, then it scrolls away cleanly with its parent!",
+    "missing_basics": [
+      {
+        "term": "sticky Needs a Threshold (like top: 0)",
+        "explanation": "Writing position: sticky WITHOUT top/bottom/left/right does nothing! Also avoid overflow: hidden on ancestors or sticky stops sticking."
+      }
+    ],
+    "real_life_example": "Alphabetical contact headers (A, B, C...), long table column headers, and sticky article sidebars all use `position: sticky; top: 0;`.",
+    "funny_example": "`position: sticky` behaves like a loyal dog on a leash: walks along normally until it reaches the top edge of the screen (`top: 0`), waits right there, and still follows its owner (`parent`) out when the section ends!",
+    "exam_answer": "Correct Option: c) sticky\n\nExplanation:\n- position: sticky toggles between relative (normal flow) and fixed (stuck at top: 0) based on scroll position.\n- Unlike fixed, it stays confined inside its parent container and never overlaps content outside that parent.\n- Requires an offset such as top: 0.",
+    "key_points": [
+      "position: sticky = relative until scroll threshold (e.g. top: 0), then fixed inside its parent.",
+      "Must specify an offset like top: 0.",
+      "Stops sticking once its parent container scrolls off screen."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "position: sticky requires an offset such as _____: 0 to know where to stick while scrolling.",
+        "acceptable_answers": ["top"],
+        "hint": "Distance from the top edge.",
+        "explanation": "Without an offset like top: 0, sticky behaves just like relative."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "A position: sticky table header stays glued at the top of the screen even after you scroll completely past the table.",
+        "answer": false,
+        "explanation": "False! A sticky element stops sticking once its parent container leaves the viewport."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "Which CSS rule on a parent container commonly breaks position: sticky on a child?",
+        "options": ["display: block", "overflow: hidden", "background: white", "padding: 16px"],
+        "answer_index": 1,
+        "explanation": "overflow: hidden on an ancestor prevents sticky from sticking to the page scroll."
+      }
+    ],
+    "video_file": "",
+    "video_title": "position: sticky in 35 Seconds",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Long table scrolls up; its <thead> hits top: 0 and sticks until the last table row passes, then scrolls off cleanly.\nVoiceover: Want a table header that scrolls normally at first, sticks at the top while you read the rows, and leaves when the table ends? That's `position: sticky; top: 0;`! It's a smart hybrid: normal flow at first, pinned inside its parent once it hits top: 0. Just don't forget `top: 0`, and avoid overflow: hidden on parent boxes!"
+  },
+  {
+    "id": "html-ch6-q11",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "3. Positioning and z-index",
+    "topic": "All 5 position Values & Positioned Ancestors",
+    "order": 11,
+    "marks": null,
+    "prerequisites": ["html-ch6-q8", "html-ch6-q9", "html-ch6-q10"],
+    "question": "Explain the values of the position property and the role of positioned ancestors, and compare fixed with absolute positioning.",
+    "simple_explanation": "All 5 values in one clear mental model: `static` (normal flow), `relative` (nudge from own spot + keeps original space + acts as anchor for children!), `absolute` (leaves flow, jumps to nearest **positioned ancestor**), `fixed` (leaves flow, pins to **viewport**), `sticky` (relative then fixed inside parent). The golden combo: `.card { position: relative; }` + `.card .badge { position: absolute; top: 8px; right: 8px; }`!",
+    "missing_basics": [
+      {
+        "term": "Why Put position: relative on .card?",
+        "explanation": "With zero top/left offsets, position: relative doesn't move .card at all—it purely turns .card into the anchor box so an absolute badge inside sits in .card's corner instead of flying to the page corner!"
+      }
+    ],
+    "real_life_example": "E-commerce 'SALE' badges on product cards ALWAYS pair `position: relative` on the card with `position: absolute` on the badge.",
+    "funny_example": "Forget `position: relative` on `.card`, and your '50% OFF' badge with `position: absolute; top: 8px; right: 8px;` runs away all the way to the top-right corner of the whole website!",
+    "exam_answer": "Five Position Values:\n- static (default): Normal flow; ignores offsets/z-index.\n- relative: Stays in flow (space preserved), offsets from its own normal spot; acts as anchor for absolute children.\n- absolute: Removed from flow; positioned relative to nearest positioned ancestor (or page if none).\n- fixed: Removed from flow; positioned relative to browser viewport (stays put on scroll).\n- sticky: Normal flow until scroll threshold, then sticks inside parent.\n\nfixed vs absolute:\n- Reference box: fixed -> viewport | absolute -> nearest positioned ancestor.\n- Scrolling: fixed stays stationary on screen | absolute scrolls with page/ancestor.\n\nBadge Pattern:\n.card { position: relative; }\n.card .badge { position: absolute; top: 8px; right: 8px; }\n.chat-btn { position: fixed; bottom: 20px; right: 20px; }",
+    "key_points": [
+      "Five values: static, relative, absolute, fixed, sticky.",
+      "Positioned ancestor = nearest parent/ancestor with position != static.",
+      "fixed anchors to viewport; absolute anchors to nearest positioned ancestor.",
+      "Pair relative on parent (.card) with absolute on child (.badge)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Why do we put position: relative (with no top/left) on .card when placing .badge inside with position: absolute?",
+        "options": [
+          "To hide the card",
+          "To make .card the positioned ancestor so .badge stays inside .card",
+          "To make .card sticky",
+          "To centre text inside .card"
+        ],
+        "answer_index": 1,
+        "explanation": "position: relative makes .card a positioned ancestor without moving it."
+      },
+      {
+        "id": "g2",
+        "type": "match",
+        "prompt": "Match each position value to its reference/behaviour",
+        "pairs": [
+          { "left": "static", "right": "Normal flow; ignores offsets" },
+          { "left": "relative", "right": "Nudges from own spot; keeps space" },
+          { "left": "absolute", "right": "Anchors to nearest positioned ancestor" },
+          { "left": "fixed", "right": "Pins to browser viewport" }
+        ],
+        "explanation": "Clear mental model for CSS positioning."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "An element with position: absolute still reserves its original empty space in normal flow.",
+        "answer": false,
+        "explanation": "False! Both absolute and fixed remove the element from normal flow (unlike relative)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "The Card + Badge Secret (relative + absolute)",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: .badge with position: absolute; top: 8px; right: 8px flies to the page corner until .card receives position: relative, snapping the badge neatly into the card's corner.\nVoiceover: All 5 CSS position values! `static` is default normal flow. `relative` keeps its space and acts as an anchor. `absolute` leaves flow and anchors to the nearest positioned ancestor—that's why you put `position: relative` on a `.card` so its `position: absolute` SALE badge stays inside the card instead of flying to the top of the page! `fixed` pins to the viewport, and `sticky` sticks inside its parent while scrolling!"
+  },
+  {
+    "id": "html-ch6-q12",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "3. Positioning and z-index",
+    "topic": "Fixing Fixed Navbar Overlap, Full Width & z-index Stacking",
+    "order": 12,
+    "marks": null,
+    "prerequisites": ["html-ch6-q11"],
+    "question": "A 70px-tall .navbar has position: fixed; top: 0;. Three bugs appear: (1) first heading is hidden underneath; (2) a carousel with position: relative; z-index: 5; slides OVER the navbar when scrolling; (3) navbar doesn't stretch full width. Explain each cause, write fixed CSS, and explain z-index.",
+    "simple_explanation": "All 3 fixed-navbar bugs happen in real projects! (1) Because `fixed` leaves normal flow, the page starts at `y=0` behind the 70px bar—fix it with `body { margin: 0; padding-top: 70px; }`! (2) Fixed elements shrink-to-fit content width—fix with `left: 0; width: 100%;`! (3) Both navbar and carousel are positioned; navbar had default `z-index: auto` (0) while carousel had `z-index: 5`—give `.navbar { z-index: 100; }` so it stays on top!",
+    "missing_basics": [
+      {
+        "term": "How z-index Works",
+        "explanation": "z-index controls front-to-back stacking order ONLY on positioned elements (or flex/grid items) inside the same stacking context—higher number sits closer to the viewer."
+      }
+    ],
+    "real_life_example": "Every sticky/fixed header in web apps needs `left: 0; width: 100%; z-index: 100;` plus matching top padding on `body` or `<main>`.",
+    "funny_example": "Leaving `z-index` off a fixed navbar when a carousel has `z-index: 5` makes photos casually slide right OVER your logo like a curtain!",
+    "exam_answer": "Causes & Fixes:\n1. Shrunk width: position: fixed shrink-wraps content -> add left: 0; width: 100%; (or right: 0).\n2. Hidden heading: Fixed navbar leaves normal flow, so body content starts at top: 0 underneath it -> add body { margin: 0; padding-top: 70px; }.\n3. Carousel sliding over navbar: Carousel has z-index: 5 while navbar has default z-index: auto (0) -> set z-index: 100 on .navbar.\n\nCorrected CSS:\nbody {\n  margin: 0;\n  padding-top: 70px;\n}\n.navbar {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 70px;\n  z-index: 100;\n}\n\nHow z-index works:\nControls front-to-back order along the z-axis for positioned elements (and flex/grid children) within a stacking context; higher values stack in front of lower ones.",
+    "key_points": [
+      "Fixed elements leave normal flow, so add padding-top: 70px on body.",
+      "Fixed elements shrink-wrap unless left: 0; width: 100%; is set.",
+      "Set z-index: 100 (> carousel's 5) so the navbar stays on top."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "To prevent a 70px fixed navbar from covering the first heading, add _____: 70px; to body.",
+        "acceptable_answers": ["padding-top"],
+        "hint": "Top space inside body.",
+        "explanation": "body { padding-top: 70px; } pushes page content below the 70px fixed navbar."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "If .carousel has position: relative; z-index: 5;, what z-index keeps .navbar in front of it?",
+        "options": ["z-index: 0", "z-index: -1", "z-index: 100 (any > 5)", "z-index: 3"],
+        "answer_index": 2,
+        "explanation": "Higher z-index sits in front (e.g. 100 > 5)."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "A position: fixed element automatically stretches to 100% width even if width is not set.",
+        "answer": false,
+        "explanation": "False! Fixed elements shrink-to-fit unless width: 100% (or left: 0; right: 0;) is set."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Fixing the 3 Fixed-Navbar Bugs",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Broken navbar (narrow, covers heading, carousel slides over it) gets fixed one rule at a time: left:0 width:100%, body padding-top:70px, z-index:100.\nVoiceover: Three classic fixed-navbar bugs and their instant fixes! Bug 1: navbar shrinks to its text width—fixed elements shrink-wrap, so add `left: 0; width: 100%;`. Bug 2: your first heading hides behind the 70px bar—fixed leaves normal flow, so add `body { padding-top: 70px; }`. Bug 3: a carousel with `z-index: 5` slides OVER your bar—give `.navbar` `z-index: 100` so higher z-index wins!"
+  },
+  {
+    "id": "html-ch6-q13",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "4. Page Layout and GenAI Tools",
+    "topic": "3 Ways to Center a Box Both Horizontally & Vertically",
+    "order": 13,
+    "marks": null,
+    "prerequisites": ["html-ch5-q3", "html-ch6-q5", "html-ch6-q11"],
+    "question": "Explain three different ways to centre a 200px x 100px box both horizontally and vertically inside a 400px-tall container: using Flexbox, using Grid, and using absolute positioning with transform. State when each is suitable.",
+    "simple_explanation": "Master all 3 centering techniques! (1) **Flexbox**: `display: flex; justify-content: center; align-items: center;` (great for centring a button row or hero content). (2) **Grid**: `display: grid; place-items: center;` (shortest 2-line trick for one element!). (3) **Absolute + Transform**: `top: 50%; left: 50%; transform: translate(-50%, -50%);` (needed when floating an overlay icon like a Play button on top of a video thumbnail!).",
+    "missing_basics": [
+      {
+        "term": "Why transform: translate(-50%, -50%)?",
+        "explanation": "top: 50%; left: 50% puts the box's TOP-LEFT corner at the center! translate(-50%, -50%) shifts it back by half its own width & height so its center lands dead center."
+      }
+    ],
+    "real_life_example": "Video thumbnails use absolute + transform to overlay a centered Play button without moving the thumbnail underneath.",
+    "funny_example": "Grid's `display: grid; place-items: center;` centers anything in 2 lines—if CSS had a cheat code, that's it!",
+    "exam_answer": "1. Flexbox (best for centring multiple/row items):\n.parent { height: 400px; display: flex; justify-content: center; align-items: center; }\n\n2. CSS Grid (simplest 2-line centring for a single box):\n.parent { height: 400px; display: grid; place-items: center; }\n\n3. Absolute + Transform (best for overlays like Play icon on an image):\n.parent { height: 400px; position: relative; }\n.child {\n  width: 200px; height: 100px;\n  position: absolute;\n  top: 50%; left: 50%;\n  transform: translate(-50%, -50%);\n}",
+    "key_points": [
+      "Flexbox: display: flex; justify-content: center; align-items: center;.",
+      "Grid: display: grid; place-items: center; (shortest).",
+      "Absolute + transform: top: 50%; left: 50%; transform: translate(-50%, -50%); (for overlays)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "The 2-line CSS Grid centering trick sets display: grid; and _____: center;.",
+        "acceptable_answers": ["place-items"],
+        "hint": "Shorthand for align-items + justify-items.",
+        "explanation": "place-items: center centres along both axes."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "In absolute centering, why do we add transform: translate(-50%, -50%) after top: 50%; left: 50%;?",
+        "options": [
+          "To rotate the box",
+          "Because top/left 50% centres the top-left corner, so translate(-50%,-50%) shifts back by half the box's own size",
+          "To make it responsive",
+          "To enable flexbox"
+        ],
+        "answer_index": 1,
+        "explanation": "Percentage in transform refers to the child's own dimensions!"
+      },
+      {
+        "id": "g3",
+        "type": "match",
+        "prompt": "Match each centering method to its best use case",
+        "pairs": [
+          { "left": "Grid (place-items: center)", "right": "Simplest 2-line single-item centering" },
+          { "left": "Flexbox (justify + align center)", "right": "Centering a group/row of items" },
+          { "left": "Absolute + translate(-50%, -50%)", "right": "Overlaying a Play icon on an image" }
+        ],
+        "explanation": "Each centering pattern fits a specific layout scenario."
+      }
+    ],
+    "video_file": "",
+    "video_title": "3 Ways to Dead-Center Any Box in CSS",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: 200x100 box centers inside a 400px container via Flexbox (3 lines), Grid `place-items: center` (2 lines), and Absolute `top/left 50% + translate(-50%,-50%)` over a photo.\nVoiceover: Three ways to center a box vertically and horizontally! Way 1, Flexbox: `display: flex; justify-content: center; align-items: center;`—awesome for groups of items. Way 2, Grid: `display: grid; place-items: center;`—just 2 lines! Way 3, overlays like a Play button on a photo: parent `position: relative`, child `position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);`!"
+  },
+  {
+    "id": "html-ch6-q14",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "4. Page Layout and GenAI Tools",
+    "topic": "Choosing Between Flexbox and CSS Grid",
+    "order": 14,
+    "marks": null,
+    "prerequisites": ["html-ch6-q5", "html-ch6-q7"],
+    "question": "Compare CSS Flexbox and CSS Grid. For each part, state which you would choose and why: a navigation bar, a photo gallery, the overall page layout (header, sidebar, main, footer), and the buttons inside a card.",
+    "simple_explanation": "Golden rule: **Flexbox = 1D** (a single row OR single column, content-driven spacing). **Grid = 2D** (rows AND columns lined up together, layout-first). So Navbar -> **Flexbox** (one row). Card buttons -> **Flexbox** (one button row). Photo gallery -> **Grid** (2D rows & columns with `auto-fit`!). Overall page shell -> **Grid** (`grid-template-areas`!).",
+    "missing_basics": [
+      {
+        "term": "1D vs 2D Alignment",
+        "explanation": "Flexbox aligns along ONE line at a time (if items wrap, row 2 columns don't align strictly to row 1). Grid locks BOTH rows and columns into a strict 2D track grid."
+      }
+    ],
+    "real_life_example": "Real websites use BOTH together: Grid for the outer page shell and gallery, Flexbox inside the navbar and cards!",
+    "funny_example": "Flexbox vs Grid isn't a boxing match—use Grid for the apartment floorplan (2D rooms) and Flexbox for lining up books on a single shelf (1D row)!",
+    "exam_answer": "Flexbox vs Grid:\n- Flexbox: 1D (one row or one column at a time); content-first sizing.\n- Grid: 2D (rows and columns simultaneously); layout-first alignment.\n\nChoices:\n1. Navigation bar -> Flexbox (1D horizontal row with space-between and align-items: center).\n2. Photo gallery -> CSS Grid (2D equal columns/rows using repeat(auto-fit, minmax(200px, 1fr))).\n3. Overall page layout (header, sidebar, main, footer) -> CSS Grid (2D regions cleanly mapped with grid-template-areas).\n4. Buttons inside a card -> Flexbox (1D row/group with gap and alignment).",
+    "key_points": [
+      "Flexbox = 1D (single axis, content-first); Grid = 2D (rows & columns together, layout-first).",
+      "Navbar & card buttons -> Flexbox.",
+      "Photo gallery & full page layout -> CSS Grid.",
+      "Best practice: combine Grid for macro layout and Flexbox for micro components."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Pick Flexbox (1D) or CSS Grid (2D) for each UI component",
+        "pairs": [
+          { "left": "Navigation bar", "right": "Flexbox" },
+          { "left": "Photo gallery", "right": "CSS Grid" },
+          { "left": "Page shell (header/sidebar/main/footer)", "right": "CSS Grid" },
+          { "left": "Card action buttons", "right": "Flexbox" }
+        ],
+        "explanation": "1D component rows use Flexbox; 2D layouts use Grid."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "You cannot use Flexbox inside a CSS Grid child element.",
+        "answer": false,
+        "explanation": "False! Combining Grid for outer layout and Flexbox inside components is standard best practice."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "Flexbox is designed for _____-dimensional layouts, whereas Grid handles two-dimensional layouts.",
+        "acceptable_answers": ["1", "one", "1D"],
+        "hint": "Row OR column.",
+        "explanation": "Flexbox is 1D; Grid is 2D."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Flexbox vs CSS Grid: Which One to Pick?",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Webpage splits into outer Grid skeleton (header, sidebar, main, footer + 2D gallery) and inner Flex pieces (navbar links + card buttons).\nVoiceover: Flexbox or Grid—which should you pick? Simple rule: Flexbox is 1D (one row or one column); Grid is 2D (rows AND columns together)! Use Flexbox for a navigation bar and buttons inside a card. Use CSS Grid for a photo gallery and the overall header-sidebar-main-footer page layout. Even better: use BOTH together!"
+  },
+  {
+    "id": "html-ch6-q15",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "4. Page Layout and GenAI Tools",
+    "topic": "Fixing GenAI Code Issues & Safe GenAI Web Workflow",
+    "order": 15,
+    "marks": null,
+    "prerequisites": ["html-ch2-q4", "html-ch5-q9"],
+    "question": "A GenAI tool generated a coffee shop page with 5 issues: (1) everything is a <div>; (2) wrapper has fixed width: 1200px; (3) images lack alt; (4) <head> lacks viewport meta; (5) inline style=\"...\" everywhere.\n(a) Explain why each issue is a problem and how to fix it.\n(b) Describe a better step-by-step workflow for building a responsive site with a GenAI tool.",
+    "simple_explanation": "AI tools love pumping out quick ugly code unless you review it! Fix all 5 bugs: swap `<div>`s for semantic `<header>/<nav>/<main>/<footer>`, swap fixed `width: 1200px` for `max-width: 1200px; width: 100%; margin: 0 auto;` (so phones don't horizontally scroll!), add `alt` descriptions, add the viewport `<meta>` tag, and move inline `style=\"...\"` into clean external CSS classes! Always build in small parts and test at 360px, 768px, and 1280px!",
+    "missing_basics": [
+      {
+        "term": "width: 1200px vs max-width: 1200px",
+        "explanation": "width: 1200px forces a 360px phone to create an ugly horizontal scrollbar; max-width: 1200px; width: 100%; fits narrow phones while capping desktop width."
+      }
+    ],
+    "real_life_example": "Reviewing AI-generated HTML/CSS with a responsiveness and accessibility checklist is a core modern frontend engineering skill.",
+    "funny_example": "Blindly copy-pasting GenAI's `width: 1200px` div soup is like asking a robot to pack your suitcase and never checking if it fits on the plane!",
+    "exam_answer": "(a) Five Issues & Fixes:\n1. All <div>s -> Hurts accessibility & SEO. Fix: use <header>, <nav>, <main>, <section>, <footer>.\n2. Fixed width: 1200px -> Causes horizontal scroll on phones/tablets. Fix: max-width: 1200px; width: 100%; margin: 0 auto;.\n3. Missing alt on <img> -> Fails screen readers & broken-image fallback. Fix: add descriptive alt=\"...\".\n4. No viewport <meta> -> Phones zoom out to ~980px. Fix: <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">.\n5. Inline style=\"...\" -> Impossible to maintain or override with media queries. Fix: move styles into external CSS classes.\n\n(b) Better GenAI Workflow:\n1. Plan structure & write a clear prompt (mention semantic HTML5, mobile-first, external CSS).\n2. Generate small parts (HTML first, then CSS).\n3. Read & understand every line.\n4. Validate HTML/CSS & fix accessibility/viewport issues.\n5. Test at phone (360px), tablet (768px), and desktop (1280px) widths.",
+    "key_points": [
+      "Replace fixed width: 1200px with max-width: 1200px; width: 100%;.",
+      "Always include semantic tags, viewport meta, meaningful alt text, and external CSS.",
+      "Test GenAI output across 360px, 768px, and 1280px viewports."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Why does width: 1200px on a main wrapper break mobile phones?",
+        "options": [
+          "1200px isn't valid CSS",
+          "It forces horizontal scrolling on screens narrower than 1200px; use max-width: 1200px; width: 100%; instead",
+          "It deletes images",
+          "It disables media queries"
+        ],
+        "answer_index": 1,
+        "explanation": "max-width: 1200px; width: 100%; caps desktop width without overflowing mobile screens."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Inline styles can be easily overridden by external @media queries without !important.",
+        "answer": false,
+        "explanation": "False! Inline styles beat external selectors on specificity, making responsive overrides painful."
+      },
+      {
+        "id": "g3",
+        "type": "match",
+        "prompt": "Match each GenAI code bug to its proper fix",
+        "pairs": [
+          { "left": "All <div>s", "right": "Use <header>, <nav>, <main>, <footer>" },
+          { "left": "width: 1200px", "right": "max-width: 1200px; width: 100%;" },
+          { "left": "Missing alt", "right": "Add descriptive alt text on <img>" },
+          { "left": "Inline style=\"...\"", "right": "External CSS classes" }
+        ],
+        "explanation": "Clean semantic, responsive, accessible code fixes all 4 issues."
+      }
+    ],
+    "video_file": "",
+    "video_title": "5 Bugs in GenAI HTML/CSS (And How to Fix Them)",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Broken coffee shop site gets 5 quick patches—<div>s become semantic, width:1200px becomes max-width:1200px, alt added, viewport meta added, inline CSS moved to style.css—passing 360px/768px/1280px checks.\nVoiceover: Asked AI for a landing page and got messy code? Check these 5 traps! One: replace div soup with <header>, <nav>, <main>, <footer>. Two: replace fixed width: 1200px with max-width: 1200px and width: 100% so phones don't scroll sideways. Three: add alt text to images. Four: add the viewport meta tag. Five: move inline styles into an external stylesheet—then test at 360px, 768px, and 1280px!"
+  },
+  {
+    "id": "html-ch6-q16",
+    "subject": "Web Application Development",
+    "chapter": "CSS Grid, Positioning and Page Building",
+    "section": "4. Page Layout and GenAI Tools",
+    "topic": "Complete Responsive Blog Page (Semantic HTML5 + grid-template-areas)",
+    "order": 16,
+    "marks": null,
+    "prerequisites": ["html-ch6-q7", "html-ch6-q15"],
+    "question": "Write the complete HTML and CSS for a simple responsive blog page with a header, navigation bar, main area containing two articles, sidebar and footer. Use semantic HTML5 and CSS Grid with grid-template-areas. On screens >= 768px, the sidebar sits right of main; on smaller screens, everything stacks in one column. Draw the two layouts.",
+    "simple_explanation": "This capstone puts EVERYTHING together! HTML uses `<div class=\"page\">` wrapping `<header>`, `<nav>`, `<main>` (with 2 `<article>`s), `<aside>`, and `<footer>`. In CSS, start mobile-first with a 1-column `grid-template-areas` stack (`header`, `nav`, `main`, `aside`, `footer`). Then at `@media (min-width: 768px)`, switch to `grid-template-columns: 3fr 1fr` and stretch header, nav, and footer across both columns (`\"header header\" \"nav nav\" \"main aside\" \"footer footer\"`)!",
+    "missing_basics": [
+      {
+        "term": "Connecting Children to grid-template-areas",
+        "explanation": "Each child gets grid-area: header / nav / main / aside / footer (no quotes) matching the exact names in the parent's grid-template-areas strings."
+      }
+    ],
+    "real_life_example": "Blogs, documentation sites, and news portals use this exact 25-line CSS Grid template for responsive desktop/mobile layouts.",
+    "funny_example": "Look how effortless mobile -> desktop is with `grid-template-areas`: you don't even touch the HTML—just rewrite 4 short text strings inside `@media (min-width: 768px)`!",
+    "exam_answer": "Layouts:\nPhone (<768px): [header] / [nav] / [main] / [aside] / [footer] (1 col)\nDesktop (>=768px): [header  header] / [nav  nav] / [main | aside] / [footer  footer] (3fr 1fr)\n\nindex.html:\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Tech Blog</title>\n  <link rel=\"stylesheet\" href=\"blog.css\">\n</head>\n<body>\n  <div class=\"page\">\n    <header><h1>Tech Blog</h1></header>\n    <nav><a href=\"#\">Home</a> <a href=\"#\">About</a></nav>\n    <main>\n      <article><h2>Post 1</h2><p>...</p></article>\n      <article><h2>Post 2</h2><p>...</p></article>\n    </main>\n    <aside><h3>Sidebar</h3><p>Recent links</p></aside>\n    <footer><p>&copy; 2026 Tech Blog</p></footer>\n  </div>\n</body>\n</html>\n\nblog.css:\n* { box-sizing: border-box; }\n.page {\n  display: grid;\n  grid-template-columns: 1fr;\n  grid-template-areas:\n    \"header\"\n    \"nav\"\n    \"main\"\n    \"aside\"\n    \"footer\";\n  gap: 16px;\n  max-width: 1100px;\n  margin: 0 auto;\n  padding: 16px;\n}\nheader { grid-area: header; }\nnav { grid-area: nav; }\nmain { grid-area: main; }\naside { grid-area: aside; }\nfooter { grid-area: footer; }\n\n@media (min-width: 768px) {\n  .page {\n    grid-template-columns: 3fr 1fr;\n    grid-template-areas:\n      \"header header\"\n      \"nav nav\"\n      \"main aside\"\n      \"footer footer\";\n  }\n}",
+    "key_points": [
+      "HTML uses semantic <header>, <nav>, <main> (with 2 <article>s), <aside>, <footer>.",
+      "Mobile base stacks 1 column (`1fr`) with 5 single-item rows.",
+      "At >=768px, switch to `3fr 1fr` and put `\"main aside\"` side by side.",
+      "Assign each region with `grid-area`."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "In the >=768px grid-template-areas map, which row puts main (3fr) on the left and sidebar (1fr) on the right?",
+        "options": [
+          "\"aside main\"",
+          "\"main aside\"",
+          "\"main\" \"aside\"",
+          "\"header aside\""
+        ],
+        "answer_index": 1,
+        "explanation": "\"main aside\" places main in column 1 (3fr) and aside in column 2 (1fr)."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "To connect <aside> to the \"aside\" area name in grid-template-areas, write aside { _____: aside; }.",
+        "acceptable_answers": ["grid-area"],
+        "hint": "Assigns a named grid area.",
+        "explanation": "grid-area: aside; links the element to its named spot."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Every row string in grid-template-areas must have the same number of columns (names).",
+        "answer": true,
+        "explanation": "True! All row strings in a grid-template-areas rule must form a valid rectangle (e.g. 2 names per row for 2 columns)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Capstone: Full Responsive Blog With grid-template-areas",
+    "video_duration_seconds": 55,
+    "video_script": "Visual: Phone 1-column wireframe morphs smoothly at 768px into 2-column desktop wireframe (`header header`, `nav nav`, `main aside`, `footer footer`).\nVoiceover: Let's build a complete responsive blog page! In HTML, wrap semantic <header>, <nav>, <main> with two <article>s, <aside>, and <footer> inside a .page grid container. Name each piece with grid-area. On phones, stack them in 1 column. Then inside `@media (min-width: 768px)`, set `grid-template-columns: 3fr 1fr` and redraw the area map: header across both, nav across both, `main aside` side by side, footer across both. Done!"
+  }
+]

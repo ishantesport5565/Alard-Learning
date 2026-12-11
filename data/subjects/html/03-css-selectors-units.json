@@ -1,0 +1,687 @@
+[
+  {
+    "id": "html-ch3-q1",
+    "subject": "Web Application Development",
+    "chapter": "CSS Selectors, Cascade and Units",
+    "section": "1. Adding CSS and Colors",
+    "topic": "HTML id (#) vs class (.) Selectors",
+    "order": 1,
+    "marks": null,
+    "prerequisites": ["html-ch1-q2"],
+    "question": "Differentiate between the id and class attributes in HTML, and show how each is selected in CSS.",
+    "simple_explanation": "Think of `id` like your college Roll Number—100% UNIQUE to one single element on the page, selected in CSS with a hash `#main-title`. Think of `class` like a Club Badge—many elements can share the same class (and one element can wear multiple classes!), selected in CSS with a dot `.card`.",
+    "missing_basics": [
+      {
+        "term": "Multiple Classes on One Element",
+        "explanation": "Write space-separated names inside class=\"btn btn-primary\", NOT two separate class attributes!"
+      }
+    ],
+    "real_life_example": "Websites use `.card` for 50 product cards that share styling, and `#checkout-btn` or `#contact` for one unique landmark.",
+    "funny_example": "Giving 5 elements the same `id` is like giving 5 students the same Aadhaar number—HTML gets confused, `#jumps` break, and only `.class` is built for sharing!",
+    "exam_answer": "Comparison:\n- id: Must be unique per page; 1 per element; selected with # (e.g. #main-title); high CSS specificity (1,0,0); also acts as a #fragment jump target.\n- class: Reusable across many elements; an element can have multiple space-separated classes; selected with . (e.g. .card); moderate specificity (0,1,0).\n\nCSS Example:\n#main-title { color: navy; }\n.card { padding: 16px; border: 1px solid #ccc; }",
+    "key_points": [
+      "id is unique to one element and selected with # in CSS.",
+      "class is reusable across many elements and selected with . in CSS.",
+      "An element can carry multiple classes (class=\"note alert\").",
+      "id has higher CSS specificity than class."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "To style <h1 id=\"hero\"> in CSS, write the selector _____.",
+        "acceptable_answers": ["#hero"],
+        "hint": "Hash symbol before the id name.",
+        "explanation": "#hero selects the element with id=\"hero\"."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Multiple HTML elements on the same page are encouraged to share the same id.",
+        "answer": false,
+        "explanation": "False! id must be unique on the page; use class for shared styles."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "How do you apply BOTH 'box' and 'highlight' classes to one <div>?",
+        "options": [
+          "<div class=\"box\" class=\"highlight\">",
+          "<div class=\"box, highlight\">",
+          "<div class=\"box highlight\">",
+          "<div class=\".box .highlight\">"
+        ],
+        "answer_index": 2,
+        "explanation": "Separate multiple class names with a space inside one class attribute."
+      }
+    ],
+    "video_file": "",
+    "video_title": "#id vs .class: Roll Number vs Club Badge",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Unique student ID card lights up #main-title (1 element), while 4 identical cards share .card badges (many elements).\nVoiceover: Never mix up id and class! Think of id as your Roll Number—unique to ONE element on the page, selected with a hash: #main-title. Think of class as a Club Badge—shared by as many elements as you want, selected with a dot: .card! Even better, one element can wear multiple space-separated classes like class='card featured'!"
+  },
+  {
+    "id": "html-ch3-q2",
+    "subject": "Web Application Development",
+    "chapter": "CSS Selectors, Cascade and Units",
+    "section": "1. Adding CSS and Colors",
+    "topic": "Inline, Internal & External CSS Comparison",
+    "order": 2,
+    "marks": null,
+    "prerequisites": ["html-ch1-q2"],
+    "question": "Explain the three ways of adding CSS to an HTML page (inline, internal and external) with a small example of each. Which one is preferred for a full website, and why?",
+    "simple_explanation": "Inline CSS sits right inside an HTML tag's `style=\"...\"` attribute (quick one-off test, messy at scale). Internal CSS sits inside `<style>` in `<head>` (styles one page). External CSS sits in a separate `style.css` file linked via `<link rel=\"stylesheet\" href=\"style.css\">`—ALWAYS best for full websites because one edit updates every page and browsers cache it!",
+    "missing_basics": [
+      {
+        "term": "Browser Caching of External CSS",
+        "explanation": "Once a visitor downloads style.css on page 1, the browser saves it locally so page 2, 3, 4 load much faster!"
+      }
+    ],
+    "real_life_example": "A 20-page college website links one `style.css` file so changing the theme colour takes 1 edit instead of 20.",
+    "funny_example": "Styling a 50-page website with inline CSS is like hand-painting every brick one by one—want to change blue to green? Good luck repainting 500 tags!",
+    "exam_answer": "1. Inline CSS (inside element tag):\n   <p style=\"color: blue;\">Hello</p>\n\n2. Internal CSS (inside <head>):\n   <style> p { color: blue; } </style>\n\n3. External CSS (separate .css file linked in <head>):\n   <link rel=\"stylesheet\" href=\"style.css\">\n   /* in style.css */ p { color: blue; }\n\nPreferred for a full website: External CSS.\nReasons:\n- Single source of truth: change one file to restyle the whole site.\n- Separation of concerns: keeps HTML clean and readable.\n- Performance: browser caches style.css across pages.",
+    "key_points": [
+      "Inline: style=\"...\" on an element (hard to maintain).",
+      "Internal: <style> inside <head> (single-page scope).",
+      "External: <link rel=\"stylesheet\" href=\"style.css\"> (best for multi-page sites).",
+      "External CSS gives site-wide consistency, clean HTML, and browser caching."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Which CSS method is preferred for a multi-page website?",
+        "options": ["Inline CSS", "Internal <style>", "External stylesheet with <link>", "All inline"],
+        "answer_index": 2,
+        "explanation": "External CSS keeps HTML clean, centralizes updates, and is cached by browsers."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "Internal CSS is written inside the _____ tag inside <head>.",
+        "acceptable_answers": ["<style>", "style"],
+        "hint": "Same word as inline attribute name.",
+        "explanation": "<style>...</style> holds internal CSS."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "External CSS files must end with .html to work with <link rel=\"stylesheet\">.",
+        "answer": false,
+        "explanation": "False! External stylesheets are saved as .css files (e.g. style.css)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "3 Ways to Add CSS (And Which Wins!)",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Three code snippets—inline style attribute, internal <style> block, and external style.css linked into 5 HTML pages—with browser cache icon.\nVoiceover: Three ways to add CSS: Inline sits inside a tag with style='...'; Internal lives in a <style> tag in <head>; External lives in a separate style.css file connected with <link>. Which wins for a real website? External! One edit updates all 50 pages, your HTML stays clutter-free, and browsers cache style.css for instant loading!"
+  },
+  {
+    "id": "html-ch3-q3",
+    "subject": "Web Application Development",
+    "chapter": "CSS Selectors, Cascade and Units",
+    "section": "1. Adding CSS and Colors",
+    "topic": "CSS Color Formats (Named, Hex, RGB/RGBA, HSL)",
+    "order": 3,
+    "marks": null,
+    "prerequisites": ["html-ch3-q2"],
+    "question": "Explain four ways of writing a color value in CSS (named, hexadecimal, rgb()/rgba() and hsl()), and write the color 'pure red at 50% transparency' in a suitable format.",
+    "simple_explanation": "CSS speaks 4 color languages: plain names (`red`), 6-digit hex codes (`#ff0000` for red-green-blue), `rgb(255, 0, 0)` (0–255 channels, plus `rgba(..., 0.5)` for alpha transparency!), and `hsl(0, 100%, 50%)` (Hue angle, Saturation, Lightness). Pure red at 50% transparency is `rgba(255, 0, 0, 0.5)`!",
+    "missing_basics": [
+      {
+        "term": "Alpha Channel (0 to 1)",
+        "explanation": "In rgba() and hsla(), the 4th number is alpha: 0 = completely invisible, 0.5 = 50% see-through, 1 = solid opaque."
+      }
+    ],
+    "real_life_example": "Modal overlays and dark glass cards use `rgba(0, 0, 0, 0.5)` to dim the background while keeping content behind partly visible.",
+    "funny_example": "Reading `#ff0000` is just 3 pairs: `ff` = max Red (255), `00` = zero Green, `00` = zero Blue! Add `80` at the end (`#ff000080`) or use `rgba(255, 0, 0, 0.5)` for half-ghost red!",
+    "exam_answer": "Four CSS Color Formats:\n1. Named colors: color: red;\n2. Hexadecimal (#RRGGBB or #RGB): #ff0000 (or #f00)\n3. RGB / RGBA (0-255 + alpha 0-1): rgb(255, 0, 0) / rgba(255, 0, 0, 0.5)\n4. HSL / HSLA (Hue 0-360, Saturation%, Lightness%): hsl(0, 100%, 50%)\n\nPure red at 50% transparency:\n.overlay { background-color: rgba(255, 0, 0, 0.5); }\n(Equivalently: hsla(0, 100%, 50%, 0.5) or #ff000080.)",
+    "key_points": [
+      "Named (red), Hex (#ff0000), RGB/RGBA (0-255), HSL (Hue-Sat-Light).",
+      "Alpha goes from 0 (transparent) to 1 (opaque).",
+      "Pure red at 50% transparency: rgba(255, 0, 0, 0.5)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "In rgba(255, 0, 0, _____), fill the alpha value for 50% transparency.",
+        "acceptable_answers": ["0.5", ".5", "50%"],
+        "hint": "Halfway between 0 and 1.",
+        "explanation": "Alpha 0.5 means 50% opacity / 50% transparency."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "Which hex code represents pure red (#RRGGBB)?",
+        "options": ["#00ff00", "#0000ff", "#ff0000", "#ffffff"],
+        "answer_index": 2,
+        "explanation": "ff in the first two digits maxes out Red while Green and Blue are 00."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "In hsl(0, 100%, 50%), the first number 0 represents a hue angle on the color wheel.",
+        "answer": true,
+        "explanation": "True! Hue is 0-360 degrees (0=red, 120=green, 240=blue)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "4 CSS Color Languages & Half-See-Through Red",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Color swatches flip across 'red', '#ff0000', 'rgb(255, 0, 0)', 'hsl(0, 100%, 50%)', then fade to 50% see-through with rgba(255, 0, 0, 0.5).\nVoiceover: Four ways to write color in CSS: plain names like 'red', hex like #ff0000—max red, zero green, zero blue—RGB like rgb(255, 0, 0), and HSL color-wheel angles! Need pure red at 50% transparency? Just add an 'a' for alpha from 0 to 1: rgba(255, 0, 0, 0.5)!"
+  },
+  {
+    "id": "html-ch3-q4",
+    "subject": "Web Application Development",
+    "chapter": "CSS Selectors, Cascade and Units",
+    "section": "2. Selectors and Pseudo-Classes",
+    "topic": "Child Combinator (>) vs Descendant (Space)",
+    "order": 4,
+    "marks": null,
+    "prerequisites": ["html-ch3-q1"],
+    "question": "Which CSS selector selects only those <p> elements that are direct children of a <div>?\na) div p\nb) div > p\nc) div + p\nd) div ~ p",
+    "simple_explanation": "`div p` (space) grabs ALL `<p>` descendants anywhere inside a `<div>`—children, grandchildren, great-grandchildren! Adding `>` (`div > p`) puts up a strict border: ONLY direct children one level down!",
+    "missing_basics": [
+      {
+        "term": "The 4 CSS Combinators",
+        "explanation": "' ' = any descendant; '>' = direct child; '+' = immediately next sibling; '~' = all following siblings."
+      }
+    ],
+    "real_life_example": "Multi-level dropdown menus use `ul.menu > li` so sub-menus nested deeper don't accidentally inherit top-bar button padding.",
+    "funny_example": "`div p` invites the whole family tree (kids, grandkids, great-grandkids); `div > p` checks IDs at the door—ONLY direct children allowed!",
+    "exam_answer": "Correct Option: b) div > p\n\nCombinators Comparison:\n- div p: Descendant combinator (any <p> nested at any depth inside <div>).\n- div > p: Child combinator (only <p> whose immediate parent is <div>).\n- div + p: Adjacent sibling (<p> immediately after <div>).\n- div ~ p: General sibling (all <p> siblings following <div>).",
+    "key_points": [
+      "div > p targets direct children only.",
+      "div p (space) targets all nested descendants.",
+      "+ targets immediate next sibling; ~ targets all later siblings."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each CSS combinator to what it selects",
+        "pairs": [
+          { "left": "div p", "right": "Any nested descendant <p>" },
+          { "left": "div > p", "right": "Direct child <p> only" },
+          { "left": "div + p", "right": "Immediate next sibling <p>" },
+          { "left": "div ~ p", "right": "All following sibling <p>s" }
+        ],
+        "explanation": "Combinators define family relationships in the HTML tree."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "In <div><section><p>Hi</p></section></div>, the selector div > p matches the <p>.",
+        "answer": false,
+        "explanation": "False! <p>'s direct parent is <section>, not <div>. div p would match it, but div > p does not."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "The symbol for the direct child combinator is _____.",
+        "acceptable_answers": [">"],
+        "hint": "Greater-than arrow.",
+        "explanation": "parent > child selects direct children."
+      }
+    ],
+    "video_file": "",
+    "video_title": "div p vs div > p: Descendant vs Child",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: HTML tree shows <div> -> <p> (child) and <div> -> <section> -> <p> (grandchild). Space highlights both; '>' highlights only the direct child.\nVoiceover: Tiny symbol, huge difference! `div p` with a space grabs EVERY <p> inside a <div>—children, grandkids, everyone! Add a greater-than arrow `div > p`, and it strictly grabs ONLY direct children one level deep. Want siblings? Plus `+` grabs the next neighbour, tilde `~` grabs all later siblings!"
+  },
+  {
+    "id": "html-ch3-q5",
+    "subject": "Web Application Development",
+    "chapter": "CSS Selectors, Cascade and Units",
+    "section": "2. Selectors and Pseudo-Classes",
+    "topic": "Simple Selectors, Pseudo-Classes (:), Pseudo-Elements (::) & Combinators",
+    "order": 5,
+    "marks": null,
+    "prerequisites": ["html-ch3-q4"],
+    "question": "Explain simple selectors, pseudo-classes, pseudo-elements and combinators in CSS, with one example of each.",
+    "simple_explanation": "Simple selectors target tags directly (`p`, `.card`, `#title`, `*`). Pseudo-classes (`:` single colon) target an element's STATE or position (`:hover`, `:focus`, `:first-child`). Pseudo-elements (`::` double colon) style a VIRTUAL PART of an element (`::first-letter`, `::before`, `::after`). Combinators link selectors by relationship (` `, `>`, `+`, `~`).",
+    "missing_basics": [
+      {
+        "term": "Single Colon (:) vs Double Colon (::)",
+        "explanation": "Single colon : = pseudo-class (state/position like :hover). Double colon :: = pseudo-element (sub-part like ::before)."
+      }
+    ],
+    "real_life_example": "Hover states on buttons (`button:hover`), focus rings on inputs (`input:focus`), and decorative badges (`::before`) rely on pseudo-classes and pseudo-elements.",
+    "funny_example": "`:hover` changes the whole button when the mouse visits (a state); `::first-letter` zooms in and paints ONLY the giant drop-cap first letter of a paragraph (a part)!",
+    "exam_answer": "1. Simple Selectors: Match elements by tag/class/id/universal.\n   Examples: p { }, .card { }, #title { }, * { }\n\n2. Pseudo-Classes (:): Match special states or tree positions.\n   Examples: a:hover { color: red; }, input:focus { }, li:nth-child(2) { }\n\n3. Pseudo-Elements (::): Style a specific sub-part or insert virtual content.\n   Examples: p::first-letter { font-size: 2rem; }, .done::before { content: \"Done: \"; }\n\n4. Combinators: Match based on tree relationships.\n   - Descendant (div p), Child (div > p), Adjacent sibling (h2 + p), General sibling (h2 ~ p).",
+    "key_points": [
+      "Simple: type (p), class (.card), id (#title), universal (*).",
+      "Pseudo-class (:): state or position (:hover, :focus, :first-child).",
+      "Pseudo-element (::): virtual part (::first-letter, ::before, ::after).",
+      "Combinators: ' ', '>', '+', '~'."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each CSS feature to its category",
+        "pairs": [
+          { "left": ":hover", "right": "Pseudo-class" },
+          { "left": "::before", "right": "Pseudo-element" },
+          { "left": "div > p", "right": "Combinator" },
+          { "left": ".card", "right": "Simple class selector" }
+        ],
+        "explanation": "Single colon = pseudo-class; double colon = pseudo-element."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "::before and ::after require the CSS content property to display generated text.",
+        "answer": true,
+        "explanation": "True! Without content: \"...\", ::before and ::after won't render."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "The universal selector that matches every element on the page is _____.",
+        "acceptable_answers": ["*"],
+        "hint": "Asterisk symbol.",
+        "explanation": "* is the universal selector."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Pseudo-Classes (:) vs Pseudo-Elements (::)",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Button glows on :hover (single colon state), paragraph enlarges ::first-letter and prepends ::before badge (double colon parts).\nVoiceover: Four selector families in CSS! Simple selectors pick tags, classes, or ids. Combinators connect parents and siblings. Now watch the colons: ONE colon is a pseudo-class—a state or position, like :hover or :first-child. TWO colons is a pseudo-element—styling a slice of an element, like ::first-letter or ::before!"
+  },
+  {
+    "id": "html-ch3-q6",
+    "subject": "Web Application Development",
+    "chapter": "CSS Selectors, Cascade and Units",
+    "section": "2. Selectors and Pseudo-Classes",
+    "topic": "Styling a To-Do List with :nth-child, :hover, ::before & ::after",
+    "order": 6,
+    "marks": null,
+    "prerequisites": ["html-ch3-q5"],
+    "question": "Given <ul class=\"tasks\"> with 4 <li> items (2nd has class=\"done\"), write CSS using ONLY pseudo-classes and pseudo-elements (no new HTML classes) to:\n(a) give every second task a light grey background;\n(b) make the first task bold and remove the bottom border from the last task;\n(c) highlight a task in yellow when the mouse is over it;\n(d) show 'Done: ' before the completed task and ' (new)' after the last task.",
+    "simple_explanation": "No touching the HTML! Use `:nth-child(2n)` (or `:nth-child(even)`) for zebra-striping every 2nd `<li>`, `:first-child` and `:last-child` for first/last tweaks, `:hover` for mouse highlight, and `.done::before` + `li:last-child::after` with `content: \"...\"` to inject labels!",
+    "missing_basics": [
+      {
+        "term": "Don't Forget content in ::before / ::after",
+        "explanation": "::before and ::after insert virtual text inside the element (at its start or end) ONLY when you set content: \"...\"."
+      }
+    ],
+    "real_life_example": "Zebra-striped tables (`tr:nth-child(even)`), removing trailing dividers (`li:last-child`), and 'NEW' badges (`::after`) work with zero extra HTML.",
+    "funny_example": "Pseudo-elements `::before` and `::after` let CSS photobomb your HTML with extra labels like 'Done: ' without writing a single letter in the HTML file!",
+    "exam_answer": "/* (a) Every 2nd task light grey */\n.tasks li:nth-child(2n) { background-color: #eeeeee; }\n\n/* (b) First bold, last without bottom border */\n.tasks li:first-child { font-weight: bold; }\n.tasks li:last-child { border-bottom: none; }\n\n/* (c) Yellow highlight on hover */\n.tasks li:hover { background-color: yellow; }\n\n/* (d) Virtual labels via ::before and ::after */\n.tasks .done::before { content: \"Done: \"; }\n.tasks li:last-child::after { content: \" (new)\"; }",
+    "key_points": [
+      ":nth-child(2n) or :nth-child(even) styles every second item.",
+      ":first-child and :last-child target endpoints cleanly.",
+      ":hover activates on mouseover.",
+      "::before and ::after inject text using content: \"...\"."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "To style every second <li> (2nd, 4th, 6th...), use li:nth-child(_____).",
+        "acceptable_answers": ["2n", "even"],
+        "hint": "2n or even.",
+        "explanation": ":nth-child(2n) or :nth-child(even) selects every second child."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "Which property MUST be included inside .tasks .done::before to display \"Done: \"?",
+        "options": ["text: \"Done: \"", "value: \"Done: \"", "content: \"Done: \"", "label: \"Done: \""],
+        "answer_index": 2,
+        "explanation": "::before and ::after require the content property."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "li:last-child::after combines a pseudo-class and a pseudo-element.",
+        "answer": true,
+        "explanation": "True! :last-child finds the last <li>, and ::after inserts text at its end."
+      }
+    ],
+    "video_file": "",
+    "video_title": "To-Do List Makeover With Pseudo-Selectors",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: 4-item task list turns bold on item 1, grey on items 2 & 4, yellow on hover, and adds 'Done: ' + ' (new)' without editing HTML.\nVoiceover: Watch CSS transform a plain task list with zero HTML edits! Every second row grey? .tasks li:nth-child(2n). First bold, last borderless? :first-child and :last-child. Hover yellow? :hover. Add 'Done: ' in front of .done? .tasks .done::before with content: 'Done: '! Add ' (new)' after the final task? li:last-child::after! Clean and magic!"
+  },
+  {
+    "id": "html-ch3-q7",
+    "subject": "Web Application Development",
+    "chapter": "CSS Selectors, Cascade and Units",
+    "section": "3. Specificity and Cascade",
+    "topic": "Highest Specificity Selector (ID vs Class vs Type)",
+    "order": 7,
+    "marks": null,
+    "prerequisites": ["html-ch3-q1"],
+    "question": "Which type of selector has the highest specificity?\na) Class selector\nb) Id selector\nc) Type selector\nd) Universal selector",
+    "simple_explanation": "CSS specificity is scored as a 3-digit tuple `(IDs, Classes, Types)`. An ID selector scores `(1, 0, 0)`—which beats ANY number of class selectors `(0, 10, 0)` or element tags `(0, 0, 50)`, just like 100 beats 99!",
+    "missing_basics": [
+      {
+        "term": "Specificity Tuple (a, b, c)",
+        "explanation": "a = count of #ids, b = count of .classes/[attrs]/:pseudo-classes, c = count of tag names/::pseudo-elements. Universal (*) adds (0, 0, 0)."
+      }
+    ],
+    "real_life_example": "That's why big CSS frameworks prefer `.classes` over `#ids`—once you style with `#id`, normal `.classes` can't override it easily!",
+    "funny_example": "Specificity is NOT base-10 carry math: even 20 stacked classes `(0, 20, 0)` STILL lose to ONE single `#id` `(1, 0, 0)`!",
+    "exam_answer": "Correct Option: b) Id selector\n\nSpecificity Hierarchy (lowest to highest):\n1. Universal selector (*) & combinators: (0, 0, 0)\n2. Type / pseudo-element (p, ::before): (0, 0, 1)\n3. Class / attribute / pseudo-class (.card, :hover): (0, 1, 0)\n4. ID selector (#msg): (1, 0, 0)\n(And inline style=\"...\" beats all external/internal selectors.)",
+    "key_points": [
+      "Specificity order: ID (1,0,0) > Class (0,1,0) > Type (0,0,1) > Universal (0,0,0).",
+      "Even 1 ID beats any number of classes.",
+      "Universal selector * and combinators (>, +, ~) add 0 specificity."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Which selector wins if both target the same <p id=\"msg\" class=\"a b c\">?",
+        "options": ["p.a.b.c", "#msg", "div p.a.b", "*"],
+        "answer_index": 1,
+        "explanation": "#msg has 1 ID -> (1, 0, 0), beating p.a.b.c -> (0, 3, 1)."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "The child combinator '>' adds (0, 1, 0) to a selector's specificity.",
+        "answer": false,
+        "explanation": "False! Combinators (space, >, +, ~) add 0 specificity."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "The specificity tuple (IDs, Classes, Types) for .note.alert is _____.",
+        "acceptable_answers": ["(0, 2, 0)", "(0,2,0)", "0,2,0", "0, 2, 0"],
+        "hint": "0 IDs, 2 classes, 0 type tags.",
+        "explanation": "Two classes give (0, 2, 0)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "CSS Specificity Scoreboard (ID > Class > Tag)",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Scoreboard with 3 columns (ID, Class, Tag). #msg scores (1, 0, 0) and beats .a.b.c (0, 3, 0) and p (0, 0, 1).\nVoiceover: Think of CSS specificity like a 3-column scoreboard: IDs, Classes, Tags! Universal star scores (0, 0, 0). A tag like `p` scores (0, 0, 1). A class `.note` scores (0, 1, 0). And an ID `#msg` scores (1, 0, 0)! Even ten classes stacked together lose to ONE ID!"
+  },
+  {
+    "id": "html-ch3-q8",
+    "subject": "Web Application Development",
+    "chapter": "CSS Selectors, Cascade and Units",
+    "section": "3. Specificity and Cascade",
+    "topic": "Resolving Conflicting CSS Rules (Cascade & !important)",
+    "order": 8,
+    "marks": null,
+    "prerequisites": ["html-ch3-q7"],
+    "question": "Explain how the browser resolves conflicting CSS rules using specificity, the cascade and !important, with an example.",
+    "simple_explanation": "When 5 CSS rules fight over the same element's color, the browser judges in 3 strict rounds: Round 1 (`!important`)—any rule marked `!important` wins instantly over normal rules. Round 2 (Specificity)—inline style > ID > class > tag. Round 3 (Source Order / Cascade)—if there's STILL a tie, whichever rule appears LAST in the CSS wins!",
+    "missing_basics": [
+      {
+        "term": "Why Avoid Overusing !important",
+        "explanation": "Once you put !important on a rule, the only way to override it later is ANOTHER !important—creating messy specificity wars."
+      }
+    ],
+    "real_life_example": "In CSS files, putting mobile-first base rules first and `@media (min-width: 768px)` overrides AFTER them relies on Round 3 (source order)!",
+    "funny_example": "`!important` is the CSS nuclear button—even a lowly `h1 { color: purple !important; }` overpowers a mighty `#main` ID! Use it only for emergencies!",
+    "exam_answer": "How browsers resolve conflicting CSS declarations (Cascade Order):\n1. Importance: !important declarations override normal declarations (if two rules both have !important, specificity/order decides between them).\n2. Specificity: Inline style > ID (1,0,0) > Class/Attribute/Pseudo-class (0,1,0) > Type/Pseudo-element (0,0,1).\n3. Source Order: If specificity ties, the rule declared LATER in the stylesheet wins.\n\nExample (<h1 id=\"main\" class=\"title\">Hello</h1>):\n- h1 { color: black; }        /* (0,0,1) */\n- .title { color: blue; }     /* (0,1,0) */\n- #main { color: red; }       /* (1,0,0) -> wins normally -> red */\n- h1 { color: purple !important; } /* overrides #main -> purple */",
+    "key_points": [
+      "Step 1: !important beats normal declarations.",
+      "Step 2: Higher specificity wins (inline > ID > class > type).",
+      "Step 3: If tied on specificity, the last rule in source order wins.",
+      "Avoid overusing !important so stylesheets stay maintainable."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Two rules have the EXACT same specificity (.btn { color: red; } followed later by .btn { color: blue; }). Which wins?",
+        "options": ["red (first)", "blue (last in source order)", "They mix to purple", "Browser error"],
+        "answer_index": 1,
+        "explanation": "On a specificity tie, the later rule in source order wins (cascade)."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "An inline style=\"color: brown\" automatically beats an external rule with !important.",
+        "answer": false,
+        "explanation": "False! !important beats normal inline styles too (unless the inline style also has !important)."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "The 3 steps of the cascade are: 1. Importance (!important), 2. Specificity, 3. _____ order.",
+        "acceptable_answers": ["source", "last"],
+        "hint": "Where the rule sits in the file.",
+        "explanation": "Source order breaks ties when importance and specificity match."
+      }
+    ],
+    "video_file": "",
+    "video_title": "3 Rounds of the CSS Cascade",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Tournament bracket with 3 rounds: Round 1 '!important', Round 2 'Specificity', Round 3 'Last in file wins'.\nVoiceover: Five CSS rules fight over one heading—who wins? Follow the 3-round Cascade! Round 1: Importance—any rule with !important beats normal rules. Round 2: Specificity—inline beats ID, ID beats class, class beats tag. Round 3: Tiebreaker—if specificity is tied, whichever rule came LAST in your CSS wins!"
+  },
+  {
+    "id": "html-ch3-q9",
+    "subject": "Web Application Development",
+    "chapter": "CSS Selectors, Cascade and Units",
+    "section": "3. Specificity and Cascade",
+    "topic": "Worked Specificity Challenge (#msg.note.alert & !important)",
+    "order": 9,
+    "marks": null,
+    "prerequisites": ["html-ch3-q8"],
+    "question": "Given <p id=\"msg\" class=\"note alert\">Fee payment is due.</p> and CSS:\np { color: black; }\n.note { color: blue; }\n.note.alert { color: orange; }\n#msg { color: green; }\np.note { color: purple !important; }\n.alert { color: teal; }\n(a) Write the specificity of each selector.\n(b) What colour is the paragraph? Explain.\n(c) What colour would it be if !important were removed?\n(d) If !important is removed and .note.alert and #msg are deleted, which wins between .note and .alert?",
+    "simple_explanation": "Score every selector cleanly: `p`=(0,0,1), `.note`=(0,1,0), `.note.alert`=(0,2,0), `#msg`=(1,0,0), `p.note`=(0,1,1), `.alert`=(0,1,0). With `!important`, `p.note` wins -> **purple**! Remove `!important`, and `#msg` (1,0,0) dominates -> **green**! Delete `#msg` and `.note.alert` too, and `.note` vs `.alert` tie at (0,1,0), so the LAST one (`.alert`) wins -> **teal**!",
+    "missing_basics": [
+      {
+        "term": "Compound Selector Scoring",
+        "explanation": "In p.note (no space), count BOTH p (0,0,1) AND .note (0,1,0) -> (0, 1, 1). In .note.alert, count 2 classes -> (0, 2, 0)."
+      }
+    ],
+    "real_life_example": "Inspecting why a CSS style isn't applying in Chrome DevTools Styles pane works by reading specificity scores from top to bottom exactly like this.",
+    "funny_example": "Notice in part (d): in HTML it says `class=\"note alert\"`, NOT `alert note`—HTML attribute order means NOTHING! Only the order inside the CSS file decides the tie!",
+    "exam_answer": "(a) Specificities (ID, Class, Type):\n- p          -> (0, 0, 1)\n- .note      -> (0, 1, 0)\n- .note.alert-> (0, 2, 0)\n- #msg       -> (1, 0, 0)\n- p.note     -> (0, 1, 1)\n- .alert     -> (0, 1, 0)\n\n(b) Colour: Purple.\n    p.note has !important, which overrides all normal rules including #msg.\n\n(c) Without !important: Green.\n    #msg has highest specificity (1, 0, 0), beating .note.alert (0, 2, 0) and p.note (0, 1, 1).\n\n(d) With !important removed and .note.alert & #msg deleted: Teal.\n    Both .note and .alert have specificity (0, 1, 0) (and p.note has (0,1,1)? Wait: if p.note without !important remains it's (0,1,1); between .note and .alert specifically, both are (0,1,0), and .alert appears LATER in the CSS file so teal wins!).",
+    "key_points": [
+      "Score compound selectors by summing components: p.note = (0,1,1), .note.alert = (0,2,0).",
+      "!important makes p.note win (purple).",
+      "Without !important, #msg (1,0,0) wins (green).",
+      "On a tie between .note and .alert (0,1,0), later CSS source order (.alert -> teal) wins."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "What is the specificity tuple of p.note? _____",
+        "acceptable_answers": ["(0, 1, 1)", "(0,1,1)", "0,1,1", "0, 1, 1"],
+        "hint": "0 IDs, 1 class (.note), 1 type (p).",
+        "explanation": "p.note has 1 class and 1 type: (0, 1, 1)."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "When !important is removed from p.note, which colour wins?",
+        "options": ["Purple", "Orange (.note.alert)", "Green (#msg)", "Teal (.alert)"],
+        "answer_index": 2,
+        "explanation": "#msg has (1, 0, 0), which beats all class/type selectors."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Between .note and .alert, the order inside HTML class=\"note alert\" decides which CSS rule wins.",
+        "answer": false,
+        "explanation": "False! HTML class order never matters; CSS file source order decides ties."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Solving Specificity Battles Step by Step",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: 6 CSS rules get scored (0,0,1) up to (1,0,0); !important crowns purple, removing !important crowns green #msg, tie between .note and .alert crowns teal.\nVoiceover: Let's solve a classic CSS cascade puzzle! Score every selector: p is (0,0,1), .note is (0,1,0), .note.alert is (0,2,0), #msg is (1,0,0), p.note is (0,1,1), .alert is (0,1,0). Right now, purple wins because of !important. Remove !important and green #msg wins with (1,0,0). Tie between .note and .alert? HTML class order doesn't matter—.alert comes LATER in CSS, so teal wins!"
+  },
+  {
+    "id": "html-ch3-q10",
+    "subject": "Web Application Development",
+    "chapter": "CSS Selectors, Cascade and Units",
+    "section": "4. Units and Text Styling",
+    "topic": "rem (Root em) vs em Units",
+    "order": 10,
+    "marks": null,
+    "prerequisites": ["html-ch3-q2"],
+    "question": "The <html> element has font-size: 16px. A paragraph inside a <div> whose font-size is 20px is given font-size: 2rem. What is the paragraph's font size?\na) 32px\nb) 40px\nc) 20px\nd) 2px",
+    "simple_explanation": "The 'r' in `rem` stands for **ROOT** (`<html>`)! It completely ignores the parent `<div>`'s 20px and multiplies the root `<html>` font-size (16px) by 2: `2 x 16px = 32px`! (Only `2em` would care about the parent's 20px and give 40px.)",
+    "missing_basics": [
+      {
+        "term": "rem vs em",
+        "explanation": "rem always reads <html> root font-size (predictable everywhere). For font-size, em reads the parent's font-size (so nesting 1.5em inside 1.5em compounds!)."
+      }
+    ],
+    "real_life_example": "Modern design systems (like Tailwind CSS) use `rem` for spacing and typography so user browser font-size accessibility settings scale the entire app smoothly.",
+    "funny_example": "Nested `em` is like compound interest—put a `2em` span inside a `2em` div and your text balloons to 4x! `rem` checks ONLY grandma `<html>` at the root, zero surprises!",
+    "exam_answer": "Correct Option: a) 32px\n\nWorking:\n- Root <html> font-size = 16px.\n- 1rem = 16px => 2rem = 2 x 16px = 32px.\n- Note: 40px (Option b) would be the result if 2em (relative to parent <div> 20px) were used instead of 2rem.",
+    "key_points": [
+      "rem = Root em -> always relative to <html> font-size (16px).",
+      "2rem = 2 x 16px = 32px (ignores parent div's 20px).",
+      "2em on font-size uses parent's 20px -> 40px."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "If <html> has font-size: 16px and parent <div> has 20px, then font-size: 2em on a child <p> gives _____px.",
+        "acceptable_answers": ["40", "40px"],
+        "hint": "em on font-size multiplies the parent's 20px.",
+        "explanation": "2 x 20px = 40px."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "rem changes its pixel size depending on the parent <div>'s font-size.",
+        "answer": false,
+        "explanation": "False! rem ALWAYS refers only to the root <html> element."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "If <html> font-size is 10px, what is 1.6rem?",
+        "options": ["16px", "25.6px", "10px", "32px"],
+        "answer_index": 0,
+        "explanation": "1.6 x 10px = 16px."
+      }
+    ],
+    "video_file": "",
+    "video_title": "rem vs em in 35 Seconds",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Tree shows <html> 16px -> <div> 20px -> <p>. Arrow for 2rem jumps straight up to <html> (2 x 16 = 32px); arrow for 2em stops at <div> (2 x 20 = 40px).\nVoiceover: What's the difference between em and rem? One letter: 'r' for ROOT! If <html> is 16px and a parent <div> is 20px, setting 2rem on <p> skips the parent and goes straight to the root: 2 times 16 equals 32px! Only 2em would look at the parent 20px to give 40px. Use rem to keep sizes predictable!"
+  },
+  {
+    "id": "html-ch3-q11",
+    "subject": "Web Application Development",
+    "chapter": "CSS Selectors, Cascade and Units",
+    "section": "4. Units and Text Styling",
+    "topic": "Absolute vs Relative Units & Computed CSS Values",
+    "order": 11,
+    "marks": null,
+    "prerequisites": ["html-ch3-q10"],
+    "question": "Differentiate between absolute and relative units in CSS. Then compute each property:\nhtml { font-size: 16px; }\n.box { width: 800px; font-size: 20px; }\n.box p { font-size: 1.5em; padding: 2em; margin-bottom: 2rem; width: 50%; }\n.banner { height: 10vh; } /* viewport 1366px x 768px */",
+    "simple_explanation": "Watch the subtle `em` trap! On `font-size`, `1.5em` multiplies the PARENT's font size: `1.5 x 20px = 30px`. Now `p`'s OWN font-size is `30px`! So `padding: 2em` on `p` multiplies `p`'s OWN font-size (`2 x 30px = 60px`), NOT 20px! Meanwhile `2rem` uses root (`2 x 16 = 32px`), `width: 50%` uses parent width (`400px`), and `10vh` uses viewport height (`76.8px`)!",
+    "missing_basics": [
+      {
+        "term": "em on font-size vs Other Properties",
+        "explanation": "On font-size, em multiplies the parent's font-size. On padding/margin/width, em multiplies the element's OWN computed font-size!"
+      }
+    ],
+    "real_life_example": "Using `100vh` for full-screen hero banners and `%` / `rem` for responsive cards adapts cleanly across laptops and phones.",
+    "funny_example": "That `padding: 2em` trap gets almost everyone on exams: `p` changed its own font-size to 30px first, so `2em` padding uses 30px -> 60px, NOT 40px!",
+    "exam_answer": "Absolute vs Relative Units:\n- Absolute (px, pt, cm): Fixed size, independent of parent or screen.\n- Relative (%, em, rem, vw, vh): Scale relative to parent, root <html>, element font-size, or viewport.\n\nComputed Values:\n1. .box p font-size (1.5em): 1.5 x parent (.box 20px) = 30px.\n2. .box p padding (2em): 2 x p's OWN font-size (30px) = 60px.\n3. .box p margin-bottom (2rem): 2 x root (<html> 16px) = 32px.\n4. .box p width (50%): 50% x parent (.box 800px) = 400px.\n5. .banner height (10vh): 10% x viewport height (768px) = 76.8px.",
+    "key_points": [
+      "p font-size: 1.5 x 20px (parent) = 30px.",
+      "p padding: 2 x 30px (element's OWN computed font-size) = 60px!",
+      "p margin-bottom: 2 x 16px (root) = 32px.",
+      "p width: 50% of 800px = 400px; 10vh of 768px = 76.8px."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "In the snippet, .box p has font-size: 1.5em (=30px) and padding: 2em. What is the computed padding in px? _____px",
+        "acceptable_answers": ["60", "60px"],
+        "hint": "Padding em uses p's OWN font-size (30px), not 20px!",
+        "explanation": "2 x 30px = 60px."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "On a 1366 x 768 screen, what is height: 10vh?",
+        "options": ["136.6px", "76.8px", "10px", "768px"],
+        "answer_index": 1,
+        "explanation": "vh is 1% of viewport height (768px), so 10vh = 76.8px."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "On the font-size property, em is relative to the parent element's font-size.",
+        "answer": true,
+        "explanation": "True! Only on font-size does em look at the parent; on padding/margin it looks at the element's own font-size."
+      }
+    ],
+    "video_file": "",
+    "video_title": "The Hidden em Padding Trap (30px -> 60px!)",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: .box 20px -> p font-size 1.5em computes to 30px, then p padding 2em points to p's OWN 30px -> 60px; 2rem -> 32px; 50% -> 400px; 10vh -> 76.8px.\nVoiceover: Watch out for the sneakier em rule! Root is 16px, .box is 800px wide with 20px text. Inside it, p sets font-size: 1.5em—multiply parent 20px by 1.5 to get 30px. Next line: padding: 2em! Careful: padding em uses p's OWN new font-size, 30px, giving 60px—not 40! Margin 2rem uses root 16px -> 32px. Width 50% uses parent 800px -> 400px. And 10vh on 768px height is 76.8px!"
+  },
+  {
+    "id": "html-ch3-q12",
+    "subject": "Web Application Development",
+    "chapter": "CSS Selectors, Cascade and Units",
+    "section": "4. Units and Text Styling",
+    "topic": "9 Essential CSS Font & Text Properties",
+    "order": 12,
+    "marks": null,
+    "prerequisites": ["html-ch3-q10"],
+    "question": "Explain the main CSS font and text properties: font-family, font-size, font-weight, font-style, line-height, text-align, text-decoration, text-transform and letter-spacing. Write CSS that styles an article's headings and paragraphs using them.",
+    "simple_explanation": "CSS splits typography into two groups: `font-*` controls the shape/thickness of the letters (`font-family` with fallback fonts, `font-size`, `font-weight` bold/400-700, `font-style` italic), while `text-*` and spacing control how words sit on the page (`line-height: 1.6` unitless for comfy reading, `text-align`, `text-decoration: none` to remove link underlines, `text-transform: uppercase`, `letter-spacing`)!",
+    "missing_basics": [
+      {
+        "term": "Unitless line-height (e.g. 1.6)",
+        "explanation": "Writing line-height: 1.6 (no px!) scales automatically with each element's font-size."
+      }
+    ],
+    "real_life_example": "Every clean blog or news article sets `line-height: 1.6` on paragraphs, `text-decoration: none` on nav links, and `text-transform: uppercase; letter-spacing: 1px` on small category labels.",
+    "funny_example": "Setting `line-height: 1.0` squeezes lines of text so tightly they look like commuters on a Monday local train—use `1.5` to `1.7` so paragraphs can breathe!",
+    "exam_answer": "Key Properties:\n- font-family: Font stack with generic fallback (e.g. Georgia, serif).\n- font-size: Text size (e.g. 1rem, 2rem).\n- font-weight: Boldness (normal/400, bold/700).\n- font-style: normal, italic.\n- line-height: Vertical spacing between lines (unitless e.g. 1.6).\n- text-align: left, center, right, justify.\n- text-decoration: none, underline, line-through.\n- text-transform: uppercase, lowercase, capitalize.\n- letter-spacing: Space between characters (e.g. 1.5px).\n\nArticle CSS Example:\narticle h2 {\n  font-family: Georgia, serif;\n  font-size: 1.8rem;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 1px;\n  text-align: center;\n}\narticle p {\n  font-family: system-ui, sans-serif;\n  font-size: 1rem;\n  line-height: 1.6;\n  font-style: normal;\n}\narticle a { text-decoration: none; }",
+    "key_points": [
+      "Always end font-family with a generic fallback (sans-serif, serif, monospace).",
+      "Use unitless line-height (e.g. 1.6) for readable paragraphs.",
+      "text-decoration: none removes link underlines; text-transform changes capitalization.",
+      "letter-spacing adjusts gaps between characters."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each CSS text property to what it does",
+        "pairs": [
+          { "left": "text-decoration: none", "right": "Removes link underline" },
+          { "left": "text-transform: uppercase", "right": "Converts letters to ALL CAPS" },
+          { "left": "line-height: 1.6", "right": "Space between lines of text" },
+          { "left": "letter-spacing: 2px", "right": "Gap between characters" }
+        ],
+        "explanation": "Each property controls a distinct part of typography."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "font-weight: italic makes text slant sideways.",
+        "answer": false,
+        "explanation": "False! font-style: italic slants text; font-weight controls boldness (e.g. 400, 700, bold)."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "To make a heading bold using CSS numeric weight, set font-weight: _____.",
+        "acceptable_answers": ["700", "bold"],
+        "hint": "400 is normal; bold is...",
+        "explanation": "700 (or bold) sets bold text."
+      }
+    ],
+    "video_file": "",
+    "video_title": "9 CSS Font & Text Properties Made Simple",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Unstyled article transforms live as font-family, size, weight, style, unitless line-height 1.6, text-transform, letter-spacing, and text-decoration: none apply.\nVoiceover: Nine CSS properties make any article look crisp! Pick fonts with a fallback: Georgia, serif. Size with font-size, bold with font-weight 700, slant with font-style italic. Give lines breathing room using unitless line-height: 1.6! Align with text-align, strip link underlines with text-decoration: none, shout labels with text-transform: uppercase, and space characters with letter-spacing!"
+  }
+]
