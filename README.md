@@ -51,14 +51,14 @@ Built strictly from the developer-maintained question bank in `/data/questions.j
    npm install
    ```
 
-2. **Configure environment variables:**
-   Copy `.env.example` to `.env` (never commit `.env`):
+2. **Configure environment variables (Optional — works with ZERO API key too!):**
+   - **Zero-API mode (Default):** If you skip `.env` or leave `GEMINI_API_KEY` unset, **Aarav** automatically runs on the built-in `LocalTeacherProvider` (`src/lib/ai/local.ts`) using your question bank's explanations, examples, hints, quizzes, and prerequisite backtracking — with **no external API key or billing needed**.
+   - **Optional Gemini upgrade:** Copy `.env.example` to `.env` (never commit `.env`) and set `GEMINI_API_KEY`:
    ```bash
    cp .env.example .env
    ```
-   Fill in your server-side Gemini API key in `.env`:
    ```env
-   AI_PROVIDER=gemini
+   AI_PROVIDER=auto
    GEMINI_API_KEY=your_real_gemini_api_key
    GEMINI_MODEL=gemini-2.5-flash
    ```
@@ -122,8 +122,8 @@ To swap to another provider (e.g., OpenAI, Anthropic, or a local model), impleme
 1. Push your latest `main` branch to GitHub (`https://github.com/ishantesport5565/Alard-Learning`).
 2. In **Vercel Dashboard → Add New Project**, import `ishantesport5565/Alard-Learning`.
 3. Leave Framework Preset as **Next.js** (build command: `npm run build`).
-4. Under **Environment Variables**, add:
-   - `AI_PROVIDER` = `gemini`
+4. Under **Environment Variables**, you can deploy **immediately with zero variables** (uses built-in zero-API tutor), or optionally add:
+   - `AI_PROVIDER` = `auto`
    - `GEMINI_API_KEY` = `<your Gemini API key>`
    - `GEMINI_MODEL` = `gemini-2.5-flash`
 5. Click **Deploy**. Your `/api/teacher` serverless route keeps `GEMINI_API_KEY` strictly on the server while all 246 static topic, subject, boss, revision, and weak-topic pages serve fast on mobile.
