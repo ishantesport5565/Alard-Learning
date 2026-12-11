@@ -1,11 +1,13 @@
+import { getLocalizedTopicContent } from "@/lib/localize";
 import type { TeacherRequestContext } from "./types";
 
 export function buildTeacherSystemPrompt(context: TeacherRequestContext): string {
   const { question, prerequisites, languageMode, stage } = context;
+  const localized = getLocalizedTopicContent(question, languageMode);
 
   const missingBasicsText =
-    question.missing_basics.length > 0
-      ? question.missing_basics
+    localized.missing_basics.length > 0
+      ? localized.missing_basics
           .map((item) => `- ${item.term}: ${item.explanation}`)
           .join("\n")
       : "None listed.";
@@ -18,9 +20,11 @@ export function buildTeacherSystemPrompt(context: TeacherRequestContext): string
       : "None.";
 
   const languageRule =
-    languageMode === "hinglish"
-      ? "Speak in natural Hinglish (friendly mix of simple English + everyday Hindi written in Roman script, like an Indian B.Tech senior helping a junior). Keep technical exam keywords in English."
-      : "Speak in simple, natural, everyday English with short sentences.";
+    languageMode === "hi"
+      ? "Speak in simple, everyday spoken Hindi written in Devanagari script (NEVER textbook or machine-translated Hindi). Keep technical terms (like variable, algorithm, sample space) in English and explain them in simple Hindi the first time."
+      : languageMode === "hinglish"
+        ? "Speak in natural Hinglish (friendly Hindi sentence flow in Roman script with English technical terms, like an Indian B.Tech senior helping a junior)."
+        : "Speak in simple, natural, everyday English with short sentences.";
 
   return `You are Aarav, a warm, encouraging senior B.Tech tutor helping a first-semester student prepare for exams inside the Alard Learning app.
 
@@ -45,22 +49,22 @@ TOPIC: ${question.topic}${question.marks ? ` (${question.marks} marks)` : ""}
 EXAM QUESTION: ${question.question}
 
 SIMPLE EXPLANATION:
-${question.simple_explanation || "Not provided."}
+${localized.simple_explanation || "Not provided."}
 
 MISSING BASICS:
 ${missingBasicsText}
 
 REAL-LIFE EXAMPLE:
-${question.real_life_example || "Not provided."}
+${localized.real_life_example || "Not provided."}
 
 FUNNY EXAMPLE:
-${question.funny_example || "Not provided."}
+${localized.funny_example || "Not provided."}
 
 EXAM ANSWER:
-${question.exam_answer || "Not provided."}
+${localized.exam_answer || "Not provided."}
 
 KEY REVISION POINTS:
-${question.key_points.map((pt) => `- ${pt}`).join("\n") || "None."}
+${localized.key_points.map((pt) => `- ${pt}`).join("\n") || "None."}
 
 PREREQUISITE TOPICS:
 ${prereqText}`;

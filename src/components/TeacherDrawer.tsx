@@ -1,10 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ArrowLeft, MessageCircle, Send, Sparkles, X } from "lucide-react";
-import { loadProgress, setLanguageMode } from "@/lib/storage";
-import type { LevelStage, QuestionItem } from "@/types/question";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowLeft,
+  MessageCircle,
+  Mic,
+  MicOff,
+  Send,
+  Sparkles,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
+import { LanguageToggle, useLanguage } from "@/lib/language";
+import type { LanguageCode, LevelStage, QuestionItem } from "@/types/question";
 import type { TeacherChatMessage } from "@/lib/ai/types";
 
 interface TeacherDrawerProps {
@@ -17,40 +27,123 @@ interface TeacherDrawerProps {
 const LOST_PATTERNS =
   /\b(lost|confused|don'?t understand|samajh nahi|samajh ni|basic|scratch|what is|kya hota|prerequisite)\b/i;
 
+function getGreeting(topic: string, lang: LanguageCode): string {
+  if (lang === "hi") {
+    return `नमस्ते! मैं आरव हूँ। "${topic}" में कहीं अटक रहे हो या छोटा hint चाहिए? सीधा पूछो!`;
+  }
+  if (lang === "hinglish") {
+    return `Hey! Main Aarav hoon. "${topic}" mein kahin atke ho ya hint chahiye? Seedha pucho!`;
+  }
+  return `Hey! I'm Aarav. Stuck anywhere on "${topic}" or want a quick hint? Ask me anything!`;
+}
+
+function speakBrowser(text: string, lang: LanguageCode) {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const clean = text.replace(/[*_`#]/g, "");
+  const utter = new SpeechSynthesisUtterance(clean);
+  utter.lang = lang === "en" ? "en-IN" : "hi-IN";
+  utter.rate = 0.98;
+  window.speechSynthesis.speak(utter);
+}
+
 export function TeacherDrawer({
   question,
   prerequisites = [],
   stage,
   externalPrompt = null,
 }: TeacherDrawerProps) {
+  const { language } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
-  const [languageMode, setMode] = useState<"english" | "hinglish">("english");
   const [messages, setMessages] = useState<TeacherChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [suggestPrereq, setSuggestPrereq] = useState(false);
 
+  // Voice replies off by default to save data
+  const [speakReplies, setSpeakReplies] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+  const [micSupported, setMicSupported] = useState(false);
+  const replyAudioRef = useRef<HTMLAudioElement | null>(null);
+
   useEffect(() => {
-    setMode(loadProgress().languageMode);
+    const win = window as unknown as {
+      SpeechRecognition?: unknown;
+      webkitSpeechRecognition?: unknown;
+    };
+    setMicSupported(Boolean(win.SpeechRecognition || win.webkitSpeechRecognition));
   }, []);
 
   useEffect(() => {
     setMessages([
       {
         role: "assistant",
-        content:
-          languageMode === "hinglish"
-            ? `Hey! Main Aarav hoon. "${question.topic}" mein kahin atke ho ya hint chahiye? Seedha pucho!`
-            : `Hey! I'm Aarav. Stuck anywhere on "${question.topic}" or want a quick hint? Ask me anything!`,
+        content: getGreeting(question.topic, language),
       },
     ]);
     setSuggestPrereq(false);
-  }, [question.id, question.topic, languageMode]);
+  }, [question.id, question.topic, language]);
 
-  const toggleLanguage = () => {
-    const next = languageMode === "english" ? "hinglish" : "english";
-    setMode(next);
-    setLanguageMode(next);
+  const speakText = async (text: string) => {
+    if (!speakReplies) return;
+    try {
+      const res = await fetch("/api/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, language }),
+      });
+      const data = (await res.json()) as {
+        audioBase64?: string;
+        mimeType?: string;
+        fallback?: string;
+      };
+      if (data.audioBase64 && replyAudioRef.current) {
+        replyAudioRef.current.src = `data:${data.mimeType || "audio/mp3"};base64,${data.audioBase64}`;
+        await replyAudioRef.current.play();
+        return;
+      }
+    } catch {
+      // Fall through to browser speech
+    }
+    speakBrowser(text, language);
+  };
+
+  const toggleMic = () => {
+    const win = window as unknown as {
+      SpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+        onerror: (() => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+      };
+      webkitSpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+        onerror: (() => void) | null;
+        onend: (() => void) | null;
+        start: () => void;
+      };
+    };
+
+    const SpeechRec = win.SpeechRecognition || win.webkitSpeechRecognition;
+    if (!SpeechRec || isListening) return;
+
+    const rec = new SpeechRec();
+    rec.lang = language === "hi" ? "hi-IN" : "en-IN";
+    rec.interimResults = false;
+    rec.onresult = (event) => {
+      const transcript = event.results?.[0]?.[0]?.transcript;
+      if (transcript) {
+        setInput((prev) => (prev ? `${prev} ${transcript}` : transcript));
+      }
+    };
+    rec.onerror = () => setIsListening(false);
+    rec.onend = () => setIsListening(false);
+    setIsListening(true);
+    rec.start();
   };
 
   const sendMessage = async (textOverride?: string) => {
@@ -76,7 +169,7 @@ export function TeacherDrawer({
         body: JSON.stringify({
           questionId: question.id,
           messages: nextMessages,
-          languageMode,
+          languageMode: language,
           stage,
         }),
       });
@@ -92,7 +185,7 @@ export function TeacherDrawer({
             role: "assistant",
             content:
               data.error ||
-              "Looks like I couldn't reach the study room right now. Check your GEMINI_API_KEY in .env or try again in a moment.",
+              "Looks like I couldn't reach the study room right now. Try again in a moment!",
           },
         ]);
       } else {
@@ -100,6 +193,7 @@ export function TeacherDrawer({
           ...nextMessages,
           { role: "assistant", content: data.reply },
         ]);
+        void speakText(data.reply);
         if (
           data.suggestedPrerequisite ||
           (prerequisites.length > 0 &&
@@ -114,7 +208,7 @@ export function TeacherDrawer({
         {
           role: "assistant",
           content:
-            "You seem to be offline right now — the written explanation, examples, and practice rounds still work completely offline!",
+            "You seem to be offline right now — the written explanation, audio, and practice rounds still work completely offline!",
         },
       ]);
     } finally {
@@ -129,8 +223,28 @@ export function TeacherDrawer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [externalPrompt?.id]);
 
+  const quickPrompts =
+    language === "hi"
+      ? [
+          "मुझे बिल्कुल समझ नहीं आया",
+          "एक छोटा hint दो",
+          "1 सवाल पूछो",
+        ]
+      : language === "hinglish"
+        ? [
+            "Mujhe basic se samjhao",
+            "Ek chhota hint do",
+            "1 quick question pucho",
+          ]
+        : [
+            "Explain like I'm totally lost",
+            "Give me a quick hint",
+            "Test me with 1 question",
+          ];
+
   return (
     <>
+      <audio ref={replyAudioRef} className="hidden" />
       <button
         type="button"
         onClick={() => setIsOpen(true)}
@@ -147,9 +261,9 @@ export function TeacherDrawer({
           aria-label="Chat with Aarav, your AI teacher"
           className="fixed inset-0 z-50 flex flex-col bg-slate-950/95 backdrop-blur-md"
         >
-          <header className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-500/20 text-cyan-300">
+          <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-500/20 text-cyan-300">
                 <Sparkles className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -162,19 +276,37 @@ export function TeacherDrawer({
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
+              <LanguageToggle compact />
               <button
                 type="button"
-                onClick={toggleLanguage}
-                className="min-h-[40px] rounded-xl border border-slate-700 bg-slate-900 px-3 text-xs font-semibold text-cyan-300"
+                onClick={() => {
+                  if (speakReplies && typeof window !== "undefined" && "speechSynthesis" in window) {
+                    window.speechSynthesis.cancel();
+                  }
+                  setSpeakReplies((v) => !v);
+                }}
+                aria-label={
+                  speakReplies ? "Mute Aarav voice replies" : "Speak Aarav replies"
+                }
+                title={speakReplies ? "Voice replies ON" : "Voice replies OFF"}
+                className={`inline-flex min-h-[36px] items-center gap-1 rounded-xl border px-2.5 text-xs font-semibold ${
+                  speakReplies
+                    ? "border-emerald-500/50 bg-emerald-500/20 text-emerald-200"
+                    : "border-slate-700 bg-slate-900 text-slate-400"
+                }`}
               >
-                {languageMode === "hinglish" ? "Hinglish: ON" : "English"}
+                {speakReplies ? (
+                  <Volume2 className="h-4 w-4" />
+                ) : (
+                  <VolumeX className="h-4 w-4" />
+                )}
               </button>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close tutor chat"
-                className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-300"
+                className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-300"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -234,11 +366,7 @@ export function TeacherDrawer({
 
           <div className="border-t border-slate-800 bg-slate-950 p-3">
             <div className="mb-2 flex gap-2 overflow-x-auto pb-1">
-              {[
-                "Explain like I'm totally lost",
-                "Give me a quick hint",
-                "Test me with 1 question",
-              ].map((prompt) => (
+              {quickPrompts.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
@@ -261,12 +389,32 @@ export function TeacherDrawer({
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={
-                  languageMode === "hinglish"
-                    ? "Apna doubt yahan pucho..."
-                    : "Ask your doubt here..."
+                  language === "hi"
+                    ? "अपना सवाल यहाँ लिखो..."
+                    : language === "hinglish"
+                      ? "Apna doubt yahan pucho..."
+                      : "Ask your doubt here..."
                 }
                 className="min-h-[48px] flex-1 rounded-xl border border-slate-700 bg-slate-900 px-4 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
               />
+              {micSupported && (
+                <button
+                  type="button"
+                  onClick={toggleMic}
+                  aria-label="Speak your question"
+                  className={`inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-xl border transition ${
+                    isListening
+                      ? "border-rose-400 bg-rose-500/20 text-rose-300"
+                      : "border-slate-700 bg-slate-900 text-slate-300"
+                  }`}
+                >
+                  {isListening ? (
+                    <MicOff className="h-5 w-5" />
+                  ) : (
+                    <Mic className="h-5 w-5" />
+                  )}
+                </button>
+              )}
               <button
                 type="submit"
                 disabled={loading || !input.trim()}

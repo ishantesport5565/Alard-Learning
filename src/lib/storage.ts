@@ -1,7 +1,17 @@
 import { evaluateUnlockedBadges } from "@/lib/badges";
-import type { LevelStage, StudentProgress, TopicProgress } from "@/types/question";
+import type {
+  LanguageCode,
+  LevelStage,
+  StudentProgress,
+  TopicProgress,
+} from "@/types/question";
 
 const STORAGE_KEY = "alard_learning_progress_v1";
+
+export function normalizeLanguageCode(raw: unknown): LanguageCode {
+  if (raw === "hi" || raw === "hinglish" || raw === "en") return raw;
+  return "en";
+}
 
 export function getDefaultProgress(): StudentProgress {
   return {
@@ -13,7 +23,8 @@ export function getDefaultProgress(): StudentProgress {
     topics: {},
     chapterBossBest: {},
     videoPositions: {},
-    languageMode: "english",
+    languageMode: "en",
+    completedCheckpoints: [],
   };
 }
 
@@ -22,7 +33,9 @@ export function loadProgress(): StudentProgress {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return getDefaultProgress();
-    const parsed = JSON.parse(raw) as Partial<StudentProgress>;
+    const parsed = JSON.parse(raw) as Partial<StudentProgress> & {
+      languageMode?: string;
+    };
     return {
       ...getDefaultProgress(),
       ...parsed,
@@ -30,6 +43,10 @@ export function loadProgress(): StudentProgress {
       chapterBossBest: parsed.chapterBossBest ?? {},
       videoPositions: parsed.videoPositions ?? {},
       badges: Array.isArray(parsed.badges) ? parsed.badges : [],
+      completedCheckpoints: Array.isArray(parsed.completedCheckpoints)
+        ? parsed.completedCheckpoints
+        : [],
+      languageMode: normalizeLanguageCode(parsed.languageMode),
     };
   } catch {
     return getDefaultProgress();
@@ -224,11 +241,30 @@ export function saveVideoPosition(topicId: string, seconds: number): void {
   });
 }
 
-export function setLanguageMode(mode: "english" | "hinglish"): StudentProgress {
+export function setLanguageMode(mode: LanguageCode): StudentProgress {
   const progress = {
     ...loadProgress(),
     languageMode: mode,
   };
   saveProgress(progress);
   return progress;
+}
+
+export function completeCheckpoint(
+  topicId: string,
+  xpReward = 15
+): { progress: StudentProgress; newlyAwarded: boolean } {
+  const current = updateDailyStreak(loadProgress());
+  const done = current.completedCheckpoints ?? [];
+  if (done.includes(topicId)) {
+    return { progress: current, newlyAwarded: false };
+  }
+  const updated: StudentProgress = {
+    ...current,
+    xp: current.xp + xpReward,
+    completedCheckpoints: [...done, topicId],
+  };
+  updated.badges = evaluateUnlockedBadges(updated);
+  saveProgress(updated);
+  return { progress: updated, newlyAwarded: true };
 }

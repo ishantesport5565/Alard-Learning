@@ -6,7 +6,7 @@ import type { TeacherChatMessage } from "@/lib/ai/types";
 interface TeacherApiPayload {
   questionId?: string;
   messages?: TeacherChatMessage[];
-  languageMode?: "english" | "hinglish";
+  languageMode?: "en" | "hi" | "hinglish" | "english";
   stage?: "learn" | "practice" | "challenge" | "boss";
 }
 
@@ -51,13 +51,18 @@ export async function POST(request: Request) {
       .reverse()
       .find((m) => m.role === "user")?.content ?? "";
 
+    const normalizedLang =
+      body.languageMode === "hi" || body.languageMode === "hinglish"
+        ? body.languageMode
+        : "en";
+
     const provider = getTeacherProvider();
     const result = await provider.generateReply({
       messages: messages.slice(-12),
       context: {
         question,
         prerequisites,
-        languageMode: body.languageMode === "hinglish" ? "hinglish" : "english",
+        languageMode: normalizedLang,
         stage: body.stage ?? "learn",
       },
     });

@@ -162,6 +162,7 @@ function main() {
   const seenIds = new Set();
   const subjects = [];
   const videosDir = path.join(ROOT, "public", "videos");
+  const audioDir = path.join(ROOT, "public", "audio");
 
   for (const filePath of files) {
     const raw = fs.readFileSync(filePath, "utf8");
@@ -171,6 +172,17 @@ function main() {
       const localMp4 = path.join(videosDir, `${q.id}.mp4`);
       if ((!q.video_file || !q.video_file.trim()) && fs.existsSync(localMp4)) {
         q.video_file = `/videos/${q.id}.mp4`;
+      }
+      if (q.languages && typeof q.languages === "object") {
+        for (const lang of ["en", "hi", "hinglish"]) {
+          const entry = q.languages[lang];
+          if (entry && typeof entry === "object") {
+            const localMp3 = path.join(audioDir, q.id, `${lang}.mp3`);
+            if ((!entry.audio_file || !entry.audio_file.trim()) && fs.existsSync(localMp3)) {
+              entry.audio_file = `/audio/${q.id}/${lang}.mp3`;
+            }
+          }
+        }
       }
       validateQuestion(q, seenIds);
       if (!subjects.includes(q.subject)) {

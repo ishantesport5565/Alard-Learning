@@ -50,6 +50,58 @@ export interface MissingBasicItem {
   explanation: string;
 }
 
+export type LanguageCode = "en" | "hi" | "hinglish";
+
+export type VideoStepName =
+  | "hook"
+  | "what_is_it"
+  | "real_life"
+  | "funny"
+  | "exam_point"
+  | "quick_check"
+  | "recap";
+
+export interface CaptionLine {
+  start_seconds: number;
+  end_seconds: number;
+  text: string;
+  highlight_terms?: string[];
+}
+
+export interface VideoStep {
+  step_name: VideoStepName;
+  label?: string;
+  start_seconds: number;
+  end_seconds: number;
+  on_screen_text: string;
+  visual_description: string;
+  voice_script: string;
+  caption: string;
+}
+
+export interface VideoCheckpoint {
+  question: string;
+  options: string[];
+  correct_option: number;
+  explanation: string;
+}
+
+export interface LocalizedTopicContent {
+  simple_explanation: string;
+  missing_basics: MissingBasicItem[];
+  real_life_example: string;
+  funny_example: string;
+  exam_answer: string;
+  key_points: string[];
+  game_explanations?: Record<string, string>;
+  voice_script: string;
+  ssml?: string;
+  audio_file?: string;
+  captions: CaptionLine[];
+  video_steps: VideoStep[];
+  checkpoint: VideoCheckpoint;
+}
+
 export interface QuestionItem {
   id: string;
   question: string;
@@ -73,6 +125,8 @@ export interface QuestionItem {
   video_duration_seconds: number;
   video_script: string;
   video_thumbnail?: string;
+  // Multilingual voice, captions, and 7-step interactive video data
+  languages?: Partial<Record<LanguageCode, LocalizedTopicContent>>;
 }
 
 export interface QuestionBankFile {
@@ -101,5 +155,6 @@ export interface StudentProgress {
   topics: Record<string, TopicProgress>;
   chapterBossBest: Record<string, { stars: number; bestScore: number }>;
   videoPositions: Record<string, number>;
-  languageMode: "english" | "hinglish";
+  languageMode: LanguageCode;
+  completedCheckpoints?: string[];
 }

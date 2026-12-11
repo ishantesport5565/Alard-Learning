@@ -34,7 +34,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "If P(A ∩ B) = 0.20 and P(B) = 0.50, what is P(A | B)?",
-        "options": ["0.10", "0.40", "0.70", "0.25"],
+        "options": [
+          "0.10",
+          "0.40",
+          "0.70",
+          "0.25"
+        ],
         "answer_index": 1,
         "explanation": "Divide the overlap by the given event: 0.20 / 0.50 = 0.40."
       },
@@ -49,7 +54,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "P(A | B) = P(A ∩ B) / _____",
-        "acceptable_answers": ["P(B)", "p(b)"],
+        "acceptable_answers": [
+          "P(B)",
+          "p(b)"
+        ],
         "hint": "Which event do we already know happened?",
         "explanation": "B is the given event, so P(B) is the denominator."
       }
@@ -57,7 +65,597 @@
     "video_file": "",
     "video_title": "Conditional Probability in 45 Seconds",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Left side shows a 3-room house map. Right side spotlights just the kitchen, then slides P(A ∩ B) over P(B) into a fraction.\nVoiceover: Imagine losing your phone anywhere in the house—that's normal probability. Now your mom yells, 'It's in the kitchen!' Instantly the other rooms disappear. The kitchen is your whole world now. That's conditional probability, written P(A | B): the chance of A given B already happened. Because B is your new total, put P(B) at the bottom, and the overlap P(A ∩ B) on top. Rule of thumb: whatever sits after the vertical bar goes in the denominator!"
+    "video_script": "Visual: Left side shows a 3-room house map. Right side spotlights just the kitchen, then slides P(A ∩ B) over P(B) into a fraction.\nVoiceover: Imagine losing your phone anywhere in the house—that's normal probability. Now your mom yells, 'It's in the kitchen!' Instantly the other rooms disappear. The kitchen is your whole world now. That's conditional probability, written P(A | B): the chance of A given B already happened. Because B is your new total, put P(B) at the bottom, and the overlap P(A ∩ B) on top. Rule of thumb: whatever sits after the vertical bar goes in the denominator!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Conditional probability P(A | B) asks: 'What is the chance of A happening, now that we already know B happened?' Because B is guaranteed, everything outside B no longer counts. B becomes your new 100% sample space, so you divide the overlap P(A ∩ B) by P(B).",
+        "missing_basics": [
+          {
+            "term": "Sample Space",
+            "explanation": "The complete set of all possible outcomes before you know any extra clue."
+          },
+          {
+            "term": "Intersection (A ∩ B)",
+            "explanation": "The outcomes where BOTH event A and event B happen at the same time."
+          }
+        ],
+        "real_life_example": "Out of 100 students, 50 drink coffee and 20 both drink coffee and study late. If you already know a student drinks coffee, the chance they study late is 20 / 50 = 40%, not 20 / 100.",
+        "funny_example": "Finding your phone in a 3-room house is tough. The second your mom yells 'It's in the kitchen!', the living room and bedroom stop existing—the kitchen is now 100% of your search space!",
+        "exam_answer": "Correct Option: b) P(A ∩ B) / P(B)\n\nExplanation:\n- Once event B is known to have occurred, B becomes the new reduced sample space.\n- Only outcomes in A that also lie inside B (the intersection A ∩ B) can occur.\n- Therefore, P(A | B) = P(A ∩ B) / P(B), provided P(B) > 0.\n- Why a) is wrong: P(A) x P(B) is the formula for P(A ∩ B) when A and B are independent, not conditional probability.\n\nCheck: For P(A ∩ B) = 0.20 and P(B) = 0.50 -> P(A | B) = 0.20 / 0.50 = 0.4.",
+        "key_points": [
+          "Read P(A | B) as 'probability of A, given B already happened'.",
+          "Formula: P(A | B) = P(A ∩ B) / P(B) with P(B) > 0.",
+          "The given event (after the | bar) always goes in the denominator.",
+          "P(A) x P(B) only equals P(A ∩ B) when A and B are independent."
+        ],
+        "game_explanations": {
+          "g1": "Divide the overlap by the given event: 0.20 / 0.50 = 0.40.",
+          "g2": "False! The given event after the | bar—here B—becomes the new sample space, so P(B) goes in the denominator.",
+          "g3": "B is the given event, so P(B) sits in the denominator."
+        },
+        "voice_script": "Hey! Let's see what happens when you get a clue in probability. Normally, you check every possible outcome. That full set is called the sample space. Now suppose we already know event B happened. Everything outside B is out of the picture! B becomes your new 100 percent world. For example, out of 100 students, 50 drink coffee and 20 drink coffee and study late. If I tell you a student drinks coffee, you only look at those 50 coffee drinkers. So the chance they study late is 20 over 50, which is 40 percent! Think of losing your phone in a 3-room house. Once your mom yells 'It's in the kitchen!', the other two rooms stop existing. For your exam, remember just one rule: whatever comes after the vertical bar goes in the denominator. So P of A given B equals P of A intersection B divided by P of B. Got it? Let's do a quick check!",
+        "ssml": "<speak>Hey! <break time=\"250ms\"/> Let's see what happens when you get a clue in probability. Normally, you check every possible outcome. <prosody rate=\"92%\">That full set is called the <emphasis>sample space</emphasis>.</prosody> <break time=\"350ms\"/> Now suppose we already know event B happened. Everything outside B is out of the picture! B becomes your new 100 percent world. <break time=\"350ms\"/> For example, out of 100 students, 50 drink coffee and 20 do both. If you already know a student drinks coffee, you only look at those 50. So the chance they study late is 20 over 50, or 40 percent! <break time=\"350ms\"/> Think of losing your phone in a 3-room house. Once your mom yells, 'It's in the kitchen!', the other rooms stop existing. <break time=\"350ms\"/> For your exam, remember one rule: <prosody rate=\"90%\">whatever sits after the vertical bar goes in the <emphasis>denominator</emphasis></prosody>. P of A given B equals P of A intersection B divided by P of B. Got it?</speak>",
+        "audio_file": "/audio/cse-ch1-q1/en.mp3",
+        "captions": [
+          {
+            "start_seconds": 0.0,
+            "end_seconds": 10.22,
+            "text": "One clue changes the whole math — your search shrinks instantly.",
+            "highlight_terms": [
+              "clue",
+              "shrink"
+            ]
+          },
+          {
+            "start_seconds": 10.22,
+            "end_seconds": 35.11,
+            "text": "P(A | B): B is already true, so B becomes your new sample space.",
+            "highlight_terms": [
+              "sample space",
+              "conditional probability",
+              "P(A | B)",
+              "P(B)"
+            ]
+          },
+          {
+            "start_seconds": 35.11,
+            "end_seconds": 61.46,
+            "text": "Given coffee (50 students), 20 study late: 20 / 50 = 40%.",
+            "highlight_terms": [
+              "20 / 50",
+              "40%"
+            ]
+          },
+          {
+            "start_seconds": 61.46,
+            "end_seconds": 78.69,
+            "text": "Mom says 'Kitchen!' -> other rooms vanish; kitchen = new 100%.",
+            "highlight_terms": [
+              "kitchen",
+              "100%"
+            ]
+          },
+          {
+            "start_seconds": 78.69,
+            "end_seconds": 100.79,
+            "text": "Exam rule: the event after '|' always goes in the denominator (P(B) > 0).",
+            "highlight_terms": [
+              "denominator",
+              "P(B) > 0"
+            ]
+          },
+          {
+            "start_seconds": 100.79,
+            "end_seconds": 120.93,
+            "text": "Recap: A given B = P(A ∩ B) / P(B). Event after '|' goes at the bottom!",
+            "highlight_terms": [
+              "P(A ∩ B) / P(B)"
+            ]
+          }
+        ],
+        "video_steps": [
+          {
+            "step_name": "hook",
+            "label": "Hook",
+            "start_seconds": 0.0,
+            "end_seconds": 10.22,
+            "on_screen_text": "One clue changes the whole math!",
+            "visual_description": "3-room house icon with a glowing phone question mark, then a speech bubble clue spotlights just 1 room.",
+            "voice_script": "Hey! Imagine you lost your phone somewhere in a three-room house. One tiny clue is about to shrink your whole search!",
+            "caption": "One clue changes the whole math — your search shrinks instantly.",
+            "highlight_terms": [
+              "clue",
+              "shrink"
+            ]
+          },
+          {
+            "step_name": "what_is_it",
+            "label": "What is it?",
+            "start_seconds": 10.22,
+            "end_seconds": 35.11,
+            "on_screen_text": "P(A | B) = P(A ∩ B) / P(B)",
+            "visual_description": "Two overlapping circles A and B. Everything outside circle B fades out, leaving B as the new 100% base.",
+            "voice_script": "Normally, all possible outcomes form your sample space. That just means the full list of possibilities. In conditional probability, written P of A given B, we already know B happened. So B becomes your new 100 percent! You take the overlap A intersection B, and divide by P of B.",
+            "caption": "P(A | B): B is already true, so B becomes your new sample space.",
+            "highlight_terms": [
+              "sample space",
+              "conditional probability",
+              "P(A | B)",
+              "P(B)"
+            ]
+          },
+          {
+            "step_name": "real_life",
+            "label": "Real-life example",
+            "start_seconds": 35.11,
+            "end_seconds": 61.46,
+            "on_screen_text": "50 coffee drinkers → 20 study late = 40%",
+            "visual_description": "100 student dots group into 50 with coffee cups, then 20 with coffee + laptop highlight to show 20 / 50 = 40%.",
+            "voice_script": "Let's see a real-life case. Out of 100 students, 50 drink coffee, and 20 both drink coffee and study late. If you already know a student drinks coffee, ignore the other 50! Out of those 50 coffee drinkers, 20 study late. So the chance is 20 divided by 50, which is 40 percent.",
+            "caption": "Given coffee (50 students), 20 study late: 20 / 50 = 40%.",
+            "highlight_terms": [
+              "20 / 50",
+              "40%"
+            ]
+          },
+          {
+            "step_name": "funny",
+            "label": "Funny example",
+            "start_seconds": 61.46,
+            "end_seconds": 78.69,
+            "on_screen_text": "Mom: 'It's in the kitchen!' → 100% kitchen!",
+            "visual_description": "Cartoon mom pointing to the kitchen while the bedroom and living room grey out completely.",
+            "voice_script": "Think of it like this. Searching three rooms for your phone is hard. The second your mom yells, 'It's in the kitchen!', the bedroom and hall stop existing. The kitchen is now 100 percent of your world!",
+            "caption": "Mom says 'Kitchen!' -> other rooms vanish; kitchen = new 100%.",
+            "highlight_terms": [
+              "kitchen",
+              "100%"
+            ]
+          },
+          {
+            "step_name": "exam_point",
+            "label": "Exam point",
+            "start_seconds": 78.69,
+            "end_seconds": 100.79,
+            "on_screen_text": "After the '|' bar → always in denominator!",
+            "visual_description": "Big glowing fraction P(A ∩ B) over P(B) with an arrow from '| B' pointing straight to the denominator, and P(B) > 0 badge.",
+            "voice_script": "Now for the exam trick. Whatever sits after the vertical bar goes in the denominator! Here B is after the bar, so P of B goes at the bottom, with P of B greater than zero. Don't confuse this with P of A times P of B — that's only for independent events.",
+            "caption": "Exam rule: the event after '|' always goes in the denominator (P(B) > 0).",
+            "highlight_terms": [
+              "denominator",
+              "P(B) > 0"
+            ]
+          },
+          {
+            "step_name": "quick_check",
+            "label": "Quick check",
+            "start_seconds": 100.79,
+            "end_seconds": 100.79,
+            "on_screen_text": "Quick Check: Pause & Answer for +15 XP!",
+            "visual_description": "Interactive quiz card overlay pausing the player.",
+            "voice_script": "",
+            "caption": "Quick check! Answer to unlock the recap and earn +15 XP.",
+            "highlight_terms": [
+              "Quick check"
+            ]
+          },
+          {
+            "step_name": "recap",
+            "label": "Recap",
+            "start_seconds": 100.79,
+            "end_seconds": 120.93,
+            "on_screen_text": "1. Clue shrinks world  2. P(A∩B)/P(B)  3. '| B' at bottom",
+            "visual_description": "Three crisp animated checkmark cards summarizing the formula and rule.",
+            "voice_script": "Nice job! Quick recap: One, conditional probability means A given B already happened. Two, the formula is P of A intersection B divided by P of B. Three, the event after the bar always sits at the bottom. You've got this!",
+            "caption": "Recap: A given B = P(A ∩ B) / P(B). Event after '|' goes at the bottom!",
+            "highlight_terms": [
+              "P(A ∩ B) / P(B)"
+            ]
+          }
+        ],
+        "checkpoint": {
+          "question": "If P(A ∩ B) = 0.30 and P(B) = 0.60, what is P(A | B)?",
+          "options": [
+            "0.18",
+            "0.50",
+            "0.90",
+            "2.00"
+          ],
+          "correct_option": 1,
+          "explanation": "Divide the overlap P(A ∩ B) by the given event P(B): 0.30 / 0.60 = 0.50."
+        }
+      },
+      "hi": {
+        "simple_explanation": "Conditional probability P(A | B) का सीधा मतलब है: 'अगर हमें पहले से पता है कि B हो चुका है, तो अब A होने का कितना chance है?' क्योंकि B पक्का हो चुका है, तो B के बाहर की सारी चीजें हट जाती हैं। अब B ही आपका नया 100% sample space (सारे possible नतीजों का पूरा set) बन जाता है। इसलिए दोनों के common हिस्से P(A ∩ B) को P(B) से divide करते हैं।",
+        "missing_basics": [
+          {
+            "term": "Sample Space",
+            "explanation": "कोई clue मिलने से पहले जितने भी possible नतीजे हो सकते हैं, उन सबका पूरा set।"
+          },
+          {
+            "term": "Intersection (A ∩ B)",
+            "explanation": "वो हिस्सा जहाँ event A और event B दोनों एक साथ होते हैं।"
+          }
+        ],
+        "real_life_example": "मान लो 100 students में से 50 चाय-कॉफी पीते हैं, और 20 ऐसे हैं जो कॉफी भी पीते हैं और रात को देर तक पढ़ाई भी करते हैं। अगर आपको पहले से पता है कि एक student कॉफी पीता है, तो उसके देर तक पढ़ने का chance 20 / 50 = 40% होगा, न कि 20 / 100।",
+        "funny_example": "तीन कमरों वाले घर में फोन ढूंढना मुश्किल है। पर जैसे ही मम्मी चिल्लाएं 'फोन kitchen में है!', वैसे ही bedroom और hall गायब—अब पूरा kitchen ही आपका 100% search area है!",
+        "exam_answer": "सही उत्तर: b) P(A ∩ B) / P(B)\n\nExplanation:\n- जब event B का होना पक्का हो जाए, तो B ही नया छोटा sample space बन जाता है।\n- अब A के सिर्फ वही outcomes बचते हैं जो B के अंदर भी हैं, यानी intersection (A ∩ B)।\n- इसलिए P(A | B) = P(A ∩ B) / P(B), जहाँ P(B) > 0 हो।\n- Option a) गलत क्यों है: P(A) x P(B) सिर्फ independent events में P(A ∩ B) के लिए होता है।\n\nCheck: अगर P(A ∩ B) = 0.20 और P(B) = 0.50 हो, तो P(A | B) = 0.20 / 0.50 = 0.4.",
+        "key_points": [
+          "P(A | B) को ऐसे पढ़ें: 'B पहले ही हो चुका है, तो A होने की probability'।",
+          "Formula: P(A | B) = P(A ∩ B) / P(B), जहाँ P(B) > 0।",
+          "जो event '|' लाइन के बाद लिखा हो, वो हमेशा denominator (नीचे) आता है।",
+          "P(A) x P(B) सिर्फ independent events के लिए है, conditional के लिए नहीं।"
+        ],
+        "game_explanations": {
+          "g1": "Common हिस्से को दिए गए event से divide करें: 0.20 / 0.50 = 0.40।",
+          "g2": "गलत! '|' के बाद जो event होता है (यहाँ B), वही नया sample space बनता है, इसलिए P(B) नीचे (denominator में) आता है।",
+          "g3": "B पहले से पता है, इसलिए नीचे P(B) आएगा।"
+        },
+        "voice_script": "देखो, probability में जब कोई clue मिल जाए तो पूरा खेल बदल जाता है। वैसे तो हम सारे possible नतीजे देखते हैं, जिसे sample space कहते हैं। मतलब सारे options की पूरी list। अब मान लो हमें पता चल गया कि event B तो पक्का हो गया। तो B के बाहर जो कुछ है, वो सब बेकार हो गया! अब B ही आपकी नई 100 percent दुनिया है। जैसे 100 students में 50 coffee पीते हैं, और 20 coffee के साथ late night पढ़ते भी हैं। अगर पता हो कि student coffee पीता है, तो हम सिर्फ उन 50 को देखेंगे। यानी chance हुआ 20 बटे 50, मतलब 40 percent। इसे ऐसे समझो—तीन कमरों में फोन ढूंढना भारी काम है। पर मम्मी ने बोला 'kitchen में है!', तो बाकी दो कमरे भूल जाओ! Exam के लिए बस एक बात याद रखो: '|' लाइन के बाद जो लिखा है, वो हमेशा denominator मतलब नीचे आएगा। समझ आया? चलो एक छोटा सवाल करते हैं!",
+        "ssml": "<speak>देखो, <break time=\"250ms\"/> <lang xml:lang=\"en-IN\">probability</lang> में जब कोई <lang xml:lang=\"en-IN\">clue</lang> मिल जाए तो पूरा खेल बदल जाता है। वैसे तो हम सारे नतीजे देखते हैं, जिसे <prosody rate=\"92%\"><lang xml:lang=\"en-IN\">sample space</lang></prosody> कहते हैं। <break time=\"350ms\"/> अब मान लो <lang xml:lang=\"en-IN\">event B</lang> पक्का हो गया। तो B के बाहर सब बेकार! अब B ही आपकी नई 100 प्रतिशत दुनिया है। <break time=\"350ms\"/> जैसे 100 में से 50 <lang xml:lang=\"en-IN\">coffee</lang> पीते हैं, और 20 दोनों काम करते हैं। तो <lang xml:lang=\"en-IN\">chance</lang> हुआ 20 बटे 50, यानी 40 प्रतिशत! <break time=\"350ms\"/> <lang xml:lang=\"en-IN\">Exam</lang> के लिए एक बात याद रखो: '|' के बाद वाला हमेशा नीचे आता है। समझ आया?</speak>",
+        "audio_file": "/audio/cse-ch1-q1/hi.mp3",
+        "captions": [
+          {
+            "start_seconds": 0.0,
+            "end_seconds": 10.13,
+            "text": "एक छोटा clue आपकी पूरी search को छोटा कर देता है।",
+            "highlight_terms": [
+              "clue"
+            ]
+          },
+          {
+            "start_seconds": 10.13,
+            "end_seconds": 34.63,
+            "text": "B पक्का हो चुका है, इसलिए B नया sample space है: P(A ∩ B) / P(B)।",
+            "highlight_terms": [
+              "sample space",
+              "conditional probability",
+              "P(B)"
+            ]
+          },
+          {
+            "start_seconds": 34.63,
+            "end_seconds": 57.45,
+            "text": "Coffee वाले 50 में से 20 late पढ़ते हैं: 20 / 50 = 40%।",
+            "highlight_terms": [
+              "20 / 50",
+              "40%"
+            ]
+          },
+          {
+            "start_seconds": 57.45,
+            "end_seconds": 72.76,
+            "text": "मम्मी ने बोला 'Kitchen!' -> बाकी कमरे गायब, kitchen = नया 100%।",
+            "highlight_terms": [
+              "kitchen",
+              "100%"
+            ]
+          },
+          {
+            "start_seconds": 72.76,
+            "end_seconds": 90.35,
+            "text": "Exam trick: '|' के बाद वाला event हमेशा नीचे (denominator) आता है।",
+            "highlight_terms": [
+              "denominator",
+              "P(B)"
+            ]
+          },
+          {
+            "start_seconds": 90.35,
+            "end_seconds": 108.88,
+            "text": "Recap: P(A | B) = P(A ∩ B) / P(B)। '|' के बाद वाला हमेशा नीचे!",
+            "highlight_terms": [
+              "P(A ∩ B) / P(B)"
+            ]
+          }
+        ],
+        "video_steps": [
+          {
+            "step_name": "hook",
+            "label": "Hook",
+            "start_seconds": 0.0,
+            "end_seconds": 10.13,
+            "on_screen_text": "एक छोटा clue पूरी math बदल देता है!",
+            "visual_description": "3-room house icon with a phone clue spotlighting just 1 room.",
+            "voice_script": "सोचो तीन कमरों वाले घर में आपका फोन खो गया। पर एक छोटा सा clue आपकी पूरी तलाश को आसान बना देगा!",
+            "caption": "एक छोटा clue आपकी पूरी search को छोटा कर देता है।",
+            "highlight_terms": [
+              "clue"
+            ]
+          },
+          {
+            "step_name": "what_is_it",
+            "label": "ये क्या है?",
+            "start_seconds": 10.13,
+            "end_seconds": 34.63,
+            "on_screen_text": "P(A | B) = P(A ∩ B) / P(B)",
+            "visual_description": "Circles A and B overlap; outside B fades away so B becomes the new 100%.",
+            "voice_script": "वैसे तो सारे possible नतीजों के set को sample space कहते हैं। पर conditional probability, यानी P of A given B में हमें पहले से पता है कि B हो चुका है। इसलिए अब B ही नया 100 percent बन जाता है। ऊपर दोनों का common हिस्सा P(A ∩ B), और नीचे P(B)!",
+            "caption": "B पक्का हो चुका है, इसलिए B नया sample space है: P(A ∩ B) / P(B)।",
+            "highlight_terms": [
+              "sample space",
+              "conditional probability",
+              "P(B)"
+            ]
+          },
+          {
+            "step_name": "real_life",
+            "label": "Real-life उदाहरण",
+            "start_seconds": 34.63,
+            "end_seconds": 57.45,
+            "on_screen_text": "50 coffee पीते हैं → 20 late पढ़ते हैं = 40%",
+            "visual_description": "100 students -> 50 coffee -> 20 coffee + study = 20 / 50 = 40%.",
+            "voice_script": "असली जिंदगी का उदाहरण देखो। 100 students में 50 coffee पीते हैं, और 20 coffee भी पीते हैं और देर रात पढ़ते भी हैं। अगर पहले से पता हो कि student coffee पीता है, तो बाकी 50 को भूल जाओ। 50 में से 20 यानी 40 percent chance!",
+            "caption": "Coffee वाले 50 में से 20 late पढ़ते हैं: 20 / 50 = 40%।",
+            "highlight_terms": [
+              "20 / 50",
+              "40%"
+            ]
+          },
+          {
+            "step_name": "funny",
+            "label": "मजेदार उदाहरण",
+            "start_seconds": 57.45,
+            "end_seconds": 72.76,
+            "on_screen_text": "मम्मी: 'Kitchen में है!' → पूरा 100% kitchen!",
+            "visual_description": "Cartoon mom pointing to kitchen while bedroom & hall grey out.",
+            "voice_script": "मजेदार बात सुनिए। पूरे घर में फोन ढूंढना टेंशन है। पर जैसे ही मम्मी बोलें 'फोन kitchen में है!', तो bedroom और hall खत्म—अब kitchen ही 100 percent दुनिया है!",
+            "caption": "मम्मी ने बोला 'Kitchen!' -> बाकी कमरे गायब, kitchen = नया 100%।",
+            "highlight_terms": [
+              "kitchen",
+              "100%"
+            ]
+          },
+          {
+            "step_name": "exam_point",
+            "label": "Exam point",
+            "start_seconds": 72.76,
+            "end_seconds": 90.35,
+            "on_screen_text": "'|' के बाद वाला → हमेशा denominator (नीचे)!",
+            "visual_description": "Fraction P(A ∩ B) / P(B) with arrow from '| B' to denominator.",
+            "voice_script": "Exam की पक्की trick नोट कर लो। '|' लाइन के बाद जो लिखा हो, वो हमेशा denominator यानी नीचे आता है! यहाँ B बाद में है, तो P(B) नीचे रहेगा, और P(B) zero से बड़ा होना चाहिए।",
+            "caption": "Exam trick: '|' के बाद वाला event हमेशा नीचे (denominator) आता है।",
+            "highlight_terms": [
+              "denominator",
+              "P(B)"
+            ]
+          },
+          {
+            "step_name": "quick_check",
+            "label": "Quick check",
+            "start_seconds": 90.35,
+            "end_seconds": 90.35,
+            "on_screen_text": "Quick Check: जवाब दो और +15 XP पाओ!",
+            "visual_description": "Interactive checkpoint quiz card.",
+            "voice_script": "",
+            "caption": "Quick check! सही जवाब देकर +15 XP जीतें।",
+            "highlight_terms": [
+              "Quick check"
+            ]
+          },
+          {
+            "step_name": "recap",
+            "label": "Recap",
+            "start_seconds": 90.35,
+            "end_seconds": 108.88,
+            "on_screen_text": "1. B पक्का है  2. P(A∩B)/P(B)  3. '| B' नीचे",
+            "visual_description": "Three crisp checkmark cards.",
+            "voice_script": "शाबाश! फटाफट recap कर लेते हैं: एक, P of A given B मतलब B पहले ही हो चुका है। दो, formula है P(A ∩ B) बटे P(B)। तीन, '|' के बाद वाला हमेशा नीचे! बहुत बढ़िया!",
+            "caption": "Recap: P(A | B) = P(A ∩ B) / P(B)। '|' के बाद वाला हमेशा नीचे!",
+            "highlight_terms": [
+              "P(A ∩ B) / P(B)"
+            ]
+          }
+        ],
+        "checkpoint": {
+          "question": "अगर P(A ∩ B) = 0.30 और P(B) = 0.60 है, तो P(A | B) क्या होगा?",
+          "options": [
+            "0.18",
+            "0.50",
+            "0.90",
+            "2.00"
+          ],
+          "correct_option": 1,
+          "explanation": "दोनों के common हिस्से P(A ∩ B) को दिए गए event P(B) से divide करें: 0.30 / 0.60 = 0.50।"
+        }
+      },
+      "hinglish": {
+        "simple_explanation": "Dekho, conditional probability P(A | B) ka simple sa matlab hai: 'Ab jab humein pata chal gaya ki B ho chuka hai, toh A hone ka chance kitna hai?' Kyunki B guaranteed ho gaya, uske bahar sab kuch count nahi hota. B hi aapka naya 100% sample space ban jata hai, isliye overlap P(A ∩ B) ko P(B) se divide karte hain.",
+        "missing_basics": [
+          {
+            "term": "Sample Space",
+            "explanation": "Koi bhi clue milne se pehle saare possible outcomes ka complete set."
+          },
+          {
+            "term": "Intersection (A ∩ B)",
+            "explanation": "Woh outcomes jahan A aur B dono ek saath hote hain."
+          }
+        ],
+        "real_life_example": "100 students mein se 50 coffee peete hain, aur 20 coffee bhi peete hain aur late night padhte bhi hain. Agar pata hai ki ek student coffee peeta hai, toh uske late padhne ka chance 20 / 50 = 40% hoga, 20 / 100 nahi!",
+        "funny_example": "3-room wale ghar mein phone dhundhna mushkil hai. Par jaise hi mummy chillayein 'Kitchen mein hai!', living room aur bedroom gayab—ab kitchen hi aapka 100% search space hai!",
+        "exam_answer": "Correct Option: b) P(A ∩ B) / P(B)\n\nExplanation:\n- Jaise hi event B confirm ho jata hai, B naya reduced sample space ban jata hai.\n- Sirf wahi outcomes count honge jo A aur B dono mein hon, yani intersection (A ∩ B).\n- Isliye P(A | B) = P(A ∩ B) / P(B), jahan P(B) > 0.\n- Option a) galat kyun hai: P(A) x P(B) sirf independent events ke liye hota hai.\n\nCheck: P(A ∩ B) = 0.20 aur P(B) = 0.50 -> P(A | B) = 0.20 / 0.50 = 0.4.",
+        "key_points": [
+          "P(A | B) ko padho: 'probability of A, given B already ho chuka hai'.",
+          "Formula: P(A | B) = P(A ∩ B) / P(B) with P(B) > 0.",
+          "'|' bar ke baad wala event hamesha denominator (neeche) mein aata hai.",
+          "P(A) x P(B) sirf independent events ke liye P(A ∩ B) hota hai."
+        ],
+        "game_explanations": {
+          "g1": "Overlap ko given event se divide karo: 0.20 / 0.50 = 0.40.",
+          "g2": "False! '|' ke baad wala event (yahan B) naya sample space banta hai, toh P(B) neeche aata hai.",
+          "g3": "B given event hai, isliye P(B) denominator mein aayega."
+        },
+        "voice_script": "Dekho, simple sa funda hai. Jab probability mein koi clue mil jaye na, toh poori game badal jati hai. Waise toh hum poore sample space ko dekhte hain, matlab saare possible outcomes. Par maan lo humein pata chal gaya ki B toh pakka ho gaya! Toh B ke bahar sab out! Ab B hi aapka naya 100 percent hai. Jaise 100 mein se 50 students coffee peete hain, aur 20 coffee ke saath late night padhte bhi hain. Agar pata ho ki student coffee peeta hai, toh sirf un 50 ko dekho—20 upon 50 yani 40 percent! Jaise phone gum ho jaye aur mummy bol dein 'kitchen mein hai!', toh baaki rooms bhool jao! Exam ke liye bas ek rule pakad lo: '|' bar ke baad jo likha hai, woh hamesha denominator mein neeche aayega. Samajh aaya? Chalo ek quick check karte hain!",
+        "ssml": "<speak>Dekho, simple sa funda hai. <break time=\"250ms\"/> Jab probability mein koi clue mil jaye na, toh poori game badal jati hai. Waise toh hum <prosody rate=\"92%\">sample space</prosody> dekhte hain, matlab saare possible outcomes. <break time=\"350ms\"/> Par maan lo event B pakka ho gaya! Toh B ke bahar sab out. Ab B hi naya 100 percent hai. <break time=\"350ms\"/> Jaise 100 mein se 50 coffee peete hain, aur 20 dono karte hain. Toh chance hua 20 upon 50, yani 40 percent! <break time=\"350ms\"/> Exam rule: '|' bar ke baad jo likha hai, woh hamesha neeche denominator mein aayega. Samajh aaya?</speak>",
+        "audio_file": "/audio/cse-ch1-q1/hinglish.mp3",
+        "captions": [
+          {
+            "start_seconds": 0.0,
+            "end_seconds": 10.1,
+            "text": "Ek clue se poori search space turant chhoti ho jati hai.",
+            "highlight_terms": [
+              "clue",
+              "search space"
+            ]
+          },
+          {
+            "start_seconds": 10.1,
+            "end_seconds": 31.99,
+            "text": "B confirm ho gaya, isliye B naya sample space hai: P(A ∩ B) / P(B).",
+            "highlight_terms": [
+              "sample space",
+              "conditional probability",
+              "P(B)"
+            ]
+          },
+          {
+            "start_seconds": 31.99,
+            "end_seconds": 53.49,
+            "text": "Coffee peene wale 50 mein se 20 late padhte hain: 20 / 50 = 40%.",
+            "highlight_terms": [
+              "20 / 50",
+              "40%"
+            ]
+          },
+          {
+            "start_seconds": 53.49,
+            "end_seconds": 70.46,
+            "text": "Mummy boli 'Kitchen!' -> baaki rooms gayab, kitchen = naya 100%.",
+            "highlight_terms": [
+              "Kitchen",
+              "100%"
+            ]
+          },
+          {
+            "start_seconds": 70.46,
+            "end_seconds": 88.44,
+            "text": "Exam rule: '|' ke baad wala event hamesha neeche denominator mein aata hai.",
+            "highlight_terms": [
+              "denominator",
+              "P(B)"
+            ]
+          },
+          {
+            "start_seconds": 88.44,
+            "end_seconds": 105.62,
+            "text": "Recap: P(A | B) = P(A ∩ B) / P(B). '|' ke baad wala hamesha neeche!",
+            "highlight_terms": [
+              "P(A ∩ B) / P(B)"
+            ]
+          }
+        ],
+        "video_steps": [
+          {
+            "step_name": "hook",
+            "label": "Hook",
+            "start_seconds": 0.0,
+            "end_seconds": 10.1,
+            "on_screen_text": "Ek clue se poori math shrink ho jati hai!",
+            "visual_description": "3-room house icon with a phone clue spotlighting 1 room.",
+            "voice_script": "Socho aapka phone 3-room ghar mein kahin gum ho gaya. Bas ek chhota sa clue aapki poori search aasaan kar dega!",
+            "caption": "Ek clue se poori search space turant chhoti ho jati hai.",
+            "highlight_terms": [
+              "clue",
+              "search space"
+            ]
+          },
+          {
+            "step_name": "what_is_it",
+            "label": "Kya hai ye?",
+            "start_seconds": 10.1,
+            "end_seconds": 31.99,
+            "on_screen_text": "P(A | B) = P(A ∩ B) / P(B)",
+            "visual_description": "Circles A & B overlap; outside B fades out leaving B as 100%.",
+            "voice_script": "Normal probability mein saare outcomes ko sample space bolte hain. Par conditional probability P of A given B mein B pehle hi ho chuka hai. Toh B ban gaya aapka naya 100 percent! Upar dono ka overlap P(A ∩ B), aur neeche P(B).",
+            "caption": "B confirm ho gaya, isliye B naya sample space hai: P(A ∩ B) / P(B).",
+            "highlight_terms": [
+              "sample space",
+              "conditional probability",
+              "P(B)"
+            ]
+          },
+          {
+            "step_name": "real_life",
+            "label": "Real-life example",
+            "start_seconds": 31.99,
+            "end_seconds": 53.49,
+            "on_screen_text": "50 coffee → 20 late study = 40%",
+            "visual_description": "100 students -> 50 coffee -> 20 coffee + study = 40%.",
+            "voice_script": "Real-life example dekho. 100 students mein 50 coffee peete hain, aur 20 coffee peete hue late night padhte hain. Agar pata hai ki student coffee peeta hai, toh baaki 50 ko ignore karo! 50 mein se 20, yani 40 percent chance!",
+            "caption": "Coffee peene wale 50 mein se 20 late padhte hain: 20 / 50 = 40%.",
+            "highlight_terms": [
+              "20 / 50",
+              "40%"
+            ]
+          },
+          {
+            "step_name": "funny",
+            "label": "Funny example",
+            "start_seconds": 53.49,
+            "end_seconds": 70.46,
+            "on_screen_text": "Mummy: 'Kitchen mein hai!' → 100% Kitchen!",
+            "visual_description": "Cartoon mom pointing to kitchen while other rooms fade out.",
+            "voice_script": "Funny example suno. Teen kamron mein phone dhundhna headache hai. Par jaise hi mummy bol dein 'Kitchen mein hai!', bedroom aur hall exist hi nahi karte—ab kitchen hi 100 percent duniya hai!",
+            "caption": "Mummy boli 'Kitchen!' -> baaki rooms gayab, kitchen = naya 100%.",
+            "highlight_terms": [
+              "Kitchen",
+              "100%"
+            ]
+          },
+          {
+            "step_name": "exam_point",
+            "label": "Exam point",
+            "start_seconds": 70.46,
+            "end_seconds": 88.44,
+            "on_screen_text": "'|' ke baad wala → hamesha neeche (denominator)!",
+            "visual_description": "Fraction P(A ∩ B) / P(B) with arrow from '| B' to denominator.",
+            "voice_script": "Exam ke liye golden rule yaad rakhna. '|' bar ke baad jo event likha ho, woh hamesha denominator mein neeche aata hai! Yahan B baad mein hai, toh P(B) neeche rahega, aur P(B) zero se bada hona chahiye.",
+            "caption": "Exam rule: '|' ke baad wala event hamesha neeche denominator mein aata hai.",
+            "highlight_terms": [
+              "denominator",
+              "P(B)"
+            ]
+          },
+          {
+            "step_name": "quick_check",
+            "label": "Quick check",
+            "start_seconds": 88.44,
+            "end_seconds": 88.44,
+            "on_screen_text": "Quick Check: Answer karo aur +15 XP jeeto!",
+            "visual_description": "Interactive checkpoint quiz card.",
+            "voice_script": "",
+            "caption": "Quick check! Sahi answer do aur +15 XP pao.",
+            "highlight_terms": [
+              "Quick check"
+            ]
+          },
+          {
+            "step_name": "recap",
+            "label": "Recap",
+            "start_seconds": 88.44,
+            "end_seconds": 105.62,
+            "on_screen_text": "1. B given hai  2. P(A∩B)/P(B)  3. '| B' neeche",
+            "visual_description": "Three crisp checkmark cards.",
+            "voice_script": "Badhiya! Quick recap: Ek, P of A given B matlab B pehle ho chuka hai. Do, formula hai P(A ∩ B) divide by P(B). Teen, '|' ke baad wala hamesha neeche! Mast!",
+            "caption": "Recap: P(A | B) = P(A ∩ B) / P(B). '|' ke baad wala hamesha neeche!",
+            "highlight_terms": [
+              "P(A ∩ B) / P(B)"
+            ]
+          }
+        ],
+        "checkpoint": {
+          "question": "Agar P(A ∩ B) = 0.30 aur P(B) = 0.60 hai, toh P(A | B) kitna hoga?",
+          "options": [
+            "0.18",
+            "0.50",
+            "0.90",
+            "2.00"
+          ],
+          "correct_option": 1,
+          "explanation": "Overlap P(A ∩ B) ko given event P(B) se divide karo: 0.30 / 0.60 = 0.50."
+        }
+      }
+    }
   },
   {
     "id": "cse-ch1-q2",
@@ -67,7 +665,9 @@
     "topic": "Union of Independent Events P(A ∪ B)",
     "order": 2,
     "marks": null,
-    "prerequisites": ["cse-ch1-q1"],
+    "prerequisites": [
+      "cse-ch1-q1"
+    ],
     "question": "Two independent events have P(A) = 0.7 and P(B) = 0.4. What is P(A ∪ B)?\na) 1.10\nb) 0.82\nc) 0.28\nd) 0.58",
     "simple_explanation": "Independent events don't affect each other, so the chance both happen is just P(A) x P(B). To find P(A ∪ B) ('A or B or both'), add P(A) + P(B) and subtract the overlap P(A ∩ B) once so you don't double-count it!",
     "missing_basics": [
@@ -113,7 +713,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "For P(A) = 0.7 and P(B) = 0.4 independent, P(A ∩ B) = _____.",
-        "acceptable_answers": ["0.28", ".28"],
+        "acceptable_answers": [
+          "0.28",
+          ".28"
+        ],
         "hint": "Multiply 0.7 by 0.4.",
         "explanation": "0.7 x 0.4 = 0.28."
       }
@@ -131,7 +734,9 @@
     "topic": "Testing Independence vs Mutual Exclusivity",
     "order": 3,
     "marks": null,
-    "prerequisites": ["cse-ch1-q2"],
+    "prerequisites": [
+      "cse-ch1-q2"
+    ],
     "question": "If P(A) = 0.4, P(B) = 0.5 and P(A ∩ B) = 0.2, then A and B are:\na) mutually exclusive\nb) independent\nc) complementary\nd) impossible",
     "simple_explanation": "To test if A and B are independent, just multiply P(A) x P(B). If that equals P(A ∩ B), they are independent! Here 0.4 x 0.5 = 0.2, which matches P(A ∩ B) = 0.2. Mutually exclusive means they NEVER overlap (P(A ∩ B) = 0), which is the opposite!",
     "missing_basics": [
@@ -157,7 +762,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "If P(A) = 0.5, P(B) = 0.4 and P(A ∩ B) = 0, A and B are:",
-        "options": ["Independent", "Mutually exclusive", "Both", "Equal"],
+        "options": [
+          "Independent",
+          "Mutually exclusive",
+          "Both",
+          "Equal"
+        ],
         "answer_index": 1,
         "explanation": "Since P(A ∩ B) = 0, they cannot happen together—they are mutually exclusive (and since 0.5 x 0.4 = 0.2 != 0, not independent)."
       },
@@ -173,9 +783,18 @@
         "type": "match",
         "prompt": "Match each probability condition to its meaning",
         "pairs": [
-          { "left": "P(A ∩ B) = P(A) x P(B)", "right": "Independent" },
-          { "left": "P(A ∩ B) = 0", "right": "Mutually exclusive" },
-          { "left": "P(A) + P(B) = 1 and P(A ∩ B) = 0", "right": "Complementary" }
+          {
+            "left": "P(A ∩ B) = P(A) x P(B)",
+            "right": "Independent"
+          },
+          {
+            "left": "P(A ∩ B) = 0",
+            "right": "Mutually exclusive"
+          },
+          {
+            "left": "P(A) + P(B) = 1 and P(A ∩ B) = 0",
+            "right": "Complementary"
+          }
         ],
         "explanation": "Each rule uniquely identifies independent, mutually exclusive, or complementary events."
       }
@@ -193,7 +812,9 @@
     "topic": "Independent Service Failures (At Least One / Neither / Exactly One)",
     "order": 4,
     "marks": null,
-    "prerequisites": ["cse-ch1-q3"],
+    "prerequisites": [
+      "cse-ch1-q3"
+    ],
     "question": "A software component relies on two independent services A and B that fail with probabilities P(A) = 0.12 and P(B) = 0.05. Find the probability that:\n(i) both services fail;\n(ii) at least one service fails;\n(iii) neither service fails;\n(iv) exactly one service fails.",
     "simple_explanation": "Since services A and B fail independently, you can multiply their probabilities directly! 'Both fail' is P(A) x P(B). 'At least one' is the union P(A ∪ B). 'Neither fails' means both succeed: (1 - P(A)) x (1 - P(B)). 'Exactly one' takes 'at least one' and removes the 'both fail' overlap.",
     "missing_basics": [
@@ -220,7 +841,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "If P(at least one fails) = 0.164, what is P(neither service fails)?",
-        "options": ["0.164", "0.836", "0.006", "0.95"],
+        "options": [
+          "0.164",
+          "0.836",
+          "0.006",
+          "0.95"
+        ],
         "answer_index": 1,
         "explanation": "'Neither fails' is the exact opposite of 'at least one fails': 1 - 0.164 = 0.836."
       },
@@ -228,7 +854,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "With P(A) = 0.12 and P(B) = 0.05 independent, P(both fail) = _____.",
-        "acceptable_answers": ["0.006", ".006"],
+        "acceptable_answers": [
+          "0.006",
+          ".006"
+        ],
         "hint": "Multiply 0.12 x 0.05 carefully (3 decimal places!).",
         "explanation": "0.12 x 0.05 = 0.006."
       },
@@ -237,10 +866,22 @@
         "type": "match",
         "prompt": "Match each event to its probability (P(A)=0.12, P(B)=0.05)",
         "pairs": [
-          { "left": "Both fail", "right": "0.006" },
-          { "left": "At least one fails", "right": "0.164" },
-          { "left": "Neither fails", "right": "0.836" },
-          { "left": "Exactly one fails", "right": "0.158" }
+          {
+            "left": "Both fail",
+            "right": "0.006"
+          },
+          {
+            "left": "At least one fails",
+            "right": "0.164"
+          },
+          {
+            "left": "Neither fails",
+            "right": "0.836"
+          },
+          {
+            "left": "Exactly one fails",
+            "right": "0.158"
+          }
         ],
         "explanation": "Notice 0.836 + 0.158 + 0.006 = 1.000!"
       }
@@ -258,7 +899,9 @@
     "topic": "Drawing Without Replacement",
     "order": 5,
     "marks": null,
-    "prerequisites": ["cse-ch1-q1"],
+    "prerequisites": [
+      "cse-ch1-q1"
+    ],
     "question": "A box contains 5 red and 3 blue balls. Two balls are drawn one after another without replacement. What is the probability that both balls are red?\na) 25/64\nb) 5/14\nc) 10/56\nd) 5/8",
     "simple_explanation": "'Without replacement' means you keep the first ball in your hand—you DON'T put it back. First draw has 5 red out of 8 balls (5/8). Now only 4 red and 7 total balls remain! So the second draw is 4/7. Multiply (5/8) x (4/7) = 20/56 = 5/14.",
     "missing_basics": [
@@ -284,7 +927,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "What would the probability of both red be WITH replacement instead?",
-        "options": ["5/14", "25/64", "4/7", "9/64"],
+        "options": [
+          "5/14",
+          "25/64",
+          "4/7",
+          "9/64"
+        ],
         "answer_index": 1,
         "explanation": "With replacement, the first ball goes back, so both draws stay 5/8: (5/8) x (5/8) = 25/64."
       },
@@ -299,7 +947,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "After drawing 1 red ball from 5 red and 3 blue without replacement, the probability the next ball is red is _____.",
-        "acceptable_answers": ["4/7"],
+        "acceptable_answers": [
+          "4/7"
+        ],
         "hint": "How many red balls and total balls are left?",
         "explanation": "4 red balls remain out of 7 total balls, so 4/7."
       }
@@ -317,7 +967,9 @@
     "topic": "Dice Conditional Probability",
     "order": 6,
     "marks": null,
-    "prerequisites": ["cse-ch1-q1"],
+    "prerequisites": [
+      "cse-ch1-q1"
+    ],
     "question": "Two fair dice are rolled. Let A be the event 'the sum is 8' and B be the event 'the first die shows 3'. What is P(A | B)?\na) 5/36\nb) 1/6\nc) 1/5\nd) 1/36",
     "simple_explanation": "We are GIVEN B ('first die shows 3'). Forget all 36 dice pairs! Only 6 pairs start with 3: (3,1), (3,2), (3,3), (3,4), (3,5), (3,6). Out of those 6, only (3,5) adds up to 8. So P(A | B) = 1/6!",
     "missing_basics": [
@@ -339,7 +991,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Using the same events A ('sum is 8') and B ('first die is 3'), what is P(B | A)?",
-        "options": ["1/6", "1/5", "5/36", "1/36"],
+        "options": [
+          "1/6",
+          "1/5",
+          "5/36",
+          "1/36"
+        ],
         "answer_index": 1,
         "explanation": "There are 5 pairs summing to 8: (2,6), (3,5), (4,4), (5,3), (6,2). Only 1 starts with 3, so P(B | A) = 1/5."
       },
@@ -354,7 +1011,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "How many outcomes of two dice have the first die showing 3? _____",
-        "acceptable_answers": ["6", "six"],
+        "acceptable_answers": [
+          "6",
+          "six"
+        ],
         "hint": "The second die can be 1, 2, 3, 4, 5, or 6.",
         "explanation": "There are 6 outcomes: (3,1) through (3,6)."
       }
@@ -372,7 +1032,9 @@
     "topic": "Working & Faulty Sensors Without Replacement",
     "order": 7,
     "marks": null,
-    "prerequisites": ["cse-ch1-q5"],
+    "prerequisites": [
+      "cse-ch1-q5"
+    ],
     "question": "A box contains 6 working and 4 faulty sensors. Two sensors are picked at random without replacement. Find the probability that:\n(i) both sensors are working;\n(ii) the first is working and the second is faulty;\n(iii) exactly one sensor is working.",
     "simple_explanation": "Total sensors = 10 (6 working, 4 faulty). Since we don't put the first sensor back, the second fraction always has denominator 9. For 'exactly one working', remember there are TWO orders that work: (Working then Faulty) OR (Faulty then Working)—add both!",
     "missing_basics": [
@@ -408,7 +1070,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "P(both faulty) = (4/10) x (3/9) = _____ (simplified fraction).",
-        "acceptable_answers": ["2/15"],
+        "acceptable_answers": [
+          "2/15"
+        ],
         "hint": "12/90 divided by 6 on top and bottom.",
         "explanation": "12/90 simplifies to 2/15."
       },
@@ -433,7 +1097,10 @@
     "topic": "Batch Pass Counts: Union, Conditional & Independence",
     "order": 8,
     "marks": null,
-    "prerequisites": ["cse-ch1-q1", "cse-ch1-q3"],
+    "prerequisites": [
+      "cse-ch1-q1",
+      "cse-ch1-q3"
+    ],
     "question": "In a batch of 120 students, 70 passed Python (P), 50 passed Discrete Maths (M), and 30 passed both. A student is chosen at random. Find:\n(i) P(P ∪ M), the probability that the student passed at least one of the two subjects;\n(ii) P(P | M), the probability that the student passed Python given they passed Discrete Maths;\n(iii) whether passing P and passing M are independent events.",
     "simple_explanation": "Turn counts into probabilities by dividing by 120. For 'at least one', add 70 + 50 and subtract the 30 counted twice. For P(P | M), zoom in on ONLY the 50 Discrete Maths passers—30 of them passed Python, so 30/50 = 0.60. Compare 0.60 to overall P(P) = 70/120 ≈ 0.5833: since they differ, the events are NOT independent.",
     "missing_basics": [
@@ -455,7 +1122,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Out of 120 students, how many passed NEITHER Python nor Discrete Maths?",
-        "options": ["0", "30", "20", "90"],
+        "options": [
+          "0",
+          "30",
+          "20",
+          "90"
+        ],
         "answer_index": 1,
         "explanation": "70 + 50 - 30 = 90 passed at least one, so 120 - 90 = 30 passed neither."
       },
@@ -463,7 +1135,11 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "Using the counts (30 passed both, 50 passed M), P(P | M) as a decimal is _____.",
-        "acceptable_answers": ["0.6", "0.60", ".6"],
+        "acceptable_answers": [
+          "0.6",
+          "0.60",
+          ".6"
+        ],
         "hint": "Divide 30 by 50.",
         "explanation": "30 / 50 = 0.60."
       },
@@ -488,7 +1164,9 @@
     "topic": "Row vs Column Conditioning in a Table",
     "order": 9,
     "marks": null,
-    "prerequisites": ["cse-ch1-q1"],
+    "prerequisites": [
+      "cse-ch1-q1"
+    ],
     "question": "A survey of 100 students records whether they study late (Studies late: 36 Coffee, 24 No Coffee, Total 60; Does not study late: 14 Coffee, 26 No Coffee, Total 40; Totals: 50 Coffee, 50 No Coffee, Grand Total 100). A randomly selected student drinks coffee. What is the probability that they study late?\na) 0.36\nb) 0.60\nc) 0.72\nd) 0.50",
     "simple_explanation": "Look at the clue: 'the student drinks coffee.' That locks you into ONLY the Coffee column (total = 50). Inside that column, 36 study late. Divide 36 by 50 to get 0.72!",
     "missing_basics": [
@@ -514,7 +1192,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "From the same table, what is P(Coffee | Studies late)?",
-        "options": ["0.36", "0.60", "0.72", "0.50"],
+        "options": [
+          "0.36",
+          "0.60",
+          "0.72",
+          "0.50"
+        ],
         "answer_index": 1,
         "explanation": "Now the given condition is 'Studies late' (row total = 60), so 36 / 60 = 0.60."
       },
@@ -529,7 +1212,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "In P(Studies late | Coffee), the denominator is _____.",
-        "acceptable_answers": ["50", "fifty"],
+        "acceptable_answers": [
+          "50",
+          "fifty"
+        ],
         "hint": "Check the Coffee column total.",
         "explanation": "There are 50 coffee drinkers in total."
       }
@@ -547,7 +1233,9 @@
     "topic": "Joint Probability from a Contingency Table",
     "order": 10,
     "marks": null,
-    "prerequisites": ["cse-ch1-q9"],
+    "prerequisites": [
+      "cse-ch1-q9"
+    ],
     "question": "For the same contingency table in Q9 (Studies late: 36 Coffee, 24 No Coffee; Does not study late: 14 Coffee, 26 No Coffee; Grand total = 100), what is the probability that a randomly selected student does not study late and does not drink coffee?\na) 0.26\nb) 0.65\nc) 0.52\nd) 0.20",
     "simple_explanation": "Notice there is NO 'given' clue here—we are picking out of ALL 100 students! Just look at the cell where 'Does not study late' meets 'No Coffee' (26) and divide by the grand total 100: 26 / 100 = 0.26.",
     "missing_basics": [
@@ -569,7 +1257,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Using the same table, what is P(Studies late AND No Coffee)?",
-        "options": ["0.24", "0.40", "0.48", "0.60"],
+        "options": [
+          "0.24",
+          "0.40",
+          "0.48",
+          "0.60"
+        ],
         "answer_index": 0,
         "explanation": "The cell for 'Studies late' & 'No Coffee' is 24, out of 100 total students: 24/100 = 0.24."
       },
@@ -584,7 +1277,11 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "For a joint probability in a contingency table, divide the cell count by the _____ total.",
-        "acceptable_answers": ["grand", "overall", "100"],
+        "acceptable_answers": [
+          "grand",
+          "overall",
+          "100"
+        ],
         "hint": "Not the row total or column total—the whole table's total.",
         "explanation": "Joint probability uses the grand total of all observations."
       }
@@ -602,7 +1299,10 @@
     "topic": "Marginal, Conditional & Independence in Hiring Table",
     "order": 11,
     "marks": null,
-    "prerequisites": ["cse-ch1-q3", "cse-ch1-q9"],
+    "prerequisites": [
+      "cse-ch1-q3",
+      "cse-ch1-q9"
+    ],
     "question": "A two-way table summarizes 200 job applicants by degree type and interview outcome (CS: 45 Hired, 75 Not Hired, Total 120; Non-CS: 30 Hired, 50 Not Hired, Total 80; Totals: 75 Hired, 125 Not Hired, Grand Total 200). Find:\n(i) P(Hired);\n(ii) P(Hired | CS) and P(Hired | Non-CS);\n(iii) P(CS | Hired);\n(iv) whether being hired is independent of degree type.",
     "simple_explanation": "Divide totals by 200 for marginal probabilities: P(Hired) = 75/200 = 0.375. Now check each degree separately: P(Hired | CS) = 45/120 = 0.375, and P(Hired | Non-CS) = 30/80 = 0.375! Both degree groups get hired at the exact same 37.5% rate, which proves hiring is completely independent of degree type!",
     "missing_basics": [
@@ -638,7 +1338,11 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "Among the 75 hired applicants, 45 are CS, so P(CS | Hired) = _____ (decimal).",
-        "acceptable_answers": ["0.6", "0.60", ".6"],
+        "acceptable_answers": [
+          "0.6",
+          "0.60",
+          ".6"
+        ],
         "hint": "45 / 75 = 3 / 5.",
         "explanation": "45 / 75 = 0.60."
       },
@@ -663,7 +1367,9 @@
     "topic": "Completing an Incomplete Table & Comparing Failure Rates",
     "order": 12,
     "marks": null,
-    "prerequisites": ["cse-ch1-q9"],
+    "prerequisites": [
+      "cse-ch1-q9"
+    ],
     "question": "A quality check on 250 manufactured boards gives an incomplete contingency table: Line 1 has 135 Pass and 150 Total; Line 2 has 20 Fail; Grand Total is 250.\n(i) Complete the missing entries in the table.\n(ii) A board fails the check. What is the probability that it came from Line 2?\n(iii) Which production line has a lower failure rate? Show the conditional probabilities.",
     "simple_explanation": "Every row and every column must add up to its total, and the totals must add up to 250! Fill the missing blanks like a quick Sudoku puzzle first. Once the table is complete, compare P(Fail | Line 1) = 15/150 (10%) vs P(Fail | Line 2) = 20/100 (20%)—Line 1 is twice as reliable!",
     "missing_basics": [
@@ -686,7 +1392,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In the completed table, how many boards passed on Line 2? _____",
-        "acceptable_answers": ["80", "eighty"],
+        "acceptable_answers": [
+          "80",
+          "eighty"
+        ],
         "hint": "Line 2 total is 250 - 150 = 100, and 20 failed.",
         "explanation": "100 - 20 = 80 boards passed on Line 2."
       },
@@ -694,7 +1403,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "What is P(Line 2 | Fail)?",
-        "options": ["20/100", "20/250", "4/7", "15/35"],
+        "options": [
+          "20/100",
+          "20/250",
+          "4/7",
+          "15/35"
+        ],
         "answer_index": 2,
         "explanation": "Total failures = 15 + 20 = 35, and 20 came from Line 2: 20/35 = 4/7."
       },

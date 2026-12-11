@@ -1,4 +1,4 @@
-import type { QuestionItem } from "@/types/question";
+import type { LanguageCode, QuestionItem } from "@/types/question";
 
 export interface TeacherChatMessage {
   role: "user" | "assistant";
@@ -8,7 +8,7 @@ export interface TeacherChatMessage {
 export interface TeacherRequestContext {
   question: QuestionItem;
   prerequisites: Array<{ id: string; topic: string; simple_explanation: string }>;
-  languageMode: "english" | "hinglish";
+  languageMode: LanguageCode;
   stage: "learn" | "practice" | "challenge" | "boss";
 }
 

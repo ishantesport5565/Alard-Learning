@@ -1,4 +1,4 @@
-const CACHE_NAME = "alard-learning-v2";
+const CACHE_NAME = "alard-learning-v3";
 const APP_SHELL = [
   "/",
   "/revision",

@@ -1,0 +1,269 @@
+"""
+Pre-generate natural neural TTS audio (MP3) for Alard-Learning topics
+in English (en), Hindi (hi), and Hinglish (hinglish).
+
+Default provider: edge-tts ($0 free, no API key required):
+  - en:       en-IN-PrabhatNeural (warm Indian English tutor voice - Aarav)
+  - hi:       hi-IN-MadhurNeural  (warm, clear Hindi tutor voice - Aarav)
+  - hinglish: hi-IN-MadhurNeural  (natural Hindi + English term flow - Aarav)
+
+Optional paid/free-tier upgrade:
+  Set TTS_PROVIDER=gcloud and GOOGLE_TTS_API_KEY in .env to use
+  Google Cloud Text-to-Speech Neural2 with full SSML.
+
+Usage:
+  .\\.venv\\Scripts\\python.exe scripts\\generate_audio.py --ids cse-ch1-q1
+  .\\.venv\\Scripts\\python.exe scripts\\generate_audio.py --subject cse
+  .\\.venv\\Scripts\\python.exe scripts\\generate_audio.py --all
+"""
+
+import argparse
+import asyncio
+import base64
+import json
+import os
+import re
+import subprocess
+import tempfile
+import urllib.request
+from pathlib import Path
+
+import edge_tts
+import imageio_ffmpeg
+
+ROOT = Path(__file__).resolve().parent.parent
+SUBJECTS_DIR = ROOT / "data" / "subjects"
+AUDIO_DIR = ROOT / "public" / "audio"
+
+EDGE_VOICES = {
+    "en": "en-IN-PrabhatNeural",
+    "hi": "hi-IN-MadhurNeural",
+    "hinglish": "hi-IN-MadhurNeural",
+}
+
+GCLOUD_VOICES = {
+    "en": ("en-IN", "en-IN-Neural2-B"),
+    "hi": ("hi-IN", "hi-IN-Neural2-B"),
+    "hinglish": ("hi-IN", "hi-IN-Neural2-B"),
+}
+
+
+def get_mp3_duration(ffmpeg_exe: str, path: Path) -> float:
+    proc = subprocess.run(
+        [ffmpeg_exe, "-i", str(path)],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="ignore",
+    )
+    match = re.search(r"Duration:\s*(\d+):(\d+):(\d+\.\d+)", proc.stderr)
+    if not match:
+        return 0.0
+    hours, mins, secs = match.groups()
+    return int(hours) * 3600 + int(mins) * 60 + float(secs)
+
+
+async def synth_edge(text: str, voice: str, out_mp3: Path, retries: int = 3) -> None:
+    clean = re.sub(r"<[^>]+>", " ", text)
+    clean = re.sub(r"\s+", " ", clean).strip()
+    if not clean:
+        clean = "..."
+    last_err = None
+    for attempt in range(1, retries + 1):
+        try:
+            communicate = edge_tts.Communicate(clean, voice, rate="-4%")
+            await communicate.save(str(out_mp3))
+            if out_mp3.exists() and out_mp3.stat().st_size > 500:
+                return
+        except Exception as exc:
+            last_err = exc
+            await asyncio.sleep(1.5 * attempt)
+    raise RuntimeError(f"edge-tts failed after {retries} attempts: {last_err}")
+
+
+def synth_gcloud(ssml_or_text: str, lang: str, out_mp3: Path) -> None:
+    api_key = os.environ.get("GOOGLE_TTS_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("GOOGLE_TTS_API_KEY is not set for TTS_PROVIDER=gcloud")
+
+    language_code, voice_name = GCLOUD_VOICES[lang]
+    is_ssml = ssml_or_text.strip().startswith("<speak>")
+    payload = {
+        "input": {"ssml": ssml_or_text} if is_ssml else {"text": ssml_or_text},
+        "voice": {"languageCode": language_code, "name": voice_name},
+        "audioConfig": {
+            "audioEncoding": "MP3",
+            "speakingRate": 0.96,
+            "sampleRateHertz": 24000,
+        },
+    }
+    req = urllib.request.Request(
+        f"https://texttospeech.googleapis.com/v1/text:synthesize?key={api_key}",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    audio_bytes = base64.b64decode(data["audioContent"])
+    out_mp3.write_bytes(audio_bytes)
+
+
+async def generate_for_language(
+    ffmpeg_exe: str,
+    topic_id: str,
+    lang: str,
+    lang_data: dict,
+    provider: str,
+    force: bool,
+) -> bool:
+    out_dir = AUDIO_DIR / topic_id
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_mp3 = out_dir / f"{lang}.mp3"
+
+    steps = lang_data.get("video_steps") or []
+    if not steps:
+        return False
+
+    if out_mp3.exists() and out_mp3.stat().st_size > 5000 and not force:
+        return False
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        spoken_segments = []
+        cursor = 0.0
+        new_captions = []
+
+        for idx, step in enumerate(steps):
+            step_name = step.get("step_name", "")
+            if step_name == "quick_check":
+                # Quick check pauses right at cursor (0s audio in track; interactive UI handles it)
+                step["start_seconds"] = round(cursor, 2)
+                step["end_seconds"] = round(cursor, 2)
+                continue
+
+            spoken = (step.get("voice_script") or "").strip()
+            if not spoken:
+                step["start_seconds"] = round(cursor, 2)
+                step["end_seconds"] = round(cursor, 2)
+                continue
+
+            seg_file = tmp_path / f"step_{idx}.mp3"
+            if provider == "gcloud":
+                synth_gcloud(spoken, lang, seg_file)
+            else:
+                await synth_edge(spoken, EDGE_VOICES[lang], seg_file)
+
+            dur = get_mp3_duration(ffmpeg_exe, seg_file)
+            if dur <= 0.1:
+                dur = 4.0
+
+            step["start_seconds"] = round(cursor, 2)
+            step["end_seconds"] = round(cursor + dur, 2)
+
+            caption_text = (step.get("caption") or spoken).strip()
+            new_captions.append(
+                {
+                    "start_seconds": round(cursor, 2),
+                    "end_seconds": round(cursor + dur, 2),
+                    "text": caption_text,
+                    "highlight_terms": step.get("highlight_terms", []),
+                }
+            )
+
+            spoken_segments.append(seg_file)
+            cursor += dur
+
+        if not spoken_segments:
+            return False
+
+        concat_list = tmp_path / "concat.txt"
+        concat_list.write_text(
+            "\n".join(f"file '{seg.as_posix()}'" for seg in spoken_segments),
+            encoding="utf-8",
+        )
+
+        subprocess.run(
+            [
+                ffmpeg_exe,
+                "-y",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                str(concat_list),
+                "-c:a",
+                "libmp3lame",
+                "-b:a",
+                "48k",
+                "-ar",
+                "24000",
+                "-ac",
+                "1",
+                str(out_mp3),
+            ],
+            check=True,
+            capture_output=True,
+        )
+
+        lang_data["audio_file"] = f"/audio/{topic_id}/{lang}.mp3"
+        if new_captions:
+            lang_data["captions"] = new_captions
+        return True
+
+
+async def run(args: argparse.Namespace) -> None:
+    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    provider = os.environ.get("TTS_PROVIDER", "edge").strip().lower()
+    target_ids = set(args.ids.split(",")) if args.ids else None
+
+    json_files = sorted(SUBJECTS_DIR.rglob("*.json"))
+    if args.subject:
+        json_files = [p for p in json_files if p.parent.name.lower() == args.subject.lower()]
+
+    total_generated = 0
+    for jf in json_files:
+        items = json.loads(jf.read_text(encoding="utf-8"))
+        changed = False
+        for q in items:
+            qid = q["id"]
+            if target_ids is not None and qid not in target_ids:
+                continue
+            langs = q.get("languages")
+            if not isinstance(langs, dict):
+                continue
+
+            for lang in ("en", "hi", "hinglish"):
+                if lang not in langs:
+                    continue
+                did_gen = await generate_for_language(
+                    ffmpeg_exe, qid, lang, langs[lang], provider, args.force
+                )
+                if did_gen:
+                    changed = True
+                    total_generated += 1
+                    size_kb = (AUDIO_DIR / qid / f"{lang}.mp3").stat().st_size // 1024
+                    print(f"[OK] {qid} ({lang}) -> {size_kb} KB")
+
+        if changed:
+            jf.write_text(
+                json.dumps(items, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+
+    print(f"Done. Generated {total_generated} audio file(s) using provider={provider}.")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate EN/HI/Hinglish teacher audio.")
+    parser.add_argument("--ids", help="Comma-separated question IDs (e.g. cse-ch1-q1)")
+    parser.add_argument("--subject", help="Subject folder name (cse, html, python)")
+    parser.add_argument("--all", action="store_true", help="Process all subjects")
+    parser.add_argument("--force", action="store_true", help="Overwrite existing MP3s")
+    args = parser.parse_args()
+    asyncio.run(run(args))
+
+
+if __name__ == "__main__":
+    main()

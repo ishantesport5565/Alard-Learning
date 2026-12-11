@@ -16,8 +16,11 @@ import {
   Swords,
 } from "lucide-react";
 import { GameArena } from "@/components/GameArena";
+import { ListenExplanationButton } from "@/components/ListenExplanationButton";
 import { TeacherDrawer } from "@/components/TeacherDrawer";
 import { TopicVideoPlayer } from "@/components/TopicVideoPlayer";
+import { LanguageToggle, useLanguage } from "@/lib/language";
+import { getLocalizedTopicContent } from "@/lib/localize";
 import { slugify } from "@/lib/slug";
 import {
   arePrerequisitesMet,
@@ -42,12 +45,18 @@ export function LearnClient({
   prerequisites,
   nextTopic = null,
 }: LearnClientProps) {
+  const { language } = useLanguage();
   const [progress, setProgress] = useState<StudentProgress>(getDefaultProgress);
   const [stage, setStage] = useState<Exclude<LevelStage, "boss">>("learn");
   const [tutorPrompt, setTutorPrompt] = useState<{
     text: string;
     id: number;
   } | null>(null);
+
+  const localized = useMemo(
+    () => getLocalizedTopicContent(question, language),
+    [question, language]
+  );
 
   useEffect(() => {
     setProgress(touchLastTopic(question.id));
@@ -66,9 +75,12 @@ export function LearnClient({
       question.game_questions.map((gq) => ({
         topicId: question.id,
         topicTitle: question.topic,
-        item: gq,
+        item: {
+          ...gq,
+          explanation: localized.game_explanations?.[gq.id] || gq.explanation,
+        },
       })),
-    [question]
+    [question, localized]
   );
 
   const handleMarkLearned = () => {
@@ -101,20 +113,23 @@ export function LearnClient({
           </div>
         </div>
 
-        {topicProg.stars > 0 && (
-          <div className="flex shrink-0 items-center gap-0.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5">
-            {[1, 2, 3].map((s) => (
-              <Star
-                key={s}
-                className={`h-3.5 w-3.5 ${
-                  s <= topicProg.stars
-                    ? "fill-amber-400 text-amber-400"
-                    : "text-slate-700"
-                }`}
-              />
-            ))}
-          </div>
-        )}
+        <div className="flex shrink-0 items-center gap-2">
+          <LanguageToggle compact />
+          {topicProg.stars > 0 && (
+            <div className="flex shrink-0 items-center gap-0.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5">
+              {[1, 2, 3].map((s) => (
+                <Star
+                  key={s}
+                  className={`h-3.5 w-3.5 ${
+                    s <= topicProg.stars
+                      ? "fill-amber-400 text-amber-400"
+                      : "text-slate-700"
+                  }`}
+                />
+              ))}
+            </div>
+          )}
+        </div>
       </header>
 
       {/* Stage Selector: Learn -> Practice -> Challenge -> Boss */}
@@ -206,6 +221,11 @@ export function LearnClient({
                 videoTitle={question.video_title}
                 videoDurationSeconds={question.video_duration_seconds}
                 videoThumbnail={question.video_thumbnail}
+                videoSteps={localized.video_steps}
+                captions={localized.captions}
+                audioFile={localized.audio_file}
+                checkpoint={localized.checkpoint}
+                onProgressChange={setProgress}
               />
 
               <section className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
@@ -219,22 +239,24 @@ export function LearnClient({
               </section>
 
               <section className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
-                <h2 className="flex items-center gap-2 text-sm font-bold text-cyan-300">
+                <h2 className="mb-2.5 flex items-center gap-2 text-sm font-bold text-cyan-300">
                   <Sparkles className="h-4 w-4" />
                   Simple Explanation
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-200">
-                  {question.simple_explanation}
-                </p>
+                <ListenExplanationButton
+                  text={localized.simple_explanation}
+                  audioFile={localized.audio_file}
+                  language={language}
+                />
               </section>
 
-              {question.missing_basics.length > 0 && (
+              {localized.missing_basics.length > 0 && (
                 <section className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
                   <h2 className="text-sm font-bold text-indigo-300">
                     Missing Basics (Quick Refresher)
                   </h2>
                   <ul className="mt-2 space-y-2">
-                    {question.missing_basics.map((item, idx) => (
+                    {localized.missing_basics.map((item, idx) => (
                       <li
                         key={idx}
                         className="rounded-xl border border-slate-800 bg-slate-950/70 p-3 text-sm"
@@ -258,7 +280,7 @@ export function LearnClient({
                     Real-Life Example
                   </h2>
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-200">
-                    {question.real_life_example}
+                    {localized.real_life_example}
                   </p>
                 </section>
 
@@ -268,7 +290,7 @@ export function LearnClient({
                     Funny Analogy
                   </h2>
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-200">
-                    {question.funny_example}
+                    {localized.funny_example}
                   </p>
                 </section>
               </div>
@@ -278,7 +300,7 @@ export function LearnClient({
                   Structured Exam Answer
                 </h2>
                 <div className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">
-                  {question.exam_answer}
+                  {localized.exam_answer}
                 </div>
               </section>
 
@@ -288,7 +310,7 @@ export function LearnClient({
                   Quick Revision Points
                 </h2>
                 <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-slate-200">
-                  {question.key_points.map((pt, idx) => (
+                  {localized.key_points.map((pt, idx) => (
                     <li key={idx}>{pt}</li>
                   ))}
                 </ul>
