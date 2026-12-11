@@ -1,0 +1,919 @@
+[
+  {
+    "id": "py-ch4-q1",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "1. List indexing and slicing",
+    "topic": "Step Slicing nums[1::2]",
+    "order": 1,
+    "marks": null,
+    "prerequisites": ["py-ch3-q4"],
+    "question": "Predict the output of the following code:\nnums = [9, 7, 5, 3, 1, -1]\nprint(nums[1::2])\na) [9, 5, 1]\nb) [7, 3, -1]\nc) [7, 5, 3]\nd) [-1, 3, 7]",
+    "simple_explanation": "In `nums[start:stop:step]`, leaving `stop` empty means 'go all the way to the end!' Starting at index `1` (`7`) and jumping by step `2` picks indexes `1, 3, 5` -> `[7, 3, -1]`!",
+    "missing_basics": [
+      {
+        "term": "Three-Part Slice [start:stop:step]",
+        "explanation": "start defaults to 0 (or end if negative step); empty stop goes through the end; step=2 takes every 2nd item."
+      }
+    ],
+    "real_life_example": "Grabbing every alternate sample from sensor time-series data (`samples[::2]`) uses step slicing in 1 line.",
+    "funny_example": "Think of `[1::2]` as hopping on every second stepping stone starting at stone #1 (`7`)—you land on `7`, skip `5`, land on `3`, skip `1`, land on `-1`!",
+    "exam_answer": "Correct Option: b) [7, 3, -1]\n\nWorking:\n- Indexes: 0->9, 1->7, 2->5, 3->3, 4->1, 5->-1.\n- Start = 1 (value 7), Stop = end of list, Step = 2.\n- Selected indexes: 1, 3, 5 -> [7, 3, -1].",
+    "key_points": [
+      "Syntax: list[start:stop:step].",
+      "Blank stop goes all the way through the last element.",
+      "nums[1::2] visits indexes 1, 3, 5 -> [7, 3, -1]."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "For nums = [9, 7, 5, 3, 1, -1], what does nums[::2] return? _____",
+        "acceptable_answers": ["[9, 5, 1]", "[9,5,1]"],
+        "hint": "Starts at index 0 with step 2.",
+        "explanation": "Indexes 0, 2, 4 give [9, 5, 1]."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Leaving the stop slot empty in nums[1::2] stops before the last element -1.",
+        "answer": false,
+        "explanation": "False! Blank stop includes up to the end of the list, so -1 (index 5) IS included."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "Which indexes are selected by nums[1::2] on a 6-element list?",
+        "options": ["0, 2, 4", "1, 2, 3", "1, 3, 5", "5, 3, 1"],
+        "answer_index": 2,
+        "explanation": "Starts at 1 and adds 2 each step: 1, 3, 5."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Step Slicing nums[1::2] Explained",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: List [9, 7, 5, 3, 1, -1] indexed 0..5; frog hops from index 1 -> 3 -> 5 collecting [7, 3, -1].\nVoiceover: What does `nums[1::2]` do? Format is `start : stop : step`! Start at index 1 (that's 7), leave stop blank to run all the way to the end, and hop by step 2! You land on indexes 1, 3, and 5: [7, 3, -1]!"
+  },
+  {
+    "id": "py-ch4-q2",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "1. List indexing and slicing",
+    "topic": "Negative Slice Bounds letters[-5:-1:2]",
+    "order": 2,
+    "marks": null,
+    "prerequisites": ["py-ch4-q1"],
+    "question": "Predict the output of the following code:\nletters = ['p', 'q', 'r', 's', 't', 'u', 'v']\nprint(letters[-5:-1:2])\na) ['r', 's', 't', 'u']\nb) ['r', 't']\nc) ['q', 's', 'u']\nd) ['s', 'u']",
+    "simple_explanation": "Convert negative indexes to positive first so you never guess! There are 7 letters (`0..6`). `-5` is `7 - 5 = index 2` (`'r'`), and `-1` is `7 - 1 = index 6` (`'v'`, **EXCLUDED** as the stop!). So `letters[2:6:2]` picks indexes `2` (`'r'`) and `4` (`'t'`)—and stops before `6`! Answer: `['r', 't']`!",
+    "missing_basics": [
+      {
+        "term": "Converting Negative Index to Positive",
+        "explanation": "In a list of length L, negative index -k equals positive index L - k (e.g. L = 7: -5 -> 2, -1 -> 6)."
+      }
+    ],
+    "real_life_example": "Trimming the last item while sampling recent log entries (`logs[-5:-1:2]`) uses negative slice bounds.",
+    "funny_example": "Don't try slicing backwards in your head—add `len(letters)` (`7`) to every negative number first and it becomes crystal-clear `[2:6:2]`!",
+    "exam_answer": "Correct Option: b) ['r', 't']\n\nWorking (len = 7):\n- -5 corresponds to index 7 - 5 = 2 ('r').\n- -1 corresponds to index 7 - 1 = 6 ('v'), which is excluded as the stop index.\n- Slice becomes letters[2:6:2] -> indexes 2 ('r') and 4 ('t').\n- Output: ['r', 't'].",
+    "key_points": [
+      "Convert negative bounds by adding len(list): -5 -> 2, -1 -> 6.",
+      "Stop index (-1 / 6) is always excluded.",
+      "Indexes 2 and 4 with step 2 give ['r', 't']."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "In a 7-element list, negative index -5 equals positive index _____.",
+        "acceptable_answers": ["2", "two"],
+        "hint": "7 - 5.",
+        "explanation": "7 + (-5) = 2."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "letters[-5:-1:2] includes the last element 'v' at index -1.",
+        "answer": false,
+        "explanation": "False! The stop bound -1 is excluded; step 2 after index 4 would land on 6 (-1), which is outside [2:6)."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "Which index comes immediately after 2 when step = 2?",
+        "options": ["3", "4", "5", "6"],
+        "answer_index": 1,
+        "explanation": "2 + 2 = 4 ('t')."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Negative Slices Without Guessing",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: 7 boxes p..v show both 0..6 and -7..-1; -5 converts to 2, -1 converts to 6 (excluded), and step 2 grabs 2 ('r') and 4 ('t').\nVoiceover: Negative slice bounds like `letters[-5:-1:2]` look confusing until you add the list length (7)! Minus 5 plus 7 is index 2 ('r'). Minus 1 plus 7 is index 6 ('v')—and remember, stop is EXCLUDED! So it's just `letters[2:6:2]`: grab 2 ('r'), jump by 2 to 4 ('t'), stop before 6! Output: ['r', 't']!"
+  },
+  {
+    "id": "py-ch4-q3",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "1. List indexing and slicing",
+    "topic": "Reverse Slicing With Negative Step list_a[4:1:-1]",
+    "order": 3,
+    "marks": null,
+    "prerequisites": ["py-ch4-q2"],
+    "question": "Predict the output of the following code:\nlist_a = [3, 6, 9, 12, 15, 18]\nprint(list_a[4:1:-1])\na) [15, 12, 9, 6]\nb) [15, 12, 9]\nc) [6, 9, 12]\nd) []",
+    "simple_explanation": "A negative step `-1` walks **BACKWARDS**! Start at index `4` (`15`), step backward (`4 -> 3 -> 2`: `15, 12, 9`), and ALWAYS stop BEFORE `stop` index `1` (`6` is excluded!). Result: `[15, 12, 9]`!",
+    "missing_basics": [
+      {
+        "term": "Direction Must Match Step Sign",
+        "explanation": "With step -1, start MUST be to the right of stop (4 > 1) to collect elements; list_a[1:4:-1] would return []!"
+      }
+    ],
+    "real_life_example": "Reading a slice of recent transactions in reverse chronological order uses `tx[end:start:-1]`.",
+    "funny_example": "Remember `stop` is STILL a bouncer even when walking backwards—starting at index 4 and walking down toward 1 kicks out index 1 (`6`), leaving `[15, 12, 9]`!",
+    "exam_answer": "Correct Option: b) [15, 12, 9]\n\nWorking:\n- Indexes: 0->3, 1->6, 2->9, 3->12, 4->15, 5->18.\n- Start = 4 (15), Stop = 1 (6, excluded), Step = -1 (backwards).\n- Visited indexes: 4, 3, 2 -> [15, 12, 9].",
+    "key_points": [
+      "Negative step -1 moves right-to-left (4 -> 3 -> 2).",
+      "Stop index 1 (value 6) is still excluded.",
+      "Output is [15, 12, 9]."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "What does `list_a[1:4:-1]` return on `[3, 6, 9, 12, 15, 18]`?",
+        "options": ["[6, 9, 12]", "[12, 9, 6]", "[]", "Error"],
+        "answer_index": 2,
+        "explanation": "Going backwards (-1) from index 1 can never reach index 4, so it returns empty list []."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "In list_a[4:1:-1], index _____ (value 6) is excluded because it is the stop bound.",
+        "acceptable_answers": ["1", "one"],
+        "hint": "Middle number in 4:1:-1.",
+        "explanation": "Stop index 1 is always excluded."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "When step is -1, Python includes the stop index.",
+        "answer": false,
+        "explanation": "False! Stop is ALWAYS excluded regardless of step sign."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Walking Backwards With Negative Step [4:1:-1]",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: [3, 6, 9, 12, 15, 18] walks backwards from index 4 (15) -> 3 (12) -> 2 (9), stopping before index 1 (6).\nVoiceover: Negative step `-1` walks backwards! Start at index 4 (that's 15), step down to index 3 (12), step down to index 2 (9), and stop BEFORE index 1 (6)—remember, stop is ALWAYS excluded even in reverse! Output: [15, 12, 9]!"
+  },
+  {
+    "id": "py-ch4-q4",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "1. List indexing and slicing",
+    "topic": "5 List Slicing & Indexing Exercises on marks",
+    "order": 4,
+    "marks": null,
+    "prerequisites": ["py-ch4-q3"],
+    "question": "Given marks = [42, 67, 15, 88, 23, 71, 30], using indexing and slicing only, write one statement each to display:\n(i) 15, 88, 23;\n(ii) the last three marks;\n(iii) all marks in reverse order;\n(iv) the third mark from the end;\n(v) every third mark starting from the second mark.\nWrite the output of each.",
+    "simple_explanation": "Five fast slicing wins on `marks` (length 7): (i) `marks[2:5]` (`15, 88, 23`—stop at 5!), (ii) `marks[-3:]` (`[23, 71, 30]`), (iii) `marks[::-1]` (full reverse), (iv) `marks[-3]` (single item `23`—notice no colon, so it's an int, NOT a list!), (v) `marks[1::3]` (index `1` = `67`, plus 3 = index `4` = `23`)!",
+    "missing_basics": [
+      {
+        "term": "Indexing vs Slicing Return Type",
+        "explanation": "marks[-3] returns a single element (23); marks[-3:-2] returns a 1-element list ([23])."
+      }
+    ],
+    "real_life_example": "Extracting top/bottom N scores (`scores[-3:]`) or reversing leaderboards (`scores[::-1]`) takes one slice expression.",
+    "funny_example": "'Every third mark starting from the second mark' trips people up: 'second mark' is index **1** (not 2!), and step **3** jumps 1 -> 4 (`[67, 23]`)!",
+    "exam_answer": "marks = [42, 67, 15, 88, 23, 71, 30]\n(i) print(marks[2:5])   -> [15, 88, 23]\n(ii) print(marks[-3:])  -> [23, 71, 30]\n(iii) print(marks[::-1]) -> [30, 71, 23, 88, 15, 67, 42]\n(iv) print(marks[-3])   -> 23\n(v) print(marks[1::3])  -> [67, 23]",
+    "key_points": [
+      "marks[2:5] gets indexes 2, 3, 4.",
+      "marks[-3:] gets last 3 elements; marks[-3] gets the single 3rd-from-end element.",
+      "marks[::-1] reverses any list.",
+      "'Starting from the second mark' means index 1 -> marks[1::3]."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each slice/index on marks = [42, 67, 15, 88, 23, 71, 30] to its output",
+        "pairs": [
+          { "left": "marks[2:5]", "right": "[15, 88, 23]" },
+          { "left": "marks[-3:]", "right": "[23, 71, 30]" },
+          { "left": "marks[-3]", "right": "23" },
+          { "left": "marks[1::3]", "right": "[67, 23]" }
+        ],
+        "explanation": "Each slice maps cleanly by start, stop, and step."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "To get the LAST 3 items of any list `marks`, write marks[_____].",
+        "acceptable_answers": ["-3:"],
+        "hint": "Start at -3 and leave stop empty.",
+        "explanation": "marks[-3:] slices the last three elements."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "marks[1::3] starts at the first element 42.",
+        "answer": false,
+        "explanation": "False! Index 1 is the SECOND element (67); index 0 is 42."
+      }
+    ],
+    "video_file": "",
+    "video_title": "5 Everyday Python List Slices Mastered",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: [42, 67, 15, 88, 23, 71, 30] highlights each of the 5 slices live.\nVoiceover: Five list slices every Python coder should know by heart! Middle three items 15, 88, 23? `marks[2:5]`. Last three marks? `marks[-3:]`. Whole list reversed? `marks[::-1]`. Just the single 3rd mark from the end? `marks[-3]`—no colon gives 23! And every 3rd mark starting from the SECOND mark? Second mark is index 1, so `marks[1::3]` gives [67, 23]!"
+  },
+  {
+    "id": "py-ch4-q5",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "2. List methods and operations",
+    "topic": "List Comprehensions (Squares, Uppercase, Lengths)",
+    "order": 5,
+    "marks": null,
+    "prerequisites": ["py-ch4-q1"],
+    "question": "What is a list comprehension? Write list comprehensions to:\n(i) get squares of numbers greater than 4 from [2, 4, 6, 8, 10];\n(ii) convert [\"red\", \"blue\", \"pink\"] to uppercase;\n(iii) get the length of each of those words.\nWrite the output.",
+    "simple_explanation": "A list comprehension is a crisp one-line recipe to build a new list: `[expression for item in sequence if condition]`! Read it left to right: 'What to put in the new list (`n * n`), where items come from (`for n in nums`), and optional filter (`if n > 4`)!'",
+    "missing_basics": [
+      {
+        "term": "Strict > 4 vs >= 4",
+        "explanation": "From [2, 4, 6, 8, 10], 'greater than 4' skips 4 and keeps 6, 8, 10 -> squares [36, 64, 100]."
+      }
+    ],
+    "real_life_example": "Data cleaning in Python/Pandas uses list comprehensions like `[row.strip().lower() for row in lines if row]` constantly.",
+    "funny_example": "Writing 5 lines (`res = []`, `for n in nums:`, `if n > 4:`, `res.append(n*n)`) when `[n * n for n in nums if n > 4]` fits in 1 clean line is like walking around the block to enter your own front door!",
+    "exam_answer": "Definition:\nA concise one-line syntax to create a new list by transforming and optionally filtering items from an iterable: [expr for item in iterable if condition].\n\nCode & Output:\nnums = [2, 4, 6, 8, 10]\nwords = [\"red\", \"blue\", \"pink\"]\n\n(i)   [n * n for n in nums if n > 4]  -> [36, 64, 100]\n(ii)  [w.upper() for w in words]       -> ['RED', 'BLUE', 'PINK']\n(iii) [len(w) for w in words]          -> [3, 4, 4]",
+    "key_points": [
+      "Syntax: [expression for item in iterable if condition].",
+      "Filter `if n > 4` excludes 2 and 4 -> [36, 64, 100].",
+      "Transforms: [w.upper() for w in words] and [len(w) for w in words]."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "Complete the list comprehension for squares > 4: [n * n for n in nums _____ n > 4].",
+        "acceptable_answers": ["if"],
+        "hint": "Filter keyword.",
+        "explanation": "The optional filter clause uses `if` at the end."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "What does `[len(w) for w in [\"red\", \"blue\", \"pink\"]]` evaluate to?",
+        "options": ["[3, 4, 4]", "['3', '4', '4']", "11", "[3, 5, 4]"],
+        "answer_index": 0,
+        "explanation": "'red'->3, 'blue'->4, 'pink'->4."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "List comprehensions mutate the original list in place instead of creating a new list.",
+        "answer": false,
+        "explanation": "False! List comprehensions always build and return a NEW list."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Python List Comprehensions in 40 Seconds",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: 4-line for-loop shrinks into `[n*n for n in nums if n > 4]` outputting [36, 64, 100], plus .upper() and len() examples.\nVoiceover: Turn 4-line loops into 1 clean line with list comprehensions! Pattern: `[what_you_want for item in list if filter]`. Squares of numbers > 4 from [2,4,6,8,10]? `[n*n for n in nums if n > 4]` -> [36, 64, 100]. Uppercase words? `[w.upper() for w in words]`. Word lengths? `[len(w) for w in words]` -> [3, 4, 4]. Clean and Pythonic!"
+  },
+  {
+    "id": "py-ch4-q6",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "2. List methods and operations",
+    "topic": "append, insert, extend, remove & pop Trace",
+    "order": 6,
+    "marks": null,
+    "prerequisites": ["py-ch4-q1"],
+    "question": "Starting with list_a = [8, 2, 6], trace these statements sequentially, write the list after each, the value returned by pop(2), and explain each method:\nlist_a.append(5)\nlist_a.insert(0, 1)\nlist_a.extend([6, 4])\nlist_a.remove(6)\nremoved = list_a.pop(2)",
+    "simple_explanation": "Know what EVERY list mutation method does! `append(5)` adds ONE item at the end (`[8,2,6,5]`). `insert(0, 1)` drops `1` at index 0 (`[1,8,2,6,5]`). `extend([6, 4])` unpacks and adds EACH item at the end (`[1,8,2,6,5,6,4]`). `remove(6)` deletes ONLY the **FIRST** `6` by VALUE (`[1,8,2,5,6,4]`)! `pop(2)` deletes by **INDEX** (index 2 = `2`) AND returns that deleted value (`2`)!",
+    "missing_basics": [
+      {
+        "term": "append([6,4]) vs extend([6,4]) & remove() vs pop()",
+        "explanation": "append([6,4]) nests a sublist [[6,4]]; extend([6,4]) adds 6 and 4 individually. remove(val) removes FIRST matching value (returns None); pop(idx) removes by index and RETURNS the item."
+      }
+    ],
+    "real_life_example": "Queues, stacks, and cart edits rely on `append()`, `pop()`, and `remove()`.",
+    "funny_example": "`remove(6)` deletes ONLY the FIRST `6` it finds (leaving the second `6` untouched!), while `pop(2)` deletes whoever stands at index 2 and hands it back to you!",
+    "exam_answer": "Step-by-step List & Explanations:\n1. list_a.append(5) -> [8, 2, 6, 5] (adds single item 5 to end).\n2. list_a.insert(0, 1) -> [1, 8, 2, 6, 5] (inserts 1 at index 0, shifting right).\n3. list_a.extend([6, 4]) -> [1, 8, 2, 6, 5, 6, 4] (appends each element of iterable [6, 4]).\n4. list_a.remove(6) -> [1, 8, 2, 5, 6, 4] (removes FIRST occurrence of value 6).\n5. removed = list_a.pop(2) -> list_a is [1, 8, 5, 6, 4], and removed = 2 (removes & returns item at index 2).",
+    "key_points": [
+      "append(x) adds one item; extend(seq) unpacks all items from seq.",
+      "insert(idx, val) inserts at a chosen index.",
+      "remove(val) deletes ONLY the FIRST matching value (returns None).",
+      "pop(idx) deletes by index AND returns the removed item (here 2)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each list method to its exact behaviour",
+        "pairs": [
+          { "left": "append([6, 4])", "right": "Adds [6, 4] as one nested element" },
+          { "left": "extend([6, 4])", "right": "Adds 6 and 4 as separate elements" },
+          { "left": "remove(6)", "right": "Deletes first occurrence of value 6" },
+          { "left": "pop(2)", "right": "Deletes & returns element at index 2" }
+        ],
+        "explanation": "Four essential mutating list methods."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "After `list_a.remove(6)` on `[1, 8, 2, 6, 5, 6, 4]`, how many 6s remain in `list_a`? _____",
+        "acceptable_answers": ["1", "one"],
+        "hint": "remove() only deletes the FIRST match.",
+        "explanation": "Only the first 6 (at index 3) is removed; the second 6 stays."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "list_a.remove(6) returns the removed value 6.",
+        "answer": false,
+        "explanation": "False! remove() returns None; only pop() returns the removed item."
+      }
+    ],
+    "video_file": "",
+    "video_title": "append vs extend & remove vs pop",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: [8, 2, 6] animates through append(5), insert(0,1), extend([6,4]), remove(6) erasing only the first 6, and pop(2) handing back 2.\nVoiceover: Five list methods in 45 seconds! Start with [8, 2, 6]. `append(5)` tacks 5 at the end. `insert(0, 1)` puts 1 at index 0. `extend([6, 4])` unpacks 6 and 4 individually (unlike append!). Now watch the pair of erasers: `remove(6)` deletes by VALUE—and ONLY the FIRST 6! `pop(2)` deletes by INDEX (index 2 is 2) AND returns 2! Final list: [1, 8, 5, 6, 4]!"
+  },
+  {
+    "id": "py-ch4-q7",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "2. List methods and operations",
+    "topic": "Removing Duplicates While Preserving Order",
+    "order": 7,
+    "marks": null,
+    "prerequisites": ["py-ch4-q6"],
+    "question": "Write a Python program that reads space-separated integers in one line, removes repeated values while keeping the order of their first appearance, and displays the new list and how many duplicate values were removed. Show output for `5 3 5 1 3 5 8`.",
+    "simple_explanation": "Why NOT just convert to `set(numbers)`? Because sets destroy the original order! Instead, start an empty `unique = []` list, loop `for x in numbers:`, and append `x` ONLY `if x not in unique:`! Then count removed duplicates with `len(numbers) - len(unique)`. On `5 3 5 1 3 5 8`, you get `[5, 3, 1, 8]` and `3` duplicates removed!",
+    "missing_basics": [
+      {
+        "term": "Reading Space-Separated Integers",
+        "explanation": "[int(x) for x in input().split()] splits the line on spaces and turns every token into an int."
+      }
+    ],
+    "real_life_example": "Deduplicating recent search history or notification logs while keeping most-recent order uses this exact pattern.",
+    "funny_example": "Using `list(set(numbers))` scrambles `[5, 3, 1, 8]` into random order—your teacher specifically asked to KEEP first-appearance order!",
+    "exam_answer": "Program:\nnumbers = [int(x) for x in input().split()]\nunique = []\nfor x in numbers:\n    if x not in unique:\n        unique.append(x)\nprint(unique)\nprint(\"Duplicates removed:\", len(numbers) - len(unique))\n\n# Output for 5 3 5 1 3 5 8:\n# [5, 3, 1, 8]\n# Duplicates removed: 3",
+    "key_points": [
+      "Parse one-line integers with [int(x) for x in input().split()].",
+      "Preserve order using `if x not in unique: unique.append(x)` (not set(), which is unordered).",
+      "Duplicates removed = len(numbers) - len(unique) = 7 - 4 = 3."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Why shouldn't we use `list(set(numbers))` when order of first appearance must be preserved?",
+        "options": [
+          "set() crashes on duplicates",
+          "Sets are unordered, so original first-appearance order is lost",
+          "set() only works on strings",
+          "set() keeps duplicates"
+        ],
+        "answer_index": 1,
+        "explanation": "Sets do not preserve insertion order."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "For input `5 3 5 1 3 5 8`, how many duplicate values are removed? _____",
+        "acceptable_answers": ["3", "three"],
+        "hint": "7 total minus 4 unique.",
+        "explanation": "7 - 4 = 3 duplicates removed."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "input().split() splits a space-separated line into a list of strings.",
+        "answer": true,
+        "explanation": "True! That's why we convert each token with int(x)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Deduplicate a List Without Losing Order",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: [5, 3, 5, 1, 3, 5, 8] streams left-to-right into `unique`: 5 enters, 3 enters, second 5 blocked, 1 enters, 3 blocked, 5 blocked, 8 enters -> [5, 3, 1, 8] (3 removed).\nVoiceover: Want to remove duplicates from a list WITHOUT scrambling the order? Skip `set()`—sets are unordered! Build a fresh `unique = []` list, loop through `numbers`, and append `x` only `if x not in unique:`! On `5 3 5 1 3 5 8`, `unique` becomes `[5, 3, 1, 8]`, and `len(numbers) - len(unique)` gives 3 duplicates removed!"
+  },
+  {
+    "id": "py-ch4-q8",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "2. List methods and operations",
+    "topic": "Concatenation, Repetition, Indexing, tuple() & Membership",
+    "order": 8,
+    "marks": null,
+    "prerequisites": ["py-ch4-q1"],
+    "question": "Write the output and name the operation used in each:\nlist_a = [4, 5]\nlist_b = [\"x\", \"y\", \"z\"]\nprint(list_b + list_a)\nprint(list_a * 3)\nprint(list_b[-2])\ntuple_b = tuple(list_b)\nprint(tuple_b)\nprint(\"w\" in tuple_b)",
+    "simple_explanation": "Five bread-and-butter sequence operations: `+` glues `list_b` then `list_a` (**concatenation** -> `['x', 'y', 'z', 4, 5]`), `* 3` repeats `list_a` (**repetition** -> `[4, 5, 4, 5, 4, 5]`), `[-2]` grabs second-from-end (**negative indexing** -> `'y'`), `tuple()` converts list to tuple (**type conversion** -> `('x', 'y', 'z')`), and `in` checks membership -> `False`!",
+    "missing_basics": [
+      {
+        "term": "Type Conversion list <-> tuple",
+        "explanation": "tuple(my_list) returns an immutable tuple with the same items; list(my_tuple) converts back to a mutable list."
+      }
+    ],
+    "real_life_example": "Combining static config lists, repeating placeholders (`[0] * n`), and locking lists with `tuple()` are daily Python idioms.",
+    "funny_example": "Watch the order in `list_b + list_a`: `'x', 'y', 'z'` comes FIRST and `4, 5` comes SECOND—`+` never sorts or mixes!",
+    "exam_answer": "Exact Output & Operation Names:\n1. ['x', 'y', 'z', 4, 5]      (List concatenation +)\n2. [4, 5, 4, 5, 4, 5]        (List repetition *)\n3. y                         (Negative indexing [-2])\n4. ('x', 'y', 'z')           (Type conversion list -> tuple)\n5. False                     (Membership test `in`)",
+    "key_points": [
+      "+ concatenates two lists in order; * repeats a list.",
+      "Negative index -2 gets the second-last item ('y').",
+      "tuple(list_b) converts a list into a tuple; `in` returns bool."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each Python expression to its operation name",
+        "pairs": [
+          { "left": "list_b + list_a", "right": "Concatenation" },
+          { "left": "list_a * 3", "right": "Repetition" },
+          { "left": "tuple(list_b)", "right": "Type conversion" },
+          { "left": "\"w\" in tuple_b", "right": "Membership test" }
+        ],
+        "explanation": "Core sequence operations shared by lists and tuples."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "What does `['x', 'y', 'z'][-2]` print? _____",
+        "acceptable_answers": ["y", "'y'", "\"y\""],
+        "hint": "2nd element from the end.",
+        "explanation": "-1 is 'z', so -2 is 'y'."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "[4, 5] * 3 evaluates to [12, 15].",
+        "answer": false,
+        "explanation": "False! * on a Python list repeats elements: [4, 5, 4, 5, 4, 5]."
+      }
+    ],
+    "video_file": "",
+    "video_title": "5 Core List & Tuple Operations in 35s",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: 5 lines execute sequentially printing ['x','y','z',4,5], [4,5,4,5,4,5], 'y', ('x','y','z'), and False.\nVoiceover: Five fast Python sequence operations! Plus `+` concatenates lists in order. Star `* 3` repeats `[4, 5]` three times—not multiplying the numbers! Index `[-2]` grabs second from the end (`'y'`). `tuple(list_b)` converts the square-bracket list into a parentheses tuple. And `'w' in tuple_b` checks membership and returns False!"
+  },
+  {
+    "id": "py-ch4-q9",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "2. List methods and operations",
+    "topic": "sorted(..., reverse=True), max() & min() Without Mutating Original",
+    "order": 9,
+    "marks": null,
+    "prerequisites": ["py-ch4-q7"],
+    "question": "Write a Python program that reads space-separated integers into a list and displays the original list (unchanged), the list in descending order, and the sum of the largest and smallest values. Show output for `12 5 30 8`.",
+    "simple_explanation": "Remember: `numbers.sort()` mutates the original list in place, so the original order would be LOST! Use `sorted(numbers, reverse=True)` instead—it leaves `numbers` untouched and returns a brand-new descending list (`[30, 12, 8, 5]`). Then `max(numbers) + min(numbers)` gives `30 + 5 = 35`!",
+    "missing_basics": [
+      {
+        "term": "sort() vs sorted()",
+        "explanation": "list.sort() changes the list in place and returns None! sorted(list) leaves the original list unchanged and returns a new sorted list."
+      }
+    ],
+    "real_life_example": "Leaderboards display descending high scores (`sorted(scores, reverse=True)`) without overwriting raw submission order.",
+    "funny_example": "Calling `print(numbers.sort())` is a classic Python heartbreak—it destroys your original list AND prints `None`!",
+    "exam_answer": "Program:\nnumbers = [int(x) for x in input().split()]\nprint(\"Original:\", numbers)\nprint(\"Descending:\", sorted(numbers, reverse=True))\nprint(\"Largest + smallest:\", max(numbers) + min(numbers))\n\n# Output for 12 5 30 8:\n# Original: [12, 5, 30, 8]\n# Descending: [30, 12, 8, 5]\n# Largest + smallest: 35",
+    "key_points": [
+      "Use sorted(numbers, reverse=True) to keep the original list unchanged.",
+      "max(numbers) + min(numbers) computes 30 + 5 = 35.",
+      "Do NOT use numbers.sort() when you must display the original list unchanged."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Why must we use `sorted(numbers, reverse=True)` instead of `numbers.sort(reverse=True)` here?",
+        "options": [
+          "sort() doesn't support reverse=True",
+          "sort() mutates numbers in place and returns None, losing the original list",
+          "sorted() is only for numbers",
+          "numbers.sort() crashes on ints"
+        ],
+        "answer_index": 1,
+        "explanation": "sorted() returns a new sorted list and preserves the original."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "For `12 5 30 8`, max(numbers) + min(numbers) = _____.",
+        "acceptable_answers": ["35"],
+        "hint": "30 + 5.",
+        "explanation": "30 + 5 = 35."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "sorted(numbers) returns None.",
+        "answer": false,
+        "explanation": "False! list.sort() returns None; sorted() returns a new sorted list."
+      }
+    ],
+    "video_file": "",
+    "video_title": "sorted() vs .sort() + Max/Min Sum",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: [12, 5, 30, 8] stays intact on line 1 while sorted(..., reverse=True) creates [30, 12, 8, 5], and max+min sums 30+5=35.\nVoiceover: Want to print a list sorted descending AND keep the original list unchanged? Never call `.sort()`—`.sort()` scrambles the original in place and returns `None`! Call `sorted(numbers, reverse=True)` instead to get `[30, 12, 8, 5]` while keeping `[12, 5, 30, 8]` safe. And `max(numbers) + min(numbers)` gives 30 + 5 = 35!"
+  },
+  {
+    "id": "py-ch4-q10",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "3. Aliasing and copying",
+    "topic": "Aliasing (backup = marks) vs Slicing Copy (safe = marks[:])",
+    "order": 10,
+    "marks": null,
+    "prerequisites": ["py-ch4-q6"],
+    "question": "Write the output and explain why `backup` follows every change made to `marks`, while `safe` does not:\nmarks = [10, 20]\nbackup = marks\nsafe = marks[:]\nmarks.append(30)\nbackup[0] = 99\nprint(marks)\nprint(backup)\nprint(safe)",
+    "simple_explanation": "In Python, `backup = marks` does **NOT** copy the list—it just sticks a second name tag `backup` onto the **exact same list object** in memory (aliasing)! So changing `marks` or `backup` edits that shared list (`[99, 20, 30]`). Meanwhile `safe = marks[:]` (or `marks.copy()`) builds a **brand-new independent list** (`[10, 20]`), completely untouched!",
+    "missing_basics": [
+      {
+        "term": "Aliasing vs Shallow Copy",
+        "explanation": "b = a creates an alias (a is b -> True). b = a[:] or b = a.copy() creates a separate list object (a is b -> False)."
+      }
+    ],
+    "real_life_example": "Passing a list into a helper function and modifying it without `.copy()` is a super common source of surprise bugs in Python!",
+    "funny_example": "`backup = marks` is like giving two nicknames ('marks' and 'backup') to the SAME notebook—scribble `99` in 'backup', and 'marks' has `99` too! `marks[:]` buys a photocopied second notebook!",
+    "exam_answer": "Exact Output:\n[99, 20, 30]\n[99, 20, 30]\n[10, 20]\n\nExplanation:\n- backup = marks creates an alias: both variables reference the exact same list object in memory, so marks.append(30) and backup[0] = 99 mutate that shared list.\n- safe = marks[:] creates a new, independent copy of the list, so later changes to marks/backup do not affect safe.",
+    "key_points": [
+      "backup = marks creates an alias pointing to the same list object.",
+      "safe = marks[:] (or marks.copy()) creates a separate list copy.",
+      "marks and backup print [99, 20, 30]; safe stays [10, 20]."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "After `a = [1, 2]; b = a; b.append(3)`, what is `a`?",
+        "options": ["[1, 2]", "[1, 2, 3]", "[3]", "Error"],
+        "answer_index": 1,
+        "explanation": "b is an alias for the same list object as a, so a becomes [1, 2, 3]."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "`safe = marks[:]` makes a separate copy of the list so mutations to `marks` don't change `safe`.",
+        "answer": true,
+        "explanation": "True! Full slicing [:] creates a new list object."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "Besides `marks[:]`, which list method also creates an independent shallow copy? marks._____()",
+        "acceptable_answers": ["copy"],
+        "hint": "Literally 'copy'.",
+        "explanation": "marks.copy() creates a new shallow copy."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Aliasing vs Copying (Why backup Changed Too!)",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Both labels `marks` and `backup` point arrows to one memory box [10, 20] -> [99, 20, 30], while `safe = marks[:]` points to its own separate box [10, 20].\nVoiceover: Big Python gotcha! Does `backup = marks` copy your list? NO! Both names point to the EXACT same list object in memory! Append 30 to `marks`, set `backup[0] = 99`, and BOTH print `[99, 20, 30]`. How do you make a real separate backup? Slice it with `safe = marks[:]` or `marks.copy()`—`safe` stays untouched at `[10, 20]`!"
+  },
+  {
+    "id": "py-ch4-q11",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "3. Aliasing and copying",
+    "topic": "Rebinding (a = a * 2) Breaking an Alias",
+    "order": 11,
+    "marks": null,
+    "prerequisites": ["py-ch4-q10"],
+    "question": "Write the output and explain why `a` and `b` stop sharing changes after line 3:\na = [5, 6]\nb = a\na = a * 2\nprint(a)\nprint(b)\nb.append(7)\nprint(a)\nprint(b)",
+    "simple_explanation": "At `b = a`, both point to `[5, 6]`. Then `a = a * 2` builds a **BRAND-NEW list** `[5, 6, 5, 6]` and moves label `a` onto that new list—while `b` stays pointing at the original `[5, 6]`! From that line on, `a` and `b` are completely separate objects, so `b.append(7)` ONLY changes `b` (`[5, 6, 7]`)!",
+    "missing_basics": [
+      {
+        "term": "a = a * 2 vs a *= 2",
+        "explanation": "Careful! `a = a * 2` creates a NEW list and rebinds `a`, breaking the alias with `b`. By contrast, `a *= 2` mutates `a` IN PLACE, keeping the alias!"
+      }
+    ],
+    "real_life_example": "Understanding rebinding (`=`) vs in-place mutation (`.append()`, `*=`) explains why some operations affect aliased references and others don't.",
+    "funny_example": "`b = a` means two roommates sharing one apartment `[5, 6]`. `a = a * 2` means `a` packed up and moved into a bigger new apartment `[5, 6, 5, 6]`, leaving `b` alone in `[5, 6]`!",
+    "exam_answer": "Exact Output:\n[5, 6, 5, 6]\n[5, 6]\n[5, 6, 5, 6]\n[5, 6, 7]\n\nExplanation:\n- Initially a and b refer to the same list [5, 6].\n- Line 3 (`a = a * 2`) creates a NEW list [5, 6, 5, 6] and rebinds variable `a` to it.\n- `b` still references the original [5, 6], so `a` and `b` no longer share the same object.\n- Therefore `b.append(7)` changes only `b` to [5, 6, 7], leaving `a` as [5, 6, 5, 6].",
+    "key_points": [
+      "a = a * 2 constructs a new list and rebinds `a` (breaking the alias with `b`).",
+      "b remains pointing to the original [5, 6].",
+      "b.append(7) modifies only `b` -> [5, 6, 7], while `a` stays [5, 6, 5, 6]."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Why does `b` stay `[5, 6]` right after `a = a * 2`?",
+        "options": [
+          "Because lists are immutable",
+          "Because `a * 2` creates a new list and `a = ...` rebinds `a` away from `b`'s object",
+          "Because `b` is a tuple",
+          "Because * fails on lists"
+        ],
+        "answer_index": 1,
+        "explanation": "Rebinding `a` to a new object leaves `b` pointing to the old [5, 6]."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "What is the final line printed by `print(b)` after `b.append(7)`? _____",
+        "acceptable_answers": ["[5, 6, 7]", "[5,6,7]"],
+        "hint": "Appends 7 to [5, 6].",
+        "explanation": "b becomes [5, 6, 7]."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "After `a = a * 2`, `b.append(7)` also adds 7 to `a`.",
+        "answer": false,
+        "explanation": "False! a and b point to different list objects after line 3."
+      }
+    ],
+    "video_file": "",
+    "video_title": "When Rebinding Breaks an Alias (a = a * 2)",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Arrows a and b point to [5, 6]; on `a = a * 2`, arrow `a` moves to a brand-new box [5, 6, 5, 6] while `b` stays on [5, 6] and appends 7.\nVoiceover: Watch `a` and `b` break up in 30 seconds! Both `a` and `b` start pointing to `[5, 6]`. Then line 3 runs `a = a * 2`—that builds a brand-new list `[5, 6, 5, 6]` and moves `a`'s arrow onto it, while `b` stays behind on `[5, 6]`! So when `b.append(7)` runs, ONLY `b` becomes `[5, 6, 7]`, and `a` stays `[5, 6, 5, 6]`!"
+  },
+  {
+    "id": "py-ch4-q12",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "4. Tuples",
+    "topic": "Tuple Unpacking Mismatch (ValueError)",
+    "order": 12,
+    "marks": null,
+    "prerequisites": ["py-ch4-q8"],
+    "question": "What happens when the following code is executed?\ntuple_a = (1, 2, 3)\nx, y = tuple_a\na) TypeError\nb) ValueError\nc) IndexError\nd) No error",
+    "simple_explanation": "Unpacking tries to deal 3 values `(1, 2, 3)` into ONLY 2 variables `x, y`! Python refuses to guess what to drop and raises **`ValueError: too many values to unpack (expected 2)`**! (It's `ValueError`, NOT `TypeError` or `IndexError`!)",
+    "missing_basics": [
+      {
+        "term": "Exact Unpacking Match (or Starred *rest)",
+        "explanation": "x, y, z = (1, 2, 3) needs 3 variables for 3 items (or x, *y = (1, 2, 3) puts [2, 3] into y)."
+      }
+    ],
+    "real_life_example": "Unpacking function return values like `lat, lon = get_coords()` catches bugs fast with `ValueError` if the tuple length changes.",
+    "funny_example": "Trying to squeeze 3 passengers into 2 seats (`x, y = (1, 2, 3)`) makes Python yell `ValueError: too many values to unpack`!",
+    "exam_answer": "Correct Option: b) ValueError\n\nExplanation:\n- tuple_a contains 3 elements, while only 2 target variables (x, y) are provided on the left.\n- Python raises `ValueError: too many values to unpack (expected 2)`.",
+    "key_points": [
+      "Unpacking requires the number of variables to match the tuple length.",
+      "Mismatch raises ValueError (not TypeError or IndexError).",
+      "x, y, z = tuple_a succeeds; x, y = tuple_a raises ValueError."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Which exception does `a, b, c, d = (1, 2, 3)` (too few values) raise?",
+        "options": ["TypeError", "ValueError", "IndexError", "KeyError"],
+        "answer_index": 1,
+        "explanation": "Both too many and too few values during unpacking raise ValueError."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "x, y = (1, 2, 3) silently puts 1 into x, 2 into y, and ignores 3.",
+        "answer": false,
+        "explanation": "False! Python raises ValueError instead of silently dropping values."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "How many variables are needed on the left to unpack (10, 20, 30, 40) without `*`? _____",
+        "acceptable_answers": ["4", "four"],
+        "hint": "Match the number of elements.",
+        "explanation": "4 elements require 4 variables."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Tuple Unpacking Mismatch = ValueError",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: Tuple (1, 2, 3) tries pouring 3 values into 2 boxes (x, y); 3rd value overflows with ValueError.\nVoiceover: Trying to unpack 3 items `(1, 2, 3)` into just 2 variables `x, y`? Python won't guess which item to throw away! It immediately raises `ValueError: too many values to unpack`—not TypeError, not IndexError, ALWAYS ValueError! Match variable counts 1-to-1!"
+  },
+  {
+    "id": "py-ch4-q13",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "4. Tuples",
+    "topic": "Single-Element Tuple Syntax (5,)",
+    "order": 13,
+    "marks": null,
+    "prerequisites": ["py-ch4-q8"],
+    "question": "Which of the following creates a tuple with a single item?\na) (5)\nb) (5,)\nc) [5]\nd) {5}",
+    "simple_explanation": "Parentheses around `(5)` just act like regular math brackets—so `(5)` is ONLY an `int` (`5`)! It is the **trailing comma** `,` that actually makes a tuple in Python! So `(5,)` creates a 1-item tuple!",
+    "missing_basics": [
+      {
+        "term": "Bracket Types in Python",
+        "explanation": "(5) = int 5; (5,) = tuple; [5] = list; {5} = set; {} = empty dict."
+      }
+    ],
+    "real_life_example": "Passing a 1-element parameter tuple to SQLite/MySQL queries (`cursor.execute(sql, (user_id,))`) REQUIRES that trailing comma `(user_id,)`!",
+    "funny_example": "The single-element tuple comma `(5,)` is famous for breaking database queries—forget the comma and Python sees plain `(5)` and crashes!",
+    "exam_answer": "Correct Option: b) (5,)\n\nTypes of each option:\n- a) (5)  -> <class 'int'> (parentheses act as grouping)\n- b) (5,) -> <class 'tuple'> (trailing comma creates a 1-element tuple)\n- c) [5]  -> <class 'list'>\n- d) {5}  -> <class 'set'>",
+    "key_points": [
+      "A trailing comma is mandatory for a 1-element tuple: (5,).",
+      "(5) without a comma is just integer 5.",
+      "[5] is a list; {5} is a set."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each Python literal to its actual data type",
+        "pairs": [
+          { "left": "(5)", "right": "int" },
+          { "left": "(5,)", "right": "tuple" },
+          { "left": "[5]", "right": "list" },
+          { "left": "{5}", "right": "set" }
+        ],
+        "explanation": "Notice the trailing comma makes all the difference for a 1-item tuple!"
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "type((5)) returns <class 'tuple'>.",
+        "answer": false,
+        "explanation": "False! type((5)) returns <class 'int'>."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "To make `x = (\"hi\")` a 1-item tuple instead of a string, add a trailing _____: `(\"hi\",)`.",
+        "acceptable_answers": ["comma", ","],
+        "hint": "Punctuation after \"hi\".",
+        "explanation": "The trailing comma makes it a tuple."
+      }
+    ],
+    "video_file": "",
+    "video_title": "The Famous (5,) Single-Item Tuple Comma",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: (5) shows <class 'int'>, [5] shows list, {5} shows set, and adding a tiny comma (5,) flips type to <class 'tuple'>.\nVoiceover: Pop quiz: what is `(5)` in Python? NOT a tuple—it's just the integer 5 in math brackets! To make a 1-item tuple, it's the comma that counts, not the parentheses: write `(5,)`! And remember: `[5]` is a list, `{5}` is a set!"
+  },
+  {
+    "id": "py-ch4-q14",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "4. Tuples",
+    "topic": "Tuple Packing Without Parentheses (b = 10,)",
+    "order": 14,
+    "marks": null,
+    "prerequisites": ["py-ch4-q13"],
+    "question": "Predict the output of the following code:\nb = 10,\nprint(type(b))\na) <class 'int'>\nb) <class 'tuple'>\nc) <class 'list'>\nd) Error",
+    "simple_explanation": "Because Python creates tuples using **commas** (parentheses are optional!), writing `b = 10,` packs `10` into a 1-element tuple `(10,)`! So `type(b)` prints `<class 'tuple'>`!",
+    "missing_basics": [
+      {
+        "term": "Accidental Trailing Comma Bug",
+        "explanation": "Leaving a stray trailing comma at the end of a line like `x = 10,` silently turns `x` into a tuple instead of an int!"
+      }
+    ],
+    "real_life_example": "Returning multiple values like `return total, count` in Python doesn't even need parentheses—the comma automatically packs them into a tuple!",
+    "funny_example": "One stray comma on `price = 99,` turns your integer into `(99,)`—and then `price + 1` crashes later leaving you staring at the screen for 20 minutes!",
+    "exam_answer": "Correct Option: b) <class 'tuple'>\n\nExplanation:\n- In Python, commas (not parentheses) define a tuple.\n- `b = 10,` packs the single value 10 into the tuple `(10,)`.\n- Hence `type(b)` outputs `<class 'tuple'>`.",
+    "key_points": [
+      "Commas alone create tuples (parentheses are optional in packing).",
+      "b = 10, equals (10,), whose type is <class 'tuple'>.",
+      "Watch out for accidental trailing commas on assignments!"
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "What is `type(1, 2)`? Wait: what is `type(x)` after `x = 1, 2`?",
+        "options": ["<class 'int'>", "<class 'tuple'>", "<class 'list'>", "SyntaxError"],
+        "answer_index": 1,
+        "explanation": "x = 1, 2 packs 1 and 2 into the tuple (1, 2)."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Parentheses are strictly required to create a tuple in Python.",
+        "answer": false,
+        "explanation": "False! Commas create tuples (e.g. b = 10, or a = 1, 2, 3), though parentheses are needed for empty () or nested/clear expressions."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "After `b = 10,`, what is `len(b)`? _____",
+        "acceptable_answers": ["1", "one"],
+        "hint": "How many elements are in (10,)?",
+        "explanation": "(10,) has 1 element."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Commas Make Tuples: Why b = 10, Is a Tuple",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: Line `b = 10,` highlights the trailing comma morphing into `(10,)` with badge `<class 'tuple'>`.\nVoiceover: Look closely at `b = 10,`—there's a tiny comma after 10! In Python, commas make tuples, even without parentheses! So `b = 10,` packs 10 into `(10,)`, and `type(b)` prints `<class 'tuple'>`! Cool for `return a, b`, sneaky bug if you leave a stray comma by mistake!"
+  },
+  {
+    "id": "py-ch4-q15",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "4. Tuples",
+    "topic": "Tuple Creation, Immutability, Packing & Unpacking",
+    "order": 15,
+    "marks": null,
+    "prerequisites": ["py-ch4-q12", "py-ch4-q14"],
+    "question": "Explain how a tuple is created, including a tuple with a single item. Explain tuple immutability, packing and unpacking with an example. What error occurs when the number of variables does not match the number of items?",
+    "simple_explanation": "Create a tuple with parentheses `(5, 'Six', 2, 8.2)`, or a trailing comma for 1 item `(1,)`. Tuples are **immutable**—you can't edit elements (`t[0] = 9` raises `TypeError`). **Packing** bundles values together (`t = 1, 2, 3`); **unpacking** splits them back into variables (`a, b, c = ('R', 'e', 'd')`); and a count mismatch raises **`ValueError`**!",
+    "missing_basics": [
+      {
+        "term": "Why Use Tuples Instead of Lists?",
+        "explanation": "Tuples protect fixed data (coordinates, RGB colors, DB records) from accidental edits, use slightly less memory, and can be dictionary keys!"
+      }
+    ],
+    "real_life_example": "Swapping two variables `a, b = b, a` in Python literally packs `(b, a)` into a tuple and unpacks it into `a, b` in one line!",
+    "funny_example": "Lists are erasable whiteboards; tuples are laminated cards—once packed, `t[0] = 99` gets rejected with `TypeError`!",
+    "exam_answer": "1. Creation:\n   - Multi-item: t = (5, \"Six\", 2, 8.2)\n   - Single-item: single = (1,)  # trailing comma required; type is <class 'tuple'>\n2. Immutability:\n   Items cannot be changed in place. Trying t[0] = 99 raises:\n   TypeError: 'tuple' object does not support item assignment.\n3. Packing & Unpacking:\n   - Packing: packed = 1, 2, 3  -> (1, 2, 3)\n   - Unpacking: s_1, s_2, s_3 = ('R', 'e', 'd') -> s_1 = 'R', s_2 = 'e', s_3 = 'd'\n4. Mismatch Error:\n   If variable count != tuple length, Python raises ValueError.",
+    "key_points": [
+      "Single-item tuple needs a trailing comma: (1,).",
+      "Tuples are immutable -> item assignment raises TypeError.",
+      "Packing bundles values into a tuple; unpacking assigns them to variables.",
+      "Variable count mismatch on unpacking raises ValueError."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each tuple error to what triggers it",
+        "pairs": [
+          { "left": "t[0] = 99", "right": "TypeError (immutable)" },
+          { "left": "x, y = (1, 2, 3)", "right": "ValueError (unpacking mismatch)" },
+          { "left": "t.append(4)", "right": "AttributeError (no append on tuple)" }
+        ],
+        "explanation": "Three distinct errors every Python student should recognize."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "s_1, s_2, s_3 = ('R', 'e', 'd') sets s_1 to 'R'.",
+        "answer": true,
+        "explanation": "True! Each variable receives the matching tuple element."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "Putting `1, 2, 3` into a single tuple `t = 1, 2, 3` is called tuple _____.",
+        "acceptable_answers": ["packing"],
+        "hint": "Opposite of unpacking.",
+        "explanation": "Grouping values into a tuple is called packing."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Tuples Complete: Creation, Packing, Unpacking & Errors",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: (1,) created -> TypeError on t[0]=99 -> packing `1, 2, 3` -> unpacking `s_1, s_2, s_3 = ('R','e','d')` -> ValueError on mismatch.\nVoiceover: Everything about Python tuples in 40 seconds! Create with parentheses, and remember a 1-item tuple MUST have a comma: `(1,)`. Tuples are immutable—try `t[0] = 99` and get a `TypeError`. Packing bundles values like `1, 2, 3` into `(1, 2, 3)`. Unpacking splits `('R', 'e', 'd')` into `s_1, s_2, s_3`—and if the counts don't match, you get a `ValueError`!"
+  },
+  {
+    "id": "py-ch4-q16",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Lists and Tuples",
+    "section": "4. Tuples",
+    "topic": "Tuple Methods (count, index), Slicing & AttributeError on append",
+    "order": 16,
+    "marks": null,
+    "prerequisites": ["py-ch4-q15"],
+    "question": "Write the output and explain why the last statement fails (name the error):\ncolors = (\"red\", \"green\", \"blue\", \"green\")\nfirst, second, third, fourth = colors\nprint(third)\nprint(colors[-2:])\nprint(colors.count(\"green\"))\nprint(colors.index(\"blue\"))\ncolors.append(\"pink\")",
+    "simple_explanation": "Line by line: unpacking puts `'blue'` in `third`. `colors[-2:]` slices the last 2 items -> `('blue', 'green')` (still a tuple!). `.count('green')` finds `2` occurrences. `.index('blue')` finds first index `2`. Finally `colors.append('pink')` crashes with **`AttributeError`**—because tuples are immutable, they don't even HAVE an `.append()` method!",
+    "missing_basics": [
+      {
+        "term": "Only 2 Tuple Methods: count() and index()",
+        "explanation": "Tuples only support read-only methods count() and index(). Mutating list methods (append, remove, sort, reverse) don't exist on tuples, raising AttributeError."
+      }
+    ],
+    "real_life_example": "Knowing `AttributeError` vs `TypeError` helps you debug immediately when you accidentally pass a tuple where a list was expected.",
+    "funny_example": "Calling `colors.append('pink')` on a tuple doesn't say 'can't modify' (`TypeError`)—it says `AttributeError: 'tuple' object has no attribute 'append'` because Python didn't even give tuples an append button!",
+    "exam_answer": "Exact Output:\nblue\n('blue', 'green')\n2\n2\nAttributeError: 'tuple' object has no attribute 'append'\n\nWhy the last statement fails:\nTuples are immutable and therefore do not have mutating methods like append(). Calling colors.append(\"pink\") raises AttributeError.",
+    "key_points": [
+      "Unpacking assigns third = 'blue'; colors[-2:] = ('blue', 'green').",
+      "colors.count('green') = 2; colors.index('blue') = 2.",
+      "colors.append('pink') raises AttributeError (tuples have no append method)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Which exact exception is raised by `colors.append(\"pink\")`?",
+        "options": ["TypeError", "ValueError", "AttributeError", "IndexError"],
+        "answer_index": 2,
+        "explanation": "Tuples have no .append() attribute, so AttributeError is raised."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "On `colors = (\"red\", \"green\", \"blue\", \"green\")`, what does `colors.index(\"blue\")` print? _____",
+        "acceptable_answers": ["2", "two"],
+        "hint": "0=red, 1=green, 2=blue.",
+        "explanation": "'blue' sits at index 2."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Slicing a tuple (`colors[-2:]`) returns a list.",
+        "answer": false,
+        "explanation": "False! Slicing a tuple returns a new tuple: ('blue', 'green')."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Tuple Methods + Why .append() Raises AttributeError",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Trace prints 'blue', ('blue','green'), 2, 2, then colors.append('pink') flashes AttributeError.\nVoiceover: Let's trace this tuple program! Unpacking gives `third = 'blue'`. Slicing `colors[-2:]` gives a tuple `('blue', 'green')`. Two read-only methods work on tuples: `.count('green')` prints 2, and `.index('blue')` prints 2. Last line: `colors.append('pink')`! Remember: tuples are immutable so Python didn't even give them an append button—it crashes with `AttributeError`!"
+  }
+]

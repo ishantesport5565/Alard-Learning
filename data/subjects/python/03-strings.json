@@ -1,0 +1,337 @@
+[
+  {
+    "id": "py-ch3-q1",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Strings",
+    "section": "1. String traversal",
+    "topic": "Case-Sensitive String Traversal With continue",
+    "order": 1,
+    "marks": null,
+    "prerequisites": ["py-ch2-q6", "py-ch2-q14"],
+    "question": "Predict the output of the following code:\nword = \"Engineering\"\ncount = 0\nfor ch in word:\n    if ch == \"e\":\n        continue\n    count = count + 1\nprint(count)\na) 8\nb) 9\nc) 11\nd) 0",
+    "simple_explanation": "Python comparisons are **case-sensitive**: `'E' == 'e'` is `False`! Count the letters in `\"Engineering\"`: 11 letters total. Only the TWO lowercase `'e'`s (at index 5 and 6) match `ch == \"e\"` and get skipped—capital `'E'` at the start IS counted! `11 - 2 = 9`!",
+    "missing_basics": [
+      {
+        "term": "Case Sensitivity in Python",
+        "explanation": "'E' and 'e' are different characters (ASCII 69 vs 101). Use .lower() if you want case-insensitive matching."
+      }
+    ],
+    "real_life_example": "Password validators and text parsers distinguish uppercase from lowercase unless `.lower()` or `.casefold()` is called explicitly.",
+    "funny_example": "Pick option 8 and you accidentally threw out capital `'E'` too—Python is super picky about upper vs lower case!",
+    "exam_answer": "Correct Option: b) 9\n\nWorking:\n- \"Engineering\" has 11 characters: E-n-g-i-n-e-e-r-i-n-g.\n- ch == \"e\" matches ONLY lowercase 'e' (2 occurrences), NOT uppercase 'E'.\n- Those 2 lowercase 'e's hit continue and skip count += 1.\n- Remaining characters counted: 11 - 2 = 9.",
+    "key_points": [
+      "\"Engineering\" has 11 characters total.",
+      "ch == \"e\" is case-sensitive: skips only the two lowercase 'e's (not 'E').",
+      "count = 11 - 2 = 9."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "How many characters are in \"Engineering\"? _____",
+        "acceptable_answers": ["11", "eleven"],
+        "hint": "Count E-n-g-i-n-e-e-r-i-n-g.",
+        "explanation": "11 characters total."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "In Python, \"E\" == \"e\" evaluates to True.",
+        "answer": false,
+        "explanation": "False! String equality is case-sensitive."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "What would print if the check were `if ch.lower() == \"e\":` instead?",
+        "options": ["9", "8", "11", "2"],
+        "answer_index": 1,
+        "explanation": "Then capital 'E' plus two 'e's (3 total) would be skipped: 11 - 3 = 8."
+      }
+    ],
+    "video_file": "",
+    "video_title": "The Case-Sensitivity Trap in 'Engineering'",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: Letters E-n-g-i-n-e-e-r-i-n-g scan left to right; capital E counts green (+1), only the two lowercase e's skip, ending at 9.\nVoiceover: Quick string trap! How many times does count go up on 'Engineering' when skipping `ch == 'e'`? Careful—'Engineering' has 11 letters, with ONE capital E and TWO lowercase e's. Python is case-sensitive, so `'E' == 'e'` is False! Only the 2 lowercase e's skip: 11 minus 2 equals 9!"
+  },
+  {
+    "id": "py-ch3-q2",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Strings",
+    "section": "1. String traversal",
+    "topic": "Palindrome Check With [::-1] & Counting Upper/Lower/Digits",
+    "order": 2,
+    "marks": null,
+    "prerequisites": ["py-ch3-q1"],
+    "question": "Write a Python program that reads a string, checks whether it is a palindrome (ignoring upper/lower case) using slicing, and counts the uppercase letters, lowercase letters and digits in it using a for loop.",
+    "simple_explanation": "Reversing ANY string in Python takes just `clean[::-1]` (step `-1` walks backwards!). To ignore case on the palindrome check (`\"Madam\"` vs `\"madaM\"`), lowercase a copy FIRST (`clean = text.lower()`) and check `clean == clean[::-1]`—while still looping over the ORIGINAL `text` with `ch.isupper()`, `ch.islower()`, and `ch.isdigit()` so uppercase letters get counted accurately!",
+    "missing_basics": [
+      {
+        "term": "String Character Checks",
+        "explanation": "ch.isupper() checks A-Z; ch.islower() checks a-z; ch.isdigit() checks 0-9."
+      }
+    ],
+    "real_life_example": "Password strength checkers loop over characters with `.isupper()`, `.islower()`, and `.isdigit()` just like this!",
+    "funny_example": "Don't lowercase `text` directly (`text = text.lower()`) before counting uppercase letters—or your Upper count will ALWAYS be 0! Keep `clean = text.lower()` separate!",
+    "exam_answer": "Program:\ntext = input(\"Enter text: \")\nclean = text.lower()\nif clean == clean[::-1]:\n    print(\"Palindrome\")\nelse:\n    print(\"Not a palindrome\")\n\nupper = lower = digits = 0\nfor ch in text:\n    if ch.isupper():\n        upper += 1\n    elif ch.islower():\n        lower += 1\n    elif ch.isdigit():\n        digits += 1\nprint(\"Upper:\", upper, \"Lower:\", lower, \"Digits:\", digits)\n\n# Sample: Madam -> Palindrome, Upper: 1 Lower: 4 Digits: 0\n# Sample: Py3thon -> Not a palindrome, Upper: 1 Lower: 5 Digits: 1",
+    "key_points": [
+      "Reverse a string with slice s[::-1].",
+      "Compare text.lower() == text.lower()[::-1] for case-insensitive palindrome check.",
+      "Keep original text intact for isupper(), islower(), isdigit() counts."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "To reverse a string s using Python slicing, write s[_____].",
+        "acceptable_answers": ["::-1"],
+        "hint": "Start:Stop:Step with step -1.",
+        "explanation": "s[::-1] steps backwards from end to start."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "For input \"Py3thon\", what are (Upper, Lower, Digits)?",
+        "options": ["(0, 6, 1)", "(1, 5, 1)", "(1, 6, 0)", "(2, 4, 1)"],
+        "answer_index": 1,
+        "explanation": "'P' is upper (1), 'ython' are lower (5), '3' is a digit (1)."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "\"Madam\" == \"Madam\"[::-1] evaluates to True without .lower().",
+        "answer": false,
+        "explanation": "False! \"Madam\"[::-1] is \"madaM\", which differs in case from \"Madam\"."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Palindrome Check + Character Counter in Python",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: 'Madam' lowercases to 'madam', flips with [::-1] -> Palindrome! Then 'Py3thon' scans P(upper), y,t,h,o,n(lower), 3(digit).\nVoiceover: Two classic string tasks in 10 lines! To check a palindrome ignoring case, store `clean = text.lower()` and test `clean == clean[::-1]`. Why keep `text` untouched? Because next we loop `for ch in text:` using `ch.isupper()`, `ch.islower()`, and `ch.isdigit()`! For 'Py3thon', Upper=1, Lower=5, Digits=1!"
+  },
+  {
+    "id": "py-ch3-q3",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Strings",
+    "section": "1. String traversal",
+    "topic": "Counting Vowels Using `in` Membership Operator",
+    "order": 3,
+    "marks": null,
+    "prerequisites": ["py-ch3-q1"],
+    "question": "Write a Python program that reads a string and displays the number of vowels in it, using a for loop and the membership operator.",
+    "simple_explanation": "Convert the text to lowercase (`text.lower()`) so uppercase `A, E, I, O, U` match automatically! Then loop through every character `ch` and check `if ch in \"aeiou\":`—Python's `in` operator replaces 5 messy `or` comparisons with one clean expression!",
+    "missing_basics": [
+      {
+        "term": "Membership Operator `in`",
+        "explanation": "x in sequence returns True if x exists inside that string, list, tuple, or set."
+      }
+    ],
+    "real_life_example": "Checking allow-lists, valid menu choices (`choice in \"yn\"`), and text analytics use `in` daily.",
+    "funny_example": "Writing `if ch == 'a' or ch == 'e' or ch == 'i' or ch == 'o' or ch == 'u' or ch == 'A'...` wears out your keyboard—`if ch in \"aeiou\":` on `.lower()` takes 18 characters!",
+    "exam_answer": "Program:\ntext = input(\"Enter a string: \")\ncount = 0\nfor ch in text.lower():\n    if ch in \"aeiou\":\n        count = count + 1\nprint(\"Vowels:\", count)\n\n# Sample runs:\n# Programming -> 3 (o, a, i)\n# EDUCATION -> 5 (e, u, a, i, o)",
+    "key_points": [
+      "Use text.lower() to count both uppercase and lowercase vowels.",
+      "Membership operator `in` tests `ch in \"aeiou\"` concisely.",
+      "Programming -> 3 vowels; EDUCATION -> 5 vowels."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "How many vowels are counted in \"Programming\"? _____",
+        "acceptable_answers": ["3", "three"],
+        "hint": "o, a, i.",
+        "explanation": "Pr-o-gr-a-mm-i-ng has 3 vowels."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Without .lower(), `ch in \"aeiou\"` would return 0 vowels for \"EDUCATION\".",
+        "answer": true,
+        "explanation": "True! All letters in \"EDUCATION\" are uppercase."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "What does `'x' not in 'aeiou'` evaluate to?",
+        "options": ["True", "False", "0", "Error"],
+        "answer_index": 0,
+        "explanation": "'x' is not in 'aeiou', so `not in` returns True."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Count Vowels Cleanly With the `in` Operator",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: 'EDUCATION' transforms via .lower() to 'education'; vowels e, u, a, i, o light up against 'aeiou' to reach 5.\nVoiceover: Counting vowels? Skip 10 `or` statements! Lowercase the string with `text.lower()`, loop `for ch in text.lower():`, and check `if ch in 'aeiou':`! Membership operator `in` keeps your code tiny and clean—'Programming' gives 3, and 'EDUCATION' gives all 5!"
+  },
+  {
+    "id": "py-ch3-q4",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Strings",
+    "section": "2. String slicing and methods",
+    "topic": "Positive Slicing s[1:4] & Negative Indexing s[-1]",
+    "order": 4,
+    "marks": null,
+    "prerequisites": ["py-ch3-q1"],
+    "question": "Predict the output of the following code:\ns = \"PYTHON\"\nprint(s[1:4], s[-1])\na) YTHO N\nb) YTH N\nc) PYT N\nd) YTH P",
+    "simple_explanation": "Python indexes start at `0` (`0=P, 1=Y, 2=T, 3=H, 4=O, 5=N`) and slice `s[start:stop]` **ALWAYS excludes `stop`**! So `s[1:4]` takes indexes `1, 2, 3` -> `\"YTH\"` (index 4 `'O'` is excluded!). And negative index `s[-1]` always grabs the LAST character -> `'N'`! Output: `YTH N`.",
+    "missing_basics": [
+      {
+        "term": "Half-Open Slice [start:stop]",
+        "explanation": "s[1:4] includes index 1 and stops BEFORE index 4 (so length is 4 - 1 = 3 characters)."
+      }
+    ],
+    "real_life_example": "Extracting file extensions (`name[-4:]`) or area codes (`phone[0:3]`) uses slicing and negative indexing constantly.",
+    "funny_example": "Think of `s[1:4]` like `range(1, 4)`: `4` is the bouncer at the door—indexes `1, 2, 3` get in, index `4` stays outside!",
+    "exam_answer": "Correct Option: b) YTH N\n\nIndexes of \"PYTHON\":\n 0: P (-6), 1: Y (-5), 2: T (-4), 3: H (-3), 4: O (-2), 5: N (-1).\n- s[1:4] = characters at indexes 1, 2, 3 = \"YTH\".\n- s[-1] = last character = \"N\".\n- print() prints space-separated: YTH N.",
+    "key_points": [
+      "0-based indexing: P(0), Y(1), T(2), H(3), O(4), N(5).",
+      "Slice s[1:4] includes 1, 2, 3 and EXCLUDES 4 -> \"YTH\".",
+      "s[-1] always gets the last character -> \"N\"."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "For s = \"PYTHON\", what does s[-2] return? _____",
+        "acceptable_answers": ["O", "'O'", "\"O\""],
+        "hint": "Second character from the end.",
+        "explanation": "s[-1] is 'N', so s[-2] is 'O'."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "s[1:4] on \"PYTHON\" has 4 characters.",
+        "answer": false,
+        "explanation": "False! Length of s[1:4] is 4 - 1 = 3 characters (\"YTH\")."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "Which slice of \"PYTHON\" returns \"PYT\"?",
+        "options": ["s[1:3]", "s[0:3]", "s[0:2]", "s[:2]"],
+        "answer_index": 1,
+        "explanation": "Indexes 0, 1, 2 -> s[0:3] (or s[:3])."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Slicing 'PYTHON': Why s[1:4] Is 'YTH'",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: P-Y-T-H-O-N labeled 0..5 above and -6..-1 below; s[1:4] highlights boxes 1,2,3 (YTH) and s[-1] highlights box -1 (N).\nVoiceover: Slicing 'PYTHON' is easy once you remember start is 0 and stop is EXCLUDED! Index 0 is P, 1 is Y, 2 is T, 3 is H, 4 is O, 5 is N. So `s[1:4]` grabs indexes 1, 2, 3—'YTH', stopping before 4! And `s[-1]` always grabs the last character—'N'. Output: YTH N!"
+  },
+  {
+    "id": "py-ch3-q5",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Strings",
+    "section": "2. String slicing and methods",
+    "topic": "String Immutability ('cat' -> 'bat' & TypeError)",
+    "order": 5,
+    "marks": null,
+    "prerequisites": ["py-ch3-q4"],
+    "question": "What is meant by 'strings are immutable' in Python? Show how the string \"cat\" can be changed to \"bat\", and state what happens if you try s[0] = \"m\".",
+    "simple_explanation": "'Immutable' means once a string object is created in memory, you CANNOT edit any character inside it in place! Trying `s[0] = \"m\"` immediately crashes with `TypeError: 'str' object does not support item assignment`. Instead, build a brand-new string using slicing + concatenation (`s = \"b\" + s[1:]`) and point `s` to it!",
+    "missing_basics": [
+      {
+        "term": "Rebinding vs Mutating",
+        "explanation": "s = \"b\" + s[1:] does NOT edit \"cat\"; it creates a brand-new string \"bat\" and points the variable name s to the new string."
+      }
+    ],
+    "real_life_example": "Because Python strings are immutable, they can safely be used as dictionary keys and inside sets without their hash changing.",
+    "funny_example": "A Python string is carved in stone—you can't erase letter 0 of `\"cat\"`! If you want `\"bat\"`, carve a new stone `\"b\" + s[1:]`!",
+    "exam_answer": "String Immutability:\nOnce a string is created in Python, its characters cannot be altered in place.\n\nChanging \"cat\" to \"bat\":\ns = \"cat\"\ns = \"b\" + s[1:]   # creates a new string \"bat\" (\"b\" + \"at\")\nprint(s)          # Output: bat\n\nWhat happens on s[0] = \"m\":\nRaises TypeError: 'str' object does not support item assignment.",
+    "key_points": [
+      "Strings cannot be modified in place (immutable).",
+      "Create a modified version via slicing/concatenation: s = \"b\" + s[1:].",
+      "Direct item assignment s[0] = \"m\" raises TypeError."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "What error does `s = \"cat\"; s[0] = \"m\"` raise in Python?",
+        "options": ["ValueError", "IndexError", "TypeError", "AttributeError"],
+        "answer_index": 2,
+        "explanation": "TypeError: 'str' object does not support item assignment."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "To turn s = \"cat\" into \"bat\" using slicing, write s = \"b\" + s[_____].",
+        "acceptable_answers": ["1:"],
+        "hint": "Everything from index 1 to the end ('at').",
+        "explanation": "s[1:] is \"at\", so \"b\" + s[1:] is \"bat\"."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Calling s.replace('c', 'b') mutates the original string object in place.",
+        "answer": false,
+        "explanation": "False! All string methods return a NEW string and leave the original string untouched."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Strings Are Carved in Stone (Immutable!)",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Stone tablet 'cat' cracks with TypeError on s[0]='m'; instead a new tablet 'bat' is built from 'b' + s[1:].\nVoiceover: What does 'strings are immutable' mean? Once a string is created in Python, you CANNOT change its characters in place! Try `s[0] = 'm'` on 'cat' and Python throws a TypeError! To get 'bat', build a brand-new string with slicing: `s = 'b' + s[1:]`. That glues 'b' to 'at' and points s to the new string!"
+  },
+  {
+    "id": "py-ch3-q6",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Strings",
+    "section": "2. String slicing and methods",
+    "topic": "7 Essential String Methods (strip, upper, lower, replace, split, find, count)",
+    "order": 6,
+    "marks": null,
+    "prerequisites": ["py-ch3-q5"],
+    "question": "Explain strip(), upper(), lower(), replace(), split(), find() and count(). Write the output of a program applying each of them to \" Hello Python World \".",
+    "simple_explanation": "Master these 7 string methods: `strip()` trims leading/trailing spaces (`\"Hello Python World\"`), `upper()`/`lower()` change case, `replace(a, b)` swaps text, `split()` chops a sentence at whitespace into a **list of words** (`['Hello', 'Python', 'World']`), `find(sub)` gives the starting index of `sub` (or `-1` if missing!), and `count(sub)` counts non-overlapping matches (`\"o\"` appears `3` times)!",
+    "missing_basics": [
+      {
+        "term": "find() Returns -1 vs index() Raising ValueError",
+        "explanation": "find() safely returns -1 if a substring isn't found; index() crashes with ValueError."
+      }
+    ],
+    "real_life_example": "Cleaning messy CSV/form inputs uses `.strip().lower().split()` constantly.",
+    "funny_example": "Remember `\" Hello Python World \".strip()` does NOT mutate the string—if you don't save `t = text.strip()`, the original `text` still has both spaces!",
+    "exam_answer": "Methods:\n- strip(): Removes leading & trailing whitespace.\n- upper() / lower(): Returns uppercase / lowercase copy.\n- replace(old, new): Replaces occurrences of old with new.\n- split(): Splits string into a list of words (by whitespace by default).\n- find(sub): Returns first index of sub (or -1 if not found).\n- count(sub): Counts occurrences of sub.\n\nProgram Output on t = \" Hello Python World \".strip():\nHello Python World\nHELLO PYTHON WORLD\nhello python world\nHello Python Lab\n['Hello', 'Python', 'World']\n6\n3\n(Note: 'Python' starts at index 6 in \"Hello Python World\", and 'o' appears 3 times.)",
+    "key_points": [
+      "strip() trims outer spaces only (not spaces between words).",
+      "split() returns a Python list of substrings.",
+      "find(\"Python\") returns index 6 (returns -1 when missing).",
+      "count(\"o\") returns 3 in \"Hello Python World\"."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each method on t = \"Hello Python World\" to its return value",
+        "pairs": [
+          { "left": "t.split()", "right": "['Hello', 'Python', 'World']" },
+          { "left": "t.find('Python')", "right": "6" },
+          { "left": "t.count('o')", "right": "3" },
+          { "left": "t.replace('World', 'Lab')", "right": "'Hello Python Lab'" }
+        ],
+        "explanation": "All string methods return new values without mutating t."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "What does \"Hello\".find(\"z\") return when the substring is NOT found? _____",
+        "acceptable_answers": ["-1"],
+        "hint": "Safe integer indicator (not an error).",
+        "explanation": "find() returns -1 when not found."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "\"  a b  \".strip() removes the space between 'a' and 'b' as well.",
+        "answer": false,
+        "explanation": "False! strip() only removes leading and trailing spaces, leaving 'a b'."
+      }
+    ],
+    "video_file": "",
+    "video_title": "7 Must-Know Python String Methods",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: ' Hello Python World ' trims edges with strip(), transforms via upper/lower/replace, splits into 3-word list, finds 'Python' at 6, and counts 3 'o's.\nVoiceover: Seven string methods that solve 90% of Python text tasks! `strip()` trims outer spaces. `upper()` and `lower()` switch case. `replace()` swaps words. `split()` chops text into a list of words! `find('Python')` gives starting index 6—or -1 if missing. And `count('o')` counts 3 o's in 'Hello Python World'!"
+  }
+]

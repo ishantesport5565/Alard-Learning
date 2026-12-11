@@ -1,0 +1,235 @@
+[
+  {
+    "id": "py-ch1-q1",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Python Basics and Conditionals",
+    "section": "1. Data Types and Variables",
+    "topic": "String Repetition ('5' * 2) vs Math",
+    "order": 1,
+    "marks": null,
+    "prerequisites": [],
+    "question": "Predict the output of the following code:\nx = \"5\"\ny = 2\nprint(x * y)\na) 10\nb) 55\nc) Error\nd) 7",
+    "simple_explanation": "Because \"5\" is wrapped in quotes, Python treats it as text (str), NOT the number 5 (int)! Multiplying a string by an integer 2 repeats that text twice—gluing \"5\" and \"5\" into \"55\", NOT 10!",
+    "missing_basics": [
+      {
+        "term": "String * Integer vs String + Integer",
+        "explanation": "str * int repeats the string (\"5\" * 2 -> \"55\"), whereas str + int crashes with TypeError because Python won't guess between math addition and text joining."
+      }
+    ],
+    "real_life_example": "Printing separator lines like print(\"-\" * 30) in console reports uses string repetition cleanly in 1 line.",
+    "funny_example": "Telling Python \"pizza\" * 2 gives you \"pizzapizza\", not pizza squared! Quotes turn digits into plain letters!",
+    "exam_answer": "Correct Option: b) 55\n\nExplanation:\n- x = \"5\" is of type str (string), while y = 2 is of type int.\n- Applying * between a str and an int repeats the string y times.\n- Therefore \"5\" * 2 evaluates to \"55\" (printed without quotes as 55).\n- Note: \"5\" + 2 would raise a TypeError.",
+    "key_points": [
+      "Quotes make \"5\" a str, not an int.",
+      "str * int repeats the text ('5' * 2 = '55').",
+      "str + int raises TypeError unless converted with int() or str()."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "In Python, print(\"Ha\" * 3) outputs _____.",
+        "acceptable_answers": ["HaHaHa", "\"HaHaHa\""],
+        "hint": "Repeats 'Ha' 3 times.",
+        "explanation": "\"Ha\" * 3 evaluates to \"HaHaHa\"."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "\"5\" + 2 in Python outputs \"52\".",
+        "answer": false,
+        "explanation": "False! Adding str + int raises TypeError in Python."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "What is the data type of x = \"5\"?",
+        "options": ["int", "float", "str", "bool"],
+        "answer_index": 2,
+        "explanation": "Anything inside quotes is a str."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Why '5' * 2 Prints 55 in Python",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: '5' wearing quote sunglasses meets 2; * clones '5' into '55', while '5' + 2 flashes a red TypeError badge.\nVoiceover: Quick Python trap! What does print('5' * 2) output—10? Nope, it prints 55! Quotes make '5' a string, not a number, so multiplying by 2 glues two copies together: '55'! Careful though: '5' * 2 works, while '5' + 2 crashes with a TypeError!"
+  },
+  {
+    "id": "py-ch1-q2",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Python Basics and Conditionals",
+    "section": "1. Data Types and Variables",
+    "topic": "Core Types (int, float, str, bool), type() & int() Conversion",
+    "order": 2,
+    "marks": null,
+    "prerequisites": ["py-ch1-q1"],
+    "question": "Explain the basic data types int, float, str and bool in Python with one example each. How can you find the type of a value, and how do you convert the input \"25\" into a number?",
+    "simple_explanation": "Python's 4 everyday types: `int` (whole numbers like `19`), `float` (decimals like `45.5`), `str` (text in quotes like `\"Ravi\"`), and `bool` (`True` or `False`). Call `type(value)` to inspect any variable's type, and wrap text like `\"25\"` inside `int(\"25\")` (or `float(\"25\")`) to turn it into a real number you can do math with!",
+    "missing_basics": [
+      {
+        "term": "input() Always Returns a str",
+        "explanation": "Even when a user types 25 at input(), Python gives you \"25\" as text—you MUST wrap it in int() or float() before adding/multiplying numbers!"
+      }
+    ],
+    "real_life_example": "E-commerce checkout converts form text like `\"25\"` quantity using `int()` before multiplying by product price (`float`).",
+    "funny_example": "Forgetting `int(input())` is why Python thinks `\"25\" + \"5\"` is `\"255\"` instead of `30`!",
+    "exam_answer": "Four Basic Types:\n1. int: Whole numbers without decimal point (e.g. age = 19 -> <class 'int'>).\n2. float: Numbers with decimal point (e.g. price = 45.5 -> <class 'float'>).\n3. str: Text inside quotes (e.g. name = \"Ravi\" -> <class 'str'>).\n4. bool: Logical True or False (e.g. passed = 40 > 35 -> True, <class 'bool'>).\n\nChecking & Converting:\n- Find type: type(x) (e.g. print(type(age))).\n- Convert \"25\" to number: n = int(\"25\") (or float(\"25\")).\n\nCode & Output:\nage = 19; price = 45.5; name = \"Ravi\"; passed = 40 > 35\nprint(type(age), type(price), type(name), type(passed))\nn = int(\"25\")\nprint(n + 5)  # Output: 30",
+    "key_points": [
+      "int (whole), float (decimal), str (text), bool (True/False).",
+      "type(val) returns the object's class (e.g. <class 'int'>).",
+      "int(\"25\") converts string digits to integer 25 (float() for decimals)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each Python value to its data type",
+        "pairs": [
+          { "left": "19", "right": "int" },
+          { "left": "45.5", "right": "float" },
+          { "left": "\"Ravi\"", "right": "str" },
+          { "left": "40 > 35", "right": "bool" }
+        ],
+        "explanation": "Python infers each variable's type dynamically."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "To check the data type of variable x in Python, call _____(x).",
+        "acceptable_answers": ["type"],
+        "hint": "Built-in inspection function.",
+        "explanation": "type(x) returns x's data type."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "input() automatically returns an int when the user types digits like 25.",
+        "answer": false,
+        "explanation": "False! input() ALWAYS returns a str; wrap it in int() or float() for math."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Python's 4 Basic Types & int() Conversion",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: 4 cards pop in—int(19), float(45.5), str('Ravi'), bool(True)—then string '25' passes through int('25') machine and adds 5 to become 30.\nVoiceover: Four core Python types! `int` for whole numbers like 19, `float` for decimals like 45.5, `str` for quoted text like 'Ravi', and `bool` for True or False. Not sure what type a variable holds? Call `type(x)`. Got user text like '25'? Wrap it in `int('25')` to turn it into real number 25 before doing math!"
+  },
+  {
+    "id": "py-ch1-q3",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Python Basics and Conditionals",
+    "section": "2. Operators and Expressions",
+    "topic": "Floor Division (//), Modulo (%) & Power (**)",
+    "order": 3,
+    "marks": null,
+    "prerequisites": ["py-ch1-q2"],
+    "question": "Predict the output of the following code:\nprint(17 // 5, 17 % 5, 2 ** 3)\na) 3 2 8\nb) 3.4 2 6\nc) 3 2 6\nd) 3.4 2 8",
+    "simple_explanation": "Three super-handy Python math operators! `//` is **floor division** (drops the decimal remainder: 17 / 5 = 3.4 -> `3`). `%` is **modulo** (gives ONLY the remainder: 17 = 5x3 + `2`, so `2`). `**` is **power** (2 to the 3rd power: 2 x 2 x 2 = `8`, NOT 2 x 3 = 6)!",
+    "missing_basics": [
+      {
+        "term": "/ vs //",
+        "explanation": "Single slash 17 / 5 ALWAYS returns a float (3.4) in Python 3; double slash 17 // 5 returns integer floor division (3)."
+      }
+    ],
+    "real_life_example": "Converting 125 minutes into hours and minutes uses `125 // 60` (`2` hours) and `125 % 60` (`5` minutes)!",
+    "funny_example": "Splitting 17 chocolates among 5 friends fairly? Everyone gets `17 // 5 = 3` whole chocolates, and `17 % 5 = 2` remainders stay for you!",
+    "exam_answer": "Correct Option: a) 3 2 8\n\nBreakdown:\n- 17 // 5 = 3 (floor division drops the fractional .4).\n- 17 % 5 = 2 (modulo gives remainder: 17 = 5 x 3 + 2).\n- 2 ** 3 = 8 (exponentiation: 2^3 = 2 x 2 x 2 = 8).\n- Output printed space-separated: 3 2 8.",
+    "key_points": [
+      "// gives integer quotient (floor division); / always gives float.",
+      "% gives the remainder after division.",
+      "** computes exponentiation (power), NOT multiplication."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each Python expression to its result",
+        "pairs": [
+          { "left": "17 / 5", "right": "3.4" },
+          { "left": "17 // 5", "right": "3" },
+          { "left": "17 % 5", "right": "2" },
+          { "left": "2 ** 3", "right": "8" }
+        ],
+        "explanation": "Know /, //, %, and ** cold for output questions!"
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "In Python, 25 % 7 evaluates to _____.",
+        "acceptable_answers": ["4", "four"],
+        "hint": "7 x 3 = 21; remainder is 25 - 21.",
+        "explanation": "25 = 7 x 3 + 4, so remainder is 4."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "In Python 3, 10 / 2 produces the integer 5.",
+        "answer": false,
+        "explanation": "False! Single slash / always produces a float (5.0); 10 // 2 produces 5."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Floor Division (//), Remainder (%) & Power (**)",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: 17 chocolates shared among 5 kids -> 3 each (17//5) with 2 left over (17%5); 2**3 stacks 2x2x2=8.\nVoiceover: Three Python operators you'll see in every exam! Double slash `//` is floor division—17 // 5 gives whole quotient 3 (while single slash gives 3.4). Percent `%` is remainder—17 divided by 5 leaves 2. Double star `**` is power—2**3 is 2x2x2 = 8, never 6! Output: 3 2 8!"
+  },
+  {
+    "id": "py-ch1-q4",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Python Basics and Conditionals",
+    "section": "3. Conditional Statements",
+    "topic": "if / elif / else & Grade Calculator with Validation",
+    "order": 4,
+    "marks": null,
+    "prerequisites": ["py-ch1-q2"],
+    "question": "Explain the if, if-else and if-elif-else statements in Python. Write a program that reads marks (0 to 100) and displays grade: >=90 A, 75-89 B, 60-74 C, 40-59 D, <40 Fail, and outside 0-100 'Invalid marks'.",
+    "simple_explanation": "Python runs ONLY the FIRST true branch in an `if / elif / else` chain! Always check invalid range FIRST (`if marks < 0 or marks > 100:` -> `'Invalid marks'`), then check grades top-down (`>= 90`, `>= 75`, `>= 60`, `>= 40`, `else` Fail). Because `elif` stops once a branch matches, checking `>= 75` automatically excludes `>= 90`—clean and bug-free!",
+    "missing_basics": [
+      {
+        "term": "Order Matters in if-elif Chains",
+        "explanation": "If you put `if marks >= 40` BEFORE `elif marks >= 90`, a 95 would match `>= 40` and wrongly get Grade D! Always go highest-to-lowest (or check invalid bounds first)."
+      }
+    ],
+    "real_life_example": "Result portals, tax brackets, and discount tiers all use ordered `if-elif-else` chains with input validation at the top.",
+    "funny_example": "Checking `marks >= 90` BEFORE `marks > 100` would award `105` marks an `A` instead of `Invalid marks`—always catch cheaters (`< 0 or > 100`) on line 1!",
+    "exam_answer": "Statements:\n- if: Runs indented block only if condition is True.\n- if-else: Chooses between two mutually exclusive blocks.\n- if-elif-else: Checks multiple conditions top-to-bottom; executes ONLY the first True block.\n(Remember colon ':' at line end and 4-space indentation.)\n\nProgram:\nmarks = int(input(\"Enter marks: \"))\nif marks < 0 or marks > 100:\n    print(\"Invalid marks\")\nelif marks >= 90:\n    print(\"Grade A\")\nelif marks >= 75:\n    print(\"Grade B\")\nelif marks >= 60:\n    print(\"Grade C\")\nelif marks >= 40:\n    print(\"Grade D\")\nelse:\n    print(\"Fail\")\n\n# Sample runs: 82 -> Grade B | 35 -> Fail | 105 -> Invalid marks",
+    "key_points": [
+      "if-elif-else executes ONLY the first matching branch.",
+      "Always validate invalid bounds (< 0 or > 100) FIRST.",
+      "Order thresholds descending (>=90, >=75, >=60, >=40) so ranges don't shadow each other."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "In the grade calculator, what happens if you check `if marks >= 90:` BEFORE `if marks < 0 or marks > 100:` when input is 105?",
+        "options": [
+          "Prints Invalid marks",
+          "Wrongly prints Grade A because 105 >= 90 is True",
+          "Raises SyntaxError",
+          "Prints Fail"
+        ],
+        "answer_index": 1,
+        "explanation": "105 >= 90 is True, so it would stop at Grade A instead of catching Invalid marks!"
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "In an if-elif-else chain, Python executes EVERY elif branch whose condition is True.",
+        "answer": false,
+        "explanation": "False! Python executes ONLY the FIRST True branch and skips the rest."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "Every if, elif, and else header in Python must end with a _____ character.",
+        "acceptable_answers": [":", "colon"],
+        "hint": "Punctuation before indented block.",
+        "explanation": "A colon (:) introduces an indented block in Python."
+      }
+    ],
+    "video_file": "",
+    "video_title": "if-elif-else Ordering & Input Guardrails",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Flowchart routes marks=105 to Invalid FIRST, then cascades 90+, 75+, 60+, 40+, else Fail—showing 82 landing cleanly on Grade B.\nVoiceover: Building a grade calculator with if-elif-else? Two traps to dodge! First, validate invalid marks (< 0 or > 100) AT THE VERY TOP—otherwise 105 passes >=90 and gets an A! Second, go top-down: >=90, >=75, >=60, >=40, else Fail. Because elif stops on the FIRST True branch, 82 skips >=90, matches >=75, and prints Grade B!"
+  }
+]

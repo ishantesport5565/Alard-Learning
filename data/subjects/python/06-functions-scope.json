@@ -1,0 +1,514 @@
+[
+  {
+    "id": "py-ch6-q1",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Functions, Arguments and Scope",
+    "section": "1. Defining functions and return",
+    "topic": "Missing return Statement Returns None",
+    "order": 1,
+    "marks": null,
+    "prerequisites": ["py-ch1-q2"],
+    "question": "Predict the output of the following code:\ndef increment(a):\n    a += 1\n\nresult = increment(5)\nprint(result)\na) 6\nb) 5\nc) None\nd) Error",
+    "simple_explanation": "Look inside `increment(a)`—there is **NO `return` statement**! In Python, any function that finishes without hitting `return` automatically hands back **`None`**! So `result` stores `None` and `print(result)` prints `None` (NOT 6)!",
+    "missing_basics": [
+      {
+        "term": "Implicit Return Value None",
+        "explanation": "Every Python function returns something: if you omit `return`, it implicitly executes `return None`."
+      }
+    ],
+    "real_life_example": "Forgetting `return` in helper functions is a super common bug that shows up later as `TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'`.",
+    "funny_example": "Writing `a += 1` inside a function without `return a` is like baking a cake in a locked kitchen and never opening the serving window—the caller outside gets an empty plate (`None`)!",
+    "exam_answer": "Correct Option: c) None\n\nExplanation:\n- Inside increment(a), local variable `a` becomes 6, then the function ends.\n- Because there is no `return` statement, Python implicitly returns `None`.\n- `result` receives `None`, so `print(result)` outputs `None`.",
+    "key_points": [
+      "A function without a `return` statement implicitly returns None.",
+      "Modifying local parameter `a += 1` does not return 6 or change the caller's value.",
+      "Output is None."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "If a Python function executes without a `return` statement, it returns _____.",
+        "acceptable_answers": ["None"],
+        "hint": "Capital N.",
+        "explanation": "Functions without return implicitly return None."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "If we add `return a` at the end of `increment(a)`, `print(increment(5))` prints 6.",
+        "answer": true,
+        "explanation": "True! Then `a` (6) is returned to `result`."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "Why does `increment(5)` NOT print an error?",
+        "options": [
+          "Because `a += 1` is valid on local int parameter `a` and Python defaults return to `None`",
+          "Because 5 is mutable",
+          "Because print ignores errors",
+          "Because `def` returns 0"
+        ],
+        "answer_index": 0,
+        "explanation": "No error occurs; `a` is simply rebound locally and `None` is returned."
+      }
+    ],
+    "video_file": "",
+    "video_title": "No return? Python Hands Back None!",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: Function box computes a = 6 inside, has no `return` exit door, and hands `None` out to `result`.\nVoiceover: Quick function trap! `def increment(a): a += 1`, then `result = increment(5)`—what prints? Not 6, not 5—`None`! Because there's no `return` statement! In Python, any function that finishes without `return` automatically hands back `None`. Always write `return a` if you want the answer back!"
+  },
+  {
+    "id": "py-ch6-q2",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Functions, Arguments and Scope",
+    "section": "1. Defining functions and return",
+    "topic": "Keyword Arguments & Local Variable NameError Outside",
+    "order": 2,
+    "marks": null,
+    "prerequisites": ["py-ch6-q1"],
+    "question": "Write a function simple_interest(principal, rate, years) that returns simple interest. Call it using keyword arguments in order years, principal, rate for principal 2000, rate 5 and 3 years, and display the result. What happens if `print(interest)` is written outside the function? Why?",
+    "simple_explanation": "Keyword arguments let you pass parameters in ANY order by naming them (`simple_interest(years=3, principal=2000, rate=5)` -> `300.0`). Any variable created inside the function (like `interest`) is **local** to that function—the moment the function returns, `interest` vanishes, so `print(interest)` outside crashes with `NameError`!",
+    "missing_basics": [
+      {
+        "term": "Local Scope Lifetime",
+        "explanation": "Local variables inside a function exist ONLY while that function is running; outside code cannot see them."
+      }
+    ],
+    "real_life_example": "Naming keyword arguments (`timeout=5, retries=3`) makes function calls self-documenting and prevents swapped-parameter bugs.",
+    "funny_example": "Trying `print(interest)` outside the function is like asking the front desk what scratch-paper notes the chef threw away in the kitchen—`NameError: name 'interest' is not defined`!",
+    "exam_answer": "Program:\ndef simple_interest(principal, rate, years):\n    interest = (principal * rate * years) / 100\n    return interest\n\nans = simple_interest(years=3, principal=2000, rate=5)\nprint(\"Interest:\", ans)   # Output: Interest: 300.0\n\n# Outside call:\n# print(interest) -> raises NameError: name 'interest' is not defined\n# Why: `interest` is a local variable inside simple_interest and does not exist in the global scope.",
+    "key_points": [
+      "Keyword arguments match by parameter name, so call order can vary.",
+      "(2000 * 5 * 3) / 100 = 300.0.",
+      "Local variable `interest` cannot be accessed outside the function -> NameError."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "What error occurs if `print(interest)` is called outside `simple_interest`?",
+        "options": ["TypeError", "ValueError", "NameError", "KeyError"],
+        "answer_index": 2,
+        "explanation": "interest is local to the function, so outside code raises NameError."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "Calling `simple_interest(years=3, principal=2000, rate=5)` returns _____.",
+        "acceptable_answers": ["300.0", "300"],
+        "hint": "(2000 * 5 * 3) / 100.",
+        "explanation": "30000 / 100 = 300.0 (float because of /)."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "When using keyword arguments for every parameter, the order in the call must still match the def order.",
+        "answer": false,
+        "explanation": "False! Keyword arguments match by name, so any order works."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Keyword Arguments & Local Variable NameError",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Call simple_interest(years=3, principal=2000, rate=5) matches parameters by name and returns 300.0; outside `print(interest)` hits a wall labeled NameError.\nVoiceover: With keyword arguments, parameter order doesn't matter—`simple_interest(years=3, principal=2000, rate=5)` matches each name cleanly and returns 300.0! Now try `print(interest)` outside the function—crash! `NameError`! Because `interest` was born inside the function, it lives locally and disappears when the function finishes!"
+  },
+  {
+    "id": "py-ch6-q3",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Functions, Arguments and Scope",
+    "section": "2. Types of arguments",
+    "topic": "Default Parameter Values (greet(\"Ravi\"))",
+    "order": 3,
+    "marks": null,
+    "prerequisites": ["py-ch6-q1"],
+    "question": "Predict the output of the following code:\ndef greet(name, msg=\"Hi\"):\n    return msg + \" \" + name\n\nprint(greet(\"Ravi\"))\na) Ravi\nb) Hi\nc) Hi Ravi\nd) Error",
+    "simple_explanation": "`msg=\"Hi\"` is a **default argument**! If you call `greet(\"Ravi\")` without passing `msg`, Python fills in `\"Hi\"` automatically -> `\"Hi\" + \" \" + \"Ravi\" = \"Hi Ravi\"`! If you DO pass a second string like `greet(\"Ravi\", \"Hello\")`, it overrides the default!",
+    "missing_basics": [
+      {
+        "term": "Default Parameters Go After Non-Default Ones",
+        "explanation": "In def f(a, b=1): valid. In def f(a=1, b): SyntaxError! All default parameters must come on the right."
+      }
+    ],
+    "real_life_example": "Built-ins like `sorted(nums, reverse=False)` and `open(file, mode='r')` use default arguments so common calls stay short.",
+    "funny_example": "Default arguments are like 'regular coffee' unless you specifically ask for caramel—`greet(\"Ravi\")` serves default `\"Hi\"`!",
+    "exam_answer": "Correct Option: c) Hi Ravi\n\nExplanation:\n- `name` receives positional argument \"Ravi\".\n- No second argument is passed, so `msg` takes its default value \"Hi\".\n- `msg + \" \" + name` returns \"Hi Ravi\".",
+    "key_points": [
+      "Default parameter values apply only when the caller omits that argument.",
+      "Passing an explicit value overrides the default.",
+      "Default parameters must be listed AFTER required parameters in `def`."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "What does `greet(\"Ravi\", \"Welcome\")` return? _____",
+        "acceptable_answers": ["Welcome Ravi", "\"Welcome Ravi\""],
+        "hint": "Explicit second argument overrides \"Hi\".",
+        "explanation": "\"Welcome\" + \" \" + \"Ravi\" = \"Welcome Ravi\"."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "`def greet(msg=\"Hi\", name):` is valid Python syntax.",
+        "answer": false,
+        "explanation": "False! Non-default parameter `name` cannot follow default parameter `msg=\"Hi\"` (SyntaxError)."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "In `def greet(name, msg=\"Hi\"):`, what happens if you call `greet()` with 0 arguments?",
+        "options": ["Prints Hi", "Raises TypeError (missing required 'name')", "Returns None", "Prints Hi None"],
+        "answer_index": 1,
+        "explanation": "`name` has no default, so omitting it raises TypeError."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Default Parameters in Python (greet('Ravi'))",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: `def greet(name, msg='Hi'):` receives 'Ravi' -> msg falls back to 'Hi' -> returns 'Hi Ravi'; passing 'Hey' overrides default.\nVoiceover: Default arguments let you skip optional parameters! In `def greet(name, msg='Hi'):`, calling `greet('Ravi')` sets name to 'Ravi' and fills in default `msg = 'Hi'`, returning 'Hi Ravi'! Pass a second string and it overrides 'Hi'. Just remember: default parameters always sit on the right!"
+  },
+  {
+    "id": "py-ch6-q4",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Functions, Arguments and Scope",
+    "section": "2. Types of arguments",
+    "topic": "Positional vs Keyword Calls & SyntaxError Rule",
+    "order": 4,
+    "marks": null,
+    "prerequisites": ["py-ch6-q2", "py-ch6-q3"],
+    "question": "Write a function bill(item, qty=1, price=10) returning 'item: qty*price'. Call it (i) all positional, (ii) all keyword in different order, (iii) item only, (iv) item + price only. Write outputs, and explain why `bill(item=\"Pen\", 3)` is invalid.",
+    "simple_explanation": "All 4 valid calls work smoothly: `bill(\"Pen\", 3, 15)` -> `Pen: 45`, `bill(price=40, item=\"Book\", qty=2)` -> `Book: 80`, `bill(\"Eraser\")` -> `Eraser: 10`, `bill(\"Ink\", price=25)` -> `Ink: 25` (positional `item` + keyword `price`, skipping `qty` so `qty=1` default stays!). Why does `bill(item=\"Pen\", 3)` fail? Python's strict rule: **positional arguments MUST ALWAYS come BEFORE keyword arguments** (`SyntaxError`)!",
+    "missing_basics": [
+      {
+        "term": "Positional Before Keyword Rule",
+        "explanation": "bill(\"Pen\", price=25) works (positional first, keyword second). bill(item=\"Pen\", 3) puts positional AFTER keyword -> SyntaxError!"
+      }
+    ],
+    "real_life_example": "Libraries like `matplotlib` and `pandas` mix 1–2 required positional inputs first followed by named keyword options (`color='red', alpha=0.5`).",
+    "funny_example": "Once you start naming arguments (`item=\"Pen\"`), Python forgets slot numbers—throwing a nameless `3` afterward makes Python yell `SyntaxError: positional argument follows keyword argument`!",
+    "exam_answer": "Function:\ndef bill(item, qty=1, price=10):\n    return item + \": \" + str(qty * price)\n\nCalls & Outputs:\n(i)   bill(\"Pen\", 3, 15)                    -> Pen: 45\n(ii)  bill(price=40, item=\"Book\", qty=2)    -> Book: 80\n(iii) bill(\"Eraser\")                        -> Eraser: 10\n(iv)  bill(\"Ink\", price=25)                 -> Ink: 25\n\nWhy `bill(item=\"Pen\", 3)` is invalid:\nRaises `SyntaxError: positional argument follows keyword argument` — Python requires all positional arguments to appear BEFORE any keyword argument.",
+    "key_points": [
+      "Positional arguments match by position; keyword arguments match by name.",
+      "Combining positional + keyword lets you skip middle defaults like qty in bill(\"Ink\", price=25).",
+      "Positional arguments MUST always precede keyword arguments (SyntaxError otherwise)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Which call to `def bill(item, qty=1, price=10):` raises a SyntaxError?",
+        "options": [
+          "bill(\"Ink\", price=25)",
+          "bill(price=40, item=\"Book\", qty=2)",
+          "bill(item=\"Pen\", 3)",
+          "bill(\"Eraser\")"
+        ],
+        "answer_index": 2,
+        "explanation": "Positional argument 3 cannot follow keyword argument item=\"Pen\"."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "What does `bill(\"Ink\", price=25)` return when `qty=1` by default? _____",
+        "acceptable_answers": ["Ink: 25", "\"Ink: 25\""],
+        "hint": "1 * 25 = 25.",
+        "explanation": "qty stays default 1, so 1 * 25 = 25 -> \"Ink: 25\"."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "In `bill(\"Pen\", 3, 15)`, arguments are matched purely by position.",
+        "answer": true,
+        "explanation": "True! item='Pen', qty=3, price=15."
+      }
+    ],
+    "video_file": "",
+    "video_title": "4 Ways to Call bill() & The Positional-First Rule",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: 4 valid calls output Pen:45, Book:80, Eraser:10, Ink:25; then `bill(item='Pen', 3)` lights up red SyntaxError.\nVoiceover: Look how flexible Python calls are on `def bill(item, qty=1, price=10):`! Pass all positional (`bill('Pen', 3, 15)` -> Pen: 45). Pass all keyword in any order (`Book: 80`). Pass just `'Eraser'` using both defaults (`Eraser: 10`). Or pass `'Ink', price=25` to skip qty (`Ink: 25`)! Only one rule is strict: positional MUST come BEFORE keyword—so `bill(item='Pen', 3)` is a SyntaxError!"
+  },
+  {
+    "id": "py-ch6-q5",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Functions, Arguments and Scope",
+    "section": "3. Variable-length arguments",
+    "topic": "Packing Extra Positional Args into a Tuple (*rest)",
+    "order": 5,
+    "marks": null,
+    "prerequisites": ["py-ch6-q4"],
+    "question": "Predict the output of the following code:\ndef show(first, *rest):\n    print(first, rest)\n\nshow(1, 2, 3)\na) 1 [2, 3]\nb) 1 (2, 3)\nc) (1, 2, 3)\nd) Error",
+    "simple_explanation": "`first` catches the first argument (`1`), and `*rest` scoops up ALL remaining positional arguments into a **TUPLE** `(2, 3)`—NOT a list! So `print(first, rest)` outputs `1 (2, 3)`!",
+    "missing_basics": [
+      {
+        "term": "*args Always Creates a Tuple",
+        "explanation": "Even if 0 extra args are passed, *rest is an empty tuple (); with extras, it's always a tuple (not a list)."
+      }
+    ],
+    "real_life_example": "Python's built-in `print(a, b, c, ...)` uses `*objects` to accept any number of values at once!",
+    "funny_example": "Careful: option `a) 1 [2, 3]` tries to trick you into thinking `*rest` makes a list—`*` in function parameters ALWAYS packs a **tuple** `(2, 3)`!",
+    "exam_answer": "Correct Option: b) 1 (2, 3)\n\nExplanation:\n- `first` binds to 1.\n- `*rest` packs all remaining positional arguments into a tuple `(2, 3)`.\n- `print(first, rest)` prints `1 (2, 3)`.",
+    "key_points": [
+      "*rest collects extra positional arguments into a tuple (not a list).",
+      "first gets 1, rest gets (2, 3).",
+      "If called as show(1), rest is empty tuple ()."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "What data structure does `*rest` always create inside `def show(first, *rest):`?",
+        "options": ["list", "tuple", "set", "dict"],
+        "answer_index": 1,
+        "explanation": "*args / *rest always packs remaining positional arguments into a tuple."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "If you call `show(1)` with no extra arguments, what is `rest`? _____",
+        "acceptable_answers": ["()"],
+        "hint": "Empty tuple.",
+        "explanation": "No extra arguments produce the empty tuple ()."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "In `def show(first, *rest):`, the name `rest` is mandatory; Python forbids any other name after `*`.",
+        "answer": false,
+        "explanation": "False! `args` and `rest` are conventions; any valid variable name after `*` works."
+      }
+    ],
+    "video_file": "",
+    "video_title": "*rest Collects Extras Into a Tuple (Not a List!)",
+    "video_duration_seconds": 30,
+    "video_script": "Visual: Call show(1, 2, 3) routes 1 into `first` and funnels 2, 3 into tuple (2, 3) for `*rest`.\nVoiceover: Look at `def show(first, *rest):` called with `1, 2, 3`! `first` grabs `1`. And what does `*rest` do with `2` and `3`? It packs them into a TUPLE—not a list! So `print(first, rest)` outputs `1 (2, 3)`. Even with zero extra arguments, `*rest` gives an empty tuple `()`!"
+  },
+  {
+    "id": "py-ch6-q6",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Functions, Arguments and Scope",
+    "section": "3. Variable-length arguments",
+    "topic": "*args (Tuple) & **kwargs (Dictionary) Output",
+    "order": 6,
+    "marks": null,
+    "prerequisites": ["py-ch6-q5"],
+    "question": "Explain variable-length positional arguments (*args) and keyword arguments (**kwargs) in a function. Write the output:\ndef show(*args): print(args)\ndef info(**kwargs): print(kwargs)\nshow(1, 2, 3)\ninfo(a=1, b=2)",
+    "simple_explanation": "Single star `*args` catches any number of **positional** values and packs them into a **tuple** `(1, 2, 3)`. Double star `**kwargs` catches any number of **named keyword** pairs `key=value` and packs them into a **dictionary** `{'a': 1, 'b': 2}`! Super handy when you don't know how many options a caller will pass!",
+    "missing_basics": [
+      {
+        "term": "Order When Using Both: (pos, *args, **kwargs)",
+        "explanation": "If a function takes both, *args MUST come before **kwargs."
+      }
+    ],
+    "real_life_example": "Wrapper functions, loggers, and API request builders forward flexible options cleanly using `*args, **kwargs`.",
+    "funny_example": "1 star `*args` -> 1-dimensional tuple `(1, 2, 3)`. 2 stars `**kwargs` -> 2-part key:value dictionary `{'a': 1, 'b': 2}`!",
+    "exam_answer": "Explanation:\n- *args (arbitrary positional arguments): Collects any number of positional arguments into a tuple.\n- **kwargs (arbitrary keyword arguments): Collects any number of key=value keyword arguments into a dictionary.\n\nExact Output:\n(1, 2, 3)\n{'a': 1, 'b': 2}",
+    "key_points": [
+      "*args packs positional arguments into a tuple -> (1, 2, 3).",
+      "**kwargs packs keyword arguments into a dict -> {'a': 1, 'b': 2}.",
+      "Together, order is always (*args, **kwargs)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match *args and **kwargs to their container type and inputs",
+        "pairs": [
+          { "left": "*args", "right": "Tuple of extra positional values" },
+          { "left": "**kwargs", "right": "Dictionary of extra key=value arguments" }
+        ],
+        "explanation": "1 star = tuple; 2 stars = dictionary."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "Calling `info(a=1, b=2)` where `def info(**kwargs): print(kwargs)` prints _____.",
+        "acceptable_answers": ["{'a': 1, 'b': 2}", "{'a':1,'b':2}"],
+        "hint": "A dictionary with string keys 'a' and 'b'.",
+        "explanation": "**kwargs packs keyword arguments into {'a': 1, 'b': 2}."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Calling `show(x=1)` on `def show(*args):` works and puts {'x': 1} into args.",
+        "answer": false,
+        "explanation": "False! *args only accepts positional arguments; keyword x=1 raises TypeError unless **kwargs is present."
+      }
+    ],
+    "video_file": "",
+    "video_title": "*args (Tuple) vs **kwargs (Dict) in 35s",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: show(1, 2, 3) fills tuple (1, 2, 3); info(a=1, b=2) fills dict {'a': 1, 'b': 2}.\nVoiceover: Remember the star count! ONE star `*args` catches any number of positional values and packs them into a tuple: `show(1, 2, 3)` prints `(1, 2, 3)`. TWO stars `**kwargs` catches any number of `key=value` pairs and packs them into a dictionary: `info(a=1, b=2)` prints `{'a': 1, 'b': 2}`! Together, always put `*args` before `**kwargs`."
+  },
+  {
+    "id": "py-ch6-q7",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Functions, Arguments and Scope",
+    "section": "4. Scope and mutability",
+    "topic": "Local vs Global Scope & the `global` Keyword",
+    "order": 7,
+    "marks": null,
+    "prerequisites": ["py-ch6-q2"],
+    "question": "Explain local and global variables and the use of the global keyword. Write the output:\ncount = 10\ndef show():\n    count = 5\n    print(\"Inside:\", count)\ndef change():\n    global count\n    count = count + 1\nshow()\nprint(\"Outside:\", count)\nchange()\nprint(\"After change:\", count)",
+    "simple_explanation": "Assigning `count = 5` inside `show()` does NOT touch the outer `count = 10`—it creates a separate **local** `count` that dies when `show()` exits, so outside `count` is STILL `10`! Only adding `global count` inside `change()` tells Python: 'Don't create a local variable—actually edit the outer global `count` (`10 -> 11`)!'",
+    "missing_basics": [
+      {
+        "term": "Reading Global vs Modifying Global",
+        "explanation": "Functions can READ global variables without the `global` keyword, but assigning to a global name creates a local variable UNLESS `global name` is declared."
+      }
+    ],
+    "real_life_example": "Prefer passing arguments and using `return` instead of `global` in real apps so functions stay predictable and easy to test.",
+    "funny_example": "`show()` declaring `count = 5` is like someone inside a room saying 'My name is Count now'—the global Count outside (`10`) doesn't change at all unless you shout `global count`!",
+    "exam_answer": "Local vs Global:\n- Global variable: Defined outside functions; readable anywhere in the module.\n- Local variable: Assigned inside a function; exists only during that function call.\n- `global` keyword: Allows a function to rebind/modify a global variable instead of creating a local one.\n\nExact Output:\nInside: 5\nOutside: 10\nAfter change: 11",
+    "key_points": [
+      "show() creates a separate local count = 5; outer global count stays 10.",
+      "change() uses `global count` to increment the outer global count to 11.",
+      "Exact output: Inside: 5, Outside: 10, After change: 11."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "Right after `show()` runs, `print(\"Outside:\", count)` prints Outside: _____.",
+        "acceptable_answers": ["10", "ten"],
+        "hint": "show() only modified a local variable.",
+        "explanation": "Global count remained 10."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Without `global count`, writing `count = count + 1` inside `change()` works automatically on the global count.",
+        "answer": false,
+        "explanation": "False! Assigning to `count` makes Python treat `count` as local, raising UnboundLocalError."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "Which keyword lets a function modify a variable defined at module/global scope?",
+        "options": ["outer", "public", "global", "shared"],
+        "answer_index": 2,
+        "explanation": "`global var_name` allows modifying a module-level variable."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Local Shadowing vs global Keyword Trace",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Global box `count=10` sits outside; `show()` makes temporary local `count=5` (prints Inside:5, Outside stays 10); `change()` uses `global count` to bump global box to 11.\nVoiceover: Why doesn't `count = 5` inside `show()` change the global `count = 10`? Because assigning inside a function creates a separate LOCAL variable! So `show()` prints `Inside: 5`, and outside is STILL `10`. To actually modify the outer variable, `change()` writes `global count` first—now `count = count + 1` updates the global variable to `11`!"
+  },
+  {
+    "id": "py-ch6-q8",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Functions, Arguments and Scope",
+    "section": "4. Scope and mutability",
+    "topic": "Passing Immutable Ints vs Mutating & Rebinding Lists",
+    "order": 8,
+    "marks": null,
+    "prerequisites": ["py-ch4-q11", "py-ch6-q7"],
+    "question": "Write the output and explain why n is unchanged, why data gets one new item, and why 0 and 1 never appear in data:\ndef update(n, items):\n    n = n * 2\n    items.append(n)\n    items = [0]\n    items.append(1)\n\nn = 4\ndata = [7]\nupdate(n, data)\nprint(n)\nprint(data)",
+    "simple_explanation": "Trace the arrows! `n = 4` is immutable, so `n = n * 2` inside `update()` just moves local `n` to `8`, leaving outer `n` at `4`. Meanwhile `items` points to the SAME list `data` (`[7]`)—so `items.append(8)` mutates `data` into `[7, 8]`! Right after that, `items = [0]` REBINDS local `items` to a brand-new list `[0]`, so `items.append(1)` only modifies `[0, 1]` and NEVER touches `data`! Output: `4` and `[7, 8]`!",
+    "missing_basics": [
+      {
+        "term": "Mutate In-Place vs Rebind Local Parameter",
+        "explanation": "items.append(8) mutates the caller's shared list object; items = [0] rebinds ONLY the local parameter name to a new object."
+      }
+    ],
+    "real_life_example": "Understanding pass-by-object-reference prevents silent list mutation bugs when passing lists into functions.",
+    "funny_example": "Line 3 (`items.append(8)`) drops `8` into `data`'s shared backpack; line 4 (`items = [0]`) throws away that reference and buys a brand-new backpack `[0]`—so `1` goes in the new bag, leaving `data` at `[7, 8]`!",
+    "exam_answer": "Exact Output:\n4\n[7, 8]\n\nExplanation:\n1. Why `n` stays 4: `n` is an immutable integer; `n = n * 2` rebinds only the local parameter `n` to 8 without affecting global `n`.\n2. Why `data` gets 8: Initially `items` and `data` reference the same mutable list `[7]`, so `items.append(n)` mutates that list in place to `[7, 8]`.\n3. Why 0 and 1 never appear in `data`: `items = [0]` rebinds the local name `items` to a brand-new list `[0]`, disconnecting it from `data`; `items.append(1)` only mutates `[0, 1]`.",
+    "key_points": [
+      "n = n * 2 rebinds local n only; caller's n stays 4.",
+      "items.append(8) mutates the shared list object -> data becomes [7, 8].",
+      "items = [0] rebinds local items to a new list, so 0 and 1 never enter data."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "After `update(n, data)` runs, `print(data)` prints _____.",
+        "acceptable_answers": ["[7, 8]", "[7,8]"],
+        "hint": "8 was appended before `items = [0]` rebound local `items`.",
+        "explanation": "data becomes [7, 8]."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "Why do 0 and 1 NOT appear inside `data`?",
+        "options": [
+          "Lists cannot hold 0",
+          "`items = [0]` rebinds local parameter `items` to a brand-new list object",
+          "`update` had no return statement",
+          "append(1) fails"
+        ],
+        "answer_index": 1,
+        "explanation": "Reassigning `items = [0]` disconnects local `items` from `data`."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Global `n` changes to 8 after `update(n, data)` finishes.",
+        "answer": false,
+        "explanation": "False! Rebinding local `n` inside the function never changes global `n` (4)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Mutate vs Rebind Inside a Python Function",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Local `n` rebinds 4->8 (global n stays 4); `items` shares `[7]` with `data`, appends 8 -> `[7, 8]`, then `items = [0]` moves local arrow to new box `[0, 1]`.\nVoiceover: Favorite Python interview & exam puzzle! `n` is 4, `data` is `[7]`. Inside `update`, `n = n * 2` makes local `n` 8—global `n` stays 4. Next, `items` points to `data`, so `items.append(8)` mutates `data` to `[7, 8]`! Now watch `items = [0]`—that switches `items` onto a brand-new list, so `append(1)` never touches `data`! Output: 4 and `[7, 8]`!"
+  },
+  {
+    "id": "py-ch6-q9",
+    "subject": "Computer Programming (Python)",
+    "chapter": "Functions, Arguments and Scope",
+    "section": "5. Recursion",
+    "topic": "Recursive Factorial, Call Trace for factorial(4) & Base Case",
+    "order": 9,
+    "marks": null,
+    "prerequisites": ["py-ch6-q1"],
+    "question": "What is recursion? Write a recursive function to find the factorial of a number, show how the calls proceed for factorial(4), and explain why a base case is necessary.",
+    "simple_explanation": "Recursion is when a function solves a big problem by calling **ITSELF** on a slightly smaller version—like `factorial(4) = 4 * factorial(3)`—until it hits an instant stopping answer (`0` or `1` -> return `1`, called the **base case**)! Without that base case, it keeps calling `factorial(0) -> factorial(-1) -> factorial(-2)...` forever until Python stops it with `RecursionError`!",
+    "missing_basics": [
+      {
+        "term": "Base Case + Recursive Step",
+        "explanation": "Every valid recursion needs: (1) a base case that returns immediately, and (2) a recursive call that shrinks toward that base case."
+      }
+    ],
+    "real_life_example": "Traversing nested folder trees, JSON documents, and divide-and-conquer sorting (Merge Sort, Quick Sort) use recursion.",
+    "funny_example": "Recursion without a base case is like standing between two mirrors—infinite copies until Python pulls the plug with `RecursionError: maximum recursion depth exceeded`!",
+    "exam_answer": "Recursion:\nA programming technique where a function calls itself on a smaller subproblem until reaching a stopping condition (base case).\n\nRecursive Factorial Function:\ndef factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(4))  # Output: 24\n\nCall Trace for factorial(4):\n  factorial(4)\n  = 4 * factorial(3)\n  = 4 * (3 * factorial(2))\n  = 4 * (3 * (2 * factorial(1)))\n  = 4 * (3 * (2 * 1))    [base case hit at n = 1]\n  = 4 * (3 * 2)\n  = 4 * 6\n  = 24\n\nWhy a base case is necessary:\nWithout a base case (`if n <= 1: return 1`), recursive calls never terminate (going 0, -1, -2, ...), exhausting the call stack and raising `RecursionError: maximum recursion depth exceeded`.",
+    "key_points": [
+      "Recursion = function calling itself on a smaller subproblem.",
+      "Base case (n <= 1 -> return 1) stops infinite recursion / RecursionError.",
+      "factorial(4) unwinds: 4 * 3 * 2 * 1 = 24."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "In `factorial(4)`, how many total calls to `factorial` execute (counting factorial(4) down to factorial(1))? _____",
+        "acceptable_answers": ["4", "four"],
+        "hint": "factorial(4), (3), (2), (1).",
+        "explanation": "Four calls: 4 -> 3 -> 2 -> 1 (base case)."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "What error does Python raise if you forget the base case in a recursive function?",
+        "options": ["MemoryOverflow", "RecursionError", "ValueError", "SyntaxError"],
+        "answer_index": 1,
+        "explanation": "RecursionError: maximum recursion depth exceeded."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "factorial(0) returns 1 when the base case is `if n <= 1: return 1`.",
+        "answer": true,
+        "explanation": "True! 0 <= 1 is True, so it returns 0! = 1."
+      }
+    ],
+    "video_file": "",
+    "video_title": "How Recursive factorial(4) Unwinds to 24",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Stack frames climb up factorial(4) -> (3) -> (2) -> (1) hitting base case 1, then unwind multiplying 2 -> 6 -> 24; removing base case triggers RecursionError.\nVoiceover: Recursion is a function calling itself on a smaller piece! Look at `factorial(4)`: it pauses and asks `4 * factorial(3)`, which asks `3 * factorial(2)`, which asks `2 * factorial(1)`. When `n <= 1`, the BASE CASE returns `1`! Now the chain unwinds back up: 2 times 1 is 2, 3 times 2 is 6, 4 times 6 is 24! Skip the base case and it dives forever until `RecursionError`!"
+  }
+]
