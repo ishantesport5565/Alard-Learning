@@ -1,4 +1,4 @@
-const CACHE_NAME = "alard-learning-v1";
+const CACHE_NAME = "alard-learning-v2";
 const APP_SHELL = [
   "/",
   "/revision",
@@ -34,12 +34,12 @@ self.addEventListener("fetch", (event) => {
   // Never cache server-side AI teacher API calls
   if (url.pathname.startsWith("/api/")) return;
 
-  // For navigation & app assets: network-first with cache fallback so offline works cleanly
+  // Navigation requests: network-first with cache fallback for offline support
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok) {
+          if (response.status === 200) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
@@ -53,12 +53,19 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first for already-loaded static assets and local MP4 videos
+  // Static assets & local MP4s: avoid Cache.put() on HTTP 206 partial Range responses
+  if (request.headers.has("range")) {
+    return;
+  }
+
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
-        if (response.ok && (response.type === "basic" || response.type === "default")) {
+        if (
+          response.status === 200 &&
+          (response.type === "basic" || response.type === "default")
+        ) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }

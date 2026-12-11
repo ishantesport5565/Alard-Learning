@@ -10,6 +10,9 @@ interface TeacherApiPayload {
   stage?: "learn" | "practice" | "challenge" | "boss";
 }
 
+const LOST_REGEX =
+  /\b(lost|confused|don'?t understand|didn'?t get|no idea|samajh nahi|samajh ni|basics?|from scratch|kya hota|prerequisite)\b/i;
+
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as TeacherApiPayload;
@@ -44,6 +47,10 @@ export async function POST(request: Request) {
       simple_explanation: p.simple_explanation,
     }));
 
+    const lastUserMessage = [...messages]
+      .reverse()
+      .find((m) => m.role === "user")?.content ?? "";
+
     const provider = getTeacherProvider();
     const result = await provider.generateReply({
       messages: messages.slice(-12),
@@ -55,7 +62,17 @@ export async function POST(request: Request) {
       },
     });
 
-    return NextResponse.json(result);
+    const shouldBacktrack =
+      prerequisites.length > 0 &&
+      (LOST_REGEX.test(lastUserMessage) ||
+        /prerequisite|earlier topic|learn this first|pehle/i.test(result.reply));
+
+    return NextResponse.json({
+      ...result,
+      suggestedPrerequisite: shouldBacktrack
+        ? { id: prerequisites[0].id, topic: prerequisites[0].topic }
+        : null,
+    });
   } catch (error) {
     const message =
       error instanceof Error ? error.message : "Failed to reach AI teacher.";

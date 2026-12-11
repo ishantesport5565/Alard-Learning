@@ -80,7 +80,11 @@ export function TeacherDrawer({
           stage,
         }),
       });
-      const data = (await res.json()) as { reply?: string; error?: string };
+      const data = (await res.json()) as {
+        reply?: string;
+        error?: string;
+        suggestedPrerequisite?: { id: string; topic: string } | null;
+      };
       if (!res.ok || !data.reply) {
         setMessages([
           ...nextMessages,
@@ -97,8 +101,9 @@ export function TeacherDrawer({
           { role: "assistant", content: data.reply },
         ]);
         if (
-          prerequisites.length > 0 &&
-          /learn this first|prerequisite|basics first|pehle/i.test(data.reply)
+          data.suggestedPrerequisite ||
+          (prerequisites.length > 0 &&
+            /learn this first|prerequisite|basics first|pehle/i.test(data.reply))
         ) {
           setSuggestPrereq(true);
         }
