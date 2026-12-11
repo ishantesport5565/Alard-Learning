@@ -1,0 +1,24 @@
+{
+  "name": "Alard Learning — B.Tech Exam Prep",
+  "short_name": "Alard Learning",
+  "description": "Mobile-first B.Tech Sem-1 exam prep game, simple explanations, topic videos, and AI teacher.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

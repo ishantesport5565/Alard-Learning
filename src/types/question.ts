@@ -1,0 +1,104 @@
+export type GameQuestionType = "mcq" | "true_false" | "match" | "fill_blank";
+
+export interface McqGameItem {
+  id: string;
+  type: "mcq";
+  prompt: string;
+  options: string[];
+  answer_index: number;
+  explanation: string;
+}
+
+export interface TrueFalseGameItem {
+  id: string;
+  type: "true_false";
+  prompt: string;
+  answer: boolean;
+  explanation: string;
+}
+
+export interface MatchPair {
+  left: string;
+  right: string;
+}
+
+export interface MatchGameItem {
+  id: string;
+  type: "match";
+  prompt: string;
+  pairs: MatchPair[];
+  explanation: string;
+}
+
+export interface FillBlankGameItem {
+  id: string;
+  type: "fill_blank";
+  prompt: string;
+  acceptable_answers: string[];
+  hint?: string;
+  explanation: string;
+}
+
+export type GameQuestionItem =
+  | McqGameItem
+  | TrueFalseGameItem
+  | MatchGameItem
+  | FillBlankGameItem;
+
+export interface MissingBasicItem {
+  term: string;
+  explanation: string;
+}
+
+export interface QuestionItem {
+  id: string;
+  question: string;
+  marks: number;
+  subject: string;
+  chapter: string;
+  topic: string;
+  order: number;
+  prerequisites: string[];
+  simple_explanation: string;
+  missing_basics: MissingBasicItem[];
+  real_life_example: string;
+  funny_example: string;
+  exam_answer: string;
+  key_points: string[];
+  game_questions: GameQuestionItem[];
+  // In-app short topic video fields (developer-added local assets only)
+  video_file: string;
+  video_title: string;
+  video_duration_seconds: number;
+  video_script: string;
+  video_thumbnail?: string;
+}
+
+export interface QuestionBankFile {
+  version: string;
+  updated_at: string | null;
+  subjects: string[];
+  questions: QuestionItem[];
+}
+
+export type LevelStage = "learn" | "practice" | "challenge" | "boss";
+
+export interface TopicProgress {
+  completedStages: LevelStage[];
+  stars: number; // 0 to 3
+  bestScore: number;
+  mistakesCount: number;
+  lastPracticedAt: string | null;
+}
+
+export interface StudentProgress {
+  xp: number;
+  streakDays: number;
+  lastActiveDate: string | null;
+  badges: string[];
+  lastTopicId: string | null;
+  topics: Record<string, TopicProgress>;
+  chapterBossBest: Record<string, { stars: number; bestScore: number }>;
+  videoPositions: Record<string, number>;
+  languageMode: "english" | "hinglish";
+}
