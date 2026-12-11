@@ -1,0 +1,686 @@
+[
+  {
+    "id": "cse-ch2-q1",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Bayes' Theorem and Expectation",
+    "section": "1. Law of total probability and Bayes' theorem",
+    "topic": "Law of Total Probability",
+    "order": 1,
+    "marks": null,
+    "prerequisites": ["cse-ch1-q1"],
+    "question": "If A1, A2, ..., An form a partition of the sample space with positive probabilities, the law of total probability expresses P(B) as:\na) Sum of P(Ai | B) P(B)\nb) Sum of P(B | Ai) P(Ai)\nc) Sum of P(Ai) + P(B)\nd) Product of P(B | Ai)",
+    "simple_explanation": "When an event B can happen through several separate routes A1, A2, ..., An (no overlap, covering everything), just find B's probability along EACH route—P(B | Ai) x P(Ai)—and add all the routes together!",
+    "missing_basics": [
+      {
+        "term": "Partition of Sample Space",
+        "explanation": "Slices of the sample space that don't overlap (mutually exclusive) and together cover 100% of all outcomes."
+      }
+    ],
+    "real_life_example": "If 3 factories supply all resistors (30%, 50%, 20%) with different defect rates (10%, 40%, 60%), the overall defect rate is 0.3(0.1) + 0.5(0.4) + 0.2(0.6) = 0.35.",
+    "funny_example": "Want to know the total chance of spilling coffee today? Split your day into Home, Bus, and Class—multiply how long you spend in each by your clumsiness rate there, and add them up!",
+    "exam_answer": "Correct Option: b) Sum of P(B | Ai) P(Ai)\n\nExplanation:\n- Because A1, A2, ..., An partition the sample space, event B splits into disjoint pieces B ∩ A1, B ∩ A2, ..., B ∩ An.\n- Each piece has probability P(B ∩ Ai) = P(B | Ai) x P(Ai).\n- Summing over all i gives the Law of Total Probability:\n  P(B) = sum_i P(B | Ai) P(Ai).",
+    "key_points": [
+      "A partition divides the sample space into disjoint, exhaustive slices.",
+      "Law of Total Probability: P(B) = sum of P(B | Ai) x P(Ai).",
+      "It is always the denominator step inside Bayes' theorem."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "If P(A) = [0.3, 0.5, 0.2] and P(B | A) = [0.1, 0.4, 0.6], what is P(B)?",
+        "options": ["0.35", "0.50", "1.10", "0.25"],
+        "answer_index": 0,
+        "explanation": "0.3(0.1) + 0.5(0.4) + 0.2(0.6) = 0.03 + 0.20 + 0.12 = 0.35."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Events in a partition can overlap as long as their probabilities add up to 1.",
+        "answer": false,
+        "explanation": "False! A partition must be mutually exclusive (zero overlap) AND cover the whole sample space."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "Law of Total Probability: P(B) = sum of P(B | Ai) x _____.",
+        "acceptable_answers": ["P(Ai)", "p(ai)"],
+        "hint": "Weight each conditional probability by the chance of slice Ai.",
+        "explanation": "Each route contributes P(B | Ai) x P(Ai)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Law of Total Probability in 40 Seconds",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: A pie split into 3 slices A1, A2, A3. A shaded inner ring B cuts across all 3 slices, then each slice's piece pops out and sums together.\nVoiceover: How do you find the total probability of event B when it can happen through 3 different paths A1, A2, A3? Slice the pie! On path 1, chance is P(A1) times P(B given A1). Same for path 2 and path 3. Since the paths don't overlap and cover everything, just add all three pieces up! That weighted sum is the Law of Total Probability."
+  },
+  {
+    "id": "cse-ch2-q2",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Bayes' Theorem and Expectation",
+    "section": "1. Law of total probability and Bayes' theorem",
+    "topic": "Posterior Probability in Bayes' Theorem",
+    "order": 2,
+    "marks": null,
+    "prerequisites": ["cse-ch2-q1"],
+    "question": "In Bayes' theorem, P(Ak | B) = P(B | Ak) P(Ak) / P(B), the probability P(Ak | B) is called the:\na) prior probability\nb) likelihood\nc) posterior probability\nd) marginal probability",
+    "simple_explanation": "Bayes' theorem updates your belief after seeing a clue B! Before seeing B, your starting guess is the 'prior' P(Ak). After seeing B, your updated probability P(Ak | B) is called the 'posterior' ('after the evidence').",
+    "missing_basics": [
+      {
+        "term": "Prior vs Likelihood vs Posterior vs Marginal",
+        "explanation": "P(Ak) = prior (initial belief); P(B | Ak) = likelihood (how well cause Ak explains clue B); P(B) = marginal (overall chance of B); P(Ak | B) = posterior (updated belief)."
+      }
+    ],
+    "real_life_example": "Spam filters start with a prior probability an email is spam (say 20%), see the word 'lottery' (likelihood), and compute the posterior probability it's spam.",
+    "funny_example": "'Prior' is your guess BEFORE checking your phone battery; 'Posterior' is your updated panic AFTER seeing 2% left!",
+    "exam_answer": "Correct Option: c) posterior probability\n\nTerminology in Bayes' Theorem:\n- P(Ak | B): Posterior probability — updated probability of cause Ak after observing evidence B.\n- P(Ak): Prior probability — initial probability before seeing evidence B.\n- P(B | Ak): Likelihood — probability of observing evidence B if Ak is true.\n- P(B): Marginal (evidence) probability.",
+    "key_points": [
+      "P(Ak) = Prior (before evidence).",
+      "P(B | Ak) = Likelihood (evidence given hypothesis).",
+      "P(B) = Marginal probability (normalizing denominator).",
+      "P(Ak | B) = Posterior (after evidence)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match every piece of Bayes' formula to its official name",
+        "pairs": [
+          { "left": "P(Ak)", "right": "Prior probability" },
+          { "left": "P(B | Ak)", "right": "Likelihood" },
+          { "left": "P(Ak | B)", "right": "Posterior probability" },
+          { "left": "P(B)", "right": "Marginal probability" }
+        ],
+        "explanation": "Posterior = (Likelihood x Prior) / Marginal."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "If prior P(Ak) = 0.02, likelihood P(B | Ak) = 0.95, and P(B) = 0.05, what is the posterior?",
+        "options": ["0.019", "0.38", "0.95", "0.05"],
+        "answer_index": 1,
+        "explanation": "(0.95 x 0.02) / 0.05 = 0.019 / 0.05 = 0.38."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Posterior means the probability BEFORE any evidence is observed.",
+        "answer": false,
+        "explanation": "False! 'Prior' is before evidence; 'posterior' is AFTER observing evidence B."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Prior, Likelihood & Posterior Made Easy",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Bayes' formula P(Ak|B) = P(B|Ak)*P(Ak)/P(B) with color-coded labels popping over each term.\nVoiceover: Four fancy Bayes words, super simple meanings! P(Ak) is your 'prior'—your starting guess before any clue. P(B | Ak) is the 'likelihood'—how likely the clue is if Ak caused it. P(B) at the bottom is the 'marginal' probability of the clue overall. And the answer P(Ak | B)? That's the 'posterior'—your updated probability AFTER seeing the clue!"
+  },
+  {
+    "id": "cse-ch2-q3",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Bayes' Theorem and Expectation",
+    "section": "1. Law of total probability and Bayes' theorem",
+    "topic": "Defective Resistor Machine (Bayes' Theorem)",
+    "order": 3,
+    "marks": null,
+    "prerequisites": ["cse-ch2-q2"],
+    "question": "A factory uses two machines M1 and M2 to produce resistors. M1 produces 60% of the output with a 2% defect rate, and M2 produces 40% of the output with a 5% defect rate. A randomly selected resistor is found to be defective. What is the probability that it was produced by M1?\na) 0.012\nb) 0.375\nc) 0.600\nd) 0.625",
+    "simple_explanation": "First find how many total resistors are defective: M1 gives 0.60 x 0.02 = 0.012, and M2 gives 0.40 x 0.05 = 0.020. Total defective = 0.012 + 0.020 = 0.032. Out of that 0.032 defective pile, M1's share is 0.012 / 0.032 = 12/32 = 0.375!",
+    "missing_basics": [
+      {
+        "term": "Joint Defect Share",
+        "explanation": "P(M1 ∩ D) = P(M1) x P(D | M1) = 0.60 x 0.02 = 0.012 (1.2% of ALL resistors are defective from M1)."
+      }
+    ],
+    "real_life_example": "Even though Machine 1 makes 60% of all parts, Machine 2 breaks more often (5% vs 2%), so most defective parts (62.5%) actually trace back to Machine 2.",
+    "funny_example": "Wait—M1 makes MORE resistors (60%), yet M2 makes MORE broken ones (0.020 vs 0.012)! Blame the sloppy machine, not the busy one!",
+    "exam_answer": "Correct Option: b) 0.375\n\nWorking:\n- P(M1) = 0.60, P(D | M1) = 0.02\n- P(M2) = 0.40, P(D | M2) = 0.05\n- Step 1 (Total defect probability):\n  P(D) = P(D | M1)P(M1) + P(D | M2)P(M2)\n       = (0.02)(0.60) + (0.05)(0.40) = 0.012 + 0.020 = 0.032\n- Step 2 (Bayes' theorem):\n  P(M1 | D) = 0.012 / 0.032 = 12 / 32 = 3/8 = 0.375",
+    "key_points": [
+      "Compute each machine's defect contribution: M1 = 0.012, M2 = 0.020.",
+      "Sum them for total P(D) = 0.032.",
+      "Divide M1's piece by total defects: 0.012 / 0.032 = 0.375 (37.5%)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "Total probability a random resistor is defective P(D) = _____.",
+        "acceptable_answers": ["0.032", ".032"],
+        "hint": "Add 0.012 + 0.020.",
+        "explanation": "0.012 + 0.020 = 0.032."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "Given the resistor is defective, what is P(M2 | D)?",
+        "options": ["0.020", "0.375", "0.625", "0.400"],
+        "answer_index": 2,
+        "explanation": "0.020 / 0.032 = 5/8 = 0.625 (or 1 - 0.375 = 0.625)."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "0.012 is the probability P(M1 | D).",
+        "answer": false,
+        "explanation": "False! 0.012 is the joint probability P(M1 ∩ D). You must divide by P(D) = 0.032 to get P(M1 | D) = 0.375."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Two-Machine Bayes Shortcut",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Tree diagram branching to M1 (0.60 -> 0.02 defect = 0.012) and M2 (0.40 -> 0.05 defect = 0.020), then dividing 0.012 by 0.032.\nVoiceover: Machine 1 makes 60% of resistors with 2% defects: 0.60 times 0.02 equals 0.012. Machine 2 makes 40% with 5% defects: 0.40 times 0.05 equals 0.020. Add them to get all defects: 0.032. Found a bad resistor? Chance it's from Machine 1 is its slice divided by the defect total: 0.012 over 0.032, which is 0.375!"
+  },
+  {
+    "id": "cse-ch2-q4",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Bayes' Theorem and Expectation",
+    "section": "1. Law of total probability and Bayes' theorem",
+    "topic": "Medical Test Sensitivity, Specificity & False Positives",
+    "order": 4,
+    "marks": null,
+    "prerequisites": ["cse-ch2-q3"],
+    "question": "A medical test for a rare condition has sensitivity P(+ | D) = 0.98 and specificity P(- | D') = 0.95. The condition affects 1% of the population, so P(D) = 0.01. A person tests positive. Find:\n(i) the false-positive probability P(+ | D');\n(ii) the overall probability P(+) of a positive test;\n(iii) the posterior probability P(D | +) that the person actually has the condition.",
+    "simple_explanation": "Even a 98% accurate test surprises people on rare conditions! 99% of people are healthy (D'), and 5% of that huge healthy crowd still gets a false alarm: 0.99 x 0.05 = 0.0495. That false-alarm crowd is 5 times bigger than true positives (0.0098), so testing positive only means ~16.5% chance of actually having the condition!",
+    "missing_basics": [
+      {
+        "term": "Sensitivity & Specificity",
+        "explanation": "Sensitivity = P(+ | D) (catches sick people). Specificity = P(- | D') (clears healthy people). False-positive rate = 1 - specificity."
+      }
+    ],
+    "real_life_example": "Doctors always run a second confirmatory test after a positive screening test for rare diseases because false positives outnumber true positives when P(D) is tiny.",
+    "funny_example": "If 1 person in 100 actually skips homework and your lie-detector fails 5% of the time on honest students, 5 innocent kids get flagged for every 1 real culprit!",
+    "exam_answer": "Given: P(D) = 0.01 => P(D') = 0.99; P(+ | D) = 0.98; P(- | D') = 0.95.\n\n(i) False-positive probability:\n    P(+ | D') = 1 - P(- | D') = 1 - 0.95 = 0.05\n\n(ii) Overall probability of testing positive:\n    P(+) = P(+ | D)P(D) + P(+ | D')P(D')\n         = (0.98)(0.01) + (0.05)(0.99)\n         = 0.0098 + 0.0495 = 0.0593\n\n(iii) Posterior probability P(D | +):\n    P(D | +) = 0.0098 / 0.0593 = 98 / 593 ≈ 0.1653 (about 16.5%)",
+    "key_points": [
+      "False-positive rate = 1 - specificity = 1 - 0.95 = 0.05.",
+      "P(+) = true positives (0.0098) + false positives (0.0495) = 0.0593.",
+      "P(D | +) = 0.0098 / 0.0593 ≈ 0.1653 (~16.5%).",
+      "When a condition is rare, even a small false-positive rate produces many false alarms."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "If specificity P(- | D') = 0.95, the false-positive rate P(+ | D') is _____.",
+        "acceptable_answers": ["0.05", ".05", "5%"],
+        "hint": "Subtract specificity from 1.",
+        "explanation": "1 - 0.95 = 0.05."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "Why is P(D | +) only ~16.5% despite 98% sensitivity and 95% specificity?",
+        "options": [
+          "The test is broken",
+          "Because the disease is rare (1%), healthy false positives (0.0495) outnumber true positives (0.0098)",
+          "Because 0.98 + 0.95 > 1",
+          "Because P(+) = 0.01"
+        ],
+        "answer_index": 1,
+        "explanation": "99% of people are healthy, so 5% of 99% (0.0495) is five times larger than 98% of 1% (0.0098)."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Sensitivity P(+ | D) equals P(D | +).",
+        "answer": false,
+        "explanation": "False! Sensitivity is 0.98, whereas P(D | +) is 0.1653."
+      }
+    ],
+    "video_file": "",
+    "video_title": "The Medical Test Paradox in 55 Seconds",
+    "video_duration_seconds": 55,
+    "video_script": "Visual: 1,000 people icons—10 highlighted red (1% sick) and 990 green (healthy). Test flags ~10 red and ~50 green; ratio 10/60 ≈ 16.5% appears.\nVoiceover: A test is 98% sensitive and 95% specific, and you test positive. Are you 98% likely to be sick? Wait—the disease only affects 1%! Out of 1,000 people, 10 are sick and almost all 10 test positive. But 990 are healthy, and 5% of them—almost 50 healthy people—get a false positive! So out of ~60 positive results, only 10 are truly sick: roughly 16.5%! That's why doctors re-test rare conditions."
+  },
+  {
+    "id": "cse-ch2-q5",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Bayes' Theorem and Expectation",
+    "section": "1. Law of total probability and Bayes' theorem",
+    "topic": "Three-Server Error Attribution (Bayes' Theorem)",
+    "order": 5,
+    "marks": null,
+    "prerequisites": ["cse-ch2-q3"],
+    "question": "Three servers S1, S2, S3 handle 50%, 30% and 20% of incoming API requests respectively. Their error rates are 1%, 2% and 5%. A logged request failed with an error.\n(i) Find the overall probability P(E) that a request fails.\n(ii) Find P(S1 | E), P(S2 | E) and P(S3 | E), and identify which server is most likely responsible for the failed request.",
+    "simple_explanation": "Multiply each server's traffic share by its error rate to get its error contribution: S1 = 0.005, S2 = 0.006, S3 = 0.010. Add them for total error rate P(E) = 0.021. Now divide each server's share by 0.021! Even though S3 only handles 20% of traffic, its 5% error rate causes almost half (10/21 ≈ 47.6%) of all errors!",
+    "missing_basics": [
+      {
+        "term": "Normalizing Multiple Posteriors",
+        "explanation": "All posterior probabilities P(S1 | E) + P(S2 | E) + P(S3 | E) must sum to 1 (here 5/21 + 6/21 + 10/21 = 21/21 = 1)."
+      }
+    ],
+    "real_life_example": "Site reliability engineers (SREs) use this exact logic to decide which microservice to inspect first when an API 500 error shows up in logs.",
+    "funny_example": "S1 works the hardest (50% traffic) with almost no mistakes (1%). S3 chills with 20% traffic and messes up 5%—so when something breaks, engineers immediately check S3!",
+    "exam_answer": "Given:\nP(S1) = 0.50, P(E | S1) = 0.01 -> joint = 0.005\nP(S2) = 0.30, P(E | S2) = 0.02 -> joint = 0.006\nP(S3) = 0.20, P(E | S3) = 0.05 -> joint = 0.010\n\n(i) Overall failure probability:\n    P(E) = 0.005 + 0.006 + 0.010 = 0.021\n\n(ii) Posterior probabilities:\n    P(S1 | E) = 0.005 / 0.021 = 5/21 ≈ 0.2381\n    P(S2 | E) = 0.006 / 0.021 = 6/21 = 2/7 ≈ 0.2857\n    P(S3 | E) = 0.010 / 0.021 = 10/21 ≈ 0.4762\n    Check: 5/21 + 6/21 + 10/21 = 1.\n    Most likely server responsible: S3 (47.6%).",
+    "key_points": [
+      "Joint error shares: S1 = 0.005, S2 = 0.006, S3 = 0.010.",
+      "Total error probability P(E) = 0.021.",
+      "Posteriors: S1 = 5/21, S2 = 6/21, S3 = 10/21 (sum = 1).",
+      "S3 is most likely responsible (~47.6%)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "The overall error probability P(E) across all three servers is _____.",
+        "acceptable_answers": ["0.021", ".021"],
+        "hint": "Add 0.005 + 0.006 + 0.010.",
+        "explanation": "0.005 + 0.006 + 0.010 = 0.021."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "Which server is most likely responsible for a failed request?",
+        "options": ["S1 (5/21)", "S2 (6/21)", "S3 (10/21)", "All equally likely"],
+        "answer_index": 2,
+        "explanation": "S3 contributes 0.010 out of 0.021 total errors (10/21 ≈ 47.6%)."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "P(S1 | E) + P(S2 | E) + P(S3 | E) always equals 1.",
+        "answer": true,
+        "explanation": "True! Every error came from one of the three servers, so the posteriors sum to 1."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Which Server Crashed? 3-Way Bayes",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: Three server racks S1 (50%), S2 (30%), S3 (20%) emitting error sparks: 5, 6, and 10 sparks out of 21 total.\nVoiceover: An API request crashed! Three servers handle 50%, 30%, and 20% of traffic, with 1%, 2%, and 5% error rates. Multiply traffic by error rate: S1 gives 0.005, S2 gives 0.006, S3 gives 0.010. Total errors: 0.021. Now divide each by 0.021! S1 is 5/21, S2 is 6/21, and S3 is 10/21—almost 48%! Always check S3 first!"
+  },
+  {
+    "id": "cse-ch2-q6",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Bayes' Theorem and Expectation",
+    "section": "2. Discrete random variables, PMF and CDF",
+    "topic": "Finding Constant c in a PMF",
+    "order": 6,
+    "marks": null,
+    "prerequisites": ["cse-ch1-q1"],
+    "question": "A discrete random variable X has probability mass function P(X = x) = c x for x in {1, 2, 3, 4}. What is the constant c?\na) 1/4\nb) 1/10\nc) 10\nd) 1/24",
+    "simple_explanation": "A Probability Mass Function (PMF) lists the exact probability of each possible value. The golden rule: ALL probabilities in a PMF must add up to 1! Plug in x = 1, 2, 3, 4 to get c + 2c + 3c + 4c = 10c. Set 10c = 1, so c = 1/10!",
+    "missing_basics": [
+      {
+        "term": "Probability Mass Function (PMF)",
+        "explanation": "A function P(X = x) giving the probability of each discrete outcome. Valid iff P(X = x) >= 0 and sum of all P(X = x) = 1."
+      }
+    ],
+    "real_life_example": "Weighted dice or game loot-drop tables use a normalizing constant c so all drop probabilities sum to exactly 100%.",
+    "funny_example": "Think of 1 pizza cut into sizes c, 2c, 3c, and 4c—if the total slices equal 10c and they must make 1 whole pizza, then c has to be 1/10 of a pizza!",
+    "exam_answer": "Correct Option: b) 1/10\n\nWorking:\n- For a valid PMF, sum of P(X = x) over all possible x equals 1.\n- c(1) + c(2) + c(3) + c(4) = 10c = 1\n- Therefore, c = 1/10.\n- (Check: 0.1 + 0.2 + 0.3 + 0.4 = 1.0, all >= 0.)",
+    "key_points": [
+      "Every valid PMF satisfies P(X = x) >= 0 and sum of all P(X = x) = 1.",
+      "Plug in every x in the support {1, 2, 3, 4} and solve for c.",
+      "c(1 + 2 + 3 + 4) = 10c = 1 => c = 1/10."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "With c = 1/10 and P(X = x) = cx, what is P(X = 3) as a decimal? _____",
+        "acceptable_answers": ["0.3", ".3", "3/10"],
+        "hint": "Plug x = 3 into (1/10) * x.",
+        "explanation": "(1/10) x 3 = 0.3."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "If P(X = x) = k for x in {1, 2, 3, 4, 5}, what is k?",
+        "options": ["1/5", "1/15", "5", "1/10"],
+        "answer_index": 0,
+        "explanation": "5 equal values of k sum to 5k = 1, so k = 1/5."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "In any valid PMF, each probability P(X = x) must be between 0 and 1, and their sum must equal 1.",
+        "answer": true,
+        "explanation": "True! Those are the two defining rules of a PMF."
+      }
+    ],
+    "video_file": "",
+    "video_title": "The Golden Rule of PMF Constants",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Four bars labeled 1c, 2c, 3c, 4c stack into one meter hitting 1.0, revealing c = 1/10.\nVoiceover: Whenever an exam question asks you to find an unknown constant c in a PMF, remember one rule: all probabilities add up to 1! Here P(X = x) is c times x for x = 1, 2, 3, 4. Add them up: 1c + 2c + 3c + 4c equals 10c. Set 10c = 1, divide by 10, and boom: c = 1/10!"
+  },
+  {
+    "id": "cse-ch2-q7",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Bayes' Theorem and Expectation",
+    "section": "2. Discrete random variables, PMF and CDF",
+    "topic": "Properties of the Cumulative Distribution Function (CDF)",
+    "order": 7,
+    "marks": null,
+    "prerequisites": ["cse-ch2-q6"],
+    "question": "For a discrete random variable X with CDF F(x) = P(X <= x), which property always holds?\na) F(x) is decreasing\nb) 0 <= F(x) <= 1 and F(x) is non-decreasing\nc) F(x) = P(X = x)\nd) lim as x -> -infinity of F(x) = 1",
+    "simple_explanation": "CDF F(x) is your 'running total' of probabilities up to x: P(X <= x). Because probabilities are never negative, as x grows bigger you only ADD more probability—so F(x) always climbs from 0 up to 1 and never goes downhill (non-decreasing)!",
+    "missing_basics": [
+      {
+        "term": "CDF F(x) = P(X <= x)",
+        "explanation": "Cumulative Distribution Function: adds up all probabilities at or below x."
+      }
+    ],
+    "real_life_example": "A running scoreboard of total rainfall from January up to month x can only stay flat or go up—it never shrinks!",
+    "funny_example": "Think of CDF like your total college attendance hours—some days you add 0, some days you add 5, so your cumulative total can NEVER go backwards!",
+    "exam_answer": "Correct Option: b) 0 <= F(x) <= 1 and F(x) is non-decreasing\n\nKey CDF Properties:\n1. 0 <= F(x) <= 1 for all x.\n2. F(x) is non-decreasing: if x1 < x2, then F(x1) <= F(x2).\n3. lim_{x -> -infinity} F(x) = 0 and lim_{x -> +infinity} F(x) = 1.\n4. Note: P(X = x) is the jump size of F at x, not F(x) itself.",
+    "key_points": [
+      "CDF F(x) = P(X <= x) is a cumulative running total.",
+      "Always satisfies 0 <= F(x) <= 1 and is non-decreasing.",
+      "Starts at 0 (at -infinity) and reaches 1 (at +infinity)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "If PMF is {1: 0.1, 2: 0.2, 3: 0.3, 4: 0.4}, what is the CDF value F(3)?",
+        "options": ["0.3", "0.6", "0.4", "1.0"],
+        "answer_index": 1,
+        "explanation": "F(3) = P(X <= 3) = 0.1 + 0.2 + 0.3 = 0.6."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "A valid CDF can drop from 0.7 down to 0.5 as x increases.",
+        "answer": false,
+        "explanation": "False! A CDF is non-decreasing because it accumulates non-negative probabilities."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "As x goes to +infinity, F(x) approaches _____.",
+        "acceptable_answers": ["1", "one"],
+        "hint": "All probabilities sum to what total?",
+        "explanation": "The cumulative total reaches 1 at +infinity."
+      }
+    ],
+    "video_file": "",
+    "video_title": "PMF vs CDF: The Running Total Picture",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Bar chart (PMF: 0.1, 0.2, 0.3, 0.4) morphs into a staircase graph (CDF: 0.1, 0.3, 0.6, 1.0) climbing left to right.\nVoiceover: What's the difference between PMF and CDF? PMF gives the probability AT one value. CDF—F(x) equals P(X <= x)—is the running total up to x! Since probabilities are never negative, your running total starts at 0, can stay flat or step UP, and finishes at 1. It can NEVER go down!"
+  },
+  {
+    "id": "cse-ch2-q8",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Bayes' Theorem and Expectation",
+    "section": "2. Discrete random variables, PMF and CDF",
+    "topic": "Computing k, CDF & Interval Probabilities",
+    "order": 8,
+    "marks": null,
+    "prerequisites": ["cse-ch2-q6", "cse-ch2-q7"],
+    "question": "A discrete random variable X has probabilities P(X=0)=0.15, P(X=1)=k, P(X=2)=0.35, P(X=3)=0.20.\n(i) Find k.\n(ii) Write down the CDF F(x) for x = 0, 1, 2, 3.\n(iii) Compute P(1 <= X <= 2) and P(X > 1).",
+    "simple_explanation": "First make the PMF sum to 1: 0.15 + k + 0.35 + 0.20 = 1 gives k = 0.30. Next build the running total F(x): 0.15, then 0.45, then 0.80, then 1.00. Finally read intervals right off the PMF or CDF: P(1 <= X <= 2) adds X=1 and X=2 (0.65), and P(X > 1) = 1 - F(1) = 0.55!",
+    "missing_basics": [
+      {
+        "term": "Complement with CDF",
+        "explanation": "P(X > 1) = 1 - P(X <= 1) = 1 - F(1). Watch strict '>' vs '<=' carefully on discrete variables!"
+      }
+    ],
+    "real_life_example": "Customer support teams model daily ticket spikes X in {0,1,2,3} and compute P(X > 1) to know how often extra staff are needed.",
+    "funny_example": "Finding P(X > 1) is like saying 'more than 1 slice of cake left'—everything EXCEPT 0 or 1 slice, which is just 1 minus F(1)!",
+    "exam_answer": "(i) Sum of probabilities = 1:\n    0.15 + k + 0.35 + 0.20 = 1 => k = 0.30\n\n(ii) CDF F(x) = P(X <= x):\n    F(0) = 0.15\n    F(1) = 0.15 + 0.30 = 0.45\n    F(2) = 0.45 + 0.35 = 0.80\n    F(3) = 0.80 + 0.20 = 1.00\n\n(iii) Interval probabilities:\n    P(1 <= X <= 2) = P(X=1) + P(X=2) = 0.30 + 0.35 = 0.65\n    P(X > 1) = 1 - F(1) = 1 - 0.45 = 0.55 (or 0.35 + 0.20 = 0.55)",
+    "key_points": [
+      "Find missing k using total probability = 1 (k = 0.30).",
+      "Accumulate step-by-step for F(0)=0.15, F(1)=0.45, F(2)=0.80, F(3)=1.00.",
+      "P(1 <= X <= 2) = 0.65; P(X > 1) = 1 - F(1) = 0.55."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "Using the table, k = _____.",
+        "acceptable_answers": ["0.3", "0.30", ".3"],
+        "hint": "1 - (0.15 + 0.35 + 0.20).",
+        "explanation": "0.15 + 0.35 + 0.20 = 0.70, so k = 0.30."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "What is P(X > 1)?",
+        "options": ["0.35", "0.45", "0.55", "0.85"],
+        "answer_index": 2,
+        "explanation": "X > 1 means X = 2 or 3: 0.35 + 0.20 = 0.55 (or 1 - F(1) = 1 - 0.45 = 0.55)."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "F(2) equals P(X = 2).",
+        "answer": false,
+        "explanation": "False! F(2) = P(X <= 2) = 0.80, whereas P(X = 2) = 0.35."
+      }
+    ],
+    "video_file": "",
+    "video_title": "From Missing k to CDF & Intervals",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: Table row [0.15, k, 0.35, 0.20] fills k=0.30, then builds cumulative row [0.15, 0.45, 0.80, 1.00] underneath.\nVoiceover: Three quick exam steps! Step 1: all probabilities add to 1. 0.15 plus 0.35 plus 0.20 is 0.70, so k is 0.30. Step 2: build the CDF by keeping a running sum—0.15, 0.45, 0.80, 1.00. Step 3: intervals! P(1 <= X <= 2) adds 0.30 and 0.35 for 0.65. And P(X > 1)? Just 1 minus F(1): 1 minus 0.45 equals 0.55!"
+  },
+  {
+    "id": "cse-ch2-q9",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Bayes' Theorem and Expectation",
+    "section": "3. Expectation, variance and standard deviation",
+    "topic": "Linear Scaling of E[aX + b] and Var(aX + b)",
+    "order": 9,
+    "marks": null,
+    "prerequisites": ["cse-ch2-q6"],
+    "question": "If E[X] = 5 and Var(X) = 4, what are E[3X - 2] and Var(3X - 2)?\na) 13 and 10\nb) 13 and 36\nc) 15 and 34\nd) 13 and 12",
+    "simple_explanation": "Mean (Expectation) follows EVERYTHING: multiply by 3 and subtract 2 -> 3(5) - 2 = 13. Variance measures SPREAD, not position! Shifting by -2 changes spread ZERO, and multiplying by 3 stretches variance by 3 squared (9): 9 x 4 = 36!",
+    "missing_basics": [
+      {
+        "term": "Linearity Rules",
+        "explanation": "E[aX + b] = a*E[X] + b, whereas Var(aX + b) = a^2 * Var(X) (the constant b vanishes!)."
+      }
+    ],
+    "real_life_example": "If you convert exam scores by multiplying by 3 and subtracting 2, the average moves to 3*mean - 2, while the variance grows by 3^2 = 9 times.",
+    "funny_example": "If everyone in class gets +10 bonus marks, the class average jumps by +10, but the gap between topper and last bench stays identical (variance ignores '+ b')! Stretch marks by 3x though, and variance squares to 9x!",
+    "exam_answer": "Correct Option: b) 13 and 36\n\nFormulas & Working:\n- E[aX + b] = a E[X] + b => E[3X - 2] = 3(5) - 2 = 13.\n- Var(aX + b) = a^2 Var(X) => Var(3X - 2) = 3^2 x 4 = 9 x 4 = 36.\n- Constant -2 shifts the distribution without changing its spread.",
+    "key_points": [
+      "Expectation is linear: E[aX + b] = a*E[X] + b.",
+      "Variance ignores shifts (+b) and squares multipliers: Var(aX + b) = a^2 * Var(X).",
+      "For 3X - 2: E = 3(5) - 2 = 13, Var = 9(4) = 36."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "If Var(X) = 4, what is Var(X + 100)? _____",
+        "acceptable_answers": ["4", "four"],
+        "hint": "Adding a constant shifts values without changing spread.",
+        "explanation": "Var(1*X + 100) = 1^2 * Var(X) = 4."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "If E[X] = 5 and Var(X) = 4, what is Var(-2X + 7)?",
+        "options": ["-8", "16", "23", "8"],
+        "answer_index": 1,
+        "explanation": "(-2)^2 * Var(X) = 4 * 4 = 16 (variance is never negative!)."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Adding a constant b to a random variable X increases Var(X) by b.",
+        "answer": false,
+        "explanation": "False! Adding b shifts the mean by b, but variance stays completely unchanged."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Why Variance Squares the Multiplier",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Number line dots shift right by +2 (spread stays identical), then stretch 3x wider (spread squares to 9x).\nVoiceover: Big exam favourite: E[3X - 2] and Var(3X - 2)! For expectation, just plug E[X]=5 straight in: 3 times 5 minus 2 equals 13. Easy! For variance, two rules: minus 2 just slides numbers left—spread doesn't change at all, so drop the minus 2! And the multiplier 3 gets SQUARED because variance uses squared deviations: 3 squared is 9, times 4 gives 36!"
+  },
+  {
+    "id": "cse-ch2-q10",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Bayes' Theorem and Expectation",
+    "section": "3. Expectation, variance and standard deviation",
+    "topic": "Expected Number of Heads in 3 Coin Tosses",
+    "order": 10,
+    "marks": null,
+    "prerequisites": ["cse-ch2-q6"],
+    "question": "A fair coin is tossed 3 times. Let X be the number of heads obtained. What is E[X]?\na) 1\nb) 1.5\nc) 2\nd) 3",
+    "simple_explanation": "Each fair toss gives 0.5 heads on average. Toss it 3 times and add the averages: 0.5 + 0.5 + 0.5 = 1.5! Even checking every outcome (0, 1, 2, 3 heads with weights 1/8, 3/8, 3/8, 1/8) gives 12/8 = 1.5.",
+    "missing_basics": [
+      {
+        "term": "Expected Value E[X]",
+        "explanation": "The long-run average: sum of x * P(X = x). For n independent fair coin tosses, E[X] = n * 0.5."
+      }
+    ],
+    "real_life_example": "If a server passes each health check 50% of the time, across 3 independent checks you expect 1.5 passes on average.",
+    "funny_example": "Wait—can you actually flip 1.5 heads?! No! 'Expected value' is the long-run average over thousands of games—like 'average family has 2.3 kids'!",
+    "exam_answer": "Correct Option: b) 1.5\n\nMethod 1 (PMF):\n- Outcomes for 3 tosses (8 total): P(X=0)=1/8, P(X=1)=3/8, P(X=2)=3/8, P(X=3)=1/8.\n- E[X] = 0(1/8) + 1(3/8) + 2(3/8) + 3(1/8) = (0 + 3 + 6 + 3)/8 = 12/8 = 1.5.\n\nMethod 2 (Binomial / Linearity):\n- E[X] = n x p = 3 x 0.5 = 1.5.",
+    "key_points": [
+      "E[X] = sum of x * P(X = x).",
+      "For 3 fair tosses: 0(1/8) + 1(3/8) + 2(3/8) + 3(1/8) = 1.5.",
+      "Shortcut for n coin tosses: E[X] = n * p = 3 * 0.5 = 1.5."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "For 10 tosses of a fair coin, the expected number of heads E[X] = _____.",
+        "acceptable_answers": ["5", "5.0"],
+        "hint": "Multiply 10 by 0.5.",
+        "explanation": "E[X] = 10 x 0.5 = 5."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "In 3 fair coin tosses, what is P(X = 2) (exactly 2 heads)?",
+        "options": ["1/8", "2/8", "3/8", "4/8"],
+        "answer_index": 2,
+        "explanation": "The 3 outcomes with 2 heads are HHT, HTH, THH out of 8, so 3/8."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "An expected value E[X] must always be one of the possible values X can actually take.",
+        "answer": false,
+        "explanation": "False! Here X can only be 0, 1, 2, or 3, yet E[X] = 1.5."
+      }
+    ],
+    "video_file": "",
+    "video_title": "How Can You Expect 1.5 Heads?",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: 3 coins spinning; PMF bars 1/8, 3/8, 3/8, 1/8 balance on a seesaw right at 1.5.\nVoiceover: Toss a fair coin 3 times—what's the expected number of heads? Wait, can you get 1.5 heads? No, expectation is the long-run average! One coin averages half a head, so three coins average 3 times 0.5, which is 1.5. Or from the PMF: 0(1/8) + 1(3/8) + 2(3/8) + 3(1/8) = 12/8 = 1.5!"
+  },
+  {
+    "id": "cse-ch2-q11",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Bayes' Theorem and Expectation",
+    "section": "3. Expectation, variance and standard deviation",
+    "topic": "Computing E[X], E[X^2], Var(X) & Standard Deviation",
+    "order": 11,
+    "marks": null,
+    "prerequisites": ["cse-ch2-q9", "cse-ch2-q10"],
+    "question": "A random variable X takes values -1, 0, 2, 4 with probabilities 0.2, 0.3, 0.3, 0.2. Compute:\n(i) E[X];\n(ii) E[X^2];\n(iii) Var(X) using Var(X) = E[X^2] - (E[X])^2, and the standard deviation sigma_X.",
+    "simple_explanation": "This 3-step recipe works on EVERY discrete table: Step 1 multiply each x by its probability and add for E[X] (1.2). Step 2 square each x FIRST (-1->1, 0->0, 2->4, 4->16), multiply by the SAME probabilities, and add for E[X^2] (4.6). Step 3 compute Var(X) = E[X^2] - (E[X])^2 = 4.6 - 1.44 = 3.16, then take square root for standard deviation (~1.7776)!",
+    "missing_basics": [
+      {
+        "term": "Variance Shortcut Formula",
+        "explanation": "Var(X) = E[X^2] - (E[X])^2 ('mean of the squares minus square of the mean')."
+      }
+    ],
+    "real_life_example": "Portfolio managers compute E[X] for expected return and standard deviation sigma_X for financial risk/volatility.",
+    "funny_example": "Remember the rhyme: 'E of X squared minus E of X, squared!' And don't forget: (-1)^2 is +1, NOT -1—minus signs disappear when squaring!",
+    "exam_answer": "Given distribution:\nx: -1, 0, 2, 4 | P(X=x): 0.2, 0.3, 0.3, 0.2\n\n(i) E[X] = (-1)(0.2) + (0)(0.3) + (2)(0.3) + (4)(0.2)\n         = -0.2 + 0 + 0.6 + 0.8 = 1.2\n\n(ii) E[X^2] = (-1)^2(0.2) + (0)^2(0.3) + (2)^2(0.3) + (4)^2(0.2)\n            = 1(0.2) + 0 + 4(0.3) + 16(0.2)\n            = 0.2 + 0 + 1.2 + 3.2 = 4.6\n\n(iii) Var(X) = E[X^2] - (E[X])^2 = 4.6 - (1.2)^2 = 4.6 - 1.44 = 3.16\n      Standard deviation sigma_X = sqrt(3.16) ≈ 1.7776",
+    "key_points": [
+      "E[X] = sum of x * p(x) = 1.2.",
+      "E[X^2] = sum of x^2 * p(x) = 4.6 (square x values, NOT the probabilities!).",
+      "Var(X) = E[X^2] - (E[X])^2 = 4.6 - 1.44 = 3.16.",
+      "Standard deviation sigma_X = sqrt(Var(X)) ≈ 1.7776."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "Using E[X^2] = 4.6 and E[X] = 1.2, Var(X) = _____.",
+        "acceptable_answers": ["3.16"],
+        "hint": "4.6 - 1.2^2 = 4.6 - 1.44.",
+        "explanation": "4.6 - 1.44 = 3.16."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "When computing E[X^2], which numbers get squared?",
+        "options": [
+          "Only the probabilities p(x)",
+          "Only the x values",
+          "Both x and p(x)",
+          "Only negative values"
+        ],
+        "answer_index": 1,
+        "explanation": "You square each value x^2 and multiply by the original probability p(x)."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Standard deviation is the square root of the variance.",
+        "answer": true,
+        "explanation": "True! sigma_X = sqrt(Var(X))."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Mean, Variance & Std Dev in 3 Easy Steps",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: Table adds a row x^2 = [1, 0, 4, 16] below x = [-1, 0, 2, 4], computes E[X]=1.2, E[X^2]=4.6, then 4.6 - 1.44 = 3.16.\nVoiceover: Three steps for ANY variance question! Step 1: multiply x by p(x) and add—here -0.2 + 0 + 0.6 + 0.8 gives E[X] = 1.2. Step 2: square only the x values (1, 0, 4, 16), multiply by the SAME probabilities, and add—getting E[X^2] = 4.6. Step 3: Var(X) = 4.6 minus 1.2 squared, which is 3.16! Take the square root for standard deviation: 1.7776!"
+  },
+  {
+    "id": "cse-ch2-q12",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Bayes' Theorem and Expectation",
+    "section": "3. Expectation, variance and standard deviation",
+    "topic": "Fair Game Net Profit PMF, E[Y] & Var(Y)",
+    "order": 12,
+    "marks": null,
+    "prerequisites": ["cse-ch2-q11"],
+    "question": "A game costs Rs 50 to play. A fair six-sided die is rolled: if you roll a 6, you win Rs 180; if you roll 4 or 5, you win Rs 60; if you roll 1, 2 or 3, you win Rs 0. Let Y be your net profit (winnings minus the Rs 50 entry fee).\n(i) Construct the PMF table of Y.\n(ii) Find the expected net profit E[Y] and state whether the game is favourable to the player.\n(iii) Find the variance Var(Y).",
+    "simple_explanation": "First subtract the Rs 50 entry fee from EVERY prize so you get net profit Y: rolling 1,2,3 loses Rs 50 (prob 3/6 = 1/2); rolling 4,5 gains +Rs 10 (prob 2/6 = 1/3); rolling 6 gains +Rs 130 (prob 1/6). Multiply and add: E[Y] = -25 + 10/3 + 130/6 = 0! Zero expected profit means it's a perfectly fair game!",
+    "missing_basics": [
+      {
+        "term": "Fair Game",
+        "explanation": "A game is fair if expected net profit E[Y] = 0, favourable if E[Y] > 0, and unfavourable if E[Y] < 0."
+      }
+    ],
+    "real_life_example": "Insurance companies and game designers calculate expected net payout E[Y] and variance Var(Y) to price policies and rewards safely.",
+    "funny_example": "A 'fair game' with E[Y] = 0 doesn't mean you win Rs 0 every roll—either you lose Rs 50 or win Rs 130, so the rollercoaster has a huge variance of 4100 (std dev Rs 64)!",
+    "exam_answer": "(i) PMF of net profit Y = winnings - 50:\n- Die in {1,2,3}: winnings = 0 -> y = -50, P(Y = -50) = 3/6 = 1/2\n- Die in {4,5}: winnings = 60 -> y = +10, P(Y = 10) = 2/6 = 1/3\n- Die = 6: winnings = 180 -> y = +130, P(Y = 130) = 1/6\n\n(ii) Expected net profit:\n    E[Y] = (-50)(1/2) + (10)(1/3) + (130)(1/6)\n         = -25 + 20/6 + 130/6 = -25 + 150/6 = -25 + 25 = Rs 0.\n    Since E[Y] = 0, the game is fair (neither favourable nor unfavourable in the long run).\n\n(iii) Variance:\n    E[Y^2] = (-50)^2(1/2) + (10)^2(1/3) + (130)^2(1/6)\n           = 2500/2 + 100/3 + 16900/6\n           = 1250 + 200/6 + 16900/6 = 1250 + 2850 = 4100.\n    Var(Y) = E[Y^2] - (E[Y])^2 = 4100 - 0^2 = 4100 (sigma_Y ≈ Rs 64.03).",
+    "key_points": [
+      "Always subtract the Rs 50 entry fee first: net profits are -50, +10, +130.",
+      "Probabilities are 1/2, 1/3, 1/6 (summing to 1).",
+      "E[Y] = 0 means it is a fair game (not strictly favourable).",
+      "Var(Y) = E[Y^2] - 0 = 4100."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "If you roll a 6 (win Rs 180 after paying Rs 50 entry fee), your net profit Y is Rs _____.",
+        "acceptable_answers": ["130", "+130"],
+        "hint": "180 - 50.",
+        "explanation": "Net profit = winnings - entry fee = 180 - 50 = 130."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "What does E[Y] = 0 tell you about this dice game?",
+        "options": [
+          "You always win Rs 0",
+          "The game is fair (break-even in the long run)",
+          "The variance is 0",
+          "You should never roll 6"
+        ],
+        "answer_index": 1,
+        "explanation": "E[Y] = 0 means average long-run profit is zero—a fair game."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Because E[Y] = 0, Var(Y) equals E[Y^2].",
+        "answer": true,
+        "explanation": "True! Var(Y) = E[Y^2] - (E[Y])^2 = E[Y^2] - 0 = 4100."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Is This Dice Game Fair? Net Profit Math",
+    "video_duration_seconds": 55,
+    "video_script": "Visual: Ticket says -Rs 50. Die faces split into {1,2,3} -> -50, {4,5} -> +10, {6} -> +130, balancing at E[Y]=0.\nVoiceover: Pay 50 bucks to roll a die: roll 6 win 180, roll 4 or 5 win 60, else 0. Watch the catch: net profit Y subtracts your 50-rupee ticket! So {1,2,3} is -50 half the time, {4,5} is +10 a third of the time, and {6} is +130 a sixth of the time. Multiply and add: -25 plus 25 equals 0! Zero expected profit means it's a fair game—and Var(Y) is 4100!"
+  }
+]

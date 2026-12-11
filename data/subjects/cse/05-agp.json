@@ -1,0 +1,503 @@
+[
+  {
+    "id": "cse-ch5-q1",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Arithmetic-Geometric Progression",
+    "section": "1. AGP terms",
+    "topic": "Finding the nth Term of an AGP",
+    "order": 1,
+    "marks": null,
+    "prerequisites": [],
+    "question": "What is the 10th term of the arithmetic-geometric progression 3 x 2^0, 5 x 2^1, 7 x 2^2, 9 x 2^3, ...?\na) 19 x 2^9\nb) 21 x 2^9\nc) 21 x 2^10\nd) 23 x 2^9",
+    "simple_explanation": "An AGP is just two patterns multiplied together: an AP (adding the same step each time) times a GP (multiplying by the same ratio each time). Here the front numbers are 3, 5, 7, 9... (add 2 each step: 10th number is 3 + 9(2) = 21), and the powers are 2^0, 2^1, 2^2... (10th power is 2^9). Stick them together: 21 x 2^9!",
+    "missing_basics": [
+      {
+        "term": "AGP General Term Formula",
+        "explanation": "T_n = [a + (n - 1)d] * b * r^(n - 1), where a, d are AP start & difference, and b, r are GP start & ratio."
+      }
+    ],
+    "real_life_example": "Compound-growth models where both a linear bonus (AP) and an exponential multiplier (GP) grow together each year use AGP terms.",
+    "funny_example": "An AGP is a mashup of a tortoise (AP, steadily adding +2) riding on a rocket (GP, doubling x2 every step)!",
+    "exam_answer": "Correct Option: b) 21 x 2^9\n\nWorking:\n- AP part: 3, 5, 7, 9, ... => a = 3, d = 2.\n- GP part: 2^0, 2^1, 2^2, 2^3, ... => b = 1, r = 2.\n- General term: T_n = [a + (n - 1)d] * b * r^(n - 1).\n- For n = 10:\n  T_10 = [3 + (10 - 1)(2)] * 1 * 2^(10 - 1)\n       = (3 + 18) * 2^9 = 21 x 2^9 (= 10752).",
+    "key_points": [
+      "Split every AGP term into (AP term) x (GP term).",
+      "nth term formula: T_n = [a + (n - 1)d] * b * r^(n - 1).",
+      "Watch the exponent: for n = 10 starting at 2^0, power is n - 1 = 9."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "In 3 x 2^0, 5 x 2^1, 7 x 2^2, ..., the AP common difference d is _____.",
+        "acceptable_answers": ["2", "two"],
+        "hint": "5 - 3 = ?",
+        "explanation": "The AP part 3, 5, 7, 9 increases by 2 each step."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "Why is the power of 2 in T_10 equal to 9 and NOT 10?",
+        "options": [
+          "Because the first term started at 2^0",
+          "Because 2 is even",
+          "Because d = 2",
+          "Because 10 - 2 = 8"
+        ],
+        "answer_index": 0,
+        "explanation": "Term 1 has 2^0, Term 2 has 2^1, ..., so Term n has 2^(n-1) = 2^9."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "An AGP term is formed by ADDING an AP term and a GP term.",
+        "answer": false,
+        "explanation": "False! Each AGP term is the PRODUCT (multiplication) of an AP term and a GP term."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Split & Solve Any AGP Term in 35s",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Sequence 3*2^0, 5*2^1, 7*2^2 splits into AP row (3, 5, 7...) and GP row (2^0, 2^1, 2^2...), jumping to n=10: 21 * 2^9.\nVoiceover: Don't panic when you see an AGP—just split it in two! Look at 3*2^0, 5*2^1, 7*2^2. Front numbers are an easy AP: start at 3, add 2 each time. Tenth term is 3 + 9(2) = 21. Back numbers are powers of 2 starting at 2^0, so the tenth power is 2^9. Glue them back: 21 times 2^9!"
+  },
+  {
+    "id": "cse-ch5-q2",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Arithmetic-Geometric Progression",
+    "section": "1. AGP terms",
+    "topic": "Finding T_7 Given AP & GP Parts",
+    "order": 2,
+    "marks": null,
+    "prerequisites": ["cse-ch5-q1"],
+    "question": "The series 1, 8, 28, 80, ... is an AGP with AP part 1, 4, 7, 10, ... and GP part 1, 2, 4, 8, .... What is its 7th term?\na) 16 x 2^6\nb) 19 x 2^6\nc) 19 x 2^7\nd) 22 x 2^6",
+    "simple_explanation": "Check the first 4 terms: 1x1=1, 4x2=8, 7x4=28, 10x8=80—spot on! Now find the 7th AP term (1 + 6(3) = 19) and 7th GP term (2^6), and multiply: 19 x 2^6 (= 1216)!",
+    "missing_basics": [
+      {
+        "term": "Index Alignment (n - 1)",
+        "explanation": "For the 7th term (n = 7), you take (7 - 1) = 6 steps of +d in the AP and 6 multiplications of x r in the GP."
+      }
+    ],
+    "real_life_example": "Algorithm time-analysis recurrences often produce terms like (3n - 2) * 2^(n-1) when counting work across tree levels.",
+    "funny_example": "For n = 7, remember you only take 6 steps from term 1—if you take 7 steps, you accidentally land on term 8!",
+    "exam_answer": "Correct Option: b) 19 x 2^6\n\nWorking:\n- AP part: 1, 4, 7, 10, ... => a = 1, d = 3.\n  7th AP term = 1 + (7 - 1)(3) = 1 + 18 = 19.\n- GP part: 1, 2, 4, 8, ... => b = 1, r = 2.\n  7th GP term = 1 x 2^(7 - 1) = 2^6.\n- Therefore T_7 = 19 x 2^6 (= 19 x 64 = 1216).",
+    "key_points": [
+      "AP parameters: a = 1, d = 3 => 7th term = 1 + 6(3) = 19.",
+      "GP parameters: b = 1, r = 2 => 7th term = 2^6.",
+      "T_7 = 19 x 2^6 = 1216."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "What is the 7th term of the AP 1, 4, 7, 10, ...? _____",
+        "acceptable_answers": ["19"],
+        "hint": "1 + 6 * 3.",
+        "explanation": "1 + (7 - 1) x 3 = 19."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "What is the numerical value of 19 x 2^6?",
+        "options": ["608", "1216", "2432", "1024"],
+        "answer_index": 1,
+        "explanation": "2^6 = 64, and 19 x 64 = 1216."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "In T_n = [a + (n-1)d] * b * r^(n-1), setting n = 7 uses n - 1 = 6.",
+        "answer": true,
+        "explanation": "True! Both the AP step count and GP exponent use n - 1 = 6."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Count n-1 Steps for T_7",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Terms 1, 8, 28, 80 factor into (1x1), (4x2), (7x4), (10x8), then step 6 hops forward to 19 x 2^6.\nVoiceover: Given 1, 8, 28, 80 with AP 1, 4, 7, 10 and GP 1, 2, 4, 8, find T_7. Take 6 steps from term 1! AP: 1 plus 6 times 3 equals 19. GP: 1 times 2 to the power 6. Multiply them: 19 times 2^6, or 1216!"
+  },
+  {
+    "id": "cse-ch5-q3",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Arithmetic-Geometric Progression",
+    "section": "1. AGP terms",
+    "topic": "Factoring Out GP Part to Find a, d & T_5",
+    "order": 3,
+    "marks": null,
+    "prerequisites": ["cse-ch5-q2"],
+    "question": "The sequence 6, 45, 216, 891, ... is an arithmetic-geometric progression whose geometric part starts at b = 3 and has common ratio r = 3. Split each term into its two parts, find a and d, and then find T_5.",
+    "simple_explanation": "Since you know the GP part is 3, 9, 27, 81, just DIVIDE each big number by its GP piece! 6/3 = 2, 45/9 = 5, 216/27 = 8, 891/81 = 11. Look at 2, 5, 8, 11—that's an AP with a = 2 and d = 3! So the 5th term is 14 x 243 = 3402!",
+    "missing_basics": [
+      {
+        "term": "Recovering the AP Part",
+        "explanation": "AP_n = T_n / GP_n. Dividing out the known GP leaves the hidden AP cleanly."
+      }
+    ],
+    "real_life_example": "Data analysts factor out known exponential growth (like inflation or compound interest) to reveal the hidden linear trend underneath.",
+    "funny_example": "Numbers like 6, 45, 216, 891 look terrifying in disguise—divide out 3, 9, 27, 81 and their mask falls off, revealing friendly 2, 5, 8, 11!",
+    "exam_answer": "GP part (b = 3, r = 3): 3, 9, 27, 81, 243, ...\n\nSplitting each term (AP_n = T_n / GP_n):\n- n = 1: 6 = 2 x 3   (AP = 2)\n- n = 2: 45 = 5 x 9  (AP = 5)\n- n = 3: 216 = 8 x 27 (AP = 8)\n- n = 4: 891 = 11 x 81 (AP = 11)\n\nAP part is 2, 5, 8, 11, ... => a = 2, d = 3.\nGeneral term: T_n = (3n - 1) x 3^n.\nFor n = 5: T_5 = (15 - 1) x 3^5 = 14 x 243 = 3402.",
+    "key_points": [
+      "Divide each term by GP_n (3, 9, 27, 81) to uncover the AP part (2, 5, 8, 11).",
+      "a = 2, d = 3, b = 3, r = 3.",
+      "T_5 = 14 x 243 = 3402."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "Dividing the 3rd term 216 by GP_3 = 27 gives the 3rd AP term _____.",
+        "acceptable_answers": ["8", "eight"],
+        "hint": "216 / 27 = ?",
+        "explanation": "216 / 27 = 8."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "What is the 5th term of the AP 2, 5, 8, 11, ...?",
+        "options": ["13", "14", "15", "17"],
+        "answer_index": 1,
+        "explanation": "11 + 3 = 14 (or 2 + 4*3 = 14)."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "The general term of 6, 45, 216, 891, ... can be written as (3n - 1) * 3^n.",
+        "answer": true,
+        "explanation": "True! Check n=1: 2*3=6; n=2: 5*9=45; n=5: 14*243=3402."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Unmasking Hidden AP Terms by Dividing GP",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Sequence 6, 45, 216, 891 divides by 3, 9, 27, 81 to reveal 2, 5, 8, 11, then multiplies 14 * 243 = 3402.\nVoiceover: Stuck with big numbers like 6, 45, 216, 891? We're told the GP is 3, 9, 27, 81. Just divide each number by its GP piece! 6/3 is 2, 45/9 is 5, 216/27 is 8, 891/81 is 11. Boom—an easy AP starting at 2 with step 3! So the 5th term is 14 times 243, which equals 3402!"
+  },
+  {
+    "id": "cse-ch5-q4",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Arithmetic-Geometric Progression",
+    "section": "1. AGP terms",
+    "topic": "Identifying a, d, b, r, Simplifying T_n & Finding T_6",
+    "order": 4,
+    "marks": null,
+    "prerequisites": ["cse-ch5-q1"],
+    "question": "Consider the arithmetic-geometric progression 2 x 3, 6 x 9, 10 x 27, 14 x 81, ...\n(a) Identify a, d, b and r.\n(b) Write the general term T_n in its simplest form.\n(c) Find T_6.",
+    "simple_explanation": "It's already split nicely for you! Left numbers 2, 6, 10, 14 jump by +4 (so a = 2, d = 4). Right numbers 3, 9, 27, 81 multiply by x3 (so b = 3, r = 3). Simplify [2 + 4(n-1)] = 4n - 2, and simplify 3 * 3^(n-1) = 3^n. So T_n = (4n - 2) * 3^n, and T_6 = 22 x 729 = 16038!",
+    "missing_basics": [
+      {
+        "term": "Simplifying b * r^(n-1) when b = r",
+        "explanation": "Since 3 * 3^(n-1) = 3^1 * 3^(n-1) = 3^n, combining exponents makes T_n much cleaner."
+      }
+    ],
+    "real_life_example": "Combining exponents like 3 * 3^(n-1) = 3^n prevents off-by-one bugs when coding closed-form formulas in Python.",
+    "funny_example": "Notice b = 3 is NOT 1 here—don't blindly write 3^(n-1)! Three times 3^(n-1) combines into 3^n!",
+    "exam_answer": "(a) Parameters:\n    AP: 2, 6, 10, 14, ... => a = 2, d = 4.\n    GP: 3, 9, 27, 81, ... => b = 3, r = 3.\n\n(b) General term T_n:\n    T_n = [a + (n - 1)d] * b * r^(n - 1)\n        = [2 + 4(n - 1)] * 3 * 3^(n - 1)\n        = (4n - 2) * 3^n\n\n(c) For n = 6:\n    T_6 = (4(6) - 2) * 3^6 = 22 * 729 = 16038.",
+    "key_points": [
+      "a = 2, d = 4, b = 3, r = 3.",
+      "Simplify 3 * 3^(n-1) to 3^n and 2 + 4(n-1) to 4n - 2.",
+      "T_n = (4n - 2) * 3^n; T_6 = 22 * 729 = 16038."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "Simplifying 3 * 3^(n - 1) gives 3 to the power of _____.",
+        "acceptable_answers": ["n"],
+        "hint": "Add exponents 1 + (n - 1).",
+        "explanation": "3^1 * 3^(n-1) = 3^n."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "What is (4n - 2) when n = 6?",
+        "options": ["20", "22", "24", "26"],
+        "answer_index": 1,
+        "explanation": "4(6) - 2 = 24 - 2 = 22."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "In 2x3, 6x9, 10x27, 14x81, the first term of the GP part is b = 1.",
+        "answer": false,
+        "explanation": "False! The GP starts at 3 (3, 9, 27, 81), so b = 3 and r = 3."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Don't Forget b When Simplifying T_n",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: 2*3, 6*9, 10*27, 14*81 highlights a=2, d=4, b=3, r=3, then merges 3 * 3^(n-1) into 3^n.\nVoiceover: Look at 2*3, 6*9, 10*27, 14*81. Left side is AP: starts at 2, adds 4. Right side is GP: starts at 3, multiplies by 3. Watch out—b is 3, not 1! Plug into T_n: (4n - 2) times 3 times 3^(n-1). Merge the threes into 3^n, so T_n = (4n - 2) * 3^n. Plug n=6: 22 times 729 equals 16,038!"
+  },
+  {
+    "id": "cse-ch5-q5",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Arithmetic-Geometric Progression",
+    "section": "2. Recognising an AGP",
+    "topic": "Distinguishing an AGP from Non-AGP Sequences",
+    "order": 5,
+    "marks": null,
+    "prerequisites": ["cse-ch5-q1"],
+    "question": "Which one of these sequences can NOT be written as (term of an AP) x (term of a GP) with a fixed common difference and a fixed common ratio?\na) 2x1, 4x3, 6x9, 8x27, ...\nb) 1x5, 3x25, 5x125, ...\nc) 1, 8, 27, 64, ... (the cubes)\nd) 7x2, 10x4, 13x8, ...",
+    "simple_explanation": "Options a, b, and d are already written as (linear AP) x (exponential GP). Option c) 1, 8, 27, 64 is n^3 (cubes). Cubes grow polynomially—not exponentially—so no fixed ratio r can ever turn n^3 into (AP) x (GP)!",
+    "missing_basics": [
+      {
+        "term": "Exponential vs Polynomial Growth",
+        "explanation": "An AGP always contains a geometric factor r^(n-1) (unless r = 1, which is just an AP). Pure cubes n^3 have shrinking ratios (8, 3.375, 2.37...), never exponential growth."
+      }
+    ],
+    "real_life_example": "Algorithm complexity compares polynomial growth (n^3) against exponential/AGP growth (n * 2^n); recognizing which pattern fits data prevents bad runtime predictions.",
+    "funny_example": "1, 8, 27, 64 are just 1^3, 2^3, 3^3, 4^3 wearing no GP costume at all—ratios drop 8 -> 3.375 -> 2.37, totally failing the GP vibe check!",
+    "exam_answer": "Correct Option: c) 1, 8, 27, 64, ... (the cubes)\n\nExplanation:\n- a) AP 2,4,6,8 (d=2) x GP 1,3,9,27 (r=3) -> AGP.\n- b) AP 1,3,5 (d=2) x GP 5,25,125 (r=5) -> AGP.\n- d) AP 7,10,13 (d=3) x GP 2,4,8 (r=2) -> AGP.\n- c) T_n = n^3 grows polynomially, not as (a + (n-1)d)*b*r^(n-1) for any fixed d and r.",
+    "key_points": [
+      "Every AGP has a fixed AP difference d and fixed GP ratio r.",
+      "Options a, b, d all match (AP) x (GP).",
+      "Cubes n^3 (1, 8, 27, 64) grow polynomially and cannot be written as an AGP."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "In option b) 1x5, 3x25, 5x125, ..., what are d and r?",
+        "options": ["d = 1, r = 5", "d = 2, r = 5", "d = 5, r = 2", "d = 2, r = 25"],
+        "answer_index": 1,
+        "explanation": "AP 1, 3, 5 has d = 2; GP 5, 25, 125 has r = 5."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "The sequence of cubes 1, 8, 27, 64, ... is an AGP with r = 2.",
+        "answer": false,
+        "explanation": "False! Dividing by 1, 2, 4, 8 gives 1, 4, 6.75, 8 (differences 3, 2.75, 1.25 — NOT constant!)."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "In option d) 7x2, 10x4, 13x8, ..., the 4th term is 16 x _____.",
+        "acceptable_answers": ["16", "2^4"],
+        "hint": "GP part is 2, 4, 8, ...",
+        "explanation": "8 x 2 = 16, so 16 x 16 = 256."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Spot the Fake AGP in 30 Seconds",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Four sequences checked side by side; a, b, d get green AP+GP checkmarks, while 1, 8, 27, 64 flashes 'n^3 polynomial - NOT AGP'.\nVoiceover: Which sequence is NOT an AGP? Look at the four choices: a, b, and d are already split into clean AP times GP pairs! Choice c is 1, 8, 27, 64—just the cubes n^3! Cubes grow polynomially, never exponentially, so no fixed AP difference and GP ratio can ever produce them. Choice c is the imposter!"
+  },
+  {
+    "id": "cse-ch5-q6",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Arithmetic-Geometric Progression",
+    "section": "2. Recognising an AGP",
+    "topic": "Proving a Sequence Is an AGP",
+    "order": 6,
+    "marks": null,
+    "prerequisites": ["cse-ch5-q3", "cse-ch5-q5"],
+    "question": "Show that the series 3, 20, 112, 576, ... is an arithmetic-geometric progression by writing each term as (AP term) x (GP term), and state a, d, b and r.",
+    "simple_explanation": "How do you crack 3, 20, 112, 576? Look at the biggest powers of 2 or 4 hiding inside them: 20 = 5x4, 112 = 7x16, 576 = 9x64! Pull out 1, 4, 16, 64 (powers of 4) and you're left with 3, 5, 7, 9—constant difference +2! That proves it's an AGP!",
+    "missing_basics": [
+      {
+        "term": "Proving Constant Difference",
+        "explanation": "To prove a sequence is an AGP, factor out a GP r^(n-1) and explicitly show consecutive differences of the remaining quotients are equal."
+      }
+    ],
+    "real_life_example": "When benchmarking algorithms, factoring out a power of 4 (4^k) lets you check if the remaining coefficient grows linearly.",
+    "funny_example": "20, 112, 576 look like random lottery numbers until you divide by 1, 4, 16, 64—suddenly odd numbers 3, 5, 7, 9 pop right out!",
+    "exam_answer": "Test powers of 4 (b = 1, r = 4): 1, 4, 16, 64.\n- T_1 = 3 = 3 x 1\n- T_2 = 20 = 5 x 4\n- T_3 = 112 = 7 x 16\n- T_4 = 576 = 9 x 64\n\nCheck quotients: 3, 5, 7, 9.\nDifferences: 5 - 3 = 2, 7 - 5 = 2, 9 - 7 = 2 (constant!).\nHence the quotients form an AP with a = 3, d = 2, and the multipliers form a GP with b = 1, r = 4.\nGeneral term: T_n = (2n + 1) * 4^(n - 1) (next term T_5 = 11 x 256 = 2816).",
+    "key_points": [
+      "Factor out GP 1, 4, 16, 64 (b = 1, r = 4).",
+      "Remaining factors 3, 5, 7, 9 have constant difference d = 2 (AP with a = 3).",
+      "General term is T_n = (2n + 1) * 4^(n - 1)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "In 3, 20, 112, 576, ..., dividing 576 by 64 gives the AP term _____.",
+        "acceptable_answers": ["9", "nine"],
+        "hint": "3, 5, 7, ...",
+        "explanation": "576 / 64 = 9."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "Using T_n = (2n + 1) * 4^(n - 1), what is T_5?",
+        "options": ["11 x 256 = 2816", "9 x 256 = 2304", "11 x 64 = 704", "13 x 256 = 3328"],
+        "answer_index": 0,
+        "explanation": "For n = 5, 2(5)+1 = 11 and 4^4 = 256, giving 2816."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Showing that T_n / r^(n-1) has a constant difference proves the sequence is an AGP.",
+        "answer": true,
+        "explanation": "True! Constant difference proves the remaining part is an AP."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Cracking 3, 20, 112, 576 into AP x GP",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: 3, 20, 112, 576 split into (3x1), (5x4), (7x16), (9x64), highlighting +2 steps on the left and x4 on the right.\nVoiceover: How do you prove 3, 20, 112, 576 is an AGP? Spot the hidden powers of 4! Write 3 as 3x1, 20 as 5x4, 112 as 7x16, and 576 as 9x64. Look at the left factors: 3, 5, 7, 9—constant jump of +2! So a=3, d=2, b=1, r=4. Proven!"
+  },
+  {
+    "id": "cse-ch5-q7",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Arithmetic-Geometric Progression",
+    "section": "3. Sum of an AGP",
+    "topic": "Multiply-and-Subtract Method & Middle GP Simplification",
+    "order": 7,
+    "marks": null,
+    "prerequisites": ["cse-ch5-q1"],
+    "question": "In the multiply-and-subtract method for finding the sum S_n of the first n terms of an AGP, we form S_n - r * S_n. What does the middle part of the result simplify to, and why is it easy to sum?",
+    "simple_explanation": "When you line up S_n and r * S_n shifted one spot to the right and subtract, matching powers of r line up vertically! Each AP term minus the previous AP term is JUST the constant d! So the messy middle turns into a clean ordinary GP: dbr + dbr^2 + ... + dbr^(n-1), which you already know how to sum with the standard GP formula!",
+    "missing_basics": [
+      {
+        "term": "Standard GP Sum Formula",
+        "explanation": "For first term A, ratio r != 1, and k terms: Sum = A * (1 - r^k) / (1 - r)."
+      }
+    ],
+    "real_life_example": "The exact same shift-and-subtract trick is used in signal processing and telescoping series to collapse messy weighted sums.",
+    "funny_example": "Think of S_n - r*S_n as aligning two trains where every car in the second train is 1 car behind—when you subtract, the growing AP weights cancel down to flat d!",
+    "exam_answer": "Forming (1 - r) S_n by shifting r * S_n one position right:\n(1 - r) S_n = a*b + (d*b*r + d*b*r^2 + ... + d*b*r^(n-1)) - [a + (n - 1)d] * b * r^n.\n\n- What the middle part simplifies to: A pure Geometric Progression (GP) of (n - 1) terms with first term d*b*r and common ratio r.\n- Why it is easy to sum: Subtracting matching powers r^k turns [a + k*d] - [a + (k-1)d] into the constant d, leaving a standard GP whose sum is d*b*r*(1 - r^(n-1)) / (1 - r).\n- Final formula (r != 1):\n  S_n = ab/(1-r) + dbr(1 - r^(n-1))/(1-r)^2 - [a+(n-1)d]br^n/(1-r).",
+    "key_points": [
+      "Multiply S_n by r, shift right by one term, and subtract.",
+      "The middle part collapses to a GP of (n - 1) terms with first term dbr and ratio r.",
+      "It is easy to sum using the standard GP sum formula."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "In (1 - r) S_n, how many terms are in the middle GP (dbr + dbr^2 + ... + dbr^(n-1))?",
+        "options": ["n", "n - 1", "n + 1", "2"],
+        "answer_index": 1,
+        "explanation": "Powers run from r^1 to r^(n-1), which is n - 1 terms."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "Why does the AP coefficient vanish in the middle? Because [a + kd] - [a + (k-1)d] always equals _____.",
+        "acceptable_answers": ["d"],
+        "hint": "Common difference of the AP.",
+        "explanation": "Every matched pair differs by the constant AP step d."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "The multiply-and-subtract method only works when r = 1.",
+        "answer": false,
+        "explanation": "False! We divide by (1 - r), so it requires r != 1 (when r = 1, the series is just a simple AP)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Why Shift-and-Subtract Crushes AGP Sums",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Row S_n above shifted row r*S_n; matching powers of r subtract vertically, turning AP weights into constant d*b*r + d*b*r^2...\nVoiceover: Why do we multiply an AGP sum by r and subtract? Watch the magic! Shift r*S_n one spot right so matching powers of r line up. Subtract vertically: each AP weight minus the one before it drops down to a constant d! So the entire middle collapses into a plain old GP of n-1 terms, which sums in one line!"
+  },
+  {
+    "id": "cse-ch5-q8",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Arithmetic-Geometric Progression",
+    "section": "3. Sum of an AGP",
+    "topic": "Finite AGP Sum via Multiply-and-Subtract",
+    "order": 8,
+    "marks": null,
+    "prerequisites": ["cse-ch5-q7"],
+    "question": "Find the sum S = 1*2 + 2*2^2 + 3*2^3 + ... + 6*2^6 using the multiply-and-subtract method, and check your answer by direct addition.",
+    "simple_explanation": "Here r = 2. Multiply S by 2 and shift one spot right, then subtract S - 2S = -S! Every middle coefficient drops to (k - (k-1)) = 1, giving the simple GP 2 + 2^2 + 2^3 + 2^4 + 2^5 + 2^6 = 126, minus the stray last term 6*2^7 = 768. So -S = 126 - 768 = -642, meaning S = 642!",
+    "missing_basics": [
+      {
+        "term": "Sum of Powers of 2",
+        "explanation": "2 + 4 + 8 + 16 + 32 + 64 = 2^7 - 2 = 128 - 2 = 126."
+      }
+    ],
+    "real_life_example": "Summing n * 2^n appears in heap-construction analysis and binary tree level-cost proofs.",
+    "funny_example": "Don't forget the minus sign on the left! Since r = 2, S - 2S is NEGATIVE S (-S), and the stray tail -768 is negative too—two negatives cancel cleanly to +642!",
+    "exam_answer": "Let S = 1*2 + 2*2^2 + 3*2^3 + 4*2^4 + 5*2^5 + 6*2^6.\nMultiply by r = 2:\n2S =       1*2^2 + 2*2^3 + 3*2^4 + 4*2^5 + 5*2^6 + 6*2^7.\n\nSubtract (S - 2S):\n-S = (2 + 2^2 + 2^3 + 2^4 + 2^5 + 2^6) - 6*2^7\n   = 2(2^6 - 1)/(2 - 1) - 6(128)\n   = 126 - 768 = -642\n=> S = 642.\n\nDirect addition check:\n2 + 8 + 24 + 64 + 160 + 384 = 642 (Matches!).",
+    "key_points": [
+      "Multiply S by r = 2 and subtract shifted 2S from S.",
+      "Middle GP sum 2 + 4 + 8 + 16 + 32 + 64 = 126.",
+      "-S = 126 - 768 = -642 => S = 642.",
+      "Direct addition check: 2 + 8 + 24 + 64 + 160 + 384 = 642."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "What is the value of S = 1*2 + 2*2^2 + ... + 6*2^6? _____",
+        "acceptable_answers": ["642"],
+        "hint": "768 - 126.",
+        "explanation": "S = 642."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "In S - 2S, what is the stray last term left over on the right?",
+        "options": ["-6 * 2^6", "-6 * 2^7", "+6 * 2^7", "-7 * 2^6"],
+        "answer_index": 1,
+        "explanation": "2S shifts 6*2^6 to 6*2^7, and subtracting 2S makes it -6*2^7 = -768."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "2 + 2^2 + 2^3 + 2^4 + 2^5 + 2^6 equals 126.",
+        "answer": true,
+        "explanation": "True! 2 + 4 + 8 + 16 + 32 + 64 = 126."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Worked Finite AGP Sum (Answer = 642)",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: S and shifted 2S align term by term; subtraction leaves 126 - 768 = -642, flipping signs to S = 642.\nVoiceover: Let's sum 1*2 + 2*2^2 + ... + 6*2^6! Multiply by ratio 2 and shift one step right. Subtract: S minus 2S is -S. On the right, every coefficient drops to 1, leaving 2 + 4 + 8 + 16 + 32 + 64—that's 126—minus the leftover tail 6 times 128, which is 768. 126 minus 768 is -642, so S = 642!"
+  },
+  {
+    "id": "cse-ch5-q9",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Arithmetic-Geometric Progression",
+    "section": "3. Sum of an AGP",
+    "topic": "Infinite AGP Sum & Convergence Condition |x| < 1",
+    "order": 9,
+    "marks": null,
+    "prerequisites": ["cse-ch5-q7"],
+    "question": "Find the sum to infinity of the series 1 + 3x + 5x^2 + 7x^3 + ... for x = 1/2. State the condition needed for the sum to exist.",
+    "simple_explanation": "When an AGP goes on forever, the stray last term disappears ONLY if |r| < 1 (here |x| < 1, so x^n shrinks to 0!). Then the infinite sum formula is super clean: S_inf = ab / (1 - r) + dbr / (1 - r)^2. Plug in a=1, d=2, b=1, r=1/2: 1/(1/2) + 2(1/2)/(1/2)^2 = 2 + 4 = 6!",
+    "missing_basics": [
+      {
+        "term": "Infinite AGP Convergence",
+        "explanation": "Requires |r| < 1 so both r^n -> 0 and n * r^n -> 0 as n -> infinity."
+      }
+    ],
+    "real_life_example": "Expected number of trials or discounted reward sums in Reinforcement Learning (gamma < 1) use this exact infinite AGP formula.",
+    "funny_example": "If |x| >= 1, the terms explode to infinity like compound debt! Only when |x| < 1 (like x = 1/2) do the shrinking powers beat the growing 1, 3, 5, 7—settling smoothly to 6!",
+    "exam_answer": "Parameters: a = 1, d = 2, b = 1, r = x.\n\nCondition for infinite sum to exist:\n- |x| < 1 (so x^n -> 0 and (2n - 1)x^n -> 0 as n -> infinity).\n\nFormula:\nS_inf = ab / (1 - r) + dbr / (1 - r)^2\n      = 1 / (1 - x) + 2x / (1 - x)^2\n\nFor x = 1/2 (satisfies |1/2| < 1):\nS_inf = 1 / (1 - 1/2) + 2(1/2) / (1 - 1/2)^2\n      = 1 / (1/2) + 1 / (1/4) = 2 + 4 = 6.",
+    "key_points": [
+      "Infinite AGP exists ONLY when |r| < 1 (here |x| < 1).",
+      "Formula: S_inf = ab/(1 - r) + dbr/(1 - r)^2.",
+      "For 1 + 3x + 5x^2 + ... at x = 1/2: 2 + 4 = 6."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "For 1 + 3x + 5x^2 + 7x^3 + ... at x = 1/2, the sum to infinity is _____.",
+        "acceptable_answers": ["6", "six"],
+        "hint": "2 + 4 = ?",
+        "explanation": "1/(1/2) + 1/(1/4) = 2 + 4 = 6."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "What condition on x is required for the infinite sum to exist?",
+        "options": ["x > 1", "|x| < 1", "x = 1", "x >= 0"],
+        "answer_index": 1,
+        "explanation": "Geometric ratio x must satisfy |x| < 1 so higher terms shrink to 0."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "At x = 2, the infinite series 1 + 3x + 5x^2 + ... converges to a finite number.",
+        "answer": false,
+        "explanation": "False! Since |2| >= 1, terms grow without bound and the series diverges."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Infinite AGP Sum & Why |x| < 1",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Partial sums 1, 2.5, 3.75, 4.625, 5.1875 curve up smoothly toward the horizontal dashed line at y = 6.\nVoiceover: Can an infinite sum 1 + 3x + 5x^2 + ... equal a neat finite number? Yes, IF |x| is less than 1, so the tail shrinks to zero! Plug into the infinite AGP formula: ab/(1-r) + dbr/(1-r)^2. Here a=1, d=2, b=1, r=1/2. First piece is 1 over 1/2 = 2. Second piece is 1 over 1/4 = 4. Total sum: 6!"
+  }
+]

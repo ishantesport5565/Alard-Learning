@@ -82,9 +82,15 @@ export function HomeClient({ subjects, questions }: HomeClientProps) {
                   <Sparkles className="h-3.5 w-3.5" />
                   Continue where you left off
                 </span>
-                <span className="text-xs text-slate-400">
-                  {continueQuestion.marks} marks
-                </span>
+                {continueQuestion.marks ? (
+                  <span className="text-xs text-slate-400">
+                    {continueQuestion.marks} marks
+                  </span>
+                ) : (
+                  <span className="text-xs text-slate-400">
+                    {continueQuestion.section}
+                  </span>
+                )}
               </div>
               <h2 className="mt-3 text-lg font-bold text-white">
                 {continueQuestion.topic}

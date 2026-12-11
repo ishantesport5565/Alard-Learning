@@ -1,0 +1,714 @@
+[
+  {
+    "id": "cse-ch1-q1",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Probability and Conditional Probability",
+    "section": "1. Basic and independent events",
+    "topic": "Conditional Probability P(A | B)",
+    "order": 1,
+    "marks": null,
+    "prerequisites": [],
+    "question": "For events A and B with P(B) > 0, the conditional probability P(A | B) is defined as:\na) P(A) x P(B)\nb) P(A ∩ B) / P(B)\nc) P(A ∪ B) / P(A)\nd) P(B) / P(A)",
+    "simple_explanation": "Conditional probability P(A | B) asks: 'What is the chance of A happening, now that we already know B happened?' Because B is guaranteed, everything outside B no longer counts. B becomes your new 100% sample space, so you divide the overlap P(A ∩ B) by P(B).",
+    "missing_basics": [
+      {
+        "term": "Sample Space",
+        "explanation": "The complete set of all possible outcomes before you know any extra clue."
+      },
+      {
+        "term": "Intersection (A ∩ B)",
+        "explanation": "The outcomes where BOTH event A and event B happen at the same time."
+      }
+    ],
+    "real_life_example": "Out of 100 students, 50 drink coffee and 20 both drink coffee and study late. If you already know a student drinks coffee, the chance they study late is 20 / 50 = 40%, not 20 / 100.",
+    "funny_example": "Finding your phone in a 3-room house is tough. The second your mom yells 'It's in the kitchen!', the living room and bedroom stop existing—the kitchen is now 100% of your search space!",
+    "exam_answer": "Correct Option: b) P(A ∩ B) / P(B)\n\nExplanation:\n- Once event B is known to have occurred, B becomes the new reduced sample space.\n- Only outcomes in A that also lie inside B (the intersection A ∩ B) can occur.\n- Therefore, P(A | B) = P(A ∩ B) / P(B), provided P(B) > 0.\n- Why a) is wrong: P(A) x P(B) is the formula for P(A ∩ B) when A and B are independent, not conditional probability.\n\nPython Check: For P(A ∩ B) = 0.20 and P(B) = 0.50 -> P(A | B) = 0.20 / 0.50 = 0.4.",
+    "key_points": [
+      "Read P(A | B) as 'probability of A, given B already happened'.",
+      "Formula: P(A | B) = P(A ∩ B) / P(B) with P(B) > 0.",
+      "The given event (after the | bar) always goes in the denominator.",
+      "P(A) x P(B) only equals P(A ∩ B) when A and B are independent."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "If P(A ∩ B) = 0.20 and P(B) = 0.50, what is P(A | B)?",
+        "options": ["0.10", "0.40", "0.70", "0.25"],
+        "answer_index": 1,
+        "explanation": "Divide the overlap by the given event: 0.20 / 0.50 = 0.40."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "In P(A | B), event A goes in the denominator of the fraction.",
+        "answer": false,
+        "explanation": "False! The given event after the | bar—here B—becomes the new sample space, so P(B) goes in the denominator."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "P(A | B) = P(A ∩ B) / _____",
+        "acceptable_answers": ["P(B)", "p(b)"],
+        "hint": "Which event do we already know happened?",
+        "explanation": "B is the given event, so P(B) is the denominator."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Conditional Probability in 45 Seconds",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Left side shows a 3-room house map. Right side spotlights just the kitchen, then slides P(A ∩ B) over P(B) into a fraction.\nVoiceover: Imagine losing your phone anywhere in the house—that's normal probability. Now your mom yells, 'It's in the kitchen!' Instantly the other rooms disappear. The kitchen is your whole world now. That's conditional probability, written P(A | B): the chance of A given B already happened. Because B is your new total, put P(B) at the bottom, and the overlap P(A ∩ B) on top. Rule of thumb: whatever sits after the vertical bar goes in the denominator!"
+  },
+  {
+    "id": "cse-ch1-q2",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Probability and Conditional Probability",
+    "section": "1. Basic and independent events",
+    "topic": "Union of Independent Events P(A ∪ B)",
+    "order": 2,
+    "marks": null,
+    "prerequisites": ["cse-ch1-q1"],
+    "question": "Two independent events have P(A) = 0.7 and P(B) = 0.4. What is P(A ∪ B)?\na) 1.10\nb) 0.82\nc) 0.28\nd) 0.58",
+    "simple_explanation": "Independent events don't affect each other, so the chance both happen is just P(A) x P(B). To find P(A ∪ B) ('A or B or both'), add P(A) + P(B) and subtract the overlap P(A ∩ B) once so you don't double-count it!",
+    "missing_basics": [
+      {
+        "term": "Independent Events",
+        "explanation": "Events where one happening does not change the probability of the other: P(A ∩ B) = P(A) x P(B)."
+      },
+      {
+        "term": "Addition Rule",
+        "explanation": "P(A ∪ B) = P(A) + P(B) - P(A ∩ B). You subtract the intersection because adding A and B counts the overlap twice."
+      }
+    ],
+    "real_life_example": "If your Wi-Fi has a 70% chance of working and mobile data has a 40% chance independently, the chance at least one works is 0.7 + 0.4 - (0.7 x 0.4) = 0.82 (82%).",
+    "funny_example": "If two friends independently promise to bring snacks (70% and 40%), you don't get 110% probability—probability can't cross 100%! Subtract the overlap when both show up with chips.",
+    "exam_answer": "Correct Option: b) 0.82\n\nWorking:\n1. Since A and B are independent:\n   P(A ∩ B) = P(A) x P(B) = 0.7 x 0.4 = 0.28\n2. By the addition rule:\n   P(A ∪ B) = P(A) + P(B) - P(A ∩ B)\n            = 0.7 + 0.4 - 0.28 = 0.82\n\nNote: Option a) 1.10 forgets to subtract the overlap (and probability can never exceed 1). Option c) 0.28 is only P(A ∩ B).",
+    "key_points": [
+      "For independent events: P(A ∩ B) = P(A) x P(B).",
+      "Always use the addition rule: P(A ∪ B) = P(A) + P(B) - P(A ∩ B).",
+      "No probability can ever be greater than 1."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Why can option a) 1.10 NEVER be a valid answer for P(A ∪ B)?",
+        "options": [
+          "Because 0.7 + 0.4 is 1.0",
+          "Because probability can never exceed 1",
+          "Because union means multiply",
+          "Because events are impossible"
+        ],
+        "answer_index": 1,
+        "explanation": "Every probability lies between 0 and 1. Adding 0.7 + 0.4 counts the overlap twice!"
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "For independent events A and B, P(A ∪ B) is simply P(A) + P(B).",
+        "answer": false,
+        "explanation": "False! Both events can happen together with probability P(A) x P(B), so you must subtract P(A) x P(B)."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "For P(A) = 0.7 and P(B) = 0.4 independent, P(A ∩ B) = _____.",
+        "acceptable_answers": ["0.28", ".28"],
+        "hint": "Multiply 0.7 by 0.4.",
+        "explanation": "0.7 x 0.4 = 0.28."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Don't Double Count P(A ∪ B)!",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Two overlapping Venn circles labeled 0.7 and 0.4. The overlap glows twice, then one layer peels away showing 0.28 subtracted to leave 0.82.\nVoiceover: Suppose A has a 0.7 chance and independent event B has a 0.4 chance. What's the chance at least one happens? If you just add 0.7 + 0.4, you get 1.10—impossible! Why? Because you counted the middle overlap twice. For independent events, the overlap is 0.7 times 0.4, which is 0.28. Subtract that overlap once: 1.10 minus 0.28 gives 0.82!"
+  },
+  {
+    "id": "cse-ch1-q3",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Probability and Conditional Probability",
+    "section": "1. Basic and independent events",
+    "topic": "Testing Independence vs Mutual Exclusivity",
+    "order": 3,
+    "marks": null,
+    "prerequisites": ["cse-ch1-q2"],
+    "question": "If P(A) = 0.4, P(B) = 0.5 and P(A ∩ B) = 0.2, then A and B are:\na) mutually exclusive\nb) independent\nc) complementary\nd) impossible",
+    "simple_explanation": "To test if A and B are independent, just multiply P(A) x P(B). If that equals P(A ∩ B), they are independent! Here 0.4 x 0.5 = 0.2, which matches P(A ∩ B) = 0.2. Mutually exclusive means they NEVER overlap (P(A ∩ B) = 0), which is the opposite!",
+    "missing_basics": [
+      {
+        "term": "Mutually Exclusive",
+        "explanation": "Events that cannot happen together at all, so P(A ∩ B) = 0."
+      },
+      {
+        "term": "Complementary Events",
+        "explanation": "Two mutually exclusive events whose probabilities sum to 1 (like heads and tails)."
+      }
+    ],
+    "real_life_example": "Flipping a coin and rolling a die are independent: P(Heads and 6) = (1/2) x (1/6) = 1/12. Getting Heads and Tails on the same flip is mutually exclusive (overlap is 0).",
+    "funny_example": "People confuse 'independent' and 'mutually exclusive' all the time! Think: two strangers at a café don't affect each other (independent), so they CAN show up together. Being in Pune and Delhi at the exact same second is mutually exclusive—overlap is zero!",
+    "exam_answer": "Correct Option: b) independent\n\nProof:\n- Given: P(A) = 0.4, P(B) = 0.5, P(A ∩ B) = 0.2\n- Test for independence: P(A) x P(B) = 0.4 x 0.5 = 0.2 = P(A ∩ B).\n- Since P(A) x P(B) = P(A ∩ B), A and B are independent.\n- Why not mutually exclusive: mutually exclusive requires P(A ∩ B) = 0, whereas here P(A ∩ B) = 0.2 > 0.",
+    "key_points": [
+      "Independence test: check whether P(A) x P(B) == P(A ∩ B).",
+      "Mutually exclusive means P(A ∩ B) == 0 (no overlap).",
+      "Two events with positive probabilities can NEVER be both independent and mutually exclusive."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "If P(A) = 0.5, P(B) = 0.4 and P(A ∩ B) = 0, A and B are:",
+        "options": ["Independent", "Mutually exclusive", "Both", "Equal"],
+        "answer_index": 1,
+        "explanation": "Since P(A ∩ B) = 0, they cannot happen together—they are mutually exclusive (and since 0.5 x 0.4 = 0.2 != 0, not independent)."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "If P(A) > 0 and P(B) > 0, A and B can be both mutually exclusive and independent.",
+        "answer": false,
+        "explanation": "False! Mutually exclusive forces P(A ∩ B) = 0, while independence requires P(A ∩ B) = P(A)P(B) > 0."
+      },
+      {
+        "id": "g3",
+        "type": "match",
+        "prompt": "Match each probability condition to its meaning",
+        "pairs": [
+          { "left": "P(A ∩ B) = P(A) x P(B)", "right": "Independent" },
+          { "left": "P(A ∩ B) = 0", "right": "Mutually exclusive" },
+          { "left": "P(A) + P(B) = 1 and P(A ∩ B) = 0", "right": "Complementary" }
+        ],
+        "explanation": "Each rule uniquely identifies independent, mutually exclusive, or complementary events."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Independent vs Mutually Exclusive in 45s",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Two Venn circles overlapping vs two separate circles far apart. Equation P(A)*P(B) = P(A ∩ B) lights up green.\nVoiceover: Big exam trap: independent does NOT mean mutually exclusive! Mutually exclusive means two events can NEVER happen together—like getting heads and tails on one coin toss, so their overlap is zero. Independent means they don't influence each other, and the test is super easy: multiply P(A) times P(B). Here 0.4 times 0.5 equals 0.2, which matches P(A ∩ B). Match means independent!"
+  },
+  {
+    "id": "cse-ch1-q4",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Probability and Conditional Probability",
+    "section": "1. Basic and independent events",
+    "topic": "Independent Service Failures (At Least One / Neither / Exactly One)",
+    "order": 4,
+    "marks": null,
+    "prerequisites": ["cse-ch1-q3"],
+    "question": "A software component relies on two independent services A and B that fail with probabilities P(A) = 0.12 and P(B) = 0.05. Find the probability that:\n(i) both services fail;\n(ii) at least one service fails;\n(iii) neither service fails;\n(iv) exactly one service fails.",
+    "simple_explanation": "Since services A and B fail independently, you can multiply their probabilities directly! 'Both fail' is P(A) x P(B). 'At least one' is the union P(A ∪ B). 'Neither fails' means both succeed: (1 - P(A)) x (1 - P(B)). 'Exactly one' takes 'at least one' and removes the 'both fail' overlap.",
+    "missing_basics": [
+      {
+        "term": "Complement Rule P(A')",
+        "explanation": "If A happens with probability p, then A NOT happening has probability 1 - p."
+      },
+      {
+        "term": "Complements of Independent Events",
+        "explanation": "If A and B are independent, then A' (A succeeds) and B' (B succeeds) are also independent."
+      }
+    ],
+    "real_life_example": "In cloud apps, if your payment API (12% fail rate) and SMS API (5% fail rate) run on separate servers, system architects use these exact 4 numbers to estimate downtime.",
+    "funny_example": "Imagine needing both your alarm clock (12% chance it dies) and your roommate (5% chance they oversleep) to wake up. Neither waking you up is 0.12 x 0.05 = 0.006—pretty rare, so you're probably making it to class!",
+    "exam_answer": "Given: P(A) = 0.12, P(B) = 0.05, and A, B are independent.\n\n(i) Both fail:\n    P(A ∩ B) = P(A) x P(B) = 0.12 x 0.05 = 0.006\n\n(ii) At least one fails:\n    P(A ∪ B) = P(A) + P(B) - P(A ∩ B) = 0.12 + 0.05 - 0.006 = 0.164\n\n(iii) Neither fails:\n    P(A' ∩ B') = (1 - 0.12)(1 - 0.05) = 0.88 x 0.95 = 0.836\n    (Check: 1 - P(A ∪ B) = 1 - 0.164 = 0.836)\n\n(iv) Exactly one fails:\n    P(A ∪ B) - P(A ∩ B) = 0.164 - 0.006 = 0.158\n    (Or P(A)P(B') + P(A')P(B) = 0.12 x 0.95 + 0.88 x 0.05 = 0.114 + 0.044 = 0.158)",
+    "key_points": [
+      "Both fail: P(A) x P(B) = 0.006.",
+      "At least one fails: P(A ∪ B) = 0.164.",
+      "Neither fails = 1 - P(at least one) = (1 - P(A))(1 - P(B)) = 0.836.",
+      "Exactly one fails = P(at least one) - P(both) = 0.158."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "If P(at least one fails) = 0.164, what is P(neither service fails)?",
+        "options": ["0.164", "0.836", "0.006", "0.95"],
+        "answer_index": 1,
+        "explanation": "'Neither fails' is the exact opposite of 'at least one fails': 1 - 0.164 = 0.836."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "With P(A) = 0.12 and P(B) = 0.05 independent, P(both fail) = _____.",
+        "acceptable_answers": ["0.006", ".006"],
+        "hint": "Multiply 0.12 x 0.05 carefully (3 decimal places!).",
+        "explanation": "0.12 x 0.05 = 0.006."
+      },
+      {
+        "id": "g3",
+        "type": "match",
+        "prompt": "Match each event to its probability (P(A)=0.12, P(B)=0.05)",
+        "pairs": [
+          { "left": "Both fail", "right": "0.006" },
+          { "left": "At least one fails", "right": "0.164" },
+          { "left": "Neither fails", "right": "0.836" },
+          { "left": "Exactly one fails", "right": "0.158" }
+        ],
+        "explanation": "Notice 0.836 + 0.158 + 0.006 = 1.000!"
+      }
+    ],
+    "video_file": "",
+    "video_title": "4 Must-Know Failure Probabilities",
+    "video_duration_seconds": 55,
+    "video_script": "Visual: Two server icons A (12% red) and B (5% red). Venn diagram highlights both, union, outside, and non-overlapping wings one by one.\nVoiceover: Servers A and B fail independently with 0.12 and 0.05 probability. Let's nail all four questions in 40 seconds! One: both fail—multiply 0.12 times 0.05 to get 0.006. Two: at least one fails—add 0.12 plus 0.05 and subtract 0.006, giving 0.164. Three: neither fails—just subtract from 1: 1 minus 0.164 is 0.836. Four: exactly one fails—take at least one, 0.164, and subtract both failing, 0.006, to get 0.158. Notice 0.836 + 0.158 + 0.006 adds up to 1!"
+  },
+  {
+    "id": "cse-ch1-q5",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Probability and Conditional Probability",
+    "section": "2. Conditional probability from counts",
+    "topic": "Drawing Without Replacement",
+    "order": 5,
+    "marks": null,
+    "prerequisites": ["cse-ch1-q1"],
+    "question": "A box contains 5 red and 3 blue balls. Two balls are drawn one after another without replacement. What is the probability that both balls are red?\na) 25/64\nb) 5/14\nc) 10/56\nd) 5/8",
+    "simple_explanation": "'Without replacement' means you keep the first ball in your hand—you DON'T put it back. First draw has 5 red out of 8 balls (5/8). Now only 4 red and 7 total balls remain! So the second draw is 4/7. Multiply (5/8) x (4/7) = 20/56 = 5/14.",
+    "missing_basics": [
+      {
+        "term": "Without Replacement",
+        "explanation": "Items picked are NOT returned to the bag, so both the favourable count and total count shrink by 1 on the next draw."
+      },
+      {
+        "term": "Multiplication Rule",
+        "explanation": "P(E1 ∩ E2) = P(E1) x P(E2 | E1)."
+      }
+    ],
+    "real_life_example": "In a raffle draw where each ticket can only win once, after the first ticket is pulled out, one fewer ticket remains in the bowl for the second prize.",
+    "funny_example": "If a box has 5 chocolate donuts and 3 plain ones, and you eat a chocolate donut first ('without replacement'), there aren't 5 left for your friend—only 4 left out of 7!",
+    "exam_answer": "Correct Option: b) 5/14\n\nWorking:\n- Total balls = 5 red + 3 blue = 8 balls.\n- P(1st ball is red) = 5/8.\n- Since the first ball is not replaced, 4 red and 7 total balls remain.\n- P(2nd ball is red | 1st was red) = 4/7.\n- By multiplication rule: P(both red) = (5/8) x (4/7) = 20/56 = 5/14.\n- Note: 25/64 is the answer WITH replacement.",
+    "key_points": [
+      "Without replacement shrinks the denominator (8 -> 7) and numerator if the same colour was drawn (5 -> 4).",
+      "Multiplication rule: P(R1 and R2) = P(R1) x P(R2 | R1).",
+      "Always simplify fractions: 20/56 divides by 4 to give 5/14."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "What would the probability of both red be WITH replacement instead?",
+        "options": ["5/14", "25/64", "4/7", "9/64"],
+        "answer_index": 1,
+        "explanation": "With replacement, the first ball goes back, so both draws stay 5/8: (5/8) x (5/8) = 25/64."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Drawing without replacement makes the first and second draws independent events.",
+        "answer": false,
+        "explanation": "False! Removing the first ball changes the counts left in the box, so the second draw depends on the first."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "After drawing 1 red ball from 5 red and 3 blue without replacement, the probability the next ball is red is _____.",
+        "acceptable_answers": ["4/7"],
+        "hint": "How many red balls and total balls are left?",
+        "explanation": "4 red balls remain out of 7 total balls, so 4/7."
+      }
+    ],
+    "video_file": "",
+    "video_title": "With vs Without Replacement Explained",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Box with 5 red and 3 blue balls. Hand pulls 1 red ball out and keeps it aside; box label updates from 8 to 7 total, 5 to 4 red.\nVoiceover: Watch closely for the words 'without replacement'! Start with 5 red and 3 blue balls—8 total. Chance of picking red first is 5 over 8. Since you don't put it back, only 4 red and 7 total balls are left! So the second pick is 4 over 7. Multiply them: 5/8 times 4/7 equals 20/56, which simplifies to 5/14. Put it back? That's 25/64. Keep it out? 5/14!"
+  },
+  {
+    "id": "cse-ch1-q6",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Probability and Conditional Probability",
+    "section": "2. Conditional probability from counts",
+    "topic": "Dice Conditional Probability",
+    "order": 6,
+    "marks": null,
+    "prerequisites": ["cse-ch1-q1"],
+    "question": "Two fair dice are rolled. Let A be the event 'the sum is 8' and B be the event 'the first die shows 3'. What is P(A | B)?\na) 5/36\nb) 1/6\nc) 1/5\nd) 1/36",
+    "simple_explanation": "We are GIVEN B ('first die shows 3'). Forget all 36 dice pairs! Only 6 pairs start with 3: (3,1), (3,2), (3,3), (3,4), (3,5), (3,6). Out of those 6, only (3,5) adds up to 8. So P(A | B) = 1/6!",
+    "missing_basics": [
+      {
+        "term": "Order Matters in P(A | B) vs P(B | A)",
+        "explanation": "P(A | B) shrinks the world to B (6 outcomes); P(B | A) shrinks the world to A (5 outcomes summing to 8, giving 1/5)."
+      }
+    ],
+    "real_life_example": "In a board game, you need an 8 to win and your first die already landed on 3. You don't care about all 36 combos anymore—you just need the second die to roll a 5, which is a 1-in-6 shot.",
+    "funny_example": "If you already know the first die landed on 3, checking 36 total outcomes is like re-reading the entire restaurant menu after you already ordered dosa—only the 6 chutneys left matter!",
+    "exam_answer": "Correct Option: b) 1/6\n\nWorking:\n- Given B (first die is 3), the reduced sample space has 6 equally likely outcomes:\n  {(3,1), (3,2), (3,3), (3,4), (3,5), (3,6)}\n- Event A ∩ B (first die is 3 AND sum is 8) has only 1 outcome: {(3,5)}.\n- Therefore, P(A | B) = 1/6.\n- Note: Option c) 1/5 is P(B | A), the reverse conditional probability.",
+    "key_points": [
+      "Conditioning on 'first die is 3' cuts the sample space from 36 down to 6.",
+      "Only (3, 5) gives sum 8 among outcomes starting with 3, so P(A | B) = 1/6.",
+      "Watch out for the reverse trap: P(B | A) = 1/5, NOT 1/6."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Using the same events A ('sum is 8') and B ('first die is 3'), what is P(B | A)?",
+        "options": ["1/6", "1/5", "5/36", "1/36"],
+        "answer_index": 1,
+        "explanation": "There are 5 pairs summing to 8: (2,6), (3,5), (4,4), (5,3), (6,2). Only 1 starts with 3, so P(B | A) = 1/5."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "P(A | B) and P(B | A) always have the same value.",
+        "answer": false,
+        "explanation": "False! Here P(A | B) = 1/6 while P(B | A) = 1/5."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "How many outcomes of two dice have the first die showing 3? _____",
+        "acceptable_answers": ["6", "six"],
+        "hint": "The second die can be 1, 2, 3, 4, 5, or 6.",
+        "explanation": "There are 6 outcomes: (3,1) through (3,6)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Dice Clue Trick: Shrink the Sample Space",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: A 6x6 grid of 36 dice pairs fades out except for row 3: (3,1) to (3,6). (3,5) lights up green.\nVoiceover: Two dice give 36 outcomes, right? Not when you get a clue! We're given B: the first die shows 3. So cross out 30 outcomes—only 6 pairs remain, from (3,1) to (3,6). Which one sums to 8? Only (3,5)! That's 1 out of 6. Don't pick 1/5—that's the reverse question P(B | A)!"
+  },
+  {
+    "id": "cse-ch1-q7",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Probability and Conditional Probability",
+    "section": "2. Conditional probability from counts",
+    "topic": "Working & Faulty Sensors Without Replacement",
+    "order": 7,
+    "marks": null,
+    "prerequisites": ["cse-ch1-q5"],
+    "question": "A box contains 6 working and 4 faulty sensors. Two sensors are picked at random without replacement. Find the probability that:\n(i) both sensors are working;\n(ii) the first is working and the second is faulty;\n(iii) exactly one sensor is working.",
+    "simple_explanation": "Total sensors = 10 (6 working, 4 faulty). Since we don't put the first sensor back, the second fraction always has denominator 9. For 'exactly one working', remember there are TWO orders that work: (Working then Faulty) OR (Faulty then Working)—add both!",
+    "missing_basics": [
+      {
+        "term": "Order Matters When Counting Two Draws",
+        "explanation": "'Exactly one working' happens in two distinct ways: (W, F) and (F, W). Forgetting the second order cuts your answer in half!"
+      }
+    ],
+    "real_life_example": "Quality engineers test 2 random hardware sensors from a batch of 10 without re-testing the same sensor to estimate defect rates quickly.",
+    "funny_example": "Picking two sensors from a box of 6 good and 4 duds is like grabbing two pens before an exam without putting them back—if the first writes smoothly, there's still a 4-in-9 chance the second one betrays you!",
+    "exam_answer": "Total sensors = 6 working (W) + 4 faulty (F) = 10 sensors.\n\n(i) Both sensors working:\n    P(W, W) = (6/10) x (5/9) = 30/90 = 1/3 (approx 0.3333)\n\n(ii) First working, second faulty:\n    P(W, F) = (6/10) x (4/9) = 24/90 = 4/15 (approx 0.2667)\n\n(iii) Exactly one sensor working:\n    Can occur as (W, F) or (F, W).\n    P(F, W) = (4/10) x (6/9) = 24/90 = 4/15.\n    P(exactly one W) = 4/15 + 4/15 = 8/15 (approx 0.5333)\n\nQuick Check: P(F, F) = (4/10) x (3/9) = 2/15, and 1/3 + 8/15 + 2/15 = 15/15 = 1.",
+    "key_points": [
+      "Without replacement from 10 sensors: first denominator is 10, second is 9.",
+      "Both working = (6/10) x (5/9) = 1/3.",
+      "'Exactly one working' includes BOTH (W, F) and (F, W), so double 4/15 to get 8/15.",
+      "Sanity check: P(2W) + P(1W) + P(0W) must sum to 1."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Why is P(exactly one working) equal to 8/15 instead of 4/15?",
+        "options": [
+          "Because there are 8 working sensors",
+          "Because (W, F) and (F, W) are two different valid ways",
+          "Because the denominator is 15",
+          "Because we replace the sensor"
+        ],
+        "answer_index": 1,
+        "explanation": "4/15 is only (Working, Faulty). You must also add (Faulty, Working), which is another 4/15!"
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "P(both faulty) = (4/10) x (3/9) = _____ (simplified fraction).",
+        "acceptable_answers": ["2/15"],
+        "hint": "12/90 divided by 6 on top and bottom.",
+        "explanation": "12/90 simplifies to 2/15."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "P(both working) + P(exactly one working) + P(both faulty) = 1.",
+        "answer": true,
+        "explanation": "True! Those three cases cover every possible outcome of picking 2 sensors."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Don't Miss the Second Order in Sensor Draws",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: Box with 6 green sensors and 4 red sensors. Two paths branch out for 'exactly one working': Green->Red (4/15) and Red->Green (4/15), merging into 8/15.\nVoiceover: Ten sensors total: 6 working, 4 faulty. Pick two without replacement. Both working? 6/10 times 5/9, which is 1/3. First working, second faulty? 6/10 times 4/9, which is 4/15. Now the classic trap: 'exactly one working'! Students often stop at 4/15, forgetting you could also pull Faulty first and Working second! Add both paths—4/15 plus 4/15—for 8/15!"
+  },
+  {
+    "id": "cse-ch1-q8",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Probability and Conditional Probability",
+    "section": "2. Conditional probability from counts",
+    "topic": "Batch Pass Counts: Union, Conditional & Independence",
+    "order": 8,
+    "marks": null,
+    "prerequisites": ["cse-ch1-q1", "cse-ch1-q3"],
+    "question": "In a batch of 120 students, 70 passed Python (P), 50 passed Discrete Maths (M), and 30 passed both. A student is chosen at random. Find:\n(i) P(P ∪ M), the probability that the student passed at least one of the two subjects;\n(ii) P(P | M), the probability that the student passed Python given they passed Discrete Maths;\n(iii) whether passing P and passing M are independent events.",
+    "simple_explanation": "Turn counts into probabilities by dividing by 120. For 'at least one', add 70 + 50 and subtract the 30 counted twice. For P(P | M), zoom in on ONLY the 50 Discrete Maths passers—30 of them passed Python, so 30/50 = 0.60. Compare 0.60 to overall P(P) = 70/120 ≈ 0.5833: since they differ, the events are NOT independent.",
+    "missing_basics": [
+      {
+        "term": "Conditional Independence Check",
+        "explanation": "P and M are independent if and only if P(P | M) = P(P) (knowing M didn't change the chance of P)."
+      }
+    ],
+    "real_life_example": "Colleges use this exact check on semester grades to see whether passing one foundational subject correlates with passing another.",
+    "funny_example": "If 58% of the whole class passed Python, yet 60% of Discrete Maths passers passed Python, knowing someone survived Discrete Maths gives a tiny clue—so the two aren't completely independent!",
+    "exam_answer": "Total students = 120.\nP(P) = 70/120 = 7/12, P(M) = 50/120 = 5/12, P(P ∩ M) = 30/120 = 3/12.\n\n(i) P(P ∪ M) = (70 + 50 - 30) / 120 = 90/120 = 3/4 = 0.75\n\n(ii) P(P | M) = P(P ∩ M) / P(M) = 30/50 = 3/5 = 0.60\n\n(iii) Independence check:\n     P(P) = 7/12 ≈ 0.5833, whereas P(P | M) = 0.60.\n     (Or P(P) x P(M) = 35/144 != 30/120 = 36/144.)\n     Since P(P | M) != P(P), passing P and passing M are NOT independent.",
+    "key_points": [
+      "P(P ∪ M) = (70 + 50 - 30) / 120 = 0.75.",
+      "P(P | M) restricts the denominator to the 50 M-passers: 30/50 = 0.60.",
+      "Events are independent iff P(P | M) = P(P) (here 0.60 != 0.5833, so NOT independent)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Out of 120 students, how many passed NEITHER Python nor Discrete Maths?",
+        "options": ["0", "30", "20", "90"],
+        "answer_index": 1,
+        "explanation": "70 + 50 - 30 = 90 passed at least one, so 120 - 90 = 30 passed neither."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "Using the counts (30 passed both, 50 passed M), P(P | M) as a decimal is _____.",
+        "acceptable_answers": ["0.6", "0.60", ".6"],
+        "hint": "Divide 30 by 50.",
+        "explanation": "30 / 50 = 0.60."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Passing Python and passing Discrete Maths are independent here because P(P | M) = P(P).",
+        "answer": false,
+        "explanation": "False! P(P | M) = 0.60 while P(P) = 7/12 ≈ 0.5833, so they are NOT independent."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Counts to Probability & Independence Check",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: Two overlapping circles inside a 120-student box: 40 Python-only, 30 Both, 20 Maths-only, 30 Outside.\nVoiceover: 120 students: 70 passed Python, 50 passed Maths, 30 passed both. Watch how easy counts make this! At least one subject? Add 70 plus 50 minus 30 overlap: 90 out of 120, or 0.75. Passed Python given Maths? Zoom in only on the 50 Maths passers—30 passed Python, so 30/50 = 0.60. Are they independent? Overall Python pass rate is 70/120, about 0.583. Since 0.60 isn't 0.583, they're NOT independent!"
+  },
+  {
+    "id": "cse-ch1-q9",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Probability and Conditional Probability",
+    "section": "3. Contingency tables",
+    "topic": "Row vs Column Conditioning in a Table",
+    "order": 9,
+    "marks": null,
+    "prerequisites": ["cse-ch1-q1"],
+    "question": "A survey of 100 students records whether they study late (Studies late: 36 Coffee, 24 No Coffee, Total 60; Does not study late: 14 Coffee, 26 No Coffee, Total 40; Totals: 50 Coffee, 50 No Coffee, Grand Total 100). A randomly selected student drinks coffee. What is the probability that they study late?\na) 0.36\nb) 0.60\nc) 0.72\nd) 0.50",
+    "simple_explanation": "Look at the clue: 'the student drinks coffee.' That locks you into ONLY the Coffee column (total = 50). Inside that column, 36 study late. Divide 36 by 50 to get 0.72!",
+    "missing_basics": [
+      {
+        "term": "Contingency (Two-Way) Table",
+        "explanation": "A grid showing counts for two categories at once, with row totals on the right and column totals at the bottom."
+      },
+      {
+        "term": "Joint vs Conditional in Tables",
+        "explanation": "Joint probability divides a cell by the grand total (100). Conditional divides a cell by its given row or column total (50 or 60)."
+      }
+    ],
+    "real_life_example": "Survey analysts read two-way tables like this every day—e.g., among customers who clicked an ad (column total), what fraction actually bought?",
+    "funny_example": "Dividing by 100 instead of 50 is the classic table trap! If you're told the student ALREADY has a coffee mug in hand, the 50 non-coffee drinkers left the chat—only divide by the 50 coffee drinkers!",
+    "exam_answer": "Correct Option: c) 0.72\n\nWorking:\n- Given event: 'drinks coffee' -> restrict to the Coffee column, whose total is 50.\n- Number of coffee drinkers who study late = 36.\n- P(Studies late | Coffee) = 36 / 50 = 0.72.\n- Why other options are traps:\n  a) 0.36 = 36/100 is joint probability P(Studies late ∩ Coffee).\n  b) 0.60 = 36/60 is P(Coffee | Studies late), conditioning on the row instead of the column.",
+    "key_points": [
+      "Always find the GIVEN condition first and circle its row or column total.",
+      "P(Studies late | Coffee) = 36 / 50 = 0.72.",
+      "36/100 is joint probability; 36/60 is the reverse conditional P(Coffee | Studies late)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "From the same table, what is P(Coffee | Studies late)?",
+        "options": ["0.36", "0.60", "0.72", "0.50"],
+        "answer_index": 1,
+        "explanation": "Now the given condition is 'Studies late' (row total = 60), so 36 / 60 = 0.60."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Joint probability divides a table cell by the grand total (100).",
+        "answer": true,
+        "explanation": "True! P(Studies late ∩ Coffee) = 36 / 100 = 0.36."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "In P(Studies late | Coffee), the denominator is _____.",
+        "acceptable_answers": ["50", "fifty"],
+        "hint": "Check the Coffee column total.",
+        "explanation": "There are 50 coffee drinkers in total."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Reading Two-Way Tables Without Traps",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Two-way table highlights the Coffee column in cyan (36, 14, total 50) while graying out the No Coffee column.\nVoiceover: Two-way tables love one sneaky trick: giving you the wrong denominator! Here we're told the student drinks coffee. So highlight ONLY the Coffee column—total 50. How many study late inside that column? 36! Divide 36 by 50 and you get 0.72. Don't divide by 100—that's joint probability. Don't divide by 60—that's the reverse question!"
+  },
+  {
+    "id": "cse-ch1-q10",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Probability and Conditional Probability",
+    "section": "3. Contingency tables",
+    "topic": "Joint Probability from a Contingency Table",
+    "order": 10,
+    "marks": null,
+    "prerequisites": ["cse-ch1-q9"],
+    "question": "For the same contingency table in Q9 (Studies late: 36 Coffee, 24 No Coffee; Does not study late: 14 Coffee, 26 No Coffee; Grand total = 100), what is the probability that a randomly selected student does not study late and does not drink coffee?\na) 0.26\nb) 0.65\nc) 0.52\nd) 0.20",
+    "simple_explanation": "Notice there is NO 'given' clue here—we are picking out of ALL 100 students! Just look at the cell where 'Does not study late' meets 'No Coffee' (26) and divide by the grand total 100: 26 / 100 = 0.26.",
+    "missing_basics": [
+      {
+        "term": "Joint Probability",
+        "explanation": "The probability of two conditions happening together across the whole sample: cell count / grand total."
+      }
+    ],
+    "real_life_example": "Finding what percentage of all app users are BOTH on Android AND on Dark Mode uses a single cell divided by total users.",
+    "funny_example": "Option d) 0.20 multiplies 0.40 x 0.50 as if coffee and late-night studying were independent—clearly whoever wrote that never saw engineering students during exam week!",
+    "exam_answer": "Correct Option: a) 0.26\n\nWorking:\n- This is a joint probability over all 100 students (no condition given).\n- Cell count for ('Does not study late' AND 'No Coffee') = 26.\n- P(No Late ∩ No Coffee) = 26 / 100 = 0.26.\n- Why d) 0.20 is wrong: 0.40 x 0.50 only works if the two traits were independent, which they are not here.",
+    "key_points": [
+      "'A and B' with no 'given' clue is a joint probability over the grand total.",
+      "Read the intersecting cell directly: 26 / 100 = 0.26.",
+      "Do not multiply row total x column total unless independence is proven."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Using the same table, what is P(Studies late AND No Coffee)?",
+        "options": ["0.24", "0.40", "0.48", "0.60"],
+        "answer_index": 0,
+        "explanation": "The cell for 'Studies late' & 'No Coffee' is 24, out of 100 total students: 24/100 = 0.24."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "You can always find a cell probability in a table by multiplying the row total probability by the column total probability.",
+        "answer": false,
+        "explanation": "False! Multiplying marginal probabilities only works when the two variables are independent."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "For a joint probability in a contingency table, divide the cell count by the _____ total.",
+        "acceptable_answers": ["grand", "overall", "100"],
+        "hint": "Not the row total or column total—the whole table's total.",
+        "explanation": "Joint probability uses the grand total of all observations."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Joint vs Conditional in Tables in 35s",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Table zooms onto the bottom-right cell '26' and divides it by the grand total '100' at the corner.\nVoiceover: No 'given' clue this time! The question asks for the chance a random student does not study late AND does not drink coffee. That's a joint probability over all 100 students. Find the cell where both meet—26—and divide by the grand total 100. Answer: 0.26! Never multiply row times column totals unless you know they're independent!"
+  },
+  {
+    "id": "cse-ch1-q11",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Probability and Conditional Probability",
+    "section": "3. Contingency tables",
+    "topic": "Marginal, Conditional & Independence in Hiring Table",
+    "order": 11,
+    "marks": null,
+    "prerequisites": ["cse-ch1-q3", "cse-ch1-q9"],
+    "question": "A two-way table summarizes 200 job applicants by degree type and interview outcome (CS: 45 Hired, 75 Not Hired, Total 120; Non-CS: 30 Hired, 50 Not Hired, Total 80; Totals: 75 Hired, 125 Not Hired, Grand Total 200). Find:\n(i) P(Hired);\n(ii) P(Hired | CS) and P(Hired | Non-CS);\n(iii) P(CS | Hired);\n(iv) whether being hired is independent of degree type.",
+    "simple_explanation": "Divide totals by 200 for marginal probabilities: P(Hired) = 75/200 = 0.375. Now check each degree separately: P(Hired | CS) = 45/120 = 0.375, and P(Hired | Non-CS) = 30/80 = 0.375! Both degree groups get hired at the exact same 37.5% rate, which proves hiring is completely independent of degree type!",
+    "missing_basics": [
+      {
+        "term": "Marginal Probability",
+        "explanation": "A probability taken from the table margins (row total or column total divided by grand total)."
+      }
+    ],
+    "real_life_example": "HR analytics teams run this exact check to audit whether interview hiring rates are fair and unbiased across different degree backgrounds.",
+    "funny_example": "45 CS hires vs 30 Non-CS hires looks unfair at first glance—until you notice 120 CS people applied! Both groups got hired 37.5% of the time—plot twist: zero bias!",
+    "exam_answer": "Grand total = 200.\n\n(i) Marginal probability:\n    P(Hired) = 75 / 200 = 3/8 = 0.375\n\n(ii) Conditional probabilities by degree:\n    P(Hired | CS) = 45 / 120 = 3/8 = 0.375\n    P(Hired | Non-CS) = 30 / 80 = 3/8 = 0.375\n\n(iii) Reverse conditional:\n    P(CS | Hired) = 45 / 75 = 3/5 = 0.60\n\n(iv) Independence:\n    Since P(Hired | CS) = P(Hired | Non-CS) = P(Hired) = 0.375,\n    being hired IS independent of degree type.",
+    "key_points": [
+      "Marginal probability P(Hired) = 75/200 = 0.375.",
+      "P(Hired | CS) = 45/120 = 0.375 and P(Hired | Non-CS) = 30/80 = 0.375.",
+      "P(CS | Hired) = 45/75 = 0.60 (always check which condition is given!).",
+      "Because all conditional hire rates equal the overall hire rate (0.375), hiring and degree are independent."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Why is hiring independent of degree type in this table?",
+        "options": [
+          "Because 45 > 30",
+          "Because P(Hired | CS) = P(Hired | Non-CS) = P(Hired) = 0.375",
+          "Because CS and Non-CS have equal totals",
+          "Because P(CS | Hired) = 0.60"
+        ],
+        "answer_index": 1,
+        "explanation": "Both groups have the exact same 37.5% hire rate (3/8), matching the overall P(Hired)."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "Among the 75 hired applicants, 45 are CS, so P(CS | Hired) = _____ (decimal).",
+        "acceptable_answers": ["0.6", "0.60", ".6"],
+        "hint": "45 / 75 = 3 / 5.",
+        "explanation": "45 / 75 = 0.60."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "A marginal probability divides a row or column total by the grand total.",
+        "answer": true,
+        "explanation": "True! Totals sit in the table margins, hence 'marginal' probability."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Proving Independence From a Two-Way Table",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: Hiring table shows 45/120 and 30/80 both simplifying to 3/8 = 37.5% with an equals sign flashing.\nVoiceover: 45 CS majors got hired versus 30 Non-CS. Wait—is CS favoured? Check the rates! Overall hire rate is 75 out of 200, which is 0.375. For CS, 45 out of 120 is 0.375. For Non-CS, 30 out of 80 is ALSO 0.375! Because knowing the degree doesn't change the 37.5% hiring rate at all, hiring is completely independent of degree type!"
+  },
+  {
+    "id": "cse-ch1-q12",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Probability and Conditional Probability",
+    "section": "3. Contingency tables",
+    "topic": "Completing an Incomplete Table & Comparing Failure Rates",
+    "order": 12,
+    "marks": null,
+    "prerequisites": ["cse-ch1-q9"],
+    "question": "A quality check on 250 manufactured boards gives an incomplete contingency table: Line 1 has 135 Pass and 150 Total; Line 2 has 20 Fail; Grand Total is 250.\n(i) Complete the missing entries in the table.\n(ii) A board fails the check. What is the probability that it came from Line 2?\n(iii) Which production line has a lower failure rate? Show the conditional probabilities.",
+    "simple_explanation": "Every row and every column must add up to its total, and the totals must add up to 250! Fill the missing blanks like a quick Sudoku puzzle first. Once the table is complete, compare P(Fail | Line 1) = 15/150 (10%) vs P(Fail | Line 2) = 20/100 (20%)—Line 1 is twice as reliable!",
+    "missing_basics": [
+      {
+        "term": "Failure Rate of a Line",
+        "explanation": "How often a line fails given a board came from that line: P(Fail | Line) = Line Fail / Line Total."
+      }
+    ],
+    "real_life_example": "Manufacturing engineers fill incomplete QC logs like this to catch which assembly line needs maintenance.",
+    "funny_example": "Filling an incomplete contingency table is basically a mini Sudoku with only 4 numbers—if your row totals don't match 250 at the end, check your subtraction!",
+    "exam_answer": "(i) Completed table entries:\n- Line 1 Fail = 150 - 135 = 15\n- Line 2 Total = 250 - 150 = 100\n- Line 2 Pass = 100 - 20 = 80\n- Pass Total = 135 + 80 = 215\n- Fail Total = 15 + 20 = 35 (Check: 215 + 35 = 250)\n\n(ii) Given the board failed (Fail Total = 35):\n    P(Line 2 | Fail) = 20 / 35 = 4/7 (approx 0.5714)\n\n(iii) Failure rates:\n    P(Fail | Line 1) = 15 / 150 = 0.10 (10%)\n    P(Fail | Line 2) = 20 / 100 = 0.20 (20%)\n    Therefore, Line 1 has the lower failure rate (10% vs 20%).",
+    "key_points": [
+      "Fill incomplete tables using row sums and column sums checking against the grand total (250).",
+      "P(Line 2 | Fail) = 20 / 35 = 4/7 (conditioned on Fail column).",
+      "Failure rate means P(Fail | Line): Line 1 = 10%, Line 2 = 20%.",
+      "Line 1 has the lower failure rate."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "In the completed table, how many boards passed on Line 2? _____",
+        "acceptable_answers": ["80", "eighty"],
+        "hint": "Line 2 total is 250 - 150 = 100, and 20 failed.",
+        "explanation": "100 - 20 = 80 boards passed on Line 2."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "What is P(Line 2 | Fail)?",
+        "options": ["20/100", "20/250", "4/7", "15/35"],
+        "answer_index": 2,
+        "explanation": "Total failures = 15 + 20 = 35, and 20 came from Line 2: 20/35 = 4/7."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Line 2 has a lower failure rate than Line 1.",
+        "answer": false,
+        "explanation": "False! Line 1 fails 10% (15/150) while Line 2 fails 20% (20/100)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Table Sudoku & Factory Failure Rates",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: Incomplete table fills in missing cells 15, 100, 80, 215, 35 step by step, then compares 15/150 (10%) vs 20/100 (20%).\nVoiceover: Treat missing table cells like mini Sudoku! Line 1 has 135 pass out of 150, so 15 failed. Total boards are 250, so Line 2 has 100 boards—minus 20 fails gives 80 passes. Total fails: 15 plus 20 is 35. So if a board failed, chance it's from Line 2 is 20 over 35, or 4/7. Which line is better? Line 1 fails 15/150, just 10%. Line 2 fails 20/100, 20%. Line 1 wins!"
+  }
+]

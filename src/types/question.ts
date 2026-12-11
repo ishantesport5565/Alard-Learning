@@ -53,9 +53,10 @@ export interface MissingBasicItem {
 export interface QuestionItem {
   id: string;
   question: string;
-  marks: number;
+  marks: number | null;
   subject: string;
   chapter: string;
+  section: string;
   topic: string;
   order: number;
   prerequisites: string[];

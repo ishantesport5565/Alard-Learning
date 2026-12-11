@@ -1,0 +1,529 @@
+[
+  {
+    "id": "cse-ch7-q1",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Functions and Binary Operations",
+    "section": "1. Binary operations and properties",
+    "topic": "Closure Property of a Binary Operation",
+    "order": 1,
+    "marks": null,
+    "prerequisites": [],
+    "question": "A binary operation * on a set S is said to be closed if:\na) a * b = b * a for all a, b in S\nb) a * b in S for all a, b in S\nc) S has an identity element\nd) every element of S has an inverse",
+    "simple_explanation": "'Closed' means you NEVER fall outside the set S! Pick any two elements a and b from S and combine them with *: if the answer ALWAYS lands back inside S, the operation is closed on S.",
+    "missing_basics": [
+      {
+        "term": "Closure vs Commutative vs Identity",
+        "explanation": "Closed: stays inside S. Commutative: a*b = b*a. Identity: a*e = e*a = a."
+      }
+    ],
+    "real_life_example": "Clock arithmetic (mod 12) is closed on {0..11}: adding any two hours mod 12 always lands back on {0..11}. Plain addition on {0, 1, 2} is NOT closed because 2 + 2 = 4 leaves the set!",
+    "funny_example": "Closure is like a fenced playground S: as long as every combination a * b stays inside the fence, it's closed! Jump over the fence (like 2 + 2 = 4 outside {0,1,2}) and closure breaks!",
+    "exam_answer": "Correct Option: b) a * b in S for all a, b in S\n\nExplanation:\n- A binary operation * on S is a mapping S x S -> S, meaning for every ordered pair (a, b) in S x S, the result a * b must belong to S (closure property).\n- Option a) defines commutativity; c) identity; d) invertibility.",
+    "key_points": [
+      "Closure: for every a, b in S, a * b stays inside S.",
+      "Example: + mod 3 is closed on {0, 1, 2}; ordinary + is NOT closed on {0, 1, 2}.",
+      "a * b = b * a is commutativity, not closure."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Is ordinary subtraction (-) closed on the natural numbers {1, 2, 3, ...}?",
+        "options": [
+          "Yes, always",
+          "No, because e.g. 2 - 5 = -3 is not a natural number",
+          "Yes, because 5 - 2 = 3",
+          "Only if commutative"
+        ],
+        "answer_index": 1,
+        "explanation": "One counterexample (2 - 5 = -3) outside the set breaks closure!"
+      },
+      {
+        "id": "g2",
+        "type": "match",
+        "prompt": "Match each property of * on S to its condition",
+        "pairs": [
+          { "left": "Closed", "right": "a * b in S" },
+          { "left": "Commutative", "right": "a * b = b * a" },
+          { "left": "Associative", "right": "(a * b) * c = a * (b * c)" }
+        ],
+        "explanation": "Each property tests a distinct algebraic rule."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Addition modulo 3 is closed on S = {0, 1, 2}.",
+        "answer": true,
+        "explanation": "True! (a + b) mod 3 always yields 0, 1, or 2."
+      }
+    ],
+    "video_file": "",
+    "video_title": "The Fence Rule: Closure Property",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Fence labeled S={0,1,2}. Plain 2+2=4 jumps outside (NOT closed); (2+2) mod 3 = 1 bounces right back inside (CLOSED).\nVoiceover: What does it mean for an operation to be 'closed' on a set S? Think of S as a fenced yard! Pick any a and b inside S: if a * b ALWAYS lands back inside the yard, it's closed! On {0, 1, 2}, plain addition isn't closed because 2 + 2 = 4 jumps outside. Add mod 3? Every answer stays 0, 1, or 2—100% closed!"
+  },
+  {
+    "id": "cse-ch7-q2",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Functions and Binary Operations",
+    "section": "1. Binary operations and properties",
+    "topic": "Counting Binary Operations on a 2-Element Set",
+    "order": 2,
+    "marks": null,
+    "prerequisites": ["cse-ch6-q1", "cse-ch7-q1"],
+    "question": "How many different binary operations can be defined on a set with exactly 2 elements?\na) 4\nb) 8\nc) 16\nd) 32",
+    "simple_explanation": "A binary operation on a 2-element set S has a 2x2 table with 4 cells: (a,a), (a,b), (b,a), (b,b). To stay closed in S, each of those 4 cells has 2 choices! Total ways to fill the 4 cells = 2 x 2 x 2 x 2 = 2^4 = 16!",
+    "missing_basics": [
+      {
+        "term": "General Count: n^(n^2)",
+        "explanation": "On a set of n elements, there are n^2 ordered pairs, and n choices for each pair's output -> n^(n^2) binary operations."
+      }
+    ],
+    "real_life_example": "In digital logic, there are 2^4 = 16 possible 2-input boolean gates (AND, OR, XOR, NAND, etc.) on the 2-element set {0, 1}!",
+    "funny_example": "Why are there 16 two-input logic gates on {0, 1}? Because the truth table has 4 rows and each row picks 0 or 1: 2^4 = 16!",
+    "exam_answer": "Correct Option: c) 16\n\nWorking:\n- Let |S| = n = 2.\n- Number of ordered pairs in S x S = 2 x 2 = 4.\n- For each of the 4 pairs, there are 2 possible outputs in S.\n- Total binary operations = 2^(2^2) = 2^4 = 16.\n- In general, on an n-element set, there are n^(n^2) binary operations.",
+    "key_points": [
+      "A binary operation is a function S x S -> S.",
+      "A 2-element set has 2 x 2 = 4 input pairs, each with 2 output choices.",
+      "Total = 2^4 = 16 (general formula: n^(n^2))."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "On a set with 2 elements, S x S has _____ ordered pairs.",
+        "acceptable_answers": ["4", "four"],
+        "hint": "2 x 2 = ?",
+        "explanation": "|S x S| = 2 x 2 = 4 pairs."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "In general, how many binary operations exist on a set of n elements?",
+        "options": ["n^2", "2^n", "n^(n^2)", "n!"],
+        "answer_index": 2,
+        "explanation": "n^2 pairs with n choices each gives n^(n^2)."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "The 16 binary operations on {0, 1} correspond to the 16 possible 2-input boolean truth tables.",
+        "answer": true,
+        "explanation": "True! Each truth table fills 4 output bits."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Why 2 Elements Give 16 Binary Operations",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: 2x2 operation table with 4 empty boxes; each box flips between 2 choices, multiplying 2*2*2*2 = 16.\nVoiceover: How many binary operations fit on a 2-element set? Build its operation table! Two inputs mean 2 times 2 = 4 slots in the table. Each slot can pick either of the 2 elements to stay closed. That's 2 times 2 times 2 times 2—2 to the power 4 = 16! That's literally why there are 16 two-input boolean logic gates!"
+  },
+  {
+    "id": "cse-ch7-q3",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Functions and Binary Operations",
+    "section": "1. Binary operations and properties",
+    "topic": "Testing Closure, Commutativity, Associativity & Identity on Z",
+    "order": 3,
+    "marks": null,
+    "prerequisites": ["cse-ch7-q1"],
+    "question": "An operation on the integers Z is defined by a * b = ab + 1. Test whether it is (i) closed on Z, (ii) commutative, (iii) associative, and (iv) has a two-sided identity element in Z. Give a counterexample wherever a property fails.",
+    "simple_explanation": "Test each rule cleanly! Closed? Yes, integer x integer + 1 is always an integer. Commutative? Yes, ab + 1 = ba + 1. Associative? Watch out: (1*2)*3 = 3*3 = 10, while 1*(2*3) = 1*7 = 8—NOT equal! Identity? We'd need ae + 1 = a for ALL integers, which fails at a = 0 (0*e + 1 = 1 != 0)!",
+    "missing_basics": [
+      {
+        "term": "Two-Sided Identity Element e",
+        "explanation": "A SINGLE fixed element e in the set such that a * e = e * a = a for EVERY a in the set (e cannot depend on a!)."
+      }
+    ],
+    "real_life_example": "Testing algebraic properties like associativity tells compilers and parallel databases whether operations can safely be re-grouped across threads.",
+    "funny_example": "Watch out when solving ae + 1 = a: even if someone tries e = (a - 1)/a, an identity element isn't allowed to change outfits for every a—and at a = 0 you'd divide by zero!",
+    "exam_answer": "For a * b = ab + 1 on Z:\n\n(i) Closed on Z: YES.\n    If a, b in Z, then ab is an integer and ab + 1 is an integer.\n\n(ii) Commutative: YES.\n     a * b = ab + 1 = ba + 1 = b * a for all a, b in Z.\n\n(iii) Associative: NO.\n      Counterexample (a = 1, b = 2, c = 3):\n      (1 * 2) * 3 = (1(2) + 1) * 3 = 3 * 3 = 3(3) + 1 = 10.\n      1 * (2 * 3) = 1 * (2(3) + 1) = 1 * 7 = 1(7) + 1 = 8.\n      Since 10 != 8, * is NOT associative.\n\n(iv) Identity element in Z: NO.\n     An identity e must satisfy a * e = a => ae + 1 = a for all a in Z.\n     Counterexample: for a = 0, 0(e) + 1 = 1 != 0 (and for a = 2, 2e + 1 = 2 gives e = 1/2 not in Z).\n     Hence no identity exists in Z.",
+    "key_points": [
+      "Closed & Commutative: both YES on Z.",
+      "Associative: NO — counterexample (1 * 2) * 3 = 10 != 1 * (2 * 3) = 8.",
+      "Identity: NO — ae + 1 = a fails for a = 0 (1 != 0) and gives 1/2 not in Z for a = 2."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "For a * b = ab + 1, what is (1 * 2) * 3? _____",
+        "acceptable_answers": ["10", "ten"],
+        "hint": "First 1*2 = 3, then 3*3 = ?",
+        "explanation": "1*2 = 3, then 3*3 = 9 + 1 = 10."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "For a * b = ab + 1, what is 1 * (2 * 3)? _____",
+        "acceptable_answers": ["8", "eight"],
+        "hint": "First 2*3 = 7, then 1*7 = ?",
+        "explanation": "2*3 = 7, then 1*7 = 7 + 1 = 8."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "The operation a * b = ab + 1 is commutative on Z.",
+        "answer": true,
+        "explanation": "True! Since ab = ba, ab + 1 = ba + 1."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Testing a*b = ab + 1 for All 4 Properties",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: 4 checkboxes: Closed (check), Commutative (check), Associative (X: 10 != 8), Identity (X: 0*e+1 = 1 != 0).\nVoiceover: Let's test a * b = ab + 1 on integers! One: closed? Integer times integer plus 1 is an integer—yes! Two: commutative? ab + 1 equals ba + 1—yes! Three: associative? Plug 1, 2, 3! Left-first: (1*2)*3 = 3*3 = 10. Right-first: 1*(2*3) = 1*7 = 8. 10 isn't 8—fails! Four: identity? We need ae + 1 = a for ALL integers. Try a = 0: 1 = 0, impossible! No identity!"
+  },
+  {
+    "id": "cse-ch7-q4",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Functions and Binary Operations",
+    "section": "1. Binary operations and properties",
+    "topic": "Cayley Table, Identity & Inverses for Addition Modulo 4",
+    "order": 4,
+    "marks": null,
+    "prerequisites": ["cse-ch7-q1"],
+    "question": "On the set S = {0, 1, 2, 3}, consider addition modulo 4, written a (+) b = (a + b) mod 4.\n(a) Write out the 4x4 Cayley (operation) table.\n(b) Identify the identity element.\n(c) Find the inverse of each element of S.",
+    "simple_explanation": "Addition mod 4 is just clock math on a 4-hour clock {0, 1, 2, 3}! Anything hitting 4 wraps back to 0, 5 wraps to 1, 6 to 2. Look for the row that repeats the header [0, 1, 2, 3] unchanged—that's 0, your identity! And an element's inverse is whatever brings it back to 0: 1+3=0, 2+2=0, 3+1=0!",
+    "missing_basics": [
+      {
+        "term": "Reading Identity & Inverses from a Cayley Table",
+        "explanation": "Identity e has row e matching the top header exactly. Element a's inverse is the partner b where entry (a, b) equals e."
+      }
+    ],
+    "real_life_example": "Modular arithmetic powers cryptography, circular buffers in operating systems, and hash tables.",
+    "funny_example": "On a 4-hour clock, 2 + 2 = 0 (2 is its own inverse!), while 1 and 3 are best buddies that cancel each other back to 0!",
+    "exam_answer": "(a) 4x4 Cayley Table for (a + b) mod 4:\n  + | 0  1  2  3\n  --+-----------\n  0 | 0  1  2  3\n  1 | 1  2  3  0\n  2 | 2  3  0  1\n  3 | 3  0  1  2\n\n(b) Identity element:\n    e = 0 (since a (+) 0 = 0 (+) a = a for all a in S).\n\n(c) Inverses (a (+) a^-1 = 0):\n    - 0^-1 = 0 (0 + 0 = 0 mod 4)\n    - 1^-1 = 3 (1 + 3 = 4 = 0 mod 4)\n    - 2^-1 = 2 (2 + 2 = 4 = 0 mod 4)\n    - 3^-1 = 1 (3 + 1 = 4 = 0 mod 4)",
+    "key_points": [
+      "Cayley table row 0 matches the header [0, 1, 2, 3], so identity e = 0.",
+      "Find where 0 sits in each row to read off inverses.",
+      "Inverses in Z_4: 0^-1 = 0, 1^-1 = 3, 2^-1 = 2, 3^-1 = 1."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each element in {0, 1, 2, 3} to its inverse under (+ mod 4)",
+        "pairs": [
+          { "left": "0", "right": "0" },
+          { "left": "1", "right": "3" },
+          { "left": "2", "right": "2" },
+          { "left": "3", "right": "1" }
+        ],
+        "explanation": "Every pair sums to 0 or 4, which is 0 mod 4."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "In addition modulo 4, (3 + 3) mod 4 = _____.",
+        "acceptable_answers": ["2", "two"],
+        "hint": "6 divided by 4 leaves remainder...",
+        "explanation": "6 mod 4 = 2."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "In addition modulo 4, the element 2 is its own inverse.",
+        "answer": true,
+        "explanation": "True! (2 + 2) mod 4 = 0 (the identity)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "4-Hour Clock Math: Cayley Table & Inverses",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: 4-hour clock {0, 1, 2, 3} fills the 4x4 Cayley table; row 0 highlights identity 0, then 0s in every row highlight inverse pairs.\nVoiceover: Addition mod 4 is just a 4-hour clock! Fill the 4x4 table by taking remainders after dividing by 4. Which element leaves everything unchanged? Look at row 0: [0, 1, 2, 3]—so identity is 0! Now find each inverse by spotting 0 in each row: 0 pairs with 0, 1 pairs with 3, 2 pairs with itself (2+2=4 -> 0), and 3 pairs with 1!"
+  },
+  {
+    "id": "cse-ch7-q5",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Functions and Binary Operations",
+    "section": "2. Functions and mappings",
+    "topic": "Valid Function from Domain A to Codomain B",
+    "order": 5,
+    "marks": null,
+    "prerequisites": [],
+    "question": "Let A = {1, 2, 3} and B = {a, b}. Which of the following sets of ordered pairs is a valid function from A to B?\na) {(1, a), (1, b), (2, a), (3, b)}\nb) {(1, a), (2, b)}\nc) {(1, a), (2, a), (3, b)}\nd) {(a, 1), (b, 2)}",
+    "simple_explanation": "A valid function from A to B must follow TWO strict rules for EVERY input in A: (1) every element of A must appear as an input (no lazy inputs skipped!), and (2) each input in A gets ONLY ONE output in B (no splitting in two!). Option c) hits 1, 2, and 3 once each and maps into B!",
+    "missing_basics": [
+      {
+        "term": "Two Rules of a Function f: A -> B",
+        "explanation": "Every a in A has (1) at least one output and (2) at most one output in B. Two different inputs CAN share the same output!"
+      }
+    ],
+    "real_life_example": "A student roll-number lookup must assign EVERY roll number to ONE student name—missing a roll number or giving one roll number two names breaks the function.",
+    "funny_example": "Think of A as people and B as seats: in option a), person 1 tries sitting in TWO seats at once—impossible! In option b), person 3 is left standing—illegal! Option c) lets 1 and 2 share seat 'a' or whatever—wait, sharing outputs IS totally fine for functions!",
+    "exam_answer": "Correct Option: c) {(1, a), (2, a), (3, b)}\n\nWhy each other option fails:\n- a) Fails uniqueness: input 1 maps to two outputs (a and b).\n- b) Fails total domain coverage: input 3 in A has no output.\n- d) Wrong direction: maps from B to A instead of A to B.\n- c) Every element of A = {1, 2, 3} appears once with a valid output in B = {a, b}.",
+    "key_points": [
+      "Every element of domain A must appear as the first coordinate EXACTLY ONCE.",
+      "One input CANNOT map to two different outputs (rules out a).",
+      "Two different inputs CAN map to the same output (so c is valid!)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Why is {(1, a), (2, b)} NOT a valid function from A = {1, 2, 3} to B = {a, b}?",
+        "options": [
+          "1 and 2 go to different outputs",
+          "Element 3 in domain A has no image",
+          "b is repeated",
+          "It has only 2 elements in B"
+        ],
+        "answer_index": 1,
+        "explanation": "Every element of domain A must have an assigned output."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "In a valid function, two different inputs can have the same output.",
+        "answer": true,
+        "explanation": "True! In {(1, a), (2, a), (3, b)}, both 1 and 2 map to 'a', which is completely valid."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "In a function f: A -> B, A is called the _____ and B is called the codomain.",
+        "acceptable_answers": ["domain"],
+        "hint": "Set of all inputs.",
+        "explanation": "A is the domain of f."
+      }
+    ],
+    "video_file": "",
+    "video_title": "2 Golden Rules for Valid Functions",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Arrow diagrams test options a (1 splits -> X), b (3 has no arrow -> X), d (backwards -> X), c (1->a, 2->a, 3->b -> Check!).\nVoiceover: What makes a set of pairs a valid function from A={1,2,3} to B={a,b}? Two rules for every input in A: no skipping, and no splitting! Option a splits 1 to both a and b—out! Option b skips 3—out! Option d goes backwards from B to A—out! Option c maps 1->a, 2->a, 3->b. Two inputs sharing 'a' is totally fine!"
+  },
+  {
+    "id": "cse-ch7-q6",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Functions and Binary Operations",
+    "section": "2. Functions and mappings",
+    "topic": "Definition of Surjective (Onto) Function",
+    "order": 6,
+    "marks": null,
+    "prerequisites": ["cse-ch7-q5"],
+    "question": "A function f: A -> B is surjective (onto) if:\na) distinct inputs in A always have distinct outputs in B\nb) every element of B is the image f(a) of at least one a in A\nc) |A| <= |B|\nd) f(a) = a for all a in A",
+    "simple_explanation": "'Surjective' (onto) checks the target box B: is EVERY single element of B hit by at least one arrow from A? In short, Range(f) == Codomain B—no leftover lonely targets in B!",
+    "missing_basics": [
+      {
+        "term": "Injective vs Surjective vs Bijective",
+        "explanation": "Injective (1-to-1): no target hit twice. Surjective (onto): every target hit at least once. Bijective: BOTH injective and surjective."
+      }
+    ],
+    "real_life_example": "A cinema seat assignment is 'onto' (surjective) when every seat in the hall is occupied; it's '1-to-1' (injective) when no two people share a seat.",
+    "funny_example": "Think of B as party snacks: 'surjective (onto)' means NO snack gets left untouched on the table—everyone in B gets picked at least once!",
+    "exam_answer": "Correct Option: b) every element of B is the image f(a) of at least one a in A\n\nExplanation:\n- Surjective (onto) means Range(f) = Codomain B (every b in B has a pre-image a in A with f(a) = b).\n- Option a) defines INJECTIVE (one-to-one).\n- Option d) defines the identity function.",
+    "key_points": [
+      "Surjective (onto): every b in B is hit at least once (Range = Codomain).",
+      "Injective (one-to-one): distinct inputs give distinct outputs (no collisions).",
+      "For finite surjective functions, |A| >= |B|."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each mapping type to its definition",
+        "pairs": [
+          { "left": "Injective (one-to-one)", "right": "No two inputs share an output" },
+          { "left": "Surjective (onto)", "right": "Every output in B is hit" },
+          { "left": "Bijective", "right": "Both injective and surjective" }
+        ],
+        "explanation": "Injective avoids collisions; surjective avoids empty targets; bijective does both."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "A surjective function from A to B can leave one element of B unused.",
+        "answer": false,
+        "explanation": "False! Surjective requires ALL elements of B to be in the range."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "If f: {1, 2, 3} -> {x, y} has f(1)=x, f(2)=y, f(3)=x, is f surjective?",
+        "options": [
+          "Yes, both x and y are hit",
+          "No, because 1 and 3 collide",
+          "No, because |A| > |B|",
+          "Yes, and it is injective too"
+        ],
+        "answer_index": 0,
+        "explanation": "Both x and y are hit, so f is surjective (though not injective since f(1)=f(3)=x)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Injective vs Surjective in 35 Seconds",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Left arrows hit every element of B with one collision (Surjective, NOT injective); right arrows avoid collisions but leave one target empty (Injective, NOT surjective).\nVoiceover: Never mix up injective and surjective! Injective means 'no collisions'—different inputs never share an output. Surjective means 'no leftovers'—EVERY element in codomain B gets hit at least once, so Range equals Codomain! Hit both rules at once and you've got a bijection!"
+  },
+  {
+    "id": "cse-ch7-q7",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Functions and Binary Operations",
+    "section": "2. Functions and mappings",
+    "topic": "Domain, Codomain, Range & Classifying f",
+    "order": 7,
+    "marks": null,
+    "prerequisites": ["cse-ch7-q6"],
+    "question": "Let A = {1, 2, 3, 4} and B = {a, b, c}, and define f: A -> B by f(1) = a, f(2) = b, f(3) = a, f(4) = c.\n(a) State the domain, codomain and range of f.\n(b) Decide whether f is injective, surjective, or bijective, giving clear reasons.",
+    "simple_explanation": "Domain is input set A = {1,2,3,4}; Codomain is target box B = {a,b,c}; Range is the outputs actually hit = {a,b,c}. Since 1 and 3 BOTH map to 'a', it fails injective! Since every element of B (a, b, c) got hit, it IS surjective! Because it's not injective, it is NOT bijective.",
+    "missing_basics": [
+      {
+        "term": "Codomain vs Range",
+        "explanation": "Codomain is the declared target set B; Range is the subset of B actually reached by f."
+      }
+    ],
+    "real_life_example": "A hash function mapping 4 keys to 3 buckets MUST collide at least once (Pigeonhole Principle), so it can never be injective—though it can still fill all 3 buckets (surjective).",
+    "funny_example": "4 students squeezing into 3 chairs: by sheer common sense (Pigeonhole Principle!), at least two people have to share a chair—so injective is impossible!",
+    "exam_answer": "(a) Domain = A = {1, 2, 3, 4}\n    Codomain = B = {a, b, c}\n    Range = {f(1), f(2), f(3), f(4)} = {a, b, c}\n\n(b) Classification:\n    - Injective? NO, because distinct inputs 1 != 3 produce the same output f(1) = f(3) = a.\n    - Surjective? YES, because Range(f) = {a, b, c} = Codomain B (every element of B has a pre-image).\n    - Bijective? NO, because it is not injective (a bijection must be both injective and surjective).",
+    "key_points": [
+      "Domain = {1,2,3,4}, Codomain = {a,b,c}, Range = {a,b,c}.",
+      "Not injective since f(1) = f(3) = a.",
+      "Surjective since Range equals Codomain.",
+      "Not bijective (needs both)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Why is f NOT injective?",
+        "options": [
+          "Because 'c' is hit only once",
+          "Because f(1) = f(3) = a",
+          "Because Range = Codomain",
+          "Because 4 is in A"
+        ],
+        "answer_index": 1,
+        "explanation": "Two distinct inputs (1 and 3) collide on output 'a'."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Here Range(f) equals Codomain B.",
+        "answer": true,
+        "explanation": "True! All three elements a, b, c in B are reached, making f surjective."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "A function that is both injective and surjective is called _____.",
+        "acceptable_answers": ["bijective", "a bijection", "bijection"],
+        "hint": "One-to-one correspondence.",
+        "explanation": "Bijective = Injective + Surjective."
+      }
+    ],
+    "video_file": "",
+    "video_title": "4 Inputs into 3 Outputs: Classify f Fast",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Arrow map from {1,2,3,4} to {a,b,c} shows 1 and 3 colliding at 'a', while all of a, b, c receive arrows.\nVoiceover: Look at f mapping {1, 2, 3, 4} to {a, b, c}. Domain is {1, 2, 3, 4}, codomain is {a, b, c}, and range is also {a, b, c}. Is it injective? Nope—1 and 3 both point to 'a', collision! Is it surjective? Yes—a, b, and c are all hit, so range equals codomain! Bijective? No, because it failed injective."
+  },
+  {
+    "id": "cse-ch7-q8",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Functions and Binary Operations",
+    "section": "3. Composition and inverse functions",
+    "topic": "Evaluating Composite Function (f o g)(2)",
+    "order": 8,
+    "marks": null,
+    "prerequisites": ["cse-ch7-q5"],
+    "question": "Let f, g: R -> R be given by f(x) = 2x + 3 and g(x) = x^2 - 1. What is (f o g)(2)?\na) 48\nb) 9\nc) 15\nd) 7",
+    "simple_explanation": "(f o g)(2) means f(g(2))—work from the INSIDE OUT! First plug 2 into g: g(2) = 2^2 - 1 = 3. Now plug that 3 into f: f(3) = 2(3) + 3 = 9! Notice 48 is the trap if you do g(f(2)) backwards!",
+    "missing_basics": [
+      {
+        "term": "Function Composition (f o g)(x)",
+        "explanation": "(f o g)(x) = f(g(x)): apply g (rightmost) FIRST, then feed its output into f (leftmost)."
+      }
+    ],
+    "real_life_example": "In Python or math pipelines, tax(discount(price)) applies discount first and tax second—reversing the order changes the bill!",
+    "funny_example": "The little circle 'o' in (f o g)(2) means 'f OF g OF 2': feed 2 to g first (it spits out 3), then hand 3 to f (it spits out 9). Doing f first gives 48—classic trap!",
+    "exam_answer": "Correct Option: b) 9\n\nWorking:\n- (f o g)(2) = f(g(2)).\n- Step 1: g(2) = 2^2 - 1 = 4 - 1 = 3.\n- Step 2: f(3) = 2(3) + 3 = 6 + 3 = 9.\n- Trap check: (g o f)(2) = g(f(2)) = g(7) = 7^2 - 1 = 48 (Option a).",
+    "key_points": [
+      "(f o g)(x) = f(g(x)) — evaluate the inner/right function g first.",
+      "g(2) = 3, then f(3) = 9.",
+      "Order matters: (g o f)(2) = 48 != 9."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "For f(x) = 2x + 3 and g(x) = x^2 - 1, what is (g o f)(2)? _____",
+        "acceptable_answers": ["48"],
+        "hint": "Evaluate f(2) first, then plug into g.",
+        "explanation": "f(2) = 7, then g(7) = 49 - 1 = 48."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "(f o g)(x) means apply f first, then apply g.",
+        "answer": false,
+        "explanation": "False! (f o g)(x) = f(g(x)) applies g first, then f."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "In (f o g)(2), what is the intermediate value g(2)?",
+        "options": ["7", "3", "9", "5"],
+        "answer_index": 1,
+        "explanation": "2^2 - 1 = 3."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Inside-Out Rule for (f o g)(2)",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Pipeline machine: 2 enters g (outputs 3), then 3 enters f (outputs 9), contrasted with reverse f->g outputting 48.\nVoiceover: How do you evaluate (f o g)(2)? Read it inside out: f of g of 2! First drop 2 into g: 2 squared minus 1 equals 3. Next drop that 3 into f: 2 times 3 plus 3 equals 9! Watch out for choice a) 48—that's (g o f)(2) in reverse!"
+  },
+  {
+    "id": "cse-ch7-q9",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Functions and Binary Operations",
+    "section": "3. Composition and inverse functions",
+    "topic": "Symbolic Composition & Finding Inverse f^-1(x)",
+    "order": 9,
+    "marks": null,
+    "prerequisites": ["cse-ch7-q8"],
+    "question": "Let f, g: R -> R be defined by f(x) = 3x - 4 and g(x) = x + 2.\n(a) Find formulas for (f o g)(x) and (g o f)(x).\n(b) Find the inverse function f^-1(x) and verify that (f o f^-1)(x) = x.",
+    "simple_explanation": "For (f o g)(x), replace every x in f with the whole formula (x + 2): 3(x + 2) - 4 = 3x + 2. To find f's inverse f^-1(x), set y = 3x - 4 and solve back for x: add 4 then divide by 3, giving f^-1(x) = (x + 4)/3! Plug it back into f and the 3s and 4s cancel right back to x!",
+    "missing_basics": [
+      {
+        "term": "3-Step Inverse Recipe",
+        "explanation": "1. Write y = f(x). 2. Solve for x in terms of y. 3. Replace y with x to get f^-1(x)."
+      }
+    ],
+    "real_life_example": "Converting Celsius to Fahrenheit is f(C); converting Fahrenheit back to Celsius is its inverse f^-1(F)!",
+    "funny_example": "Finding f^-1 is just undressing the operations in reverse order: f multiplies by 3 then subtracts 4, so f^-1 adds 4 first then divides by 3!",
+    "exam_answer": "Given f(x) = 3x - 4 and g(x) = x + 2.\n\n(a) Composite formulas:\n    - (f o g)(x) = f(g(x)) = f(x + 2) = 3(x + 2) - 4 = 3x + 6 - 4 = 3x + 2.\n    - (g o f)(x) = g(f(x)) = g(3x - 4) = (3x - 4) + 2 = 3x - 2.\n\n(b) Inverse of f:\n    Set y = 3x - 4\n    => y + 4 = 3x\n    => x = (y + 4) / 3\n    Thus f^-1(x) = (x + 4) / 3.\n\n    Verification:\n    (f o f^-1)(x) = f((x + 4) / 3) = 3 * ((x + 4) / 3) - 4 = (x + 4) - 4 = x.",
+    "key_points": [
+      "(f o g)(x) = 3(x + 2) - 4 = 3x + 2.",
+      "(g o f)(x) = (3x - 4) + 2 = 3x - 2.",
+      "Inverse f^-1(x) = (x + 4) / 3 (undo -4 then undo x3).",
+      "Check: f(f^-1(x)) = 3((x+4)/3) - 4 = x."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "With f(x) = 3x - 4 and g(x) = x + 2, what is (f o g)(x)?",
+        "options": ["3x - 2", "3x + 2", "3x + 6", "3x - 6"],
+        "answer_index": 1,
+        "explanation": "3(x + 2) - 4 = 3x + 6 - 4 = 3x + 2."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "If f^-1(x) = (x + 4) / 3, what is f^-1(11)? _____",
+        "acceptable_answers": ["5", "5.0", "five"],
+        "hint": "(11 + 4) / 3.",
+        "explanation": "15 / 3 = 5 (and indeed f(5) = 3(5) - 4 = 11!)."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "To invert f(x) = 3x - 4, you first divide by 3 and then add 4: (x/3) + 4.",
+        "answer": false,
+        "explanation": "False! You undo operations in reverse order: first add 4, then divide all of it by 3: (x + 4)/3."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Composition Formulas & Undoing f(x) for f^-1",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Equation y = 3x - 4 solves backward to x = (y+4)/3, then f(f^-1(x)) cancels 3s and 4s down to x.\nVoiceover: Two must-know skills! First, (f o g)(x): plug all of g(x) = x + 2 into f's x slot: 3(x + 2) - 4 gives 3x + 2. Swap to (g o f)(x) and you get 3x - 2. Second, find f inverse! Write y = 3x - 4. Add 4 to both sides, divide by 3: f^-1(x) = (x + 4)/3. Plug it back into f—the 3s and 4s cancel right back to x!"
+  }
+]

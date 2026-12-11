@@ -40,7 +40,8 @@ STRICT SYLLABUS & APP RULES:
 CURRENT STAGE: ${stage}
 SUBJECT: ${question.subject}
 CHAPTER: ${question.chapter}
-TOPIC: ${question.topic} (${question.marks} marks)
+SECTION: ${question.section}
+TOPIC: ${question.topic}${question.marks ? ` (${question.marks} marks)` : ""}
 EXAM QUESTION: ${question.question}
 
 SIMPLE EXPLANATION:

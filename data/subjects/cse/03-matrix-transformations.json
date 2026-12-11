@@ -1,0 +1,462 @@
+[
+  {
+    "id": "cse-ch3-q1",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Matrix Transformations",
+    "section": "1. Rotation",
+    "topic": "Why Rotation Preserves Vector Length",
+    "order": 1,
+    "marks": null,
+    "prerequisites": [],
+    "question": "A designer needs a transformation that keeps a vector's length the same but changes its direction. Which transformation should be used, and why?\na) Scaling, because it changes magnitude predictably\nb) Rotation, because a rotation matrix keeps lengths unchanged while turning the vector through a chosen angle\nc) Shearing, because it preserves all vector properties\nd) Reflection in y = x, because it always preserves direction",
+    "simple_explanation": "Rotation simply spins an arrow around the origin without stretching or squishing it! Because cos^2(theta) + sin^2(theta) = 1, the arrow's length stays 100% identical while its angle turns by theta.",
+    "missing_basics": [
+      {
+        "term": "2D Rotation Matrix",
+        "explanation": "R(theta) = [[cos(theta), -sin(theta)], [sin(theta), cos(theta)]] rotates a vector anticlockwise by angle theta."
+      },
+      {
+        "term": "Vector Length (Magnitude)",
+        "explanation": "For (x, y), length is sqrt(x^2 + y^2)."
+      }
+    ],
+    "real_life_example": "In 2D/3D video games and CAD software, rotating a character's arm or camera turns its direction without stretching its size.",
+    "funny_example": "Spinning a pizza on a turntable changes which slice points at you (direction), without magically making the pizza bigger (scaling) or squishing it into a parallelogram (shearing)!",
+    "exam_answer": "Correct Option: b) Rotation, because a rotation matrix keeps lengths unchanged while turning the vector through a chosen angle.\n\nProof of Length Preservation:\nFor v = (x, y), R(theta)v = (x cos(theta) - y sin(theta), x sin(theta) + y cos(theta)).\nSquared length:\n(x cos(theta) - y sin(theta))^2 + (x sin(theta) + y cos(theta))^2\n= x^2(cos^2 + sin^2) + y^2(sin^2 + cos^2) = x^2 + y^2.\nHence length is preserved for every angle theta.",
+    "key_points": [
+      "Rotation turns a vector by angle theta while preserving exact length.",
+      "Identity cos^2(theta) + sin^2(theta) = 1 guarantees length preservation.",
+      "Scaling changes length; shearing distorts angles and lengths."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "If vector (3, 4) (length 5) is rotated by 37 degrees, what is its new length?",
+        "options": ["3.7", "5", "7", "25"],
+        "answer_index": 1,
+        "explanation": "Rotation preserves vector length, so sqrt(3^2 + 4^2) = 5 stays 5."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Shearing preserves all vector lengths and angles.",
+        "answer": false,
+        "explanation": "False! Shearing slants shapes and changes both angles and diagonal lengths."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "Rotation preserves length because cos^2(theta) + sin^2(theta) = _____.",
+        "acceptable_answers": ["1", "one"],
+        "hint": "Fundamental trig identity.",
+        "explanation": "cos^2(theta) + sin^2(theta) always equals 1."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Spin Without Stretching: Rotation Matrices",
+    "video_duration_seconds": 40,
+    "video_script": "Visual: Arrow (3, 4) of length 5 sweeps smoothly in a circle of radius 5 as angle theta increases.\nVoiceover: Need to turn a game character without stretching or squishing it? Use Rotation! A rotation matrix spins any vector through an angle theta, and because cosine-squared plus sine-squared always equals 1, the vector's length stays untouched. Scaling stretches it, shearing slants it, but rotation turns direction cleanly while keeping length locked!"
+  },
+  {
+    "id": "cse-ch3-q2",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Matrix Transformations",
+    "section": "1. Rotation",
+    "topic": "90-Degree Clockwise Rotation",
+    "order": 2,
+    "marks": null,
+    "prerequisites": ["cse-ch3-q1"],
+    "question": "The point (2, 5) is rotated 90 degrees clockwise using the matrix R = [[0, 1], [-1, 0]]. What is the image?\na) (-5, 2)\nb) (5, -2)\nc) (-2, 5)\nd) (2, -5)",
+    "simple_explanation": "Multiply row by column! Top row [0, 1] dot (2, 5) gives 0(2) + 1(5) = 5. Bottom row [-1, 0] dot (2, 5) gives -1(2) + 0(5) = -2. So (2, 5) turns 90 degrees clockwise into (5, -2)!",
+    "missing_basics": [
+      {
+        "term": "Matrix x Column Vector",
+        "explanation": "[[a, b], [c, d]] x [x, y]^T = [ax + by, cx + dy]^T."
+      }
+    ],
+    "real_life_example": "Rotating a photo 90 degrees clockwise on your phone maps every pixel (x, y) to (y, -x) relative to the centre.",
+    "funny_example": "Point (2, 5) lives in Quadrant I (top-right). Turn a clock hand 90 degrees clockwise from top-right and it lands in Quadrant IV (bottom-right: positive x, negative y) -> (5, -2)!",
+    "exam_answer": "Correct Option: b) (5, -2)\n\nWorking:\nR x [2, 5]^T = [[0, 1], [-1, 0]] x [2, 5]^T\n= [0(2) + 1(5), -1(2) + 0(5)]^T\n= [5, -2]^T\nIn general, 90 degrees clockwise rotation maps (x, y) -> (y, -x).",
+    "key_points": [
+      "90° clockwise matrix: [[0, 1], [-1, 0]] maps (x, y) -> (y, -x).",
+      "90° anticlockwise matrix: [[0, -1], [1, 0]] maps (x, y) -> (-y, x).",
+      "For (2, 5): image is (5, -2)."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "What is the image of (4, 1) under the same 90° clockwise rotation (x, y) -> (y, -x)?",
+        "options": ["(-1, 4)", "(1, -4)", "(-4, -1)", "(4, -1)"],
+        "answer_index": 1,
+        "explanation": "Swap and negate the second: (4, 1) -> (1, -4)."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "Rotating (2, 5) by 90° clockwise moves it into Quadrant II (-5, 2).",
+        "answer": false,
+        "explanation": "False! (-5, 2) is 90° ANTICLOCKWISE. Clockwise moves Quadrant I into Quadrant IV: (5, -2)."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "Under 90° clockwise rotation [[0, 1], [-1, 0]], (x, y) maps to (y, _____).",
+        "acceptable_answers": ["-x"],
+        "hint": "Bottom row is [-1, 0].",
+        "explanation": "-1*x + 0*y = -x."
+      }
+    ],
+    "video_file": "",
+    "video_title": "90° Clockwise Trick: Quadrant Check",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Coordinate axes show (2, 5) in Quadrant I swinging clockwise 90° down to (5, -2) in Quadrant IV.\nVoiceover: Multiply [[0, 1], [-1, 0]] times (2, 5): top row gives 5, bottom row gives -2, so (5, -2). Easy sanity check: (2, 5) sits in the top-right quadrant. Swing 90 degrees clockwise like a clock hand, and you land in the bottom-right quadrant—positive x, negative y. That's (5, -2)!"
+  },
+  {
+    "id": "cse-ch3-q3",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Matrix Transformations",
+    "section": "2. Reflection",
+    "topic": "Reflection Matrices & Determinants",
+    "order": 3,
+    "marks": null,
+    "prerequisites": ["cse-ch3-q2"],
+    "question": "State the 2x2 reflection matrices for reflection in (i) the x-axis, (ii) the y-axis, and (iii) the line y = x. Apply each one to the point P = (4, -3), and find the determinant of each matrix.",
+    "simple_explanation": "Flipping across a mirror line is super intuitive: across the x-axis flips y's sign (4, -3) -> (4, 3). Across the y-axis flips x's sign -> (-4, -3). Across the diagonal y = x simply swaps x and y -> (-3, 4)! Every reflection matrix has determinant -1 because flipping turns a left hand into a right hand.",
+    "missing_basics": [
+      {
+        "term": "Determinant of 2x2 Matrix",
+        "explanation": "For [[a, b], [c, d]], det = ad - bc. A negative determinant means orientation flipped (like a mirror)."
+      }
+    ],
+    "real_life_example": "Photo editors use these exact matrices when you click 'Flip Horizontal' (y-axis) or 'Flip Vertical' (x-axis).",
+    "funny_example": "Look in a mirror and wave your right hand—your reflection waves its left hand! That's literally why every reflection matrix has determinant = -1: same size, flipped orientation!",
+    "exam_answer": "For P = (4, -3):\n\n(i) Reflection in x-axis: M_x = [[1, 0], [0, -1]]\n    Image: (4, 3) | det(M_x) = (1)(-1) - 0 = -1\n\n(ii) Reflection in y-axis: M_y = [[-1, 0], [0, 1]]\n    Image: (-4, -3) | det(M_y) = (-1)(1) - 0 = -1\n\n(iii) Reflection in y = x: M_{y=x} = [[0, 1], [1, 0]]\n    Image: (-3, 4) | det(M_{y=x}) = 0 - (1)(1) = -1",
+    "key_points": [
+      "x-axis reflection [[1, 0], [0, -1]]: (x, y) -> (x, -y).",
+      "y-axis reflection [[-1, 0], [0, 1]]: (x, y) -> (-x, y).",
+      "y = x reflection [[0, 1], [1, 0]]: (x, y) -> (y, x).",
+      "All three 2D reflection matrices have determinant -1."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "match",
+        "prompt": "Match each reflection line to what it does to (x, y)",
+        "pairs": [
+          { "left": "x-axis", "right": "(x, -y)" },
+          { "left": "y-axis", "right": "(-x, y)" },
+          { "left": "line y = x", "right": "(y, x)" }
+        ],
+        "explanation": "Flipping across x-axis negates y; across y-axis negates x; across y=x swaps x and y."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "The determinant of ANY 2x2 reflection matrix is _____.",
+        "acceptable_answers": ["-1"],
+        "hint": "Area stays 1x, orientation reverses.",
+        "explanation": "Every 2D reflection matrix has determinant -1."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "What is the image of (4, -3) reflected in the line y = x?",
+        "options": ["(4, 3)", "(-4, -3)", "(-3, 4)", "(3, -4)"],
+        "answer_index": 2,
+        "explanation": "Reflection in y = x swaps coordinates: (4, -3) -> (-3, 4)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "3 Mirror Matrices & Why Det = -1",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Point (4, -3) hops across x-axis to (4, 3), y-axis to (-4, -3), and diagonal y=x to (-3, 4).\nVoiceover: Three classic mirror flips! Flip across the x-axis: y flips sign, so (4, -3) becomes (4, 3), matrix [[1, 0], [0, -1]]. Flip across the y-axis: x flips sign, giving (-4, -3), matrix [[-1, 0], [0, 1]]. Flip across y = x: x and y swap seats to (-3, 4), matrix [[0, 1], [1, 0]]. Compute the determinant of any of them and you get -1—the signature of a mirror flip!"
+  },
+  {
+    "id": "cse-ch3-q4",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Matrix Transformations",
+    "section": "3. Shear and scaling",
+    "topic": "Horizontal Shear Matrix",
+    "order": 4,
+    "marks": null,
+    "prerequisites": ["cse-ch3-q2"],
+    "question": "Which matrix represents a horizontal shear with shear factor k = 2?\na) [[2, 0], [0, 2]]\nb) [[1, 2], [0, 1]]\nc) [[1, 0], [2, 1]]\nd) [[0, 2], [2, 0]]",
+    "simple_explanation": "A horizontal shear slides points sideways in proportion to their height y, while keeping y unchanged: (x, y) -> (x + ky, y). Put k in the top-right slot: [[1, k], [0, 1]]. For k = 2, that's [[1, 2], [0, 1]]!",
+    "missing_basics": [
+      {
+        "term": "Horizontal vs Vertical Shear",
+        "explanation": "Horizontal shear [[1, k], [0, 1]] changes x (x' = x + ky). Vertical shear [[1, 0], [k, 1]] changes y (y' = y + kx)."
+      }
+    ],
+    "real_life_example": "Italic text rendering in CSS/fonts applies a horizontal shear to upright letters so the tops lean right while the baseline stays flat.",
+    "funny_example": "Push the top of a deck of cards sideways—the bottom card stays still (y=0), while higher cards slide further right! That's a horizontal shear!",
+    "exam_answer": "Correct Option: b) [[1, 2], [0, 1]]\n\nWorking:\n- Applying [[1, 2], [0, 1]] to (x, y) gives (x + 2y, y).\n- For example, (3, 4) maps to (3 + 2(4), 4) = (11, 4).\n- Note: a) is uniform scaling by 2; c) is a vertical shear with k = 2.",
+    "key_points": [
+      "Horizontal shear matrix: [[1, k], [0, 1]] maps (x, y) -> (x + ky, y).",
+      "Vertical shear matrix: [[1, 0], [k, 1]] maps (x, y) -> (x, y + kx).",
+      "Shear factor k = 2 horizontal sits in the top-right entry."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "Where does (3, 4) land under the horizontal shear [[1, 2], [0, 1]]?",
+        "options": ["(6, 8)", "(11, 4)", "(3, 10)", "(7, 4)"],
+        "answer_index": 1,
+        "explanation": "x' = 3 + 2(4) = 11, y' = 4, so (11, 4)."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "[[1, 0], [2, 1]] is a horizontal shear.",
+        "answer": false,
+        "explanation": "False! With 2 in the bottom-left, y becomes 2x + y, so it's a VERTICAL shear."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "Under horizontal shear factor k = 2, the y-coordinate of (x, y) changes to _____.",
+        "acceptable_answers": ["y", "same", "unchanged"],
+        "hint": "Bottom row is [0, 1].",
+        "explanation": "0*x + 1*y = y; horizontal shear never changes y!"
+      }
+    ],
+    "video_file": "",
+    "video_title": "Deck of Cards: Horizontal Shear",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: A neat vertical stack of cards leans right into italics as matrix [[1, 2], [0, 1]] appears; point (3, 4) slides to (11, 4).\nVoiceover: Push the top of a deck of cards sideways—that's a horizontal shear! Every point keeps its height y, while its x slides right by k times y. In matrix form, put k in the top-right spot: [[1, 2], [0, 1]]. Test (3, 4): new x is 3 + 2(4) = 11, y stays 4. Remember: top-right shifts x horizontally; bottom-left shifts y vertically!"
+  },
+  {
+    "id": "cse-ch3-q5",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Matrix Transformations",
+    "section": "3. Shear and scaling",
+    "topic": "Non-Uniform Scaling Matrix",
+    "order": 5,
+    "marks": null,
+    "prerequisites": ["cse-ch3-q1"],
+    "question": "What is the image of (3, 4) under scaling by sx = 2 in the x-direction and sy = -1 in the y-direction?\na) (6, -4)\nb) (-3, 8)\nc) (5, 3)\nd) (6, 4)",
+    "simple_explanation": "Scaling puts sx and sy right on the main diagonal: [[2, 0], [0, -1]]. Multiply x by 2 (3 -> 6) and y by -1 (4 -> -4). Answer: (6, -4)!",
+    "missing_basics": [
+      {
+        "term": "Diagonal Scaling Matrix",
+        "explanation": "[[sx, 0], [0, sy]] maps (x, y) -> (sx * x, sy * y). A negative scale factor both scales and flips across an axis."
+      }
+    ],
+    "real_life_example": "Resizing a game sprite horizontally by 2x while flipping it upside down (sy = -1) uses this exact diagonal matrix.",
+    "funny_example": "Scaling by sx = 2, sy = -1 is like stretching a photo twice as wide AND hanging it upside down on the wall!",
+    "exam_answer": "Correct Option: a) (6, -4)\n\nWorking:\nScaling matrix S = [[2, 0], [0, -1]]\nS x [3, 4]^T = [2(3) + 0(4), 0(3) + (-1)(4)]^T = [6, -4]^T.",
+    "key_points": [
+      "Scaling matrix is diagonal: [[sx, 0], [0, sy]].",
+      "Simply multiply x by sx and y by sy.",
+      "Negative sy = -1 flips vertically while keeping vertical magnitude."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "Scaling (5, -2) by sx = 3 and sy = 4 gives (15, _____).",
+        "acceptable_answers": ["-8"],
+        "hint": "Multiply -2 by 4.",
+        "explanation": "4 x (-2) = -8."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "A scaling matrix has sx and sy on the off-diagonal (top-right and bottom-left).",
+        "answer": false,
+        "explanation": "False! Scaling puts sx (top-left) and sy (bottom-right) on the main diagonal."
+      },
+      {
+        "id": "g3",
+        "type": "mcq",
+        "prompt": "If sx = 1 and sy = -1, what well-known transformation is S?",
+        "options": [
+          "Rotation 90°",
+          "Reflection in the x-axis",
+          "Reflection in the y-axis",
+          "Horizontal shear"
+        ],
+        "answer_index": 1,
+        "explanation": "[[1, 0], [0, -1]] maps (x, y) -> (x, -y), which is reflection in the x-axis!"
+      }
+    ],
+    "video_file": "",
+    "video_title": "Scaling + Flipping With Diagonal Matrices",
+    "video_duration_seconds": 35,
+    "video_script": "Visual: Matrix [[2, 0], [0, -1]] stretches point (3, 4) horizontally to x=6 and flips it vertically to y=-4.\nVoiceover: Scaling matrices are the easiest of all—just put sx and sy on the main diagonal: [[2, 0], [0, -1]]. Multiply x by 2: 3 becomes 6. Multiply y by -1: 4 becomes -4. That negative sign simply flips it across the x-axis too. Result: (6, -4)!"
+  },
+  {
+    "id": "cse-ch3-q6",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Matrix Transformations",
+    "section": "3. Shear and scaling",
+    "topic": "Transforming a Unit Square & Area Scaling via Determinant",
+    "order": 6,
+    "marks": null,
+    "prerequisites": ["cse-ch3-q4", "cse-ch3-q5"],
+    "question": "A unit square has vertices O(0, 0), A(1, 0), B(1, 1) and C(0, 1).\n(i) Find the images of all four vertices under the horizontal shear H = [[1, 3], [0, 1]].\n(ii) Find the images of all four vertices under the non-uniform scaling S = [[4, 0], [0, 2]].\n(iii) Compute det(H) and det(S) and state how the area of the unit square changes under each transformation.",
+    "simple_explanation": "Transform each corner (x, y) one by one! Under shear H, the square leans sideways into a parallelogram of base 1 and height 1—so its area stays 1 (matching det(H) = 1!). Under scaling S, width stretches 4x and height 2x into a 4x2 rectangle of area 8 (matching det(S) = 8!).",
+    "missing_basics": [
+      {
+        "term": "Area Factor = |det(T)|",
+        "explanation": "Any linear transformation T multiplies the area of every 2D shape by |det(T)|."
+      }
+    ],
+    "real_life_example": "In computer graphics and Jacobian calculus, |det(T)| tells you instantly how much a pixel grid stretches or shrinks under any distortion.",
+    "funny_example": "Squish a rectangular cardboard box sideways into a parallelogram—it looks slanted, yet the area (base x height) doesn't change! That's literally why shear always has det = 1!",
+    "exam_answer": "Unit square area = 1.\n\n(i) Under horizontal shear H = [[1, 3], [0, 1]] where H(x, y) = (x + 3y, y):\n    O(0, 0) -> (0, 0)\n    A(1, 0) -> (1, 0)\n    B(1, 1) -> (4, 1)\n    C(0, 1) -> (3, 1)\n\n(ii) Under scaling S = [[4, 0], [0, 2]] where S(x, y) = (4x, 2y):\n    O(0, 0) -> (0, 0)\n    A(1, 0) -> (4, 0)\n    B(1, 1) -> (4, 2)\n    C(0, 1) -> (0, 2)\n\n(iii) Determinants & Area:\n    det(H) = (1)(1) - (3)(0) = 1 -> Area stays 1 x 1 = 1 (unchanged).\n    det(S) = (4)(2) - (0)(0) = 8 -> Area becomes 8 x 1 = 8.",
+    "key_points": [
+      "Apply T to each vertex (0,0), (1,0), (1,1), (0,1).",
+      "Horizontal shear [[1, 3], [0, 1]] has det = 1, keeping area = 1.",
+      "Scaling [[4, 0], [0, 2]] has det = 8, multiplying area by 8.",
+      "New area = |det(T)| x original area."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "fill_blank",
+        "prompt": "Under horizontal shear H = [[1, 3], [0, 1]], vertex B(1, 1) moves to (_____, 1).",
+        "acceptable_answers": ["4", "four"],
+        "hint": "x' = 1 + 3(1).",
+        "explanation": "1 + 3(1) = 4, so B' = (4, 1)."
+      },
+      {
+        "id": "g2",
+        "type": "mcq",
+        "prompt": "If a triangle of area 5 is transformed by a matrix T with det(T) = -3, what is its new area?",
+        "options": ["-15", "15", "5", "8"],
+        "answer_index": 1,
+        "explanation": "Area scales by |det(T)| = |-3| = 3, so 3 x 5 = 15 (area is always positive!)."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Shearing a square increases its area because the slanted sides get longer.",
+        "answer": false,
+        "explanation": "False! Base and vertical height stay the same, and det(H) = 1, so area is unchanged."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Determinant = Area Multiplier!",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Unit square (area 1) leans into parallelogram under shear (area stays 1, det=1), then stretches into a 4x2 rectangle under scaling (area becomes 8, det=8).\nVoiceover: Want a superpower? The determinant of a 2x2 matrix tells you the exact area multiplier! Take the unit square—area 1. Under horizontal shear [[1, 3], [0, 1]], the top shifts right by 3, turning it into a slanted parallelogram. Base is 1, height is 1, det(H) is 1—area stays 1! Under scaling [[4, 0], [0, 2]], det(S) is 4 times 2 = 8, so the area jumps to 8!"
+  },
+  {
+    "id": "cse-ch3-q7",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Matrix Transformations",
+    "section": "4. Composition of transformations",
+    "topic": "Order of Composite Transformations (BA vs AB)",
+    "order": 7,
+    "marks": null,
+    "prerequisites": ["cse-ch3-q2"],
+    "question": "Transformation A is applied first to a vector v, followed by transformation B. Which single matrix represents the combined transformation?\na) A B\nb) B A\nc) A + B\nd) (A B)^T",
+    "simple_explanation": "Apply A to v first -> you get Av. Now apply B to that result -> B(Av) = (BA)v. Notice A sits closest to v on the right, and B wraps around on the left! So 'A then B' is ALWAYS matrix BA, not AB.",
+    "missing_basics": [
+      {
+        "term": "Right-to-Left Composition",
+        "explanation": "Because column vectors sit on the right (Tv), the transformation applied FIRST sits on the right side of the matrix product."
+      }
+    ],
+    "real_life_example": "In 3D graphics pipelines, you scale a model first (S), rotate it second (R), and translate it last (T) by multiplying T * R * S * v from right to left.",
+    "funny_example": "Think of getting dressed: socks (A) go on your foot (v) first, shoes (B) second -> Shoes(Socks(foot)) = (BA)v. Reverse it to AB and you're putting socks over your shoes!",
+    "exam_answer": "Correct Option: b) B A\n\nProof:\n- First apply A to column vector v: w = A v.\n- Then apply B to w: B w = B (A v) = (B A) v.\n- Since matrix multiplication is associative (but NOT commutative), the combined matrix is BA.",
+    "key_points": [
+      "Apply A first, then B => combined matrix is BA (read right-to-left).",
+      "A sits next to v because it acts on v first.",
+      "Matrix multiplication is generally NOT commutative: BA != AB."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "If you apply P first, then Q, then R to a column vector v, what is the combined matrix?",
+        "options": ["P Q R", "R Q P", "Q P R", "P + Q + R"],
+        "answer_index": 1,
+        "explanation": "R(Q(Pv)) = (R Q P) v—first applied sits closest to v on the right."
+      },
+      {
+        "id": "g2",
+        "type": "true_false",
+        "prompt": "For any two matrices A and B, AB always equals BA.",
+        "answer": false,
+        "explanation": "False! Matrix multiplication is non-commutative in general."
+      },
+      {
+        "id": "g3",
+        "type": "fill_blank",
+        "prompt": "Applying A first and B second gives B(Av) = (_____)v.",
+        "acceptable_answers": ["BA", "B A"],
+        "hint": "Which matrix sits on the left?",
+        "explanation": "BA multiplies v from right to left."
+      }
+    ],
+    "video_file": "",
+    "video_title": "Socks Before Shoes: Matrix Order BA",
+    "video_duration_seconds": 45,
+    "video_script": "Visual: Vector v puts on socks labeled A, then shoes labeled B, forming (BA)v. Trying AB shows socks over shoes with a comical buzzer.\nVoiceover: Why is doing transformation A first and B second written as BA, backwards?! Think about getting dressed: socks first, shoes second. Your foot is vector v, socks are A right next to v, and shoes B wrap around the outside—so it's B(Av) = (BA)v. Reverse it to AB and you're putting socks over your shoes! Remember: the first transformation always hugs the vector on the right."
+  },
+  {
+    "id": "cse-ch3-q8",
+    "subject": "Mathematics for Computer Science",
+    "chapter": "Matrix Transformations",
+    "section": "4. Composition of transformations",
+    "topic": "Composite Matrix MR vs RM Verification",
+    "order": 8,
+    "marks": null,
+    "prerequisites": ["cse-ch3-q3", "cse-ch3-q7"],
+    "question": "A point P = (3, 1) is first rotated 90 degrees anticlockwise using R = [[0, -1], [1, 0]], and the result is then reflected in the x-axis using M = [[1, 0], [0, -1]].\n(i) Find the single composite matrix C = M R.\n(ii) Apply C to P = (3, 1) and check the result step by step.\n(iii) Compute R M and verify that the order of transformations matters.",
+    "simple_explanation": "Since we rotate FIRST (R) and reflect SECOND (M), the combined matrix is C = M R (R on the right!). Multiplying M x R gives [[0, -1], [-1, 0]], which turns (3, 1) into (-1, -3). Flip the order to R M and you get [[0, 1], [1, 0]], sending (3, 1) to (1, 3) instead—totally different!",
+    "missing_basics": [
+      {
+        "term": "2x2 Matrix Multiplication",
+        "explanation": "Row i of left matrix dot column j of right matrix gives entry (i, j)."
+      }
+    ],
+    "real_life_example": "Combining rotation and reflection in 2D graphics creates a symmetry operation (here MR is reflection across the line y = -x, while RM is reflection across y = +x!).",
+    "funny_example": "Rotate 90° then flip vertically lands you at (-1, -3); flip vertically then rotate 90° lands you at (1, 3)! Same two moves, opposite order, totally opposite corners of the graph!",
+    "exam_answer": "(i) Composite matrix C = M R:\n    M R = [[1, 0], [0, -1]] x [[0, -1], [1, 0]]\n        = [[1(0)+0(1), 1(-1)+0(0)], [0(0)+(-1)(1), 0(-1)+(-1)(0)]]\n        = [[0, -1], [-1, 0]] (reflection in y = -x)\n\n(ii) Apply C to P = (3, 1):\n    C x [3, 1]^T = [-1, -3]^T.\n    Step-by-step check:\n    1. R x [3, 1]^T = [-1, 3]^T.\n    2. M x [-1, 3]^T = [-1, -3]^T (Matches!).\n\n(iii) Reverse order R M:\n    R M = [[0, -1], [1, 0]] x [[1, 0], [0, -1]] = [[0, 1], [1, 0]] (reflection in y = x).\n    (R M) x [3, 1]^T = [1, 3]^T != [-1, -3]^T.\n    Hence order matters (MR != RM).",
+    "key_points": [
+      "R first then M => C = M R = [[0, -1], [-1, 0]].",
+      "Both C(3,1) and step-by-step M(R(3,1)) give (-1, -3).",
+      "Reverse order RM = [[0, 1], [1, 0]] gives (1, 3), proving order matters."
+    ],
+    "game_questions": [
+      {
+        "id": "g1",
+        "type": "mcq",
+        "prompt": "What single geometric transformation is MR = [[0, -1], [-1, 0]]?",
+        "options": [
+          "Reflection in y = x",
+          "Reflection in y = -x",
+          "Rotation by 180°",
+          "Scaling by -1"
+        ],
+        "answer_index": 1,
+        "explanation": "[[0, -1], [-1, 0]] maps (x, y) -> (-y, -x), which is reflection in y = -x."
+      },
+      {
+        "id": "g2",
+        "type": "fill_blank",
+        "prompt": "Applying RM = [[0, 1], [1, 0]] to (3, 1) gives (1, _____).",
+        "acceptable_answers": ["3", "three"],
+        "hint": "RM swaps x and y.",
+        "explanation": "[[0, 1], [1, 0]] swaps (3, 1) to (1, 3)."
+      },
+      {
+        "id": "g3",
+        "type": "true_false",
+        "prompt": "Rotating first and reflecting second gives the same point as reflecting first and rotating second.",
+        "answer": false,
+        "explanation": "False! MR gives (-1, -3) while RM gives (1, 3)."
+      }
+    ],
+    "video_file": "",
+    "video_title": "MR vs RM: Why Order Flips the Answer",
+    "video_duration_seconds": 50,
+    "video_script": "Visual: Point (3, 1) splits into two paths: Rotate-then-Flip lands at (-1, -3); Flip-then-Rotate lands at (1, 3).\nVoiceover: Let's prove matrix order really matters! Take (3, 1): rotate 90° anticlockwise first with R, then reflect across the x-axis with M. Write it right-to-left: C = M times R, giving [[0, -1], [-1, 0]], which sends (3, 1) to (-1, -3). Now swap the order to R times M: you get [[0, 1], [1, 0]], sending (3, 1) to (1, 3)! Same moves, swapped order, different answer!"
+  }
+]

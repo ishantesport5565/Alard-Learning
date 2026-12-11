@@ -123,7 +123,8 @@ export function LearnClient({ question, prerequisites }: LearnClientProps) {
 
           <section className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
             <p className="text-xs font-semibold text-cyan-300 uppercase">
-              Exam Question ({question.marks} marks)
+              {question.section}
+              {question.marks ? ` · ${question.marks} marks` : ""}
             </p>
             <p className="mt-1.5 text-base font-semibold text-white">
               {question.question}

@@ -37,7 +37,8 @@ export default function RevisionPage() {
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-cyan-300">
-                  {q.subject} · {q.marks}m
+                  {q.subject} · {q.section}
+                  {q.marks ? ` · ${q.marks}m` : ""}
                 </span>
                 <Link
                   href={`/learn/${q.id}`}

@@ -28,9 +28,16 @@ export function slugify(value: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+export interface SectionGroup {
+  section: string;
+  slug: string;
+  questions: QuestionItem[];
+}
+
 export interface ChapterGroup {
   chapter: string;
   slug: string;
+  sections: SectionGroup[];
   questions: QuestionItem[];
 }
 
@@ -64,9 +71,29 @@ export function getGroupedSubjects(): SubjectGroup[] {
     for (const [chapter, list] of chMap.entries()) {
       const sorted = sortQuestionsByDependencies(list);
       totalQuestions += sorted.length;
+
+      const sectionMap = new Map<string, QuestionItem[]>();
+      for (const item of sorted) {
+        const secName = item.section || "General";
+        if (!sectionMap.has(secName)) {
+          sectionMap.set(secName, []);
+        }
+        sectionMap.get(secName)!.push(item);
+      }
+
+      const sections: SectionGroup[] = [];
+      for (const [section, secQuestions] of sectionMap.entries()) {
+        sections.push({
+          section,
+          slug: slugify(section),
+          questions: secQuestions,
+        });
+      }
+
       chapters.push({
         chapter,
         slug: slugify(chapter),
+        sections,
         questions: sorted,
       });
     }
