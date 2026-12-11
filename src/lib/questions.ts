@@ -1,5 +1,9 @@
 import rawBank from "../../data/questions.json";
+import { sortQuestionsByDependencies } from "@/lib/dependency";
+import { slugify } from "@/lib/slug";
 import type { QuestionBankFile, QuestionItem } from "@/types/question";
+
+export { slugify, sortQuestionsByDependencies };
 
 const bank = rawBank as QuestionBankFile;
 
@@ -18,14 +22,6 @@ export function getAllQuestions(): QuestionItem[] {
 
 export function getQuestionById(id: string): QuestionItem | undefined {
   return getAllQuestions().find((q) => q.id === id);
-}
-
-export function slugify(value: string): string {
-  return value
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 }
 
 export interface SectionGroup {
@@ -113,35 +109,28 @@ export function getSubjectBySlug(slug: string): SubjectGroup | undefined {
   return getGroupedSubjects().find((s) => s.slug === slug);
 }
 
-/**
- * Topologically sorts questions within a chapter/list using `prerequisites`
- * while preserving explicit `order` when dependencies are satisfied.
- */
-export function sortQuestionsByDependencies(items: QuestionItem[]): QuestionItem[] {
-  const byId = new Map(items.map((item) => [item.id, item]));
-  const visited = new Set<string>();
-  const visiting = new Set<string>();
-  const ordered: QuestionItem[] = [];
+export function getChapterBySlugs(
+  subjectSlug: string,
+  chapterSlug: string
+): { subject: SubjectGroup; chapter: ChapterGroup } | undefined {
+  const subject = getSubjectBySlug(subjectSlug);
+  if (!subject) return undefined;
+  const chapter = subject.chapters.find((c) => c.slug === chapterSlug);
+  if (!chapter) return undefined;
+  return { subject, chapter };
+}
 
-  const baseSorted = [...items].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-
-  function visit(item: QuestionItem) {
-    if (visited.has(item.id) || visiting.has(item.id)) return;
-    visiting.add(item.id);
-    for (const prereqId of item.prerequisites ?? []) {
-      const prereq = byId.get(prereqId);
-      if (prereq) visit(prereq);
-    }
-    visiting.delete(item.id);
-    visited.add(item.id);
-    ordered.push(item);
-  }
-
-  for (const item of baseSorted) {
-    visit(item);
-  }
-
-  return ordered;
+export function getRecommendedNextTopic(
+  questionId: string
+): QuestionItem | null {
+  const current = getQuestionById(questionId);
+  if (!current) return null;
+  const subject = getSubjectBySlug(slugify(current.subject));
+  if (!subject) return null;
+  const flat = subject.chapters.flatMap((c) => c.questions);
+  const idx = flat.findIndex((q) => q.id === questionId);
+  if (idx === -1 || idx + 1 >= flat.length) return null;
+  return flat[idx + 1];
 }
 
 export function getPrerequisitesForQuestion(question: QuestionItem): QuestionItem[] {

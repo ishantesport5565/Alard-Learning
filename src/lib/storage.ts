@@ -1,3 +1,4 @@
+import { evaluateUnlockedBadges } from "@/lib/badges";
 import type { LevelStage, StudentProgress, TopicProgress } from "@/types/question";
 
 const STORAGE_KEY = "alard_learning_progress_v1";
@@ -98,6 +99,13 @@ export function arePrerequisitesMet(
   return prerequisiteIds.every((id) => isTopicCompleted(progress, id));
 }
 
+export function computeStarsFromAccuracy(accuracyPct: number): number {
+  if (accuracyPct >= 90) return 3;
+  if (accuracyPct >= 65) return 2;
+  if (accuracyPct >= 40) return 1;
+  return 0;
+}
+
 export function markStageComplete(
   topicId: string,
   stage: LevelStage,
@@ -112,11 +120,17 @@ export function markStageComplete(
     ? existing.completedStages
     : [...existing.completedStages, stage];
 
+  // If the student clears Challenge with 0 mistakes, trim 1 mistake from weak topics
+  const adjustedMistakes =
+    stage === "challenge" && mistakes === 0
+      ? Math.max(0, existing.mistakesCount - 1)
+      : existing.mistakesCount + mistakes;
+
   const updatedTopic: TopicProgress = {
     completedStages,
     stars: Math.max(existing.stars, starsEarned),
     bestScore: Math.max(existing.bestScore, score),
-    mistakesCount: existing.mistakesCount + mistakes,
+    mistakesCount: adjustedMistakes,
     lastPracticedAt: new Date().toISOString(),
   };
 
@@ -130,6 +144,64 @@ export function markStageComplete(
     },
   };
 
+  progress.badges = evaluateUnlockedBadges(progress);
+  saveProgress(progress);
+  return progress;
+}
+
+export function recordMistake(topicId: string): StudentProgress {
+  let progress = updateDailyStreak(loadProgress());
+  const existing = getTopicProgress(progress, topicId);
+  progress = {
+    ...progress,
+    lastTopicId: topicId,
+    topics: {
+      ...progress.topics,
+      [topicId]: {
+        ...existing,
+        mistakesCount: existing.mistakesCount + 1,
+        lastPracticedAt: new Date().toISOString(),
+      },
+    },
+  };
+  saveProgress(progress);
+  return progress;
+}
+
+export function recordBossResult(
+  chapterKey: string,
+  score: number,
+  stars: number,
+  xpEarned: number
+): StudentProgress {
+  let progress = updateDailyStreak(loadProgress());
+  const existing = progress.chapterBossBest[chapterKey] ?? {
+    stars: 0,
+    bestScore: 0,
+  };
+
+  progress = {
+    ...progress,
+    xp: progress.xp + xpEarned,
+    chapterBossBest: {
+      ...progress.chapterBossBest,
+      [chapterKey]: {
+        stars: Math.max(existing.stars, stars),
+        bestScore: Math.max(existing.bestScore, score),
+      },
+    },
+  };
+
+  progress.badges = evaluateUnlockedBadges(progress);
+  saveProgress(progress);
+  return progress;
+}
+
+export function touchLastTopic(topicId: string): StudentProgress {
+  const progress = {
+    ...updateDailyStreak(loadProgress()),
+    lastTopicId: topicId,
+  };
   saveProgress(progress);
   return progress;
 }
@@ -141,7 +213,8 @@ export function getVideoPosition(topicId: string): number {
 
 export function saveVideoPosition(topicId: string, seconds: number): void {
   const progress = loadProgress();
-  const safeSeconds = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+  const safeSeconds =
+    Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
   saveProgress({
     ...progress,
     videoPositions: {

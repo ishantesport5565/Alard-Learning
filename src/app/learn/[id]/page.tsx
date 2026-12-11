@@ -4,6 +4,7 @@ import {
   getAllQuestions,
   getPrerequisitesForQuestion,
   getQuestionById,
+  getRecommendedNextTopic,
 } from "@/lib/questions";
 
 export function generateStaticParams() {
@@ -33,5 +34,12 @@ export default async function LearnPage({
   }
 
   const prerequisites = getPrerequisitesForQuestion(question);
-  return <LearnClient question={question} prerequisites={prerequisites} />;
+  const nextTopic = getRecommendedNextTopic(question.id);
+  return (
+    <LearnClient
+      question={question}
+      prerequisites={prerequisites}
+      nextTopic={nextTopic}
+    />
+  );
 }

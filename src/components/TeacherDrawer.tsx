@@ -1,29 +1,51 @@
 "use client";
 
-import { useState } from "react";
-import { MessageCircle, Send, Sparkles, X } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { ArrowLeft, MessageCircle, Send, Sparkles, X } from "lucide-react";
 import { loadProgress, setLanguageMode } from "@/lib/storage";
 import type { LevelStage, QuestionItem } from "@/types/question";
 import type { TeacherChatMessage } from "@/lib/ai/types";
 
 interface TeacherDrawerProps {
   question: QuestionItem;
+  prerequisites?: QuestionItem[];
   stage: LevelStage;
+  externalPrompt?: { text: string; id: number } | null;
 }
 
-export function TeacherDrawer({ question, stage }: TeacherDrawerProps) {
+const LOST_PATTERNS =
+  /\b(lost|confused|don'?t understand|samajh nahi|samajh ni|basic|scratch|what is|kya hota|prerequisite)\b/i;
+
+export function TeacherDrawer({
+  question,
+  prerequisites = [],
+  stage,
+  externalPrompt = null,
+}: TeacherDrawerProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [languageMode, setMode] = useState<"english" | "hinglish">(() =>
-    loadProgress().languageMode
-  );
-  const [messages, setMessages] = useState<TeacherChatMessage[]>([
-    {
-      role: "assistant",
-      content: `Hey! I'm Aarav. Stuck anywhere on "${question.topic}" or want a quick hint? Ask me anything!`,
-    },
-  ]);
+  const [languageMode, setMode] = useState<"english" | "hinglish">("english");
+  const [messages, setMessages] = useState<TeacherChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [suggestPrereq, setSuggestPrereq] = useState(false);
+
+  useEffect(() => {
+    setMode(loadProgress().languageMode);
+  }, []);
+
+  useEffect(() => {
+    setMessages([
+      {
+        role: "assistant",
+        content:
+          languageMode === "hinglish"
+            ? `Hey! Main Aarav hoon. "${question.topic}" mein kahin atke ho ya hint chahiye? Seedha pucho!`
+            : `Hey! I'm Aarav. Stuck anywhere on "${question.topic}" or want a quick hint? Ask me anything!`,
+      },
+    ]);
+    setSuggestPrereq(false);
+  }, [question.id, question.topic, languageMode]);
 
   const toggleLanguage = () => {
     const next = languageMode === "english" ? "hinglish" : "english";
@@ -34,6 +56,10 @@ export function TeacherDrawer({ question, stage }: TeacherDrawerProps) {
   const sendMessage = async (textOverride?: string) => {
     const text = (textOverride ?? input).trim();
     if (!text || loading) return;
+
+    if (prerequisites.length > 0 && LOST_PATTERNS.test(text)) {
+      setSuggestPrereq(true);
+    }
 
     const nextMessages: TeacherChatMessage[] = [
       ...messages,
@@ -62,7 +88,7 @@ export function TeacherDrawer({ question, stage }: TeacherDrawerProps) {
             role: "assistant",
             content:
               data.error ||
-              "Looks like I couldn't reach the study room right now. Check your connection or API key setup.",
+              "Looks like I couldn't reach the study room right now. Check your GEMINI_API_KEY in .env or try again in a moment.",
           },
         ]);
       } else {
@@ -70,6 +96,12 @@ export function TeacherDrawer({ question, stage }: TeacherDrawerProps) {
           ...nextMessages,
           { role: "assistant", content: data.reply },
         ]);
+        if (
+          prerequisites.length > 0 &&
+          /learn this first|prerequisite|basics first|pehle/i.test(data.reply)
+        ) {
+          setSuggestPrereq(true);
+        }
       }
     } catch {
       setMessages([
@@ -77,13 +109,20 @@ export function TeacherDrawer({ question, stage }: TeacherDrawerProps) {
         {
           role: "assistant",
           content:
-            "You seem to be offline right now — the written notes and examples above still work offline!",
+            "You seem to be offline right now — the written explanation, examples, and practice rounds still work completely offline!",
         },
       ]);
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (!externalPrompt) return;
+    setIsOpen(true);
+    void sendMessage(externalPrompt.text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalPrompt?.id]);
 
   return (
     <>
@@ -108,11 +147,13 @@ export function TeacherDrawer({ question, stage }: TeacherDrawerProps) {
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-500/20 text-cyan-300">
                 <Sparkles className="h-5 w-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h2 className="text-sm font-bold text-slate-100">
                   Aarav · Senior Tutor
                 </h2>
-                <p className="text-xs text-slate-400">{question.topic}</p>
+                <p className="truncate text-xs text-slate-400">
+                  {question.topic}
+                </p>
               </div>
             </div>
 
@@ -144,7 +185,7 @@ export function TeacherDrawer({ question, stage }: TeacherDrawerProps) {
                 }`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
                     msg.role === "user"
                       ? "bg-indigo-500 text-white"
                       : "border border-slate-800 bg-slate-900 text-slate-100"
@@ -154,6 +195,31 @@ export function TeacherDrawer({ question, stage }: TeacherDrawerProps) {
                 </div>
               </div>
             ))}
+
+            {suggestPrereq && prerequisites.length > 0 && (
+              <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-3">
+                <p className="text-xs font-bold text-amber-200">
+                  Quick Prerequisite Refresher
+                </p>
+                <p className="mt-1 text-xs text-amber-100/80">
+                  Want to jump back and review the earlier topic first?
+                </p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {prerequisites.map((p) => (
+                    <Link
+                      key={p.id}
+                      href={`/learn/${p.id}`}
+                      onClick={() => setIsOpen(false)}
+                      className="inline-flex min-h-[38px] items-center gap-1 rounded-xl bg-amber-500/20 px-3 text-xs font-semibold text-amber-200"
+                    >
+                      <ArrowLeft className="h-3.5 w-3.5" />
+                      <span>{p.topic}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {loading && (
               <div className="text-xs text-slate-400">
                 Aarav is thinking...
