@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-12-11T21:40:47.864Z",
+  "updated_at": "2026-12-11T22:57:59.292Z",
   "subjects": [
     "Mathematics for Computer Science",
     "Web Application Development",
@@ -70,7 +70,7 @@
           "explanation": "B is the given event, so P(B) is the denominator."
         }
       ],
-      "video_file": "",
+      "video_file": "/videos/cse-ch1-q1.mp4",
       "video_title": "Conditional Probability in 45 Seconds",
       "video_duration_seconds": 45,
       "video_script": "Visual: Left side shows a 3-room house map. Right side spotlights just the kitchen, then slides P(A ∩ B) over P(B) into a fraction.\nVoiceover: Imagine losing your phone anywhere in the house—that's normal probability. Now your mom yells, 'It's in the kitchen!' Instantly the other rooms disappear. The kitchen is your whole world now. That's conditional probability, written P(A | B): the chance of A given B already happened. Because B is your new total, put P(B) at the bottom, and the overlap P(A ∩ B) on top. Rule of thumb: whatever sits after the vertical bar goes in the denominator!"
@@ -4487,7 +4487,7 @@
           "explanation": "<!DOCTYPE html> activates HTML5 standards mode."
         }
       ],
-      "video_file": "",
+      "video_file": "/videos/html-ch1-q1.mp4",
       "video_title": "Why Line 1 Is Always <!DOCTYPE html>",
       "video_duration_seconds": 40,
       "video_script": "Visual: Browser icon looking confused with crooked boxes ('Quirks Mode'), then <!DOCTYPE html> snaps onto line 1 and all boxes align cleanly ('Standards Mode').\nVoiceover: Ever wonder why every HTML file starts with <!DOCTYPE html>? It's not a tag—it doesn't even have a closing tag. Think of it like handing a chef the updated 2026 recipe book before they start cooking. Without it, browsers slip into 'quirks mode' mimicking weird 1990s layout bugs. One short line at the very top tells every browser: 'Use modern HTML5 rules!' Always put it on line 1, right above <html>."
@@ -9610,7 +9610,7 @@
           "explanation": "Anything inside quotes is a str."
         }
       ],
-      "video_file": "",
+      "video_file": "/videos/py-ch1-q1.mp4",
       "video_title": "Why '5' * 2 Prints 55 in Python",
       "video_duration_seconds": 35,
       "video_script": "Visual: '5' wearing quote sunglasses meets 2; * clones '5' into '55', while '5' + 2 flashes a red TypeError badge.\nVoiceover: Quick Python trap! What does print('5' * 2) output—10? Nope, it prints 55! Quotes make '5' a string, not a number, so multiplying by 2 glues two copies together: '55'! Careful though: '5' * 2 works, while '5' + 2 crashes with a TypeError!"

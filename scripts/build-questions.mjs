@@ -161,12 +161,17 @@ function main() {
   const allQuestions = [];
   const seenIds = new Set();
   const subjects = [];
+  const videosDir = path.join(ROOT, "public", "videos");
 
   for (const filePath of files) {
     const raw = fs.readFileSync(filePath, "utf8");
     const items = JSON.parse(raw);
     assert(Array.isArray(items), `${filePath} must export a JSON array`);
     for (const q of items) {
+      const localMp4 = path.join(videosDir, `${q.id}.mp4`);
+      if ((!q.video_file || !q.video_file.trim()) && fs.existsSync(localMp4)) {
+        q.video_file = `/videos/${q.id}.mp4`;
+      }
       validateQuestion(q, seenIds);
       if (!subjects.includes(q.subject)) {
         subjects.push(q.subject);

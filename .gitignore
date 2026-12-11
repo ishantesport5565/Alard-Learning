@@ -34,6 +34,10 @@ yarn-error.log*
 # Vercel
 .vercel
 
+# Local source PDFs and Python venv (never commit)
+/question-bank-pdfs/
+/.venv/
+
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
