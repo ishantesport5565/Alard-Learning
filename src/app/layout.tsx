@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { MobileNav } from "@/components/MobileNav";
-import { OfflineBanner } from "@/components/OfflineBanner";
+import { AppShell } from "@/components/AppShell";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 import { LanguageProvider } from "@/lib/language";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Alard Learning — B.Tech Exam Prep",
+  title: "Alard Learning: study dashboard",
   description:
     "Mobile-first B.Tech Sem-1 exam prep game, simple explanations, short topic videos, and AI teacher.",
   manifest: "/manifest.webmanifest",
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#090d16",
+  themeColor: "#fafaf8",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -30,15 +29,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#090d16] text-slate-100 antialiased">
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Noto+Sans+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+        />
+      </head>
+      <body>
         <LanguageProvider>
           <ServiceWorkerRegistrar />
-          <main className="mx-auto min-h-screen max-w-2xl px-4 pt-5 pb-24">
-            <OfflineBanner />
-            {children}
-          </main>
-          <MobileNav />
+          <AppShell>{children}</AppShell>
         </LanguageProvider>
       </body>
     </html>
