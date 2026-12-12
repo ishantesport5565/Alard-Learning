@@ -7,7 +7,9 @@
     "topic": "box-sizing: border-box vs content-box",
     "order": 1,
     "marks": null,
-    "prerequisites": ["html-ch3-q11"],
+    "prerequisites": [
+      "html-ch3-q11"
+    ],
     "question": "Which declaration makes the width of an element include its padding and border?\na) box-sizing: content-box\nb) width: auto\nc) box-sizing: border-box\nd) display: block",
     "simple_explanation": "By default (`content-box`), `width: 200px` ONLY sets the inner text area—then padding and border get tacked ON TOP, making the real box wider than 200px! Switching to `box-sizing: border-box` locks the ENTIRE outer border box to 200px so padding and border shrink inward instead of breaking your layout!",
     "missing_basics": [
@@ -29,7 +31,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "A box has width: 200px, padding: 10px, border: 5px solid, and box-sizing: border-box. What is its total rendered width (excluding margin)?",
-        "options": ["230px", "200px", "215px", "170px"],
+        "options": [
+          "230px",
+          "200px",
+          "215px",
+          "170px"
+        ],
         "answer_index": 1,
         "explanation": "With border-box, 200px IS the total width including padding and border (content shrinks to 170px)."
       },
@@ -44,7 +51,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "The default CSS value of box-sizing is _____.",
-        "acceptable_answers": ["content-box"],
+        "acceptable_answers": [
+          "content-box"
+        ],
         "hint": "Sizes only the inner content.",
         "explanation": "content-box is the browser default."
       }
@@ -52,7 +61,84 @@
     "video_file": "",
     "video_title": "content-box vs border-box (Sofa Analogy)",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Two 200px boxes with 10px padding + 5px border: content-box swells to 230px and overflows; border-box stays locked at 200px.\nVoiceover: Why do two 50%-width boxes suddenly wrap onto two lines? Because CSS defaults to box-sizing: content-box! That means width only measures the inside text—padding and border pile on extra width outside! Switch to box-sizing: border-box, and your 200px width INCLUDES padding and border, locking the outer size so layouts never break!"
+    "video_script": "Visual: Two 200px boxes with 10px padding + 5px border: content-box swells to 230px and overflows; border-box stays locked at 200px.\nVoiceover: Why do two 50%-width boxes suddenly wrap onto two lines? Because CSS defaults to box-sizing: content-box! That means width only measures the inside text—padding and border pile on extra width outside! Switch to box-sizing: border-box, and your 200px width INCLUDES padding and border, locking the outer size so layouts never break!",
+    "languages": {
+      "en": {
+        "simple_explanation": "By default (`content-box`), `width: 200px` only sets the inner content area—padding and border get added on top, making the box wider than 200px. With `box-sizing: border-box`, the entire outer border box stays 200px because padding and border shrink inward.",
+        "missing_basics": [
+          {
+            "term": "The 4 Layers of the CSS Box Model",
+            "explanation": "From inside out: Content -> Padding -> Border -> Margin. Margin is always outside the border."
+          }
+        ],
+        "real_life_example": "Two 50%-width columns with `padding: 16px` only fit side-by-side cleanly when `box-sizing: border-box` is enabled; under `content-box` they total 100% + 64px and wrap.",
+        "funny_example": "`content-box` is like buying a '200cm' sofa only to find out the armrests add 30cm more and it won't fit through the door! `border-box` includes the armrests in the 200cm.",
+        "exam_answer": "Correct Option: c) box-sizing: border-box\n\nComparison:\n- content-box (default): width/height apply only to the content area; padding and border add extra size outside.\n- border-box: width/height include content + padding + border (margin remains outside).",
+        "key_points": [
+          "Default is box-sizing: content-box (padding + border add to width).",
+          "box-sizing: border-box includes content, padding, and border inside width.",
+          "Margin is ALWAYS outside the box width."
+        ],
+        "game_explanations": {
+          "g1": "With border-box, 200px IS the total width including padding and border (content shrinks to 170px).",
+          "g2": "False! Margin is always outside the border, even with border-box.",
+          "g3": "content-box is the browser default."
+        },
+        "voice_script": "Hey, let's see why CSS boxes sometimes break your layout! By default, browsers use content-box. That means width: 200px only measures the inside text—padding and border pile on top, making the box wider than 200px. Switch to box-sizing: border-box, and the whole outer box stays locked at 200px while padding and border tuck inward. Just remember, margin always stays outside. Got it? You're doing great!",
+        "ssml": "<speak>Hey, let's see why CSS boxes sometimes break your layout! <break time=\"300ms\"/> By default, browsers use <prosody rate=\"92%\">content-box</prosody>. That means <prosody rate=\"92%\">width: 200px</prosody> only measures the inside text—padding and border pile on top, making the box wider than 200px. <break time=\"300ms\"/> Switch to <prosody rate=\"92%\">box-sizing: border-box</prosody>, and the whole outer box stays locked at 200px while padding and border tuck inward. Just remember, <prosody rate=\"92%\">margin</prosody> always stays outside. <break time=\"300ms\"/> Got it? You're doing great!</speak>",
+        "audio_file": "/audio/html-ch4-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "डिफ़ॉल्ट रूप से (`content-box`) `width: 200px` सिर्फ अंदर के content की चौड़ाई तय करता है, और padding व border उसके बाहर जुड़कर बॉक्स को 200px से बड़ा कर देते हैं। `box-sizing: border-box` लगाने से पूरा बॉक्स 200px के अंदर ही रहता है और padding व border अंदर की तरफ एडजस्ट हो जाते हैं।",
+        "missing_basics": [
+          {
+            "term": "CSS Box Model की 4 परतें",
+            "explanation": "अंदर से बाहर: Content -> Padding -> Border -> Margin। Margin हमेशा border के बाहर रहता है।"
+          }
+        ],
+        "real_life_example": "50% चौड़ाई वाले दो कॉलम जिनमें `padding: 16px` हो, वे तभी अगल-बगल ठीक से फिट होते हैं जब `box-sizing: border-box` चालू हो; `content-box` में कुल चौड़ाई 100% + 64px हो जाती है और वे नीचे खिसक जाते हैं।",
+        "funny_example": "`content-box` ऐसा है जैसे 200cm का सोफा खरीदा और बाद में पता चला कि आर्मरेस्ट 30cm अलग से हैं और दरवाज़े से अंदर ही नहीं जा रहा! `border-box` में आर्मरेस्ट उसी 200cm में शामिल होते हैं।",
+        "exam_answer": "सही विकल्प: c) box-sizing: border-box\n\nतुलना:\n- content-box (डिफ़ॉल्ट): width/height सिर्फ content area पर लागू होते हैं; padding और border बाहर से जुड़ते हैं।\n- border-box: width/height में content + padding + border शामिल होते हैं (margin बाहर रहता है)।",
+        "key_points": [
+          "डिफ़ॉल्ट वैल्यू box-sizing: content-box है (padding + border चौड़ाई में जुड़ते हैं)।",
+          "box-sizing: border-box में content, padding और border सब width के अंदर आते हैं।",
+          "Margin हमेशा box width के बाहर रहता है।"
+        ],
+        "game_explanations": {
+          "g1": "border-box के साथ 200px ही कुल चौड़ाई है जिसमें padding और border शामिल हैं (content सिकुड़कर 170px हो जाता है)।",
+          "g2": "गलत! border-box होने पर भी margin हमेशा border के बाहर ही रहता है।",
+          "g3": "content-box ब्राउज़र की डिफ़ॉल्ट वैल्यू है।"
+        },
+        "voice_script": "देखो, CSS में बॉक्स का साइज कई बार धोखा दे देता है! डिफ़ॉल्ट रूप से content-box चलता है, मतलब width 200px सिर्फ अंदर के content को नापती है—padding मतलब अंदर की खाली जगह और border उसके ऊपर जुड़ जाते हैं। जब आप box-sizing: border-box लगाते हो, तो पूरा बॉक्स 200px में ही लॉक रहता है और padding व border अंदर एडजस्ट हो जाते हैं। हां, margin हमेशा बाहर रहता है। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, CSS में बॉक्स का साइज कई बार धोखा दे देता है! <break time=\"300ms\"/> डिफ़ॉल्ट रूप से <prosody rate=\"92%\">content-box</prosody> चलता है, मतलब width 200px सिर्फ अंदर के content को नापती है—<prosody rate=\"92%\">padding</prosody> और <prosody rate=\"92%\">border</prosody> उसके ऊपर जुड़ जाते हैं। <break time=\"300ms\"/> जब आप <prosody rate=\"92%\">box-sizing: border-box</prosody> लगाते हो, तो पूरा बॉक्स 200px में ही लॉक रहता है। हां, <prosody rate=\"92%\">margin</prosody> हमेशा बाहर रहता है। <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch4-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Default `content-box` mein `width: 200px` sirf inner content ka size set karta hai, aur padding aur border upar se jud kar box ko 200px se bada bana dete hain. `box-sizing: border-box` lagane se poora outer box 200px mein lock rehta hai aur padding/border andar ki taraf adjust hote hain.",
+        "missing_basics": [
+          {
+            "term": "CSS Box Model ki 4 Layers",
+            "explanation": "Andar se bahar: Content -> Padding -> Border -> Margin. Margin hamesha border ke bahar hota hai."
+          }
+        ],
+        "real_life_example": "Do 50%-width columns jisme `padding: 16px` ho, tabhi side-by-side cleanly fit hote hain jab `box-sizing: border-box` on ho; `content-box` mein total 100% + 64px ho kar wrap ho jaate hain.",
+        "funny_example": "`content-box` aisa hai jaise 200cm ka sofa liya aur baad mein pata chala ki armrests 30cm extra hain aur darwaze se fit hi nahi ho raha! `border-box` mein armrests bhi 200cm mein included hote hain.",
+        "exam_answer": "Correct Option: c) box-sizing: border-box\n\nComparison:\n- content-box (default): width/height sirf content area par lagte hain; padding aur border bahar se add hote hain.\n- border-box: width/height mein content + padding + border shamil hote hain (margin bahar rehta hai).",
+        "key_points": [
+          "Default box-sizing: content-box hota hai (padding + border width mein add hote hain).",
+          "box-sizing: border-box mein content, padding, aur border width ke andar aate hain.",
+          "Margin hamesha box width ke bahar rehta hai."
+        ],
+        "game_explanations": {
+          "g1": "border-box ke saath 200px hi total width hai jisme padding aur border included hain (content 170px ho jaata hai).",
+          "g2": "False! Margin hamesha border ke bahar rehta hai, border-box ke saath bhi.",
+          "g3": "content-box browser ka default hai."
+        },
+        "voice_script": "Dekho, CSS mein box ka size kabhi-kabhi layout tod deta hai! Default content-box mein width: 200px sirf andar ke text ko measure karta hai—padding aur border bahar se add ho jaate hain. Jaise hi aap box-sizing: border-box lagate ho, poora outer box 200px par lock ho jaata hai aur padding-border andar adjust ho jaate hain. Bas yaad rakhna, margin hamesha bahar rehta hai. Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, CSS mein box ka size kabhi-kabhi layout tod deta hai! <break time=\"300ms\"/> Default <prosody rate=\"92%\">content-box</prosody> mein <prosody rate=\"92%\">width: 200px</prosody> sirf andar ke text ko measure karta hai—padding aur border bahar se add ho jaate hain. <break time=\"300ms\"/> Jaise hi aap <prosody rate=\"92%\">box-sizing: border-box</prosody> lagate ho, poora outer box 200px par lock ho jaata hai. Bas yaad rakhna, <prosody rate=\"92%\">margin</prosody> hamesha bahar rehta hai. <break time=\"300ms\"/> Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/html-ch4-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch4-q2",
@@ -62,7 +148,9 @@
     "topic": "Centering a Fixed-Width Block with margin: 20px auto",
     "order": 2,
     "marks": null,
-    "prerequisites": ["html-ch4-q1"],
+    "prerequisites": [
+      "html-ch4-q1"
+    ],
     "question": "A <div> with width: 600px must sit in the horizontal centre of its parent and also have 20px of space above and below it. Which single declaration does this?\na) margin: auto 20px\nb) margin: 20px auto\nc) padding: 20px auto\nd) text-align: center",
     "simple_explanation": "In 2-value margin shorthand, the FIRST value is Top & Bottom (`20px`) and the SECOND value is Left & Right (`auto`)! Setting left/right margin to `auto` on a block with an explicit width splits remaining space equally on both sides—centring it cleanly!",
     "missing_basics": [
@@ -84,7 +172,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In margin: 10px 30px 25px, the left and right margins are _____px.",
-        "acceptable_answers": ["30", "30px"],
+        "acceptable_answers": [
+          "30",
+          "30px"
+        ],
         "hint": "3-value order: top | left/right | bottom.",
         "explanation": "The middle value (30px) sets both left and right."
       },
@@ -99,7 +190,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "Which property centres a <div> itself horizontally (not just text inside it)?",
-        "options": ["text-align: center", "margin: 0 auto", "padding: 0 auto", "vertical-align: middle"],
+        "options": [
+          "text-align: center",
+          "margin: 0 auto",
+          "padding: 0 auto",
+          "vertical-align: middle"
+        ],
         "answer_index": 1,
         "explanation": "margin: 0 auto splits leftover horizontal margin equally."
       }
@@ -107,7 +203,84 @@
     "video_file": "",
     "video_title": "Center Any Box With margin: 20px auto",
     "video_duration_seconds": 35,
-    "video_script": "Visual: 600px box inside a 1000px container receives margin: 20px auto; 20px gaps appear top/bottom and 200px auto-margins center it left/right.\nVoiceover: Need to center a 600px box horizontally with 20px space above and below? Use margin: 20px auto! Remember 2-value shorthand: first number is TOP and BOTTOM, second is LEFT and RIGHT. Setting left and right margin to auto splits the leftover space 50-50, snapping your box dead center!"
+    "video_script": "Visual: 600px box inside a 1000px container receives margin: 20px auto; 20px gaps appear top/bottom and 200px auto-margins center it left/right.\nVoiceover: Need to center a 600px box horizontally with 20px space above and below? Use margin: 20px auto! Remember 2-value shorthand: first number is TOP and BOTTOM, second is LEFT and RIGHT. Setting left and right margin to auto splits the leftover space 50-50, snapping your box dead center!",
+    "languages": {
+      "en": {
+        "simple_explanation": "In 2-value `margin` shorthand, the first value is Top & Bottom (`20px`) and the second value is Left & Right (`auto`). Setting left and right margin to `auto` on a block with an explicit width splits remaining space equally on both sides, centering it cleanly.",
+        "missing_basics": [
+          {
+            "term": "Margin Shorthand Order (Clockwise)",
+            "explanation": "2 values: [top/bottom] [left/right]. 3 values: [top] [left/right] [bottom]. 4 values: [top] [right] [bottom] [left]."
+          }
+        ],
+        "real_life_example": "Main page containers use `max-width: 1100px; margin: 0 auto;` on almost every website on the internet.",
+        "funny_example": "Watch the order: `margin: auto 20px` puts `auto` on top/bottom (which does nothing!) and `20px` on the sides—flip it to `20px auto` like 'Vertical First, Horizontal Second'!",
+        "exam_answer": "Correct Option: b) margin: 20px auto\n\nExplanation:\n- 2-value margin shorthand: top/bottom = 20px, left/right = auto.\n- auto left/right splits leftover horizontal space equally to centre a fixed-width block.\n- Note: text-align: center centres inline text inside a box, not the block itself; padding does not accept auto.",
+        "key_points": [
+          "margin: [vertical] [horizontal] -> 20px top/bottom, auto left/right.",
+          "margin: auto requires a constrained width (like width or max-width) on a block element.",
+          "padding does NOT support auto."
+        ],
+        "game_explanations": {
+          "g1": "The middle value (30px) sets both left and right.",
+          "g2": "False! Only margin accepts auto for centering; padding cannot be auto.",
+          "g3": "margin: 0 auto splits leftover horizontal margin equally."
+        },
+        "voice_script": "Let's see how to center a 600px box with 20px space above and below! Use margin: 20px auto. In 2-value shorthand, the first value is always top and bottom, and the second is left and right. Setting left and right to auto splits the leftover space 50-50, snapping your box right into the center. Don't mix up the order, and remember padding can't use auto. Makes sense? Awesome!",
+        "ssml": "<speak>Let's see how to center a 600px box with 20px space above and below! <break time=\"300ms\"/> Use <prosody rate=\"92%\">margin: 20px auto</prosody>. In 2-value shorthand, the first value is always top and bottom, and the second is left and right. <break time=\"300ms\"/> Setting left and right to <prosody rate=\"92%\">auto</prosody> splits the leftover space 50-50, snapping your box right into the center. Remember, <prosody rate=\"92%\">padding</prosody> cannot use auto. <break time=\"300ms\"/> Makes sense? Awesome!</speak>",
+        "audio_file": "/audio/html-ch4-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "2-वैल्यू `margin` शॉर्टहैंड में पहली वैल्यू Top और Bottom (`20px`) होती है और दूसरी वैल्यू Left और Right (`auto`) होती है। जब किसी फिक्स्ड चौड़ाई वाले block के left और right margin को `auto` किया जाता है, तो बची हुई जगह दोनों तरफ बराबर बंट जाती है और बॉक्स बीच में आ जाता है।",
+        "missing_basics": [
+          {
+            "term": "Margin Shorthand क्रम (Clockwise)",
+            "explanation": "2 वैल्यू: [top/bottom] [left/right]। 3 वैल्यू: [top] [left/right] [bottom]। 4 वैल्यू: [top] [right] [bottom] [left]।"
+          }
+        ],
+        "real_life_example": "लगभग हर वेबसाइट के मुख्य पेज कंटेनर में `max-width: 1100px; margin: 0 auto;` का इस्तेमाल होता है।",
+        "funny_example": "क्रम का ध्यान रखें: `margin: auto 20px` ऊपर-नीचे `auto` लगा देता है (जिसका कोई असर नहीं होता!) और साइड में `20px`—इसे पलटकर `20px auto` लिखें, यानी 'पहले ऊपर-नीचे, फिर दाएं-बाएं'!",
+        "exam_answer": "सही विकल्प: b) margin: 20px auto\n\nव्याख्या:\n- 2-वैल्यू margin शॉर्टहैंड: top/bottom = 20px, left/right = auto।\n- auto left/right बची हुई horizontal जगह को बराबर बांटकर फिक्स्ड चौड़ाई वाले block को सेंटर करता है।\n- ध्यान दें: text-align: center बॉक्स के अंदर के टेक्स्ट को सेंटर करता है, बॉक्स को नहीं; padding में auto काम नहीं करता।",
+        "key_points": [
+          "margin: [vertical] [horizontal] -> 20px ऊपर/नीचे, auto बाएं/दाएं।",
+          "margin: auto के लिए block एलिमेंट पर सीमित चौड़ाई (width या max-width) होना ज़रूरी है।",
+          "padding में auto सपोर्ट नहीं होता।"
+        ],
+        "game_explanations": {
+          "g1": "बीच वाली वैल्यू (30px) बाएं और दाएं दोनों margin सेट करती है।",
+          "g2": "गलत! सेंटर करने के लिए सिर्फ margin ही auto लेता है; padding auto नहीं हो सकता।",
+          "g3": "margin: 0 auto बचे हुए horizontal margin को बराबर बांट देता है।"
+        },
+        "voice_script": "देखो, अगर 600px के बॉक्स को बीच में लाना हो और ऊपर-नीचे 20px जगह चाहिए, तो लिखो margin: 20px auto! दो वैल्यू वाले शॉर्टहैंड में पहली वैल्यू ऊपर-नीचे के लिए होती है और दूसरी बाएं-दाएं के लिए। बाएं-दाएं auto करने से खाली जगह आधी-आधी बंट जाती है और बॉक्स बिल्कुल बीच में आ जाता है। बस याद रखना, padding में auto नहीं चलता। समझ आया? बढ़िया!",
+        "ssml": "<speak>देखो, अगर 600px के बॉक्स को बीच में लाना हो और ऊपर-नीचे 20px जगह चाहिए, तो लिखो <prosody rate=\"92%\">margin: 20px auto</prosody>! <break time=\"300ms\"/> दो वैल्यू वाले शॉर्टहैंड में पहली वैल्यू ऊपर-नीचे के लिए होती है और दूसरी बाएं-दाएं के लिए। बाएं-दाएं <prosody rate=\"92%\">auto</prosody> करने से खाली जगह आधी-आधी बंट जाती है। बस याद रखना, <prosody rate=\"92%\">padding</prosody> में auto नहीं चलता। <break time=\"300ms\"/> समझ आया? बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch4-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "2-value `margin` shorthand mein pehli value Top & Bottom (`20px`) hoti hai aur doosri value Left & Right (`auto`). Explicit width wale block par left aur right margin `auto` karne se bachi hui space dono side barabar divide ho jaati hai aur box center ho jaata hai.",
+        "missing_basics": [
+          {
+            "term": "Margin Shorthand Order (Clockwise)",
+            "explanation": "2 values: [top/bottom] [left/right]. 3 values: [top] [left/right] [bottom]. 4 values: [top] [right] [bottom] [left]."
+          }
+        ],
+        "real_life_example": "Almost har website ke main page container mein `max-width: 1100px; margin: 0 auto;` use hota hai.",
+        "funny_example": "Order dhyan rakho: `margin: auto 20px` top/bottom par `auto` laga deta hai (jo kuch nahi karta!) aur sides par `20px`—ise flip karke `20px auto` likho, yaani 'Vertical First, Horizontal Second'!",
+        "exam_answer": "Correct Option: b) margin: 20px auto\n\nExplanation:\n- 2-value margin shorthand: top/bottom = 20px, left/right = auto.\n- auto left/right bachi hui horizontal space ko equal split karke fixed-width block ko center karta hai.\n- Note: text-align: center box ke andar ke inline text ko center karta hai, block ko nahi; padding mein auto nahi chalta.",
+        "key_points": [
+          "margin: [vertical] [horizontal] -> 20px top/bottom, auto left/right.",
+          "margin: auto ke liye block element par constrained width (width ya max-width) honi chahiye.",
+          "padding auto ko support NAHI karta."
+        ],
+        "game_explanations": {
+          "g1": "Middle value (30px) left aur right dono margins set karti hai.",
+          "g2": "False! Sirf margin centering ke liye auto accept karta hai; padding auto nahi ho sakta.",
+          "g3": "margin: 0 auto bache hue horizontal margin ko barabar split karta hai."
+        },
+        "voice_script": "Dekho, 600px ke box ko horizontally center karne aur upar-neeche 20px space dene ke liye use karo margin: 20px auto! 2-value shorthand mein pehli value top-bottom ki hoti hai aur doosri left-right ki. Left-right auto karne se bachi hui space 50-50 divide ho jaati hai aur box center mein aa jaata hai. Bas yaad rakhna, padding mein auto kaam nahi karta. Samajh aaya? Bahut acche!",
+        "ssml": "<speak>Dekho, 600px ke box ko horizontally center karne aur upar-neeche 20px space dene ke liye use karo <prosody rate=\"92%\">margin: 20px auto</prosody>! <break time=\"300ms\"/> 2-value shorthand mein pehli value top-bottom ki hoti hai aur doosri left-right ki. Left-right <prosody rate=\"92%\">auto</prosody> karne se bachi hui space 50-50 divide ho jaati hai. Bas yaad rakhna, <prosody rate=\"92%\">padding</prosody> mein auto kaam nahi karta. <break time=\"300ms\"/> Samajh aaya? Bahut acche!</speak>",
+        "audio_file": "/audio/html-ch4-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch4-q3",
@@ -117,7 +290,10 @@
     "topic": "Box Math: %, Shorthand & When height: % Fails",
     "order": 3,
     "marks": null,
-    "prerequisites": ["html-ch4-q1", "html-ch4-q2"],
+    "prerequisites": [
+      "html-ch4-q1",
+      "html-ch4-q2"
+    ],
     "question": "A parent <div> is 1000px wide. Inside it is .box (content-box, no border) with: width: 60%; margin: 10px auto 30px; padding: 5px 15px;\n(a) Write the margin and padding value for each of the four sides.\n(b) Find the content width, total width including padding, and left/right margin sizes.\n(c) Explain what percentage width and percentage height measure against, and when percentage height fails.",
     "simple_explanation": "Break down the math cleanly! Content width = 60% of 1000px = 600px. Because `content-box` is active, padding (15px left + 15px right = 30px) adds OUTSIDE -> total width = 630px! That leaves 1000 - 630 = 370px of free space, so `auto` splits it in half: **185px** left margin, **185px** right margin! And remember: `%` height fails whenever the parent's height is `auto` (depends on its children—circular math!).",
     "missing_basics": [
@@ -139,7 +315,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "With total box width 630px inside a 1000px parent, margin: auto sets each side margin to _____px.",
-        "acceptable_answers": ["185", "185px"],
+        "acceptable_answers": [
+          "185",
+          "185px"
+        ],
         "hint": "(1000 - 630) / 2.",
         "explanation": "370 / 2 = 185px on left and 185px on right."
       },
@@ -167,7 +346,84 @@
     "video_file": "",
     "video_title": "Box Math Worked Out (185px Margins & % Height)",
     "video_duration_seconds": 50,
-    "video_script": "Visual: 1000px parent box splits into 185px left margin | 15px pad | 600px content | 15px pad | 185px right margin.\nVoiceover: Let's crunch the box model math! Parent is 1000px wide. .box has width 60%—that's 600px content. With content-box, add left and right padding (15 + 15 = 30px) to get 630px total! Subtract from 1000: 370px left over, so margin auto gives 185px on each side. And remember: % height ONLY works if the parent has an explicit height—otherwise height: 50% is ignored!"
+    "video_script": "Visual: 1000px parent box splits into 185px left margin | 15px pad | 600px content | 15px pad | 185px right margin.\nVoiceover: Let's crunch the box model math! Parent is 1000px wide. .box has width 60%—that's 600px content. With content-box, add left and right padding (15 + 15 = 30px) to get 630px total! Subtract from 1000: 370px left over, so margin auto gives 185px on each side. And remember: % height ONLY works if the parent has an explicit height—otherwise height: 50% is ignored!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Content width is 60% of 1000px = 600px. Under `content-box`, padding (15px left + 15px right = 30px) adds outside, giving 630px total width. That leaves 1000 - 630 = 370px free space, so `auto` splits it into 185px left and 185px right margin. And `%` height fails whenever the parent's height is `auto`.",
+        "missing_basics": [
+          {
+            "term": "Why height: 50% Often Does Nothing",
+            "explanation": "If a parent has height: auto, its height depends on the child, so the child's height cannot depend on the parent—browser ignores % height!"
+          }
+        ],
+        "real_life_example": "Understanding why `height: 100%` collapses when `html, body` lack explicit heights saves hours of CSS debugging.",
+        "funny_example": "Asking a child div to be '50% of its parent's height' while the parent's height is 'auto (whatever fits the child)' is like asking 'How tall am I? Half as tall as my hat! How tall is my hat? Twice as tall as me!'",
+        "exam_answer": "(a) Four sides:\n    - Margin: top 10px, right auto, bottom 30px, left auto.\n    - Padding: top 5px, right 15px, bottom 5px, left 15px.\n\n(b) Widths & Margins (parent = 1000px, content-box):\n    - Content width = 60% of 1000px = 600px.\n    - Total width including padding = 600 + 15 + 15 = 630px.\n    - Free space = 1000 - 630 = 370px.\n    - Left margin = 185px, Right margin = 185px (auto splits free space equally).\n\n(c) Percentage width vs percentage height:\n    - Percentage width measures against the parent's content width.\n    - Percentage height measures against the parent's explicit height; if the parent's height is auto (content-driven), percentage height is ignored/treated as auto.",
+        "key_points": [
+          "3-value margin: top | left/right | bottom; 2-value padding: top/bottom | left/right.",
+          "Content = 600px, + 30px horizontal padding = 630px total -> 185px auto margins each side.",
+          "% height only works when the parent has a definite height (not auto)."
+        ],
+        "game_explanations": {
+          "g1": "370 / 2 = 185px on left and 185px on right.",
+          "g2": "Percentage heights require an explicit parent height.",
+          "g3": "False! 3-value shorthand is top (10px), left/right (auto), bottom (30px)."
+        },
+        "voice_script": "Let's crunch the box model math together! The parent is 1000px wide, and .box has width 60%, which is 600px content. With content-box, add left and right padding—15 plus 15 is 30px—so total width is 630px. Subtract from 1000: 370px free space left, so auto gives 185px margin on each side. And remember, percentage height only works if the parent has an explicit height, not auto. Got it? Nice work!",
+        "ssml": "<speak>Let's crunch the box model math together! <break time=\"300ms\"/> The parent is 1000px wide, and .box has <prosody rate=\"92%\">width: 60%</prosody>, which is 600px content. With <prosody rate=\"92%\">content-box</prosody>, add 15px left and 15px right padding—total width is 630px. <break time=\"300ms\"/> Subtract from 1000: 370px free space left, so <prosody rate=\"92%\">auto</prosody> gives 185px margin on each side. And remember, percentage height only works when the parent has an explicit height. <break time=\"300ms\"/> Got it? Nice work!</speak>",
+        "audio_file": "/audio/html-ch4-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "1000px का 60% = 600px content width। `content-box` होने से बाएं-दाएं की padding (15px + 15px = 30px) बाहर जुड़ती है, तो कुल चौड़ाई 630px हो जाती है। बची जगह 1000 - 630 = 370px को `auto` आधा-आधा बांटकर दोनों तरफ 185px margin देता है। और `%` height तब फेल होती है जब parent की height `auto` हो।",
+        "missing_basics": [
+          {
+            "term": "height: 50% कई बार काम क्यों नहीं करता",
+            "explanation": "अगर parent की height auto है, तो उसकी height child पर निर्भर है—इसलिए child की height parent पर निर्भर नहीं हो सकती और ब्राउज़र % height को अनदेखा कर देता है।"
+          }
+        ],
+        "real_life_example": "जब `html, body` की explicit height न दी गई हो, तो `height: 100%` क्यों काम नहीं करता—यह समझना CSS डिबगिंग के कई घंटे बचाता है।",
+        "funny_example": "जब parent की height 'auto' हो और child से कहो 'parent की 50% height लो', तो यह वैसा ही है जैसे: 'मेरी लंबाई कितनी? मेरी टोपी से आधी! टोपी की लंबाई कितनी? मुझसे दोगुनी!'",
+        "exam_answer": "(a) चारों तरफ की वैल्यू:\n    - Margin: top 10px, right auto, bottom 30px, left auto।\n    - Padding: top 5px, right 15px, bottom 5px, left 15px।\n\n(b) चौड़ाई और Margin (parent = 1000px, content-box):\n    - Content width = 1000px का 60% = 600px।\n    - Padding सहित कुल चौड़ाई = 600 + 15 + 15 = 630px।\n    - खाली जगह = 1000 - 630 = 370px।\n    - Left margin = 185px, Right margin = 185px (auto खाली जगह को बराबर बांटता है)।\n\n(c) Percentage width बनाम percentage height:\n    - Percentage width parent के content width के हिसाब से मापी जाती है।\n    - Percentage height parent की explicit height के हिसाब से मापी जाती है; अगर parent की height auto हो, तो percentage height को अनदेखा कर दिया जाता है।",
+        "key_points": [
+          "3-वैल्यू margin: top | left/right | bottom; 2-वैल्यू padding: top/bottom | left/right।",
+          "Content = 600px, + 30px horizontal padding = 630px कुल -> दोनों तरफ 185px auto margin।",
+          "% height तभी काम करती है जब parent की एक निश्चित height (auto नहीं) हो।"
+        ],
+        "game_explanations": {
+          "g1": "370 / 2 = बाएं 185px और दाएं 185px।",
+          "g2": "Percentage height के लिए parent की explicit height होना ज़रूरी है।",
+          "g3": "गलत! 3-वैल्यू शॉर्टहैंड का क्रम top (10px), left/right (auto), bottom (30px) होता है।"
+        },
+        "voice_script": "देखो, इस बॉक्स मॉडल के गणित को आसानी से समझते हैं! Parent 1000px चौड़ा है और .box की width 60% यानी 600px है। अब content-box है, तो 15 और 15 यानी 30px padding जुड़कर कुल चौड़ाई 630px हो गई। 1000 में से 630 घटाओ तो 370px बचा—मतलब दोनों तरफ 185px margin! और हां, percentage height तभी काम करती है जब parent की height फिक्स हो, auto नहीं। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, इस बॉक्स मॉडल के गणित को आसानी से समझते हैं! <break time=\"300ms\"/> Parent 1000px चौड़ा है और .box की <prosody rate=\"92%\">width: 60%</prosody> यानी 600px है। <prosody rate=\"92%\">content-box</prosody> होने से 30px padding जुड़कर कुल चौड़ाई 630px हो गई। <break time=\"300ms\"/> 1000 में से 630 घटाओ तो 370px बचा—मतलब दोनों तरफ 185px margin! और percentage height तभी काम करती है जब parent की height फिक्स हो। <break time=\"300ms\"/> समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch4-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Content width 1000px ka 60% = 600px hai. `content-box` active hone se padding (15px left + 15px right = 30px) bahar add hoti hai, toh total width 630px ban jaati hai. Free space 1000 - 630 = 370px ko `auto` aadha-aadha baant kar 185px left aur 185px right margin deta hai. Aur `%` height tab fail hoti hai jab parent ki height `auto` ho.",
+        "missing_basics": [
+          {
+            "term": "height: 50% Aksar Kaam Kyun Nahi Karta",
+            "explanation": "Agar parent ki height auto hai, toh uski height child par depend karti hai—isliye child ki height parent par depend nahi kar sakti aur browser % height ignore kar deta hai!"
+          }
+        ],
+        "real_life_example": "`html, body` par explicit height na hone par `height: 100%` collapse kyun hota hai, ye samajhne se CSS debugging ke ghante bachte hain.",
+        "funny_example": "Parent ki height 'auto' ho aur child se kaho 'parent ki 50% height lo', ye waisa hi hai jaise: 'Meri height kitni? Meri hat se aadhi! Hat ki height kitni? Mujhse double!'",
+        "exam_answer": "(a) Four sides:\n    - Margin: top 10px, right auto, bottom 30px, left auto.\n    - Padding: top 5px, right 15px, bottom 5px, left 15px.\n\n(b) Widths & Margins (parent = 1000px, content-box):\n    - Content width = 60% of 1000px = 600px.\n    - Total width including padding = 600 + 15 + 15 = 630px.\n    - Free space = 1000 - 630 = 370px.\n    - Left margin = 185px, Right margin = 185px (auto free space ko equal split karta hai).\n\n(c) Percentage width vs percentage height:\n    - Percentage width parent ki content width ke against measure hoti hai.\n    - Percentage height parent ki explicit height ke against measure hoti hai; agar parent ki height auto hai toh percentage height ignore ho jaati hai.",
+        "key_points": [
+          "3-value margin: top | left/right | bottom; 2-value padding: top/bottom | left/right.",
+          "Content = 600px, + 30px horizontal padding = 630px total -> dono side 185px auto margins.",
+          "% height sirf tab kaam karti hai jab parent ki definite height ho (auto nahi)."
+        ],
+        "game_explanations": {
+          "g1": "370 / 2 = 185px left par aur 185px right par.",
+          "g2": "Percentage heights ke liye explicit parent height chahiye hoti hai.",
+          "g3": "False! 3-value shorthand top (10px), left/right (auto), bottom (30px) hota hai."
+        },
+        "voice_script": "Dekho, box model ka math solve karte hain! Parent 1000px wide hai aur .box ki width 60% matlab 600px content. Content-box hai toh 15 aur 15 yaani 30px padding jud kar total width 630px ho gayi. 1000 mein se 630 gaya toh 370px bacha, yaani dono side 185px margin! Aur yaad rakhna, percentage height tabhi kaam karti hai jab parent ki explicit height set ho. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, box model ka math solve karte hain! <break time=\"300ms\"/> Parent 1000px wide hai aur .box ki <prosody rate=\"92%\">width: 60%</prosody> matlab 600px content. <prosody rate=\"92%\">content-box</prosody> hai toh 30px padding jud kar total width 630px ho gayi. <break time=\"300ms\"/> 1000 mein se 630 gaya toh 370px bacha, yaani dono side 185px margin! Aur percentage height tabhi kaam karti hai jab parent ki explicit height set ho. <break time=\"300ms\"/> Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch4-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch4-q4",
@@ -177,7 +433,9 @@
     "topic": "Universal border-box Reset (* { box-sizing: border-box; })",
     "order": 4,
     "marks": null,
-    "prerequisites": ["html-ch4-q1"],
+    "prerequisites": [
+      "html-ch4-q1"
+    ],
     "question": "Explain the CSS box-sizing property with the difference between content-box and border-box, and describe how the universal selector (*) is used to apply border-box to all elements, with a code example.",
     "simple_explanation": "Nobody wants to calculate `width - padding - border` by hand on 50 elements! Putting `*, *::before, *::after { box-sizing: border-box; }` right at the top of your stylesheet switches EVERY element (and pseudo-element!) on the entire website to sane `border-box` sizing automatically!",
     "missing_basics": [
@@ -199,7 +457,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "With width: 200px, padding: 10px, border: 5px solid, and border-box, the inner content width shrinks to _____px.",
-        "acceptable_answers": ["170", "170px"],
+        "acceptable_answers": [
+          "170",
+          "170px"
+        ],
         "hint": "200 - 2(10) - 2(5).",
         "explanation": "200 - 20 (padding) - 10 (border) = 170px."
       },
@@ -214,7 +475,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "With the SAME 200px width, 10px padding, 5px border under content-box, what is the total box width?",
-        "options": ["170px", "200px", "215px", "230px"],
+        "options": [
+          "170px",
+          "200px",
+          "215px",
+          "230px"
+        ],
         "answer_index": 3,
         "explanation": "200 + 20 + 10 = 230px."
       }
@@ -222,7 +488,84 @@
     "video_file": "",
     "video_title": "Line 1 of Every CSS File: Universal border-box",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Side-by-side 200px cards: content-box expands to 230px; universal *, *::before, *::after { box-sizing: border-box; } snaps card cleanly to 200px (170px content).\nVoiceover: Want the number-one CSS life hack? Put *, *::before, *::after { box-sizing: border-box; } at the very top of every CSS file! With content-box, a 200px box plus 10px padding and 5px border balloons to 230px. With border-box, the outer box stays 200px and the content adjusts to 170px automatically!"
+    "video_script": "Visual: Side-by-side 200px cards: content-box expands to 230px; universal *, *::before, *::after { box-sizing: border-box; } snaps card cleanly to 200px (170px content).\nVoiceover: Want the number-one CSS life hack? Put *, *::before, *::after { box-sizing: border-box; } at the very top of every CSS file! With content-box, a 200px box plus 10px padding and 5px border balloons to 230px. With border-box, the outer box stays 200px and the content adjusts to 170px automatically!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Putting `*, *::before, *::after { box-sizing: border-box; }` at the top of your stylesheet switches every element and pseudo-element on the site to `border-box` sizing automatically, so you don't have to subtract padding and border by hand.",
+        "missing_basics": [
+          {
+            "term": "Why Include *::before, *::after",
+            "explanation": "The universal * alone doesn't match ::before and ::after pseudo-elements, so listing all three ensures every decorative box behaves identically."
+          }
+        ],
+        "real_life_example": "Almost every modern CSS framework (Tailwind, Bootstrap, resets) puts this 3-line border-box reset at line 1 of its CSS.",
+        "funny_example": "Starting a CSS file without `*, *::before, *::after { box-sizing: border-box; }` is like driving a car with square wheels—you CAN, but why suffer?",
+        "exam_answer": "Comparison (for width: 200px; padding: 10px; border: 5px solid;):\n- content-box (default): Content = 200px; Total rendered box = 200 + 2(10) + 2(5) = 230px.\n- border-box: Total rendered box = 200px; Content shrinks to 200 - 20 - 10 = 170px.\n\nUniversal Reset Code:\n*, *::before, *::after {\n  box-sizing: border-box;\n}\n.card {\n  width: 200px;\n  padding: 10px;\n  border: 5px solid #333;\n  /* Rendered total width stays exactly 200px */\n}",
+        "key_points": [
+          "content-box: 200px width + 20px padding + 10px border = 230px total.",
+          "border-box: 200px total width (content becomes 170px).",
+          "Use *, *::before, *::after { box-sizing: border-box; } globally."
+        ],
+        "game_explanations": {
+          "g1": "200 - 20 (padding) - 10 (border) = 170px.",
+          "g2": "True! Adding *::before, *::after covers pseudo-elements too.",
+          "g3": "200 + 20 + 10 = 230px."
+        },
+        "voice_script": "Let's see the number-one CSS time-saver! Put star, star colon-colon before, star colon-colon after with box-sizing: border-box at the very top of your CSS file. Under content-box, a 200px box with 10px padding and 5px border balloons to 230px. With this universal reset, every element and pseudo-element stays at 200px automatically, and content becomes 170px. Got it? Super clean!",
+        "ssml": "<speak>Let's see the number-one CSS time-saver! <break time=\"300ms\"/> Put <prosody rate=\"92%\">*, *::before, *::after { box-sizing: border-box; }</prosody> at the very top of your CSS file. <break time=\"300ms\"/> Under <prosody rate=\"92%\">content-box</prosody>, a 200px box with 10px padding and 5px border balloons to 230px. With this universal reset, every element stays at 200px automatically and content becomes 170px. <break time=\"300ms\"/> Got it? Super clean!</speak>",
+        "audio_file": "/audio/html-ch4-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "अपनी CSS फाइल की सबसे ऊपर वाली लाइन में `*, *::before, *::after { box-sizing: border-box; }` लिखने से पूरी वेबसाइट के हर एलिमेंट और pseudo-element पर अपने आप `border-box` लागू हो जाता है, और आपको हाथ से padding व border घटाने की ज़रूरत नहीं पड़ती।",
+        "missing_basics": [
+          {
+            "term": "*::before और *::after क्यों शामिल करें",
+            "explanation": "अकेला * सिर्फ HTML एलिमेंट्स को चुनता है, ::before और ::after pseudo-elements को नहीं—इसलिए तीनों को लिखने से हर सजावटी बॉक्स एक जैसा व्यवहार करता है।"
+          }
+        ],
+        "real_life_example": "लगभग हर आधुनिक CSS फ्रेमवर्क (Tailwind, Bootstrap, resets) अपनी CSS की पहली लाइन में यह 3-लाइन का border-box रीसेट रखता है।",
+        "funny_example": "`*, *::before, *::after { box-sizing: border-box; }` के बिना CSS लिखना चौकोर पहियों वाली कार चलाने जैसा है—चला तो सकते हैं, पर इतनी तकलीफ़ क्यों उठाएं?",
+        "exam_answer": "तुलना (width: 200px; padding: 10px; border: 5px solid; के लिए):\n- content-box (डिफ़ॉल्ट): Content = 200px; कुल बॉक्स = 200 + 2(10) + 2(5) = 230px।\n- border-box: कुल बॉक्स = 200px; Content सिकुड़कर 200 - 20 - 10 = 170px हो जाता है।\n\nUniversal Reset कोड:\n*, *::before, *::after {\n  box-sizing: border-box;\n}\n.card {\n  width: 200px;\n  padding: 10px;\n  border: 5px solid #333;\n  /* कुल चौड़ाई ठीक 200px रहेगी */\n}",
+        "key_points": [
+          "content-box: 200px width + 20px padding + 10px border = 230px कुल।",
+          "border-box: 200px कुल चौड़ाई (content 170px हो जाता है)।",
+          "ग्लोबल रूप से *, *::before, *::after { box-sizing: border-box; } का उपयोग करें।"
+        ],
+        "game_explanations": {
+          "g1": "200 - 20 (padding) - 10 (border) = 170px।",
+          "g2": "सही! *::before, *::after जोड़ने से pseudo-elements भी कवर हो जाते हैं।",
+          "g3": "200 + 20 + 10 = 230px।"
+        },
+        "voice_script": "देखो, CSS का सबसे बढ़िया शॉर्टकट! अपनी CSS की पहली लाइन में *, *::before, *::after { box-sizing: border-box; } लिख दो। वरना content-box में 200px का बॉक्स 10px padding और 5px border के साथ 230px का हो जाता है। इस रीसेट से हर बॉक्स 200px पर फिक्स रहता है और अंदर का content अपने आप 170px हो जाता है। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, CSS का सबसे बढ़िया शॉर्टकट! <break time=\"300ms\"/> अपनी CSS की पहली लाइन में <prosody rate=\"92%\">*, *::before, *::after { box-sizing: border-box; }</prosody> लिख दो। <break time=\"300ms\"/> वरना <prosody rate=\"92%\">content-box</prosody> में 200px का बॉक्स 10px padding और 5px border के साथ 230px का हो जाता है। इस रीसेट से हर बॉक्स 200px पर फिक्स रहता है। <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch4-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Apni CSS file ke top par `*, *::before, *::after { box-sizing: border-box; }` likhne se poore site ke har element aur pseudo-element par automatically `border-box` apply ho jaata hai, aur aapko haath se padding aur border minus nahi karne padte.",
+        "missing_basics": [
+          {
+            "term": "*::before, *::after Kyun Include Karein",
+            "explanation": "Akela * sirf HTML elements match karta hai, ::before aur ::after pseudo-elements ko nahi, isliye teeno list karne se har box ek jaisa behave karta hai."
+          }
+        ],
+        "real_life_example": "Almost har modern CSS framework (Tailwind, Bootstrap, resets) apni CSS ki line 1 par ye 3-line border-box reset rakhta hai.",
+        "funny_example": "`*, *::before, *::after { box-sizing: border-box; }` ke bina CSS file start karna square wheels wali car chalane jaisa hai—chala toh sakte ho, par kyun suffer karna?",
+        "exam_answer": "Comparison (for width: 200px; padding: 10px; border: 5px solid;):\n- content-box (default): Content = 200px; Total rendered box = 200 + 2(10) + 2(5) = 230px.\n- border-box: Total rendered box = 200px; Content shrink ho kar 200 - 20 - 10 = 170px.\n\nUniversal Reset Code:\n*, *::before, *::after {\n  box-sizing: border-box;\n}\n.card {\n  width: 200px;\n  padding: 10px;\n  border: 5px solid #333;\n  /* Rendered total width exact 200px rahegi */\n}",
+        "key_points": [
+          "content-box: 200px width + 20px padding + 10px border = 230px total.",
+          "border-box: 200px total width (content 170px ban jaata hai).",
+          "Globally *, *::before, *::after { box-sizing: border-box; } use karein."
+        ],
+        "game_explanations": {
+          "g1": "200 - 20 (padding) - 10 (border) = 170px.",
+          "g2": "True! *::before, *::after add karne se pseudo-elements bhi cover ho jaate hain.",
+          "g3": "200 + 20 + 10 = 230px."
+        },
+        "voice_script": "Dekho, CSS ka number-one hack! Apni CSS file ke top par *, *::before, *::after { box-sizing: border-box; } laga do. Warna content-box mein 200px ka box 10px padding aur 5px border ke saath 230px ka ho jaata hai. Is universal reset se outer box 200px par lock rehta hai aur content khud 170px ho jaata hai. Samajh aaya? Ekdum clean!",
+        "ssml": "<speak>Dekho, CSS ka number-one hack! <break time=\"300ms\"/> Apni CSS file ke top par <prosody rate=\"92%\">*, *::before, *::after { box-sizing: border-box; }</prosody> laga do. <break time=\"300ms\"/> Warna <prosody rate=\"92%\">content-box</prosody> mein 200px ka box 10px padding aur 5px border ke saath 230px ka ho jaata hai. Is universal reset se outer box 200px par lock rehta hai. <break time=\"300ms\"/> Samajh aaya? Ekdum clean!</speak>",
+        "audio_file": "/audio/html-ch4-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch4-q5",
@@ -232,7 +575,9 @@
     "topic": "min-width vs max-width vs width",
     "order": 5,
     "marks": null,
-    "prerequisites": ["html-ch4-q1"],
+    "prerequisites": [
+      "html-ch4-q1"
+    ],
     "question": "A product card must never become narrower than 200px, even on very small screens, but may grow wider on large screens. Which declaration should be used?\na) max-width: 200px\nb) min-width: 200px\nc) width: 200px\nd) overflow: 200px",
     "simple_explanation": "Read the words literally: 'never narrower than 200px' sets a **floor** (`min-width: 200px`)—it can grow to 300px or 500px on wide screens, just never below 200px! `max-width: 200px` sets a ceiling, and `width: 200px` locks it forever.",
     "missing_basics": [
@@ -254,7 +599,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To prevent a reading container from ever stretching wider than 800px, set _____: 800px.",
-        "acceptable_answers": ["max-width"],
+        "acceptable_answers": [
+          "max-width"
+        ],
         "hint": "Upper limit on width.",
         "explanation": "max-width caps how wide an element can grow."
       },
@@ -269,7 +616,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "If width: 50%; min-width: 200px; is set inside a 300px parent, how wide is the box?",
-        "options": ["150px", "200px", "300px", "100px"],
+        "options": [
+          "150px",
+          "200px",
+          "300px",
+          "100px"
+        ],
         "answer_index": 1,
         "explanation": "50% of 300px is 150px, which is below the 200px floor, so min-width: 200px wins!"
       }
@@ -277,7 +629,84 @@
     "video_file": "",
     "video_title": "min-width vs max-width Floor & Ceiling",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Card shrinks smoothly until hitting a solid wall at 200px (min-width), then expands smoothly on desktop.\nVoiceover: Want a card that expands on big screens without ever getting squished below 200px? Use min-width: 200px! Think of min-width as a floor and max-width as a ceiling. Plain width: 200px locks the size completely; min-width lets it grow freely while blocking it from shrinking past 200px!"
+    "video_script": "Visual: Card shrinks smoothly until hitting a solid wall at 200px (min-width), then expands smoothly on desktop.\nVoiceover: Want a card that expands on big screens without ever getting squished below 200px? Use min-width: 200px! Think of min-width as a floor and max-width as a ceiling. Plain width: 200px locks the size completely; min-width lets it grow freely while blocking it from shrinking past 200px!",
+    "languages": {
+      "en": {
+        "simple_explanation": "'Never narrower than 200px' sets a floor with `min-width: 200px`—the card can grow to 300px or 500px on wide screens, just never below 200px. `max-width: 200px` sets a ceiling, and `width: 200px` locks the size.",
+        "missing_basics": [
+          {
+            "term": "Combining width + min-width + max-width",
+            "explanation": "You can write width: 25%; min-width: 200px; max-width: 350px; so a box stays fluid between safe bounds!"
+          }
+        ],
+        "real_life_example": "Responsive sidebars and product cards use `min-width` to avoid squished 1-letter-per-line columns on small viewports.",
+        "funny_example": "`min-width` is the minimum height sign at a theme-park ride ('You must be AT LEAST 200px wide'), while `max-width` is a low bridge ('NO taller than 1200px')!",
+        "exam_answer": "Correct Option: b) min-width: 200px\n\nComparison:\n- min-width: 200px -> Sets the lower bound (never narrower than 200px, free to grow wider).\n- max-width: 200px -> Sets the upper bound (never wider than 200px).\n- width: 200px -> Fixes width at 200px (won't grow wider).",
+        "key_points": [
+          "min-width sets the floor (minimum allowed width).",
+          "max-width sets the ceiling (maximum allowed width).",
+          "Use both together around a % width for safe fluid layouts."
+        ],
+        "game_explanations": {
+          "g1": "max-width caps how wide an element can grow.",
+          "g2": "False! width: 200px locks it at 200px; use min-width: 200px to allow growth.",
+          "g3": "50% of 300px is 150px, which is below the 200px floor, so min-width: 200px wins!"
+        },
+        "voice_script": "Let's see the difference between width, min-width, and max-width! Think of min-width as a floor and max-width as a ceiling. If a card must never get narrower than 200px, but can still grow wider on big screens, use min-width: 200px. Plain width: 200px locks it completely, while max-width: 200px stops it from growing past 200px. Got it? Keep going!",
+        "ssml": "<speak>Let's see the difference between width, min-width, and max-width! <break time=\"300ms\"/> Think of <prosody rate=\"92%\">min-width</prosody> as a floor and <prosody rate=\"92%\">max-width</prosody> as a ceiling. <break time=\"300ms\"/> If a card must never get narrower than 200px, but can still grow wider on big screens, use <prosody rate=\"92%\">min-width: 200px</prosody>. Plain <prosody rate=\"92%\">width: 200px</prosody> locks it completely. <break time=\"300ms\"/> Got it? Keep going!</speak>",
+        "audio_file": "/audio/html-ch4-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "'200px से कभी कम चौड़ा न हो' का मतलब एक निचली सीमा यानी `min-width: 200px` लगाना है—कार्ड बड़ी स्क्रीन पर 300px या 500px तक बढ़ सकता है, बस 200px से कम नहीं होगा। `max-width: 200px` ऊपरी सीमा लगाता है, और `width: 200px` साइज को हमेशा के लिए लॉक कर देता है।",
+        "missing_basics": [
+          {
+            "term": "width + min-width + max-width को एक साथ जोड़ना",
+            "explanation": "आप width: 25%; min-width: 200px; max-width: 350px; लिख सकते हैं ताकि बॉक्स सुरक्षित सीमाओं के बीच लचीला रहे!"
+          }
+        ],
+        "real_life_example": "छोटी स्क्रीन पर कॉलम पिचक न जाएं, इसके लिए रिस्पॉन्सिव साइडबार और प्रोडक्ट कार्ड में `min-width` का इस्तेमाल होता है।",
+        "funny_example": "`min-width` थीम पार्क की राइड के बाहर लगे साइन जैसा है ('कम से कम 200px चौड़ा होना ज़रूरी है'), जबकि `max-width` एक नीचा पुल है ('1200px से ज्यादा ऊंचा नहीं!')।",
+        "exam_answer": "सही विकल्प: b) min-width: 200px\n\nतुलना:\n- min-width: 200px -> निचली सीमा तय करता है (200px से कम नहीं होगा, बड़ा हो सकता है)।\n- max-width: 200px -> ऊपरी सीमा तय करता है (200px से ज्यादा चौड़ा नहीं होगा)।\n- width: 200px -> चौड़ाई को 200px पर फिक्स कर देता है।",
+        "key_points": [
+          "min-width निचली सीमा (कम से कम चौड़ाई) तय करता है।",
+          "max-width ऊपरी सीमा (ज्यादा से ज्यादा चौड़ाई) तय करता है।",
+          "सुरक्षित लचीले लेआउट के लिए % width के साथ दोनों का उपयोग करें।"
+        ],
+        "game_explanations": {
+          "g1": "max-width यह सीमा तय करता है कि एलिमेंट कितना चौड़ा बढ़ सकता है।",
+          "g2": "गलत! width: 200px इसे 200px पर लॉक कर देता है; बढ़ने देने के लिए min-width: 200px उपयोग करें।",
+          "g3": "300px का 50% यानी 150px, जो 200px की सीमा से कम है, इसलिए min-width: 200px जीतता है!"
+        },
+        "voice_script": "देखो, width, min-width और max-width को समझना बहुत आसान है! min-width को फर्श समझो और max-width को छत। अगर कार्ड 200px से पतला न हो लेकिन बड़ी स्क्रीन पर चौड़ा हो सके, तो min-width: 200px लगाओ। सिर्फ width: 200px तो साइज को हमेशा के लिए लॉक कर देता है! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, width, min-width और max-width को समझना बहुत आसान है! <break time=\"300ms\"/> <prosody rate=\"92%\">min-width</prosody> को फर्श समझो और <prosody rate=\"92%\">max-width</prosody> को छत। <break time=\"300ms\"/> अगर कार्ड 200px से पतला न हो लेकिन बड़ी स्क्रीन पर चौड़ा हो सके, तो <prosody rate=\"92%\">min-width: 200px</prosody> लगाओ। सिर्फ <prosody rate=\"92%\">width: 200px</prosody> साइज को लॉक कर देता है। <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch4-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "'200px se kabhi patla na ho' ka matlab hai floor set karna—`min-width: 200px`. Card badi screen par 300px ya 500px tak grow kar sakta hai, bas 200px se neeche nahi jayega. `max-width: 200px` ceiling set karta hai, aur `width: 200px` size ko hamesha ke liye lock kar deta hai.",
+        "missing_basics": [
+          {
+            "term": "width + min-width + max-width Combine Karna",
+            "explanation": "Aap width: 25%; min-width: 200px; max-width: 350px; likh sakte hain taaki box safe limits ke beech fluid rahe!"
+          }
+        ],
+        "real_life_example": "Responsive sidebars aur product cards mein `min-width` use hota hai taaki chhoti screens par columns squish na hon.",
+        "funny_example": "`min-width` theme-park ride ke minimum height sign jaisa hai ('Kam se kam 200px wide hona chahiye'), jabki `max-width` ek low bridge hai ('1200px se zyada nahi!')!",
+        "exam_answer": "Correct Option: b) min-width: 200px\n\nComparison:\n- min-width: 200px -> Lower bound set karta hai (200px se kam nahi hoga, grow kar sakta hai).\n- max-width: 200px -> Upper bound set karta hai (200px se zyada wide nahi hoga).\n- width: 200px -> Width ko 200px par fix kar deta hai.",
+        "key_points": [
+          "min-width floor (minimum allowed width) set karta hai.",
+          "max-width ceiling (maximum allowed width) set karta hai.",
+          "Safe fluid layouts ke liye % width ke saath dono use karein."
+        ],
+        "game_explanations": {
+          "g1": "max-width cap karta hai ki element kitna wide grow kar sakta hai.",
+          "g2": "False! width: 200px size lock kar deta hai; growth allow karne ke liye min-width: 200px use karein.",
+          "g3": "300px ka 50% = 150px, jo 200px floor se kam hai, isliye min-width: 200px jeet jaata hai!"
+        },
+        "voice_script": "Dekho, min-width aur max-width bilkul floor aur ceiling jaise hain! Agar card 200px se patla nahi hona chahiye par badi screen par grow kar sake, toh min-width: 200px lagao. Plain width: 200px toh size lock kar dega, aur max-width: 200px use 200px se aage badhne se rokega. Samajh aaya? Zabardast!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">min-width</prosody> aur <prosody rate=\"92%\">max-width</prosody> bilkul floor aur ceiling jaise hain! <break time=\"300ms\"/> Agar card 200px se patla nahi hona chahiye par badi screen par grow kar sake, toh <prosody rate=\"92%\">min-width: 200px</prosody> lagao. Plain <prosody rate=\"92%\">width: 200px</prosody> size lock kar deta hai. <break time=\"300ms\"/> Samajh aaya? Zabardast!</speak>",
+        "audio_file": "/audio/html-ch4-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch4-q6",
@@ -287,7 +716,9 @@
     "topic": "overflow: scroll vs auto vs hidden vs visible",
     "order": 6,
     "marks": null,
-    "prerequisites": ["html-ch4-q5"],
+    "prerequisites": [
+      "html-ch4-q5"
+    ],
     "question": "A notice board <div> has a fixed height. The designer wants its scrollbar to be visible all the time, even when only one short notice is posted, so the layout never jumps when more notices are added. Which declaration does this?\na) overflow: visible\nb) overflow: hidden\nc) overflow: scroll\nd) overflow: auto",
     "simple_explanation": "`overflow: scroll` ALWAYS draws the scrollbar track—even if there's only 1 line of text—so your layout width never suddenly shifts when a scrollbar pops in later! `overflow: auto` only shows scrollbars when content actually overflows.",
     "missing_basics": [
@@ -310,10 +741,22 @@
         "type": "match",
         "prompt": "Match each overflow value to its behaviour",
         "pairs": [
-          { "left": "visible", "right": "Spills outside box (default)" },
-          { "left": "hidden", "right": "Clips extra content" },
-          { "left": "scroll", "right": "Always shows scrollbars" },
-          { "left": "auto", "right": "Shows scrollbars only if needed" }
+          {
+            "left": "visible",
+            "right": "Spills outside box (default)"
+          },
+          {
+            "left": "hidden",
+            "right": "Clips extra content"
+          },
+          {
+            "left": "scroll",
+            "right": "Always shows scrollbars"
+          },
+          {
+            "left": "auto",
+            "right": "Shows scrollbars only if needed"
+          }
         ],
         "explanation": "Four core overflow modes in CSS."
       },
@@ -328,7 +771,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "To clip overflowing text without any scrollbar, set overflow: _____.",
-        "acceptable_answers": ["hidden"],
+        "acceptable_answers": [
+          "hidden"
+        ],
         "hint": "Hides the overflow.",
         "explanation": "overflow: hidden clips anything beyond the box bounds."
       }
@@ -336,7 +781,84 @@
     "video_file": "",
     "video_title": "CSS overflow: visible, hidden, scroll & auto",
     "video_duration_seconds": 35,
-    "video_script": "Visual: 4 boxes with long text: visible spills out, hidden chops it, scroll always shows scrollbar even with 1 line, auto shows scrollbar only when text overflows.\nVoiceover: What happens when text outgrows a fixed-height box? Four overflow options! Default `visible` lets it spill outside. `hidden` slices off the extra cleanly. `auto` adds a scrollbar ONLY when needed. And `scroll` keeps the scrollbar visible all the time—even for one short line—so your layout never jumps!"
+    "video_script": "Visual: 4 boxes with long text: visible spills out, hidden chops it, scroll always shows scrollbar even with 1 line, auto shows scrollbar only when text overflows.\nVoiceover: What happens when text outgrows a fixed-height box? Four overflow options! Default `visible` lets it spill outside. `hidden` slices off the extra cleanly. `auto` adds a scrollbar ONLY when needed. And `scroll` keeps the scrollbar visible all the time—even for one short line—so your layout never jumps!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`overflow: scroll` always draws the scrollbar track—even when there's only 1 short line—so your layout width never jumps when a scrollbar appears later. `overflow: auto` only shows scrollbars when content actually overflows.",
+        "missing_basics": [
+          {
+            "term": "The 4 Values of overflow",
+            "explanation": "visible (default, spills outside), hidden (clips extra content), scroll (always shows scrollbars), auto (shows scrollbars only when needed)."
+          }
+        ],
+        "real_life_example": "Chat windows usually use `overflow-y: auto` for clean UX, while fixed-grid notice boards or code viewers sometimes use `overflow: scroll` to avoid layout shift.",
+        "funny_example": "`overflow: visible` lets tall text spill right over the footer like soup overflowing a tiny bowl; `hidden` chops the spill off; `scroll` bolts on a permanent drainpipe; `auto` only opens the drainpipe when needed!",
+        "exam_answer": "Correct Option: c) overflow: scroll\n\nComparison:\n- visible (default): Content spills outside the box.\n- hidden: Clips overflowing content with no scrollbar.\n- scroll: Scrollbars are ALWAYS visible, preventing layout shift.\n- auto: Scrollbars appear ONLY when content overflows.",
+        "key_points": [
+          "overflow: scroll always displays scrollbars even for short content.",
+          "overflow: auto displays scrollbars only when content overflows.",
+          "overflow: hidden clips excess content; visible lets it spill out."
+        ],
+        "game_explanations": {
+          "g1": "Four core overflow modes in CSS.",
+          "g2": "False! That's overflow: scroll. auto hides scrollbars until content overflows.",
+          "g3": "overflow: hidden clips anything beyond the box bounds."
+        },
+        "voice_script": "Let's see what happens when content outgrows a fixed-height box! By default, overflow is visible, so text spills right out. Overflow: hidden chops the extra off. Overflow: auto shows a scrollbar only when needed. And overflow: scroll keeps the scrollbar visible all the time—even for one short notice—so your layout never jumps. Got it? Great job!",
+        "ssml": "<speak>Let's see what happens when content outgrows a fixed-height box! <break time=\"300ms\"/> By default, <prosody rate=\"92%\">overflow: visible</prosody> lets text spill out. <prosody rate=\"92%\">overflow: hidden</prosody> clips the extra. <prosody rate=\"92%\">overflow: auto</prosody> shows a scrollbar only when needed. <break time=\"300ms\"/> And <prosody rate=\"92%\">overflow: scroll</prosody> keeps the scrollbar visible all the time so your layout never jumps. <break time=\"300ms\"/> Got it? Great job!</speak>",
+        "audio_file": "/audio/html-ch4-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`overflow: scroll` हमेशा स्क्रॉलबार दिखाता है—चाहे सिर्फ 1 छोटी लाइन ही क्यों न हो—ताकि बाद में स्क्रॉलबार आने पर लेआउट की चौड़ाई अचानक न खिसके। जबकि `overflow: auto` तभी स्क्रॉलबार दिखाता है जब सामग्री सच में बॉक्स से बाहर निकले।",
+        "missing_basics": [
+          {
+            "term": "overflow की 4 वैल्यू",
+            "explanation": "visible (डिफ़ॉल्ट, बाहर फैल जाता है), hidden (अतिरिक्त हिस्से को काट देता है), scroll (हमेशा स्क्रॉलबार दिखाता है), auto (जरूरत पड़ने पर ही स्क्रॉलबार दिखाता है)।"
+          }
+        ],
+        "real_life_example": "चैट विंडो में साफ अनुभव के लिए `overflow-y: auto` का इस्तेमाल होता है, जबकि फिक्स्ड नोटिस बोर्ड या कोड व्यूअर में लेआउट शिफ्ट से बचने के लिए कभी-कभी `overflow: scroll` लगाया जाता है।",
+        "funny_example": "`overflow: visible` छोटे कटोरे से सूप बाहर गिरने जैसा है; `hidden` बाहर गिरे हिस्से को काट देता है; `scroll` हमेशा के लिए नाली लगा देता है; `auto` सिर्फ जरूरत पड़ने पर नाली खोलता है!",
+        "exam_answer": "सही विकल्प: c) overflow: scroll\n\nतुलना:\n- visible (डिफ़ॉल्ट): सामग्री बॉक्स के बाहर फैलती है।\n- hidden: बिना स्क्रॉलबार के अतिरिक्त सामग्री काट देता है।\n- scroll: स्क्रॉलबार हमेशा दिखता है, जिससे लेआउट नहीं हिलता।\n- auto: स्क्रॉलबार तभी दिखता है जब सामग्री ओवरफ्लो हो।",
+        "key_points": [
+          "overflow: scroll छोटी सामग्री होने पर भी हमेशा स्क्रॉलबार दिखाता है।",
+          "overflow: auto केवल सामग्री ओवरफ्लो होने पर ही स्क्रॉलबार दिखाता है।",
+          "overflow: hidden अतिरिक्त सामग्री काट देता है; visible बाहर फैलने देता है।"
+        ],
+        "game_explanations": {
+          "g1": "CSS में overflow के चार मुख्य मोड।",
+          "g2": "गलत! यह काम overflow: scroll का है। auto सामग्री ओवरफ्लो होने तक स्क्रॉलबार छुपाए रखता है।",
+          "g3": "overflow: hidden बॉक्स की सीमा से बाहर जाने वाले किसी भी हिस्से को काट देता है।"
+        },
+        "voice_script": "देखो, जब किसी फिक्स्ड-हाइट बॉक्स में टेक्स्ट ज्यादा हो जाए तो overflow के चार ऑप्शन होते हैं! डिफ़ॉल्ट visible टेक्स्ट को बाहर बहने देता है। hidden अतिरिक्त हिस्से को काट देता है। auto तभी स्क्रॉलबार दिखाता है जब ज़रूरत हो। और scroll हर समय स्क्रॉलबार दिखाता है—ताकि बाद में लेआउट बिल्कुल न हिले। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, जब किसी फिक्स्ड-हाइट बॉक्स में टेक्स्ट ज्यादा हो जाए तो <prosody rate=\"92%\">overflow</prosody> के चार ऑप्शन होते हैं! <break time=\"300ms\"/> डिफ़ॉल्ट <prosody rate=\"92%\">visible</prosody> बाहर बहने देता है, <prosody rate=\"92%\">hidden</prosody> काट देता है, और <prosody rate=\"92%\">auto</prosody> ज़रूरत पड़ने पर स्क्रॉलबार दिखाता है। <break time=\"300ms\"/> जबकि <prosody rate=\"92%\">overflow: scroll</prosody> हमेशा स्क्रॉलबार दिखाता है ताकि लेआउट न हिले। <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch4-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`overflow: scroll` hamesha scrollbar track dikhata hai—chahe sirf 1 chhoti line hi ho—taaki baad mein scrollbar aane par layout ki width achanak shift na ho. `overflow: auto` sirf tab scrollbars dikhata hai jab content sach mein overflow kare.",
+        "missing_basics": [
+          {
+            "term": "overflow ki 4 Values",
+            "explanation": "visible (default, bahar spill hota hai), hidden (extra content clip karta hai), scroll (hamesha scrollbars dikhata hai), auto (sirf zaroorat padne par scrollbars dikhata hai)."
+          }
+        ],
+        "real_life_example": "Chat windows mein clean UX ke liye `overflow-y: auto` use hota hai, jabki fixed notice boards ya code viewers kabhi-kabhi layout shift rokne ke liye `overflow: scroll` use karte hain.",
+        "funny_example": "`overflow: visible` chhote bowl se soup girne jaisa hai; `hidden` extra ko chop kar deta hai; `scroll` permanent drainpipe laga deta hai; `auto` sirf zaroorat padne par drainpipe kholta hai!",
+        "exam_answer": "Correct Option: c) overflow: scroll\n\nComparison:\n- visible (default): Content box ke bahar spill hota hai.\n- hidden: Bina scrollbar ke overflowing content clip kar deta hai.\n- scroll: Scrollbars HAMESHA visible rehte hain, layout shift nahi hota.\n- auto: Scrollbars SIRF tab dikhte hain jab content overflow ho.",
+        "key_points": [
+          "overflow: scroll short content par bhi hamesha scrollbars dikhata hai.",
+          "overflow: auto sirf content overflow hone par scrollbars dikhata hai.",
+          "overflow: hidden excess content clip karta hai; visible bahar spill hone deta hai."
+        ],
+        "game_explanations": {
+          "g1": "CSS mein chaar core overflow modes.",
+          "g2": "False! Wo overflow: scroll hai. auto tab tak scrollbars chhupata hai jab tak content overflow na ho.",
+          "g3": "overflow: hidden box bounds ke bahar kuch bhi clip kar deta hai."
+        },
+        "voice_script": "Dekho, jab fixed-height box mein content zyada ho jaaye toh overflow ke 4 modes hote hain! Default visible text ko bahar spill hone deta hai. hidden extra part ko kaat deta hai. auto sirf zaroorat padne par scrollbar dikhata hai. Aur scroll hamesha scrollbar dikhata hai—taaki baad mein layout jump na kare. Samajh aaya? Bahut badhiya!",
+        "ssml": "<speak>Dekho, jab fixed-height box mein content zyada ho jaaye toh <prosody rate=\"92%\">overflow</prosody> ke 4 modes hote hain! <break time=\"300ms\"/> Default <prosody rate=\"92%\">visible</prosody> bahar spill karta hai, <prosody rate=\"92%\">hidden</prosody> kaat deta hai, aur <prosody rate=\"92%\">auto</prosody> zaroorat padne par scrollbar dikhata hai. <break time=\"300ms\"/> Jabki <prosody rate=\"92%\">overflow: scroll</prosody> hamesha scrollbar dikhata hai taaki layout jump na kare. <break time=\"300ms\"/> Samajh aaya? Bahut badhiya!</speak>",
+        "audio_file": "/audio/html-ch4-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch4-q7",
@@ -346,7 +868,10 @@
     "topic": "Responsive Images, Bounded Sidebars & Scrollable Chat",
     "order": 7,
     "marks": null,
-    "prerequisites": ["html-ch4-q5", "html-ch4-q6"],
+    "prerequisites": [
+      "html-ch4-q5",
+      "html-ch4-q6"
+    ],
     "question": "Solve three layout problems with CSS:\n(a) Chat window stays 300px tall and scrolls only when too many messages exist.\n(b) Large photos shrink to fit mobile screens without stretching larger than real size.\n(c) Sidebar is 25% wide, bounded between 200px and 350px; notice box is at least 80px tall.\nAlso list the four main values of overflow.",
     "simple_explanation": "Three golden responsive CSS patterns to memorize for life! (a) Chat: `height: 300px; overflow-y: auto;`. (b) Responsive images: `max-width: 100%; height: auto;` (note `max-width`, NOT `width: 100%`, so small icons don't stretch blurry!). (c) Clamped sidebar: `width: 25%; min-width: 200px; max-width: 350px;` + `min-height: 80px;`!",
     "missing_basics": [
@@ -382,7 +907,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "To keep an image's aspect ratio intact when max-width: 100% shrinks it, set height: _____.",
-        "acceptable_answers": ["auto"],
+        "acceptable_answers": [
+          "auto"
+        ],
         "hint": "Automatic proportional height.",
         "explanation": "height: auto scales height proportionally with width."
       },
@@ -397,7 +924,87 @@
     "video_file": "",
     "video_title": "3 Everyday Responsive CSS Snippets",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Chat box scrolls cleanly at 300px, large photo shrinks inside phone screen without stretching small icons, sidebar clamps between 200px and 350px.\nVoiceover: Three must-know CSS fixes! One: scrollable 300px chat? Set height: 300px and overflow-y: auto. Two: stop photos overflowing mobile without stretching tiny icons? Use max-width: 100% and height: auto—never width: 100%! Three: fluid sidebar between 200 and 350px? Write width: 25%, min-width: 200px, max-width: 350px!"
+    "video_script": "Visual: Chat box scrolls cleanly at 300px, large photo shrinks inside phone screen without stretching small icons, sidebar clamps between 200px and 350px.\nVoiceover: Three must-know CSS fixes! One: scrollable 300px chat? Set height: 300px and overflow-y: auto. Two: stop photos overflowing mobile without stretching tiny icons? Use max-width: 100% and height: auto—never width: 100%! Three: fluid sidebar between 200 and 350px? Write width: 25%, min-width: 200px, max-width: 350px!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Three essential responsive CSS patterns: for chat, `height: 300px; overflow-y: auto;`; for responsive images that don't upscale small icons, `max-width: 100%; height: auto;`; and for a bounded sidebar plus minimum-height notice, `width: 25%; min-width: 200px; max-width: 350px;` with `min-height: 80px;`.",
+        "missing_basics": [
+          {
+            "term": "max-width: 100% vs width: 100% on Images",
+            "explanation": "width: 100% forces a tiny 100px icon to blow up to 1200px blurry! max-width: 100%; height: auto; shrinks big photos cleanly while preserving natural max size."
+          }
+        ],
+        "real_life_example": "Every responsive CSS stylesheet includes `img { max-width: 100%; height: auto; }` right near the top reset.",
+        "funny_example": "Putting `width: 100%` on a tiny 32x32 smiley emoji turns it into a giant pixelated monster on desktop—`max-width: 100%` lets small images stay crisp!",
+        "exam_answer": "(a) Scrollable chat window:\n.chat {\n  height: 300px;\n  overflow-y: auto;\n}\n\n(b) Responsive non-upscaling images:\narticle img {\n  max-width: 100%;\n  height: auto;\n}\n\n(c) Bounded sidebar & minimum-height notice:\n.sidebar {\n  width: 25%;\n  min-width: 200px;\n  max-width: 350px;\n}\n.notice {\n  min-height: 80px;\n}\n\nFour main overflow values:\n- visible: spills out (default)\n- hidden: clipped\n- scroll: scrollbars always shown\n- auto: scrollbars shown only when content overflows",
+        "key_points": [
+          "height: 300px + overflow-y: auto gives scrollbars only when needed.",
+          "img { max-width: 100%; height: auto; } shrinks on mobile without stretching small images.",
+          "Combine width: 25% with min-width and max-width for safe fluid sidebars.",
+          "min-height ensures a minimum height while allowing growth."
+        ],
+        "game_explanations": {
+          "g1": "max-width: 100% shrinks wide photos on small screens without enlarging small images.",
+          "g2": "height: auto scales height proportionally with width.",
+          "g3": "True! overflow-y targets vertical overflow specifically."
+        },
+        "voice_script": "Let's see three everyday CSS recipes you'll use all the time! First, a 300px chat box that scrolls only when full: height: 300px and overflow-y: auto. Second, responsive images: use max-width: 100% and height: auto—never width: 100%, or tiny icons stretch blurry! Third, a fluid sidebar: width: 25%, min-width: 200px, max-width: 350px, plus min-height: 80px for the notice. Got it? You've got this!",
+        "ssml": "<speak>Let's see three everyday CSS recipes you'll use all the time! <break time=\"300ms\"/> First, a 300px chat box: <prosody rate=\"92%\">height: 300px</prosody> and <prosody rate=\"92%\">overflow-y: auto</prosody>. Second, responsive images: use <prosody rate=\"92%\">max-width: 100%</prosody> and <prosody rate=\"92%\">height: auto</prosody>, never width: 100%. <break time=\"300ms\"/> Third, a fluid sidebar: <prosody rate=\"92%\">width: 25%</prosody> clamped with <prosody rate=\"92%\">min-width: 200px</prosody> and <prosody rate=\"92%\">max-width: 350px</prosody>. <break time=\"300ms\"/> Got it? You've got this!</speak>",
+        "audio_file": "/audio/html-ch4-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "तीन ज़रूरी रिस्पॉन्सिव CSS पैटर्न: चैट बॉक्स के लिए `height: 300px; overflow-y: auto;`, फोटो को बिना धुंधला किए छोटा करने के लिए `max-width: 100%; height: auto;`, और सीमित साइडबार व कम से कम ऊंचाई वाले नोटिस के लिए `width: 25%; min-width: 200px; max-width: 350px;` व `min-height: 80px;` का इस्तेमाल होता है।",
+        "missing_basics": [
+          {
+            "term": "इमेज पर max-width: 100% बनाम width: 100%",
+            "explanation": "width: 100% छोटे 100px आइकन को भी 1200px का धुंधला बना देता है! max-width: 100%; height: auto; बड़ी फोटो को साफ छोटा करता है और छोटी इमेज को उसके असली साइज में रखता है।"
+          }
+        ],
+        "real_life_example": "लगभग हर रिस्पॉन्सिव CSS फाइल की शुरुआत में `img { max-width: 100%; height: auto; }` लिखा होता है।",
+        "funny_example": "छोटी 32x32 इमोजी पर `width: 100%` लगाने से डेस्कटॉप पर वह विशाल पिक्सलेटेड राक्षस बन जाती है—`max-width: 100%` छोटी इमेज को साफ बनाए रखता है!",
+        "exam_answer": "(a) स्क्रॉल करने योग्य चैट विंडो:\n.chat {\n  height: 300px;\n  overflow-y: auto;\n}\n\n(b) बिना खिंचाव वाली रिस्पॉन्सिव इमेज:\narticle img {\n  max-width: 100%;\n  height: auto;\n}\n\n(c) सीमित साइडबार और न्यूनतम ऊंचाई वाला नोटिस:\n.sidebar {\n  width: 25%;\n  min-width: 200px;\n  max-width: 350px;\n}\n.notice {\n  min-height: 80px;\n}\n\noverflow की चार मुख्य वैल्यू:\n- visible: बाहर फैलता है (डिफ़ॉल्ट)\n- hidden: कट जाता है\n- scroll: हमेशा स्क्रॉलबार दिखता है\n- auto: सिर्फ ओवरफ्लो होने पर स्क्रॉलबार दिखता है",
+        "key_points": [
+          "height: 300px + overflow-y: auto जरूरत पड़ने पर ही स्क्रॉलबार दिखाता है।",
+          "img { max-width: 100%; height: auto; } मोबाइल पर इमेज छोटा करता है बिना छोटी इमेज को खींचे।",
+          "सुरक्षित साइडबार के लिए width: 25% के साथ min-width और max-width जोड़ें।",
+          "min-height कम से कम ऊंचाई तय करते हुए बढ़ने की जगह भी देता है।"
+        ],
+        "game_explanations": {
+          "g1": "max-width: 100% छोटी स्क्रीन पर चौड़ी फोटो को छोटा करता है और छोटी इमेज को बड़ा नहीं होने देता।",
+          "g2": "height: auto चौड़ाई के अनुपात में ऊंचाई को अपने आप एडजस्ट करता है।",
+          "g3": "सही! overflow-y खास तौर पर वर्टिकल ओवरफ्लो को संभालता है।"
+        },
+        "voice_script": "देखो, रोज़ काम आने वाले तीन कमाल के CSS उपाय! पहला, 300px का चैट बॉक्स जो सिर्फ भरने पर स्क्रॉल करे: height: 300px और overflow-y: auto लगाओ। दूसरा, मोबाइल पर बड़ी फोटो को फिट करने के लिए max-width: 100% और height: auto लिखो—width: 100% मत लिखना, वरना छोटे आइकन भी धुंधले हो जाएंगे। तीसरा, साइडबार को 200px और 350px के बीच रखने के लिए width: 25% के साथ min-width और max-width जोड़ दो। समझ आया? शाबाश!",
+        "ssml": "<speak>देखो, रोज़ काम आने वाले तीन कमाल के CSS उपाय! <break time=\"300ms\"/> पहला, चैट बॉक्स के लिए <prosody rate=\"92%\">height: 300px</prosody> और <prosody rate=\"92%\">overflow-y: auto</prosody> लगाओ। <break time=\"300ms\"/> दूसरा, इमेज के लिए <prosody rate=\"92%\">max-width: 100%</prosody> और <prosody rate=\"92%\">height: auto</prosody> लिखो—width: 100% नहीं! तीसरा, साइडबार के लिए <prosody rate=\"92%\">width: 25%</prosody> के साथ <prosody rate=\"92%\">min-width: 200px</prosody> और <prosody rate=\"92%\">max-width: 350px</prosody> जोड़ दो। <break time=\"300ms\"/> समझ आया? शाबाश!</speak>",
+        "audio_file": "/audio/html-ch4-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Teen golden responsive CSS patterns: chat ke liye `height: 300px; overflow-y: auto;`, responsive images jo chhote icons ko stretch na karein unke liye `max-width: 100%; height: auto;`, aur bounded sidebar plus min-height notice ke liye `width: 25%; min-width: 200px; max-width: 350px;` ke saath `min-height: 80px;`.",
+        "missing_basics": [
+          {
+            "term": "Images par max-width: 100% vs width: 100%",
+            "explanation": "width: 100% chhote 100px icon ko bhi 1200px blurry bana deta hai! max-width: 100%; height: auto; badi photos ko cleanly shrink karta hai bina chhoti images ko stretch kiye."
+          }
+        ],
+        "real_life_example": "Har responsive CSS stylesheet ke top reset mein `img { max-width: 100%; height: auto; }` shamil hota hai.",
+        "funny_example": "Chhoti 32x32 smiley emoji par `width: 100%` lagane se wo desktop par giant pixelated monster ban jaati hai—`max-width: 100%` small images ko crisp rakhta hai!",
+        "exam_answer": "(a) Scrollable chat window:\n.chat {\n  height: 300px;\n  overflow-y: auto;\n}\n\n(b) Responsive non-upscaling images:\narticle img {\n  max-width: 100%;\n  height: auto;\n}\n\n(c) Bounded sidebar & minimum-height notice:\n.sidebar {\n  width: 25%;\n  min-width: 200px;\n  max-width: 350px;\n}\n.notice {\n  min-height: 80px;\n}\n\nFour main overflow values:\n- visible: bahar spill hota hai (default)\n- hidden: clip ho jaata hai\n- scroll: scrollbars hamesha dikhte hain\n- auto: scrollbars sirf tab dikhte hain jab content overflow ho",
+        "key_points": [
+          "height: 300px + overflow-y: auto sirf zaroorat padne par scrollbars deta hai.",
+          "img { max-width: 100%; height: auto; } mobile par shrink karta hai bina chhoti images stretch kiye.",
+          "Safe fluid sidebars ke liye width: 25% ko min-width aur max-width ke saath combine karein.",
+          "min-height minimum height ensure karta hai aur growth allow karta hai."
+        ],
+        "game_explanations": {
+          "g1": "max-width: 100% chhoti screens par wide photos shrink karta hai bina small images ko enlarge kiye.",
+          "g2": "height: auto width ke saath height ko proportionally scale karta hai.",
+          "g3": "True! overflow-y specifically vertical overflow ko target karta hai."
+        },
+        "voice_script": "Dekho, teen super useful CSS patterns! Pehla, 300px chat box jo sirf bharne par scroll kare: height: 300px aur overflow-y: auto. Doosra, responsive images ke liye max-width: 100% aur height: auto—kabhi width: 100% mat lagana warna chhote icons blurry ho jayenge! Teesra, fluid sidebar: width: 25%, min-width: 200px, max-width: 350px, aur notice ke liye min-height: 80px. Samajh aaya? Bahut badhiya!",
+        "ssml": "<speak>Dekho, teen super useful CSS patterns! <break time=\"300ms\"/> Pehla, chat box ke liye <prosody rate=\"92%\">height: 300px</prosody> aur <prosody rate=\"92%\">overflow-y: auto</prosody>. <break time=\"300ms\"/> Doosra, images ke liye <prosody rate=\"92%\">max-width: 100%</prosody> aur <prosody rate=\"92%\">height: auto</prosody>. Teesra, fluid sidebar ke liye <prosody rate=\"92%\">width: 25%</prosody> ke saath <prosody rate=\"92%\">min-width: 200px</prosody> aur <prosody rate=\"92%\">max-width: 350px</prosody>. <break time=\"300ms\"/> Samajh aaya? Bahut badhiya!</speak>",
+        "audio_file": "/audio/html-ch4-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch4-q8",
@@ -407,7 +1014,9 @@
     "topic": "radial-gradient vs linear-gradient",
     "order": 8,
     "marks": null,
-    "prerequisites": ["html-ch3-q3"],
+    "prerequisites": [
+      "html-ch3-q3"
+    ],
     "question": "Which value creates a background where white at the centre spreads outward in a circle and fades into blue at the edges?\na) linear-gradient(to right, white, blue)\nb) radial-gradient(circle, white, blue)\nc) linear-gradient(45deg, white, blue)\nd) circle-gradient(white, blue)",
     "simple_explanation": "Colors fading in a straight line use `linear-gradient(...)`. Colors spreading outward from a centre point in a circle/ellipse use `radial-gradient(circle, white, blue)`! (Note: `circle-gradient` doesn't exist in CSS!)",
     "missing_basics": [
@@ -429,7 +1038,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which CSS property accepts linear-gradient() and radial-gradient()?",
-        "options": ["color", "background-color", "background-image", "border-color"],
+        "options": [
+          "color",
+          "background-color",
+          "background-image",
+          "border-color"
+        ],
         "answer_index": 2,
         "explanation": "Gradients are CSS image values, so they apply via background-image (or background shorthand)."
       },
@@ -444,7 +1058,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "To make a spotlight fade outward in a circle from white to black, write _____(circle, white, black).",
-        "acceptable_answers": ["radial-gradient"],
+        "acceptable_answers": [
+          "radial-gradient"
+        ],
         "hint": "Radiates outward from the center.",
         "explanation": "radial-gradient(circle, white, black) creates a circular spotlight."
       }
@@ -452,7 +1068,84 @@
     "video_file": "",
     "video_title": "linear-gradient vs radial-gradient",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Left box shows a straight left-to-right linear fade; right box shows a circular white-to-blue radial glow.\nVoiceover: Straight-line color fades use linear-gradient. Center-outward spotlight glows use radial-gradient(circle, white, blue)! Don't invent 'circle-gradient'—and remember CSS treats every gradient as a background-image, NOT a background-color!"
+    "video_script": "Visual: Left box shows a straight left-to-right linear fade; right box shows a circular white-to-blue radial glow.\nVoiceover: Straight-line color fades use linear-gradient. Center-outward spotlight glows use radial-gradient(circle, white, blue)! Don't invent 'circle-gradient'—and remember CSS treats every gradient as a background-image, NOT a background-color!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Colors fading in a straight line use `linear-gradient(...)`. Colors spreading outward from a centre point in a circle or ellipse use `radial-gradient(circle, white, blue)`. Note that `circle-gradient` is not a valid CSS function.",
+        "missing_basics": [
+          {
+            "term": "Gradients Are background-image Values",
+            "explanation": "CSS treats linear-gradient() and radial-gradient() as generated images, so use them on background-image (or background), NOT background-color!"
+          }
+        ],
+        "real_life_example": "Spotlights, glowing avatar halos, and radial button highlights use `radial-gradient(circle, ...)`.",
+        "funny_example": "Putting `linear-gradient(...)` on `background-color` does nothing—CSS thinks gradients are pictures, so ALWAYS use `background-image` (or `background`)!",
+        "exam_answer": "Correct Option: b) radial-gradient(circle, white, blue)\n\nExplanation:\n- radial-gradient(shape, inner-color, outer-color) radiates outward from the centre.\n- linear-gradient() fades along a straight line (e.g. to right, 45deg).\n- circle-gradient() is not a valid CSS function.",
+        "key_points": [
+          "radial-gradient(circle, white, blue) spreads outward from centre to edges.",
+          "linear-gradient() moves along a straight direction/angle.",
+          "Gradients belong in background-image (or background), not background-color."
+        ],
+        "game_explanations": {
+          "g1": "Gradients are CSS image values, so they apply via background-image (or background shorthand).",
+          "g2": "False! The valid CSS function is radial-gradient(circle, white, blue).",
+          "g3": "radial-gradient(circle, white, black) creates a circular spotlight."
+        },
+        "voice_script": "Let's see the difference between linear and radial gradients! When colors fade in a straight line, use linear-gradient. When a color starts in the center and spreads outward in a circle—like white fading to blue—use radial-gradient(circle, white, blue). Watch out for the trap: circle-gradient doesn't exist, and gradients always go in background-image, not background-color. Got it? Nice!",
+        "ssml": "<speak>Let's see the difference between linear and radial gradients! <break time=\"300ms\"/> When colors fade in a straight line, use <prosody rate=\"92%\">linear-gradient</prosody>. When a color spreads outward from the center in a circle, use <prosody rate=\"92%\">radial-gradient(circle, white, blue)</prosody>. <break time=\"300ms\"/> Remember, gradients always go in <prosody rate=\"92%\">background-image</prosody>, not background-color. <break time=\"300ms\"/> Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch4-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "सीधी रेखा में रंग बदलने के लिए `linear-gradient(...)` का इस्तेमाल होता है। जब रंग बीच से बाहर की तरफ गोले में फैलता है, तो `radial-gradient(circle, white, blue)` लिखा जाता है। ध्यान दें कि `circle-gradient` नाम का कोई वैध CSS फ़ंक्शन नहीं होता।",
+        "missing_basics": [
+          {
+            "term": "Gradients असल में background-image वैल्यू हैं",
+            "explanation": "CSS linear-gradient() और radial-gradient() को इमेज मानता है, इसलिए इन्हें background-image (या background) में लगाएं, background-color में नहीं!"
+          }
+        ],
+        "real_life_example": "स्पॉटलाइट इफेक्ट, चमकते अवतार हेलो और रेडियल बटन हाइलाइट्स में `radial-gradient(circle, ...)` का इस्तेमाल होता है।",
+        "funny_example": "`background-color` में `linear-gradient(...)` लिखने से कुछ नहीं होता—CSS ग्रेडिएंट को एक तस्वीर मानता है, इसलिए हमेशा `background-image` (या `background`) इस्तेमाल करें!",
+        "exam_answer": "सही विकल्प: b) radial-gradient(circle, white, blue)\n\nव्याख्या:\n- radial-gradient(shape, inner-color, outer-color) केंद्र से बाहर की ओर फैलता है।\n- linear-gradient() सीधी रेखा में रंग बदलता है (जैसे to right, 45deg)।\n- circle-gradient() कोई मान्य CSS फ़ंक्शन नहीं है।",
+        "key_points": [
+          "radial-gradient(circle, white, blue) केंद्र से किनारों की ओर फैलता है।",
+          "linear-gradient() सीधी दिशा या कोण पर चलता है।",
+          "ग्रेडिएंट हमेशा background-image (या background) में लगते हैं, background-color में नहीं।"
+        ],
+        "game_explanations": {
+          "g1": "ग्रेडिएंट CSS इमेज वैल्यू हैं, इसलिए वे background-image (या background शॉर्टहैंड) से लगते हैं।",
+          "g2": "गलत! सही CSS फ़ंक्शन radial-gradient(circle, white, blue) है।",
+          "g3": "radial-gradient(circle, white, black) एक गोलाकार स्पॉटलाइट बनाता है।"
+        },
+        "voice_script": "देखो, सीधी लाइन में रंग बदलना हो तो linear-gradient लगता है, लेकिन जब रंग बीच से गोले में बाहर की तरफ फैले—जैसे बीच में सफेद और किनारों पर नीला—तो radial-gradient(circle, white, blue) लिखते हैं। circle-gradient नाम की कोई चीज़ नहीं होती! और एक ज़रूरी बात: ग्रेडिएंट हमेशा background-image में लगता है, background-color में नहीं। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, सीधी लाइन में रंग बदलना हो तो <prosody rate=\"92%\">linear-gradient</prosody> लगता है, लेकिन जब रंग बीच से गोले में बाहर की तरफ फैले, तो <prosody rate=\"92%\">radial-gradient(circle, white, blue)</prosody> लिखते हैं। <break time=\"300ms\"/> एक ज़रूरी बात: ग्रेडिएंट हमेशा <prosody rate=\"92%\">background-image</prosody> में लगता है, background-color में नहीं। <break time=\"300ms\"/> समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch4-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Straight line mein colors fade karne ke liye `linear-gradient(...)` use hota hai. Center se bahar circle mein failne wale colors ke liye `radial-gradient(circle, white, blue)` likhte hain. Dhyaan rahe ki `circle-gradient` CSS mein exist hi nahi karta.",
+        "missing_basics": [
+          {
+            "term": "Gradients background-image Values Hain",
+            "explanation": "CSS linear-gradient() aur radial-gradient() ko generated images maanta hai, isliye inhe background-image (ya background) par lagayein, background-color par NAHI!"
+          }
+        ],
+        "real_life_example": "Spotlights, glowing avatar halos, aur radial button highlights mein `radial-gradient(circle, ...)` use hota hai.",
+        "funny_example": "`background-color` par `linear-gradient(...)` lagane se kuch nahi hota—CSS gradients ko picture samajhta hai, isliye HAMESHA `background-image` (ya `background`) use karo!",
+        "exam_answer": "Correct Option: b) radial-gradient(circle, white, blue)\n\nExplanation:\n- radial-gradient(shape, inner-color, outer-color) center se bahar radiate karta hai.\n- linear-gradient() straight line ke along fade karta hai (e.g. to right, 45deg).\n- circle-gradient() valid CSS function nahi hai.",
+        "key_points": [
+          "radial-gradient(circle, white, blue) center se edges ki taraf spread hota hai.",
+          "linear-gradient() straight direction/angle ke along chalta hai.",
+          "Gradients background-image (ya background) mein lagte hain, background-color mein nahi."
+        ],
+        "game_explanations": {
+          "g1": "Gradients CSS image values hain, isliye ye background-image (ya background shorthand) se apply hote hain.",
+          "g2": "False! Valid CSS function radial-gradient(circle, white, blue) hai.",
+          "g3": "radial-gradient(circle, white, black) ek circular spotlight banata hai."
+        },
+        "voice_script": "Dekho, straight line mein color fade ho toh linear-gradient, aur agar center se circle mein bahar ki taraf faile—jaise white se blue—toh radial-gradient(circle, white, blue)! circle-gradient jaisa kuch nahi hota, aur yaad rakhna ki gradients hamesha background-image mein lagte hain, background-color mein nahi. Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, straight line mein color fade ho toh <prosody rate=\"92%\">linear-gradient</prosody>, aur center se circle mein bahar faile toh <prosody rate=\"92%\">radial-gradient(circle, white, blue)</prosody>! <break time=\"300ms\"/> Yaad rakhna, gradients hamesha <prosody rate=\"92%\">background-image</prosody> mein lagte hain, background-color mein nahi. <break time=\"300ms\"/> Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/html-ch4-q8/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch4-q9",
@@ -462,7 +1155,9 @@
     "topic": "background-size: cover vs contain",
     "order": 9,
     "marks": null,
-    "prerequisites": ["html-ch4-q8"],
+    "prerequisites": [
+      "html-ch4-q8"
+    ],
     "question": "Which background-size value scales a background image so that it completely fills the element, cropping parts of the image if needed?\na) contain\nb) cover\nc) auto\nd) fill",
     "simple_explanation": "`cover` works like a full-bleed phone wallpaper: it stretches/shrinks the image until ZERO empty gaps remain, cropping edges if aspect ratios don't match. `contain` works like a framed painting: it keeps 100% of the image visible inside, leaving empty bars if needed!",
     "missing_basics": [
@@ -484,7 +1179,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To show the ENTIRE logo image inside a box without cropping any part of it, set background-size: _____.",
-        "acceptable_answers": ["contain"],
+        "acceptable_answers": [
+          "contain"
+        ],
         "hint": "Contained completely inside.",
         "explanation": "contain guarantees the whole image stays visible."
       },
@@ -499,7 +1196,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "Which CSS property uses cover/contain on a normal <img> element instead of a CSS background?",
-        "options": ["background-size", "object-fit", "image-size", "box-fit"],
+        "options": [
+          "background-size",
+          "object-fit",
+          "image-size",
+          "box-fit"
+        ],
         "answer_index": 1,
         "explanation": "object-fit: cover/contain works on <img> and <video>."
       }
@@ -507,7 +1209,84 @@
     "video_file": "",
     "video_title": "cover vs contain: Never Crop by Accident",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Landscape photo placed in a tall phone frame: `cover` zooms to fill top-to-bottom (cropping sides); `contain` shrinks to show full width (leaving top/bottom bars).\nVoiceover: Background-size cover vs contain—which one do you want? `cover` fills the ENTIRE box with zero blank edges, cropping off the sides if needed—perfect for hero banners. `contain` fits the ENTIRE image inside without cropping a single pixel—perfect for logos! Neither one stretches or squishes!"
+    "video_script": "Visual: Landscape photo placed in a tall phone frame: `cover` zooms to fill top-to-bottom (cropping sides); `contain` shrinks to show full width (leaving top/bottom bars).\nVoiceover: Background-size cover vs contain—which one do you want? `cover` fills the ENTIRE box with zero blank edges, cropping off the sides if needed—perfect for hero banners. `contain` fits the ENTIRE image inside without cropping a single pixel—perfect for logos! Neither one stretches or squishes!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`cover` scales the image proportionally until zero empty gaps remain, cropping edges if aspect ratios don't match. `contain` scales proportionally so 100% of the image stays visible inside, leaving empty bars if needed.",
+        "missing_basics": [
+          {
+            "term": "object-fit vs background-size",
+            "explanation": "background-size: cover/contain works on CSS background images; object-fit: cover/contain does the exact same thing for <img> tags!"
+          }
+        ],
+        "real_life_example": "Full-screen hero banners use `background-size: cover` so there are never awkward blank margins.",
+        "funny_example": "Want a giant cinema poster (`cover`)? Edges get trimmed to fill the whole wall. Want the ENTIRE painting inside the frame (`contain`)? You keep every corner, even if strips show on the sides!",
+        "exam_answer": "Correct Option: b) cover\n\nComparison:\n- cover: Scales proportionally to completely cover the container; may crop edges.\n- contain: Scales proportionally so the ENTIRE image fits inside; may leave empty gaps.\n- auto: Uses the image's natural size.\n- fill: Not a valid background-size keyword (fill belongs to object-fit).",
+        "key_points": [
+          "cover fills 100% of the element cleanly, cropping edges if needed.",
+          "contain shows 100% of the image, leaving empty strips if ratios differ.",
+          "Neither cover nor contain squishes/distorts the image's aspect ratio."
+        ],
+        "game_explanations": {
+          "g1": "contain guarantees the whole image stays visible.",
+          "g2": "False! cover preserves aspect ratio and crops excess edges instead of stretching unevenly.",
+          "g3": "object-fit: cover/contain works on <img> and <video>."
+        },
+        "voice_script": "Let's see the difference between background-size: cover and contain! Cover fills the entire box with zero blank edges, cropping the sides if needed—great for hero banners. Contain fits the entire image inside without cropping a single pixel, even if empty bars show—great for logos. Neither one stretches or squishes your image! Got it? Awesome!",
+        "ssml": "<speak>Let's see the difference between <prosody rate=\"92%\">background-size: cover</prosody> and <prosody rate=\"92%\">contain</prosody>! <break time=\"300ms\"/> Cover fills the entire box with zero blank edges, cropping the sides if needed. Contain fits the entire image inside without cropping a single pixel, even if empty bars show. <break time=\"300ms\"/> Neither one stretches or squishes your image! <break time=\"300ms\"/> Got it? Awesome!</speak>",
+        "audio_file": "/audio/html-ch4-q9/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`cover` इमेज को अनुपात में तब तक बड़ा या छोटा करता है जब तक पूरा बॉक्स भर न जाए, जरूरत पड़ने पर किनारों को क्रॉप कर देता है। जबकि `contain` पूरी इमेज को बिना काटे बॉक्स के अंदर फिट करता है, भले ही खाली पट्टियां बच जाएं।",
+        "missing_basics": [
+          {
+            "term": "object-fit बनाम background-size",
+            "explanation": "background-size: cover/contain CSS बैकग्राउंड इमेज पर काम करता है; object-fit: cover/contain ठीक यही काम <img> टैग पर करता है!"
+          }
+        ],
+        "real_life_example": "फुल-स्क्रीन हीरो बैनर में `background-size: cover` इस्तेमाल होता है ताकि कभी खाली किनारे न दिखें।",
+        "funny_example": "पूरी दीवार पर सिनेमा पोस्टर (`cover`) चाहिए? तो दीवार भरने के लिए किनारे थोड़े कटेंगे। पूरी पेंटिंग फ्रेम के अंदर (`contain`) चाहिए? तो कोना-कोना दिखेगा, भले ही साइड में खाली जगह बचे!",
+        "exam_answer": "सही विकल्प: b) cover\n\nतुलना:\n- cover: कंटेनर को पूरी तरह ढकने के लिए अनुपात में स्केल करता है; किनारे क्रॉप हो सकते हैं।\n- contain: पूरी इमेज को अंदर फिट करने के लिए स्केल करता है; खाली जगह बच सकती है।\n- auto: इमेज का असली साइज रखता है।\n- fill: background-size की वैध वैल्यू नहीं है (fill object-fit में होता है)।",
+        "key_points": [
+          "cover पूरे एलिमेंट को भरता है, जरूरत पड़ने पर किनारे क्रॉप करता है।",
+          "contain पूरी इमेज दिखाता है, अनुपात अलग होने पर खाली पट्टियां छोड़ता है।",
+          "cover और contain दोनों इमेज के अनुपात को बिगाड़ते या पिचकाते नहीं हैं।"
+        ],
+        "game_explanations": {
+          "g1": "contain सुनिश्चित करता है कि पूरी इमेज दिखाई देती रहे।",
+          "g2": "गलत! cover अनुपात बनाए रखता है और खींचने के बजाय अतिरिक्त किनारों को क्रॉप करता है।",
+          "g3": "object-fit: cover/contain सामान्य <img> और <video> पर काम करता है।"
+        },
+        "voice_script": "देखो, background-size में cover और contain का फर्क बड़ा सीधा है! cover पूरे बॉक्स को भर देता है—अगर इमेज बाहर निकले तो किनारों को थोड़ा काट देता है, हीरो बैनर के लिए एकदम सही। contain पूरी इमेज को बिना काटे अंदर फिट कर देता है, चाहे साइड में खाली जगह बचे—लोगो के लिए बढ़िया। और दोनों में से कोई भी फोटो को पिचकाता नहीं है। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">background-size</prosody> में <prosody rate=\"92%\">cover</prosody> और <prosody rate=\"92%\">contain</prosody> का फर्क बड़ा सीधा है! <break time=\"300ms\"/> Cover पूरे बॉक्स को भर देता है और जरूरत पड़ने पर किनारों को काट देता है। Contain पूरी इमेज को बिना काटे अंदर फिट कर देता है। <break time=\"300ms\"/> दोनों में से कोई भी फोटो को पिचकाता नहीं है। <break time=\"300ms\"/> समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch4-q9/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`cover` image ko proportionally scale karta hai jab tak poora box bhar na jaaye, aur zaroorat padne par edges crop kar deta hai. `contain` 100% image ko bina kaate andar fit rakhta hai, chahe empty bars dikhein.",
+        "missing_basics": [
+          {
+            "term": "object-fit vs background-size",
+            "explanation": "background-size: cover/contain CSS background images par kaam karta hai; object-fit: cover/contain bilkul wahi kaam <img> tags par karta hai!"
+          }
+        ],
+        "real_life_example": "Full-screen hero banners mein `background-size: cover` use hota hai taaki kabhi awkward blank margins na aayein.",
+        "funny_example": "Giant cinema poster (`cover`) chahiye? Poori wall bharne ke liye edges trim honge. Poori painting frame ke andar (`contain`) chahiye? Har corner dikhega, chahe sides par strips dikh jaayein!",
+        "exam_answer": "Correct Option: b) cover\n\nComparison:\n- cover: Container ko poori tarah cover karne ke liye proportionally scale karta hai; edges crop ho sakte hain.\n- contain: Poori image andar fit karne ke liye proportionally scale karta hai; empty gaps chhod sakta hai.\n- auto: Image ka natural size use karta hai.\n- fill: Valid background-size keyword nahi hai (fill object-fit ka hai).",
+        "key_points": [
+          "cover element ko 100% fill karta hai, zaroorat padne par edges crop karta hai.",
+          "contain 100% image dikhata hai, ratio alag hone par empty strips chhodta hai.",
+          "Na cover aur na hi contain image ka aspect ratio squish/distort karta hai."
+        ],
+        "game_explanations": {
+          "g1": "contain guarantee karta hai ki poori image visible rahe.",
+          "g2": "False! cover aspect ratio preserve karta hai aur stretch karne ke bajay excess edges crop karta hai.",
+          "g3": "object-fit: cover/contain <img> aur <video> par kaam karta hai."
+        },
+        "voice_script": "Dekho, background-size: cover aur contain mein kya farak hai! Cover poore box ko fill karta hai—agar zaroorat pade toh edges crop kar deta hai, hero banners ke liye perfect. Contain poori image ko bina ek pixel kaate andar fit karta hai, chahe empty bars dikhein—logos ke liye best. Dono mein se koi bhi image ko squish nahi karta! Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">background-size: cover</prosody> aur <prosody rate=\"92%\">contain</prosody> mein kya farak hai! <break time=\"300ms\"/> Cover poore box ko fill karta hai aur zaroorat padne par edges crop kar deta hai. Contain poori image ko bina kaate andar fit karta hai. <break time=\"300ms\"/> Dono mein se koi bhi image ko squish nahi karta! <break time=\"300ms\"/> Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch4-q9/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch4-q10",
@@ -517,7 +1296,9 @@
     "topic": "Writing Linear, Diagonal, Radial & Hard-Stop Gradients",
     "order": 10,
     "marks": null,
-    "prerequisites": ["html-ch4-q8"],
+    "prerequisites": [
+      "html-ch4-q8"
+    ],
     "question": "Write the CSS background-image value for each design:\n(a) banner from dark blue on left to light blue on right;\n(b) button diagonally at 135 degrees from orange to pink;\n(c) spotlight: white at centre fading in a circle to black at edges;\n(d) progress bar solid green for first 70% then changing sharply (no blending) to grey.\nState two differences between linear and radial gradients.",
     "simple_explanation": "All 4 are super clean: (a) `linear-gradient(to right, darkblue, lightblue)`, (b) `linear-gradient(135deg, orange, pink)`, (c) `radial-gradient(circle, white, black)`, and (d) the hard-stop trick: put BOTH colors at the SAME `70%` mark (`linear-gradient(to right, green 70%, grey 70%)`) so there's zero blur zone between them!",
     "missing_basics": [
@@ -552,7 +1333,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "For a diagonal gradient at 135 degrees from orange to pink, write linear-gradient(_____, orange, pink).",
-        "acceptable_answers": ["135deg"],
+        "acceptable_answers": [
+          "135deg"
+        ],
         "hint": "Number followed by deg.",
         "explanation": "135deg tilts the gradient line diagonally."
       },
@@ -567,7 +1350,84 @@
     "video_file": "",
     "video_title": "4 CSS Gradients + The Crisp 70% Hard-Stop Trick",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Four swatches render live: left-to-right blue, 135deg orange-pink, radial white-black spotlight, and a sharp 70% green/grey progress bar.\nVoiceover: Four gradient recipes! Left-to-right banner: linear-gradient(to right, darkblue, lightblue). Diagonal button: linear-gradient(135deg, orange, pink). Circular spotlight: radial-gradient(circle, white, black). And a sharp progress bar with NO blending at 70%? Put both colors at the exact same stop: linear-gradient(to right, green 70%, grey 70%)!"
+    "video_script": "Visual: Four swatches render live: left-to-right blue, 135deg orange-pink, radial white-black spotlight, and a sharp 70% green/grey progress bar.\nVoiceover: Four gradient recipes! Left-to-right banner: linear-gradient(to right, darkblue, lightblue). Diagonal button: linear-gradient(135deg, orange, pink). Circular spotlight: radial-gradient(circle, white, black). And a sharp progress bar with NO blending at 70%? Put both colors at the exact same stop: linear-gradient(to right, green 70%, grey 70%)!",
+    "languages": {
+      "en": {
+        "simple_explanation": "The four gradient recipes are: (a) `linear-gradient(to right, darkblue, lightblue)`, (b) `linear-gradient(135deg, orange, pink)`, (c) `radial-gradient(circle, white, black)`, and (d) for a sharp split with no blending, put both colors at the exact same stop: `linear-gradient(to right, green 70%, grey 70%)`.",
+        "missing_basics": [
+          {
+            "term": "Hard Color Stops",
+            "explanation": "When stop 1 ends at 70% and stop 2 ALSO starts at 70%, the fade distance is 0%—creating a crisp sharp line!"
+          }
+        ],
+        "real_life_example": "Progress bars, striped badges, and diagonal split hero backgrounds use sharp gradient stops with zero extra HTML tags.",
+        "funny_example": "Think of gradient blending like an escalator between two floors—set green to stop at 70% and grey to start at 70%, and the escalator vanishes into a crisp step!",
+        "exam_answer": "(a) linear-gradient(to right, darkblue, lightblue)\n(b) linear-gradient(135deg, orange, pink)\n(c) radial-gradient(circle, white, black)\n(d) linear-gradient(to right, green 70%, grey 70%)\n\nTwo differences (Linear vs Radial):\n1. Path: Linear blends along a straight line; Radial spreads outward from a centre point.\n2. Parameters: Linear takes direction/angle (to right, 135deg); Radial takes shape/size/position (circle, ellipse, at center).",
+        "key_points": [
+          "Linear direction uses keywords (to right) or angles (135deg).",
+          "Radial uses shape (circle/ellipse) radiating from centre.",
+          "Hard sharp split: place consecutive color stops at the same % (green 70%, grey 70%)."
+        ],
+        "game_explanations": {
+          "g1": "Matching stops (green 70%, grey 70%) leave zero transition distance.",
+          "g2": "135deg tilts the gradient line diagonally.",
+          "g3": "False! Linear gradients take angles/directions; radial gradients take shape/size/position (like circle)."
+        },
+        "voice_script": "Let's see four super handy gradient recipes! Left to right: linear-gradient(to right, darkblue, lightblue). Diagonal at 135 degrees: linear-gradient(135deg, orange, pink). Circular spotlight: radial-gradient(circle, white, black). And for a sharp progress bar with zero blending at 70%, put both stops at the same spot: green 70%, grey 70%. Got it? Great work!",
+        "ssml": "<speak>Let's see four super handy gradient recipes! <break time=\"300ms\"/> Left to right: <prosody rate=\"92%\">linear-gradient(to right, darkblue, lightblue)</prosody>. Diagonal: <prosody rate=\"92%\">linear-gradient(135deg, orange, pink)</prosody>. Spotlight: <prosody rate=\"92%\">radial-gradient(circle, white, black)</prosody>. <break time=\"300ms\"/> And for a sharp progress bar with no blending, put both colors at <prosody rate=\"92%\">70%</prosody>: green 70%, grey 70%. <break time=\"300ms\"/> Got it? Great work!</speak>",
+        "audio_file": "/audio/html-ch4-q10/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "चार आसान ग्रेडिएंट तरीके: (a) `linear-gradient(to right, darkblue, lightblue)`, (b) `linear-gradient(135deg, orange, pink)`, (c) `radial-gradient(circle, white, black)`, और (d) बिना धुंधला हुए सीधी लाइन पर रंग बदलने के लिए दोनों रंगों को एक ही `70%` पर रखें: `linear-gradient(to right, green 70%, grey 70%)`।",
+        "missing_basics": [
+          {
+            "term": "Hard Color Stops",
+            "explanation": "जब पहला रंग 70% पर खत्म हो और दूसरा भी 70% पर ही शुरू हो, तो बीच में फेड होने की दूरी 0% रहती है—जिससे एक दम साफ तीखी लाइन बनती है!"
+          }
+        ],
+        "real_life_example": "प्रोग्रेस बार, धारीदार बैज और डायगोनल स्प्लिट बैकग्राउंड बिना अतिरिक्त HTML टैग के शार्प ग्रेडिएंट स्टॉप्स से बनाए जाते हैं।",
+        "funny_example": "ग्रेडिएंट ब्लेंडिंग को दो मंजिलों के बीच एस्केलेटर समझो—हरा 70% पर रोको और ग्रे 70% से शुरू करो, तो एस्केलेटर गायब होकर एक सीधी सीढ़ी बन जाती है!",
+        "exam_answer": "(a) linear-gradient(to right, darkblue, lightblue)\n(b) linear-gradient(135deg, orange, pink)\n(c) radial-gradient(circle, white, black)\n(d) linear-gradient(to right, green 70%, grey 70%)\n\nLinear और Radial में दो अंतर:\n1. रास्ता: Linear सीधी रेखा में रंग मिलाता है; Radial केंद्र से बाहर की ओर फैलता है।\n2. पैरामीटर: Linear दिशा या कोण लेता है (to right, 135deg); Radial आकार/साइज/पोजीशन लेता है (circle, ellipse, at center)।",
+        "key_points": [
+          "Linear दिशा के लिए कीवर्ड (to right) या कोण (135deg) इस्तेमाल करता है।",
+          "Radial केंद्र से निकलने के लिए आकार (circle/ellipse) इस्तेमाल करता है।",
+          "शार्प स्प्लिट के लिए लगातार दोनों कलर स्टॉप को एक ही % (green 70%, grey 70%) पर रखें।"
+        ],
+        "game_explanations": {
+          "g1": "एक जैसे स्टॉप (green 70%, grey 70%) बीच में कोई ब्लेंडिंग दूरी नहीं छोड़ते।",
+          "g2": "135deg ग्रेडिएंट लाइन को तिरछा कर देता है।",
+          "g3": "गलत! Linear ग्रेडिएंट कोण/दिशा लेते हैं; radial ग्रेडिएंट आकार/साइज/पोजीशन (जैसे circle) लेते हैं।"
+        },
+        "voice_script": "देखो, चार काम की ग्रेडिएंट रेसिपी सीखते हैं! बाएं से दाएं के लिए linear-gradient(to right, darkblue, lightblue)। 135 डिग्री तिरछे बटन के लिए linear-gradient(135deg, orange, pink)। गोलाकार स्पॉटलाइट के लिए radial-gradient(circle, white, black)। और बिना ब्लेंड हुए 70% पर शार्प प्रोग्रेस बार चाहिए तो दोनों रंग 70% पर लिख दो: green 70%, grey 70%! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, चार काम की ग्रेडिएंट रेसिपी सीखते हैं! <break time=\"300ms\"/> बाएं से दाएं के लिए <prosody rate=\"92%\">to right</prosody>, तिरछे के लिए <prosody rate=\"92%\">135deg</prosody>, और स्पॉटलाइट के लिए <prosody rate=\"92%\">radial-gradient(circle, white, black)</prosody>। <break time=\"300ms\"/> बिना ब्लेंड हुए शार्प प्रोग्रेस बार के लिए दोनों रंग एक ही <prosody rate=\"92%\">70%</prosody> पर लिख दो: green 70%, grey 70%! <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch4-q10/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Chaar clean gradient recipes: (a) `linear-gradient(to right, darkblue, lightblue)`, (b) `linear-gradient(135deg, orange, pink)`, (c) `radial-gradient(circle, white, black)`, aur (d) bina blending ke sharp split ke liye dono colors ko same `70%` mark par rakho: `linear-gradient(to right, green 70%, grey 70%)`.",
+        "missing_basics": [
+          {
+            "term": "Hard Color Stops",
+            "explanation": "Jab stop 1 70% par khatam ho aur stop 2 BHI 70% par hi start ho, toh fade distance 0% rehta hai—aur crisp sharp line banti hai!"
+          }
+        ],
+        "real_life_example": "Progress bars, striped badges, aur diagonal split hero backgrounds bina extra HTML tags ke sharp gradient stops use karte hain.",
+        "funny_example": "Gradient blending ko do floors ke beech escalator samjho—green ko 70% par roko aur grey ko 70% se start karo, toh escalator gayab ho kar crisp step ban jaata hai!",
+        "exam_answer": "(a) linear-gradient(to right, darkblue, lightblue)\n(b) linear-gradient(135deg, orange, pink)\n(c) radial-gradient(circle, white, black)\n(d) linear-gradient(to right, green 70%, grey 70%)\n\nDo differences (Linear vs Radial):\n1. Path: Linear straight line ke along blend karta hai; Radial center point se bahar spread hota hai.\n2. Parameters: Linear direction/angle leta hai (to right, 135deg); Radial shape/size/position leta hai (circle, ellipse, at center).",
+        "key_points": [
+          "Linear direction keywords (to right) ya angles (135deg) use karta hai.",
+          "Radial center se radiate karne ke liye shape (circle/ellipse) use karta hai.",
+          "Hard sharp split: consecutive color stops ko same % par rakho (green 70%, grey 70%)."
+        ],
+        "game_explanations": {
+          "g1": "Matching stops (green 70%, grey 70%) zero transition distance chhodte hain.",
+          "g2": "135deg gradient line ko diagonally tilt karta hai.",
+          "g3": "False! Linear gradients angles/directions lete hain; radial gradients shape/size/position (jaise circle) lete hain."
+        },
+        "voice_script": "Dekho, chaar mast gradient recipes! Left-to-right: linear-gradient(to right, darkblue, lightblue). 135 degree diagonal: linear-gradient(135deg, orange, pink). Circular spotlight: radial-gradient(circle, white, black). Aur 70% par bina blending wala sharp progress bar chahiye toh dono colors same 70% par daal do: green 70%, grey 70%. Samajh aaya? Ekdum sahi!",
+        "ssml": "<speak>Dekho, chaar mast gradient recipes! <break time=\"300ms\"/> Left-to-right: <prosody rate=\"92%\">to right</prosody>, diagonal: <prosody rate=\"92%\">135deg</prosody>, aur spotlight: <prosody rate=\"92%\">radial-gradient(circle, white, black)</prosody>. <break time=\"300ms\"/> Aur sharp progress bar ke liye dono colors same <prosody rate=\"92%\">70%</prosody> par daal do: green 70%, grey 70%. <break time=\"300ms\"/> Samajh aaya? Ekdum sahi!</speak>",
+        "audio_file": "/audio/html-ch4-q10/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch4-q11",
@@ -577,7 +1437,9 @@
     "topic": "Background Properties & Shorthand Hero Banner",
     "order": 11,
     "marks": null,
-    "prerequisites": ["html-ch4-q9"],
+    "prerequisites": [
+      "html-ch4-q9"
+    ],
     "question": "Explain background-color, background-image, background-repeat, background-position, background-size and background-attachment. Write CSS for a full-width hero showing hero.jpg once, centred, covering the whole section, with a dark fallback color, plus the background shorthand.",
     "simple_explanation": "Six properties control every background image: fallback `color`, `image` file, `repeat: no-repeat` (stops wallpaper tiling!), `position: center`, `size: cover`, and `attachment: scroll/fixed`. And in `background` shorthand, remember one golden syntax rule: put a slash `/` between position and size (`center / cover`)!",
     "missing_basics": [
@@ -599,7 +1461,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "In CSS background shorthand, how MUST position and size be separated?",
-        "options": ["With a comma: center, cover", "With a slash: center / cover", "With a dash: center - cover", "With a colon: center: cover"],
+        "options": [
+          "With a comma: center, cover",
+          "With a slash: center / cover",
+          "With a dash: center - cover",
+          "With a colon: center: cover"
+        ],
         "answer_index": 1,
         "explanation": "Shorthand requires `position / size` (e.g. `center / cover`)."
       },
@@ -607,7 +1474,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "To stop a small background image from tiling repeatedly, set background-repeat: _____.",
-        "acceptable_answers": ["no-repeat"],
+        "acceptable_answers": [
+          "no-repeat"
+        ],
         "hint": "No tiling.",
         "explanation": "no-repeat draws the image only once."
       },
@@ -622,7 +1491,84 @@
     "video_file": "",
     "video_title": "Hero Background Shorthand & The Slash Rule",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Hero banner removes tiling with no-repeat, centers photo, covers box, adds #222 fallback, and collapses 5 lines into one shorthand line highlighting `center / cover`.\nVoiceover: Six lines for a clean hero banner—or ONE shorthand line! Start with a dark fallback color #222222, add url('hero.jpg'), stop tiling with no-repeat, and center-cover it. Watch the syntax trap in shorthand: you MUST put a forward slash between position and size—`center / cover`—otherwise the browser throws away the whole line!"
+    "video_script": "Visual: Hero banner removes tiling with no-repeat, centers photo, covers box, adds #222 fallback, and collapses 5 lines into one shorthand line highlighting `center / cover`.\nVoiceover: Six lines for a clean hero banner—or ONE shorthand line! Start with a dark fallback color #222222, add url('hero.jpg'), stop tiling with no-repeat, and center-cover it. Watch the syntax trap in shorthand: you MUST put a forward slash between position and size—`center / cover`—otherwise the browser throws away the whole line!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Six properties control background images: `background-color` (fallback), `background-image`, `background-repeat: no-repeat`, `background-position: center`, `background-size: cover`, and `background-attachment`. In `background` shorthand, always put a slash `/` between position and size: `center / cover`.",
+        "missing_basics": [
+          {
+            "term": "Slash / Between Position and Size",
+            "explanation": "In `background` shorthand, writing `center cover` without `/` is a syntax error—always write `center / cover`!"
+          }
+        ],
+        "real_life_example": "Hero banners always set a dark `background-color` alongside `hero.jpg` so white hero text stays readable during the split-second before the photo finishes loading.",
+        "funny_example": "Forgetting `background-repeat: no-repeat` on a small icon makes the browser tile 400 copies of it across your screen like bathroom wallpaper!",
+        "exam_answer": "Six Properties:\n- background-color: Fallback solid color behind/instead of image.\n- background-image: url(\"...\") or gradient.\n- background-repeat: repeat (default), no-repeat, repeat-x, repeat-y.\n- background-position: center, top, 50% 50%, etc.\n- background-size: cover, contain, auto, or dimensions.\n- background-attachment: scroll (default) or fixed (parallax-like).\n\nLong Form Hero CSS:\n.hero {\n  height: 400px;\n  background-color: #222222;\n  background-image: url(\"hero.jpg\");\n  background-repeat: no-repeat;\n  background-position: center;\n  background-size: cover;\n}\n\nShorthand:\n.hero {\n  height: 400px;\n  background: #222222 url(\"hero.jpg\") no-repeat center / cover;\n}",
+        "key_points": [
+          "Always provide a fallback background-color in case the image loads slowly or fails.",
+          "Use no-repeat, center, and cover for hero banners.",
+          "In shorthand, separate position and size with a slash: center / cover."
+        ],
+        "game_explanations": {
+          "g1": "Shorthand requires `position / size` (e.g. `center / cover`).",
+          "g2": "no-repeat draws the image only once.",
+          "g3": "False! Keep a fallback background-color so text stays readable if the image is slow or missing."
+        },
+        "voice_script": "Let's see how to build a clean hero banner! You can write the six background properties separately, or combine them into one shorthand line: dark fallback color #222222, url('hero.jpg'), no-repeat, and center slash cover. Watch out for that forward slash between position and size—center / cover—without it, the browser ignores the line! Got it? Great job!",
+        "ssml": "<speak>Let's see how to build a clean hero banner! <break time=\"300ms\"/> You can combine <prosody rate=\"92%\">background-color</prosody>, image, <prosody rate=\"92%\">no-repeat</prosody>, position, and size into one shorthand line. <break time=\"300ms\"/> Just watch out for the forward slash between position and size: <prosody rate=\"92%\">center / cover</prosody>—without it, the browser ignores the line! <break time=\"300ms\"/> Got it? Great job!</speak>",
+        "audio_file": "/audio/html-ch4-q11/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "बैकग्राउंड इमेज को छह प्रॉपर्टीज़ कंट्रोल करती हैं: `background-color` (फॉलबैक रंग), `background-image`, `background-repeat: no-repeat`, `background-position: center`, `background-size: cover`, और `background-attachment`। `background` शॉर्टहैंड में position और size के बीच हमेशा स्लैश `/` लगाएं: `center / cover`।",
+        "missing_basics": [
+          {
+            "term": "Position और Size के बीच स्लैश /",
+            "explanation": "`background` शॉर्टहैंड में बिना `/` के `center cover` लिखना सिंटैक्स एरर है—हमेशा `center / cover` लिखें!"
+          }
+        ],
+        "real_life_example": "हीरो बैनर में `hero.jpg` के साथ हमेशा एक डार्क `background-color` दिया जाता है ताकि फोटो लोड होने से पहले भी सफेद टेक्स्ट साफ पढ़ा जा सके।",
+        "funny_example": "छोटे आइकन पर `background-repeat: no-repeat` लगाना भूलने पर ब्राउज़र स्क्रीन पर बाथरूम वॉलपेपर की तरह उसकी 400 कॉपियां चिपका देता है!",
+        "exam_answer": "छह प्रॉपर्टीज़:\n- background-color: इमेज के पीछे या उसकी जगह फॉलबैक सॉलिड रंग।\n- background-image: url(\"...\") या ग्रेडिएंट।\n- background-repeat: repeat (डिफ़ॉल्ट), no-repeat, repeat-x, repeat-y।\n- background-position: center, top, 50% 50%, आदि।\n- background-size: cover, contain, auto, या नाप।\n- background-attachment: scroll (डिफ़ॉल्ट) या fixed।\n\nलॉन्ग फॉर्म हीरो CSS:\n.hero {\n  height: 400px;\n  background-color: #222222;\n  background-image: url(\"hero.jpg\");\n  background-repeat: no-repeat;\n  background-position: center;\n  background-size: cover;\n}\n\nशॉर्टहैंड:\n.hero {\n  height: 400px;\n  background: #222222 url(\"hero.jpg\") no-repeat center / cover;\n}",
+        "key_points": [
+          "इमेज धीरे लोड होने या फेल होने के लिए हमेशा फॉलबैक background-color दें।",
+          "हीरो बैनर के लिए no-repeat, center, और cover का उपयोग करें।",
+          "शॉर्टहैंड में position और size को स्लैश से अलग करें: center / cover।"
+        ],
+        "game_explanations": {
+          "g1": "शॉर्टहैंड में `position / size` (जैसे `center / cover`) लिखना ज़रूरी है।",
+          "g2": "no-repeat इमेज को सिर्फ एक बार दिखाता है।",
+          "g3": "गलत! फॉलबैक background-color रखें ताकि इमेज न होने पर भी टेक्स्ट पढ़ा जा सके।"
+        },
+        "voice_script": "देखो, हीरो बैनर की छह बैकग्राउंड प्रॉपर्टीज़ को एक शॉर्टहैंड लाइन में कैसे लिखते हैं! पहले डार्क फॉलबैक रंग #222222, फिर url('hero.jpg'), फिर no-repeat ताकि इमेज दोहराए नहीं, और आखिर में center / cover। ध्यान रखना, position और size के बीच फॉरवर्ड स्लैश / ज़रूरी है, वरना पूरी लाइन काम नहीं करेगी! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, हीरो बैनर की छह बैकग्राउंड प्रॉपर्टीज़ को एक शॉर्टहैंड लाइन में कैसे लिखते हैं! <break time=\"300ms\"/> पहले डार्क फॉलबैक रंग, फिर <prosody rate=\"92%\">url</prosody>, फिर <prosody rate=\"92%\">no-repeat</prosody>, और आखिर में <prosody rate=\"92%\">center / cover</prosody>। <break time=\"300ms\"/> ध्यान रखना, position और size के बीच स्लैश ज़रूरी है! <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch4-q11/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Chhe properties har background image ko control karti hain: `background-color` (fallback), `background-image`, `background-repeat: no-repeat`, `background-position: center`, `background-size: cover`, aur `background-attachment`. `background` shorthand mein position aur size ke beech hamesha slash `/` lagao: `center / cover`.",
+        "missing_basics": [
+          {
+            "term": "Position aur Size ke Beech Slash /",
+            "explanation": "`background` shorthand mein bina `/` ke `center cover` likhna syntax error hai—hamesha `center / cover` likhein!"
+          }
+        ],
+        "real_life_example": "Hero banners mein `hero.jpg` ke saath hamesha dark `background-color` set hota hai taaki photo load hone se pehle bhi white text readable rahe.",
+        "funny_example": "Chhote icon par `background-repeat: no-repeat` bhoolne par browser screen par bathroom wallpaper ki tarah uski 400 copies tile kar deta hai!",
+        "exam_answer": "Six Properties:\n- background-color: Image ke peeche/jagah fallback solid color.\n- background-image: url(\"...\") ya gradient.\n- background-repeat: repeat (default), no-repeat, repeat-x, repeat-y.\n- background-position: center, top, 50% 50%, etc.\n- background-size: cover, contain, auto, ya dimensions.\n- background-attachment: scroll (default) ya fixed.\n\nLong Form Hero CSS:\n.hero {\n  height: 400px;\n  background-color: #222222;\n  background-image: url(\"hero.jpg\");\n  background-repeat: no-repeat;\n  background-position: center;\n  background-size: cover;\n}\n\nShorthand:\n.hero {\n  height: 400px;\n  background: #222222 url(\"hero.jpg\") no-repeat center / cover;\n}",
+        "key_points": [
+          "Image slow ya fail hone par fallback background-color hamesha dein.",
+          "Hero banners ke liye no-repeat, center, aur cover use karein.",
+          "Shorthand mein position aur size ko slash se separate karein: center / cover."
+        ],
+        "game_explanations": {
+          "g1": "Shorthand mein `position / size` (e.g. `center / cover`) zaroori hai.",
+          "g2": "no-repeat image ko sirf ek baar draw karta hai.",
+          "g3": "False! Fallback background-color rakhein taaki image slow ya missing hone par text readable rahe."
+        },
+        "voice_script": "Dekho, hero banner ki chhe background properties ko ek shorthand line mein kaise likhte hain! Start karo dark fallback color #222222 se, phir url('hero.jpg'), phir no-repeat, aur last mein center slash cover. Bas yaad rakhna, position aur size ke beech forward slash zaroori hai—center / cover—warna browser poori line ignore kar dega! Samajh aaya? Bahut acche!",
+        "ssml": "<speak>Dekho, hero banner ki chhe background properties ko ek shorthand line mein kaise likhte hain! <break time=\"300ms\"/> Start karo fallback <prosody rate=\"92%\">background-color</prosody> se, phir url, <prosody rate=\"92%\">no-repeat</prosody>, aur <prosody rate=\"92%\">center / cover</prosody>. <break time=\"300ms\"/> Position aur size ke beech forward slash zaroori hai! <break time=\"300ms\"/> Samajh aaya? Bahut acche!</speak>",
+        "audio_file": "/audio/html-ch4-q11/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch4-q12",
@@ -632,7 +1578,9 @@
     "topic": "display: none vs visibility: hidden vs opacity: 0",
     "order": 12,
     "marks": null,
-    "prerequisites": ["html-ch4-q1"],
+    "prerequisites": [
+      "html-ch4-q1"
+    ],
     "question": "Which declaration hides an element and removes the space it occupied, so that the elements after it move up?\na) visibility: hidden\nb) display: none\nc) opacity: 0\nd) overflow: hidden",
     "simple_explanation": "`display: none` completely removes the element from layout—everything below slides up to fill the gap! By contrast, `visibility: hidden` and `opacity: 0` just make the element invisible like Harry Potter's invisibility cloak: it's still standing there taking up empty space!",
     "missing_basics": [
@@ -654,7 +1602,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which property makes an element invisible while STILL keeping its empty box space on screen?",
-        "options": ["display: none", "visibility: hidden", "position: static", "box-sizing: none"],
+        "options": [
+          "display: none",
+          "visibility: hidden",
+          "position: static",
+          "box-sizing: none"
+        ],
         "answer_index": 1,
         "explanation": "visibility: hidden hides visuals while keeping layout space intact."
       },
@@ -669,7 +1622,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "An element with _____: 0 is completely transparent, reserves its space, and still receives clicks.",
-        "acceptable_answers": ["opacity"],
+        "acceptable_answers": [
+          "opacity"
+        ],
         "hint": "Transparency from 0 to 1.",
         "explanation": "opacity: 0 renders transparently while remaining interactive."
       }
@@ -677,7 +1632,84 @@
     "video_file": "",
     "video_title": "display: none vs visibility: hidden",
     "video_duration_seconds": 35,
-    "video_script": "Visual: 3 stacked cards: Card 2 gets display: none -> Card 3 snaps up; Card 2 gets visibility: hidden -> Card 2 turns invisible leaving a blank hole.\nVoiceover: Want an element gone AND its space collapsed? Use display: none! Elements below snap right up. Watch what visibility: hidden or opacity: 0 do instead—they turn the card invisible like a magic cloak, leaving an awkward empty hole behind!"
+    "video_script": "Visual: 3 stacked cards: Card 2 gets display: none -> Card 3 snaps up; Card 2 gets visibility: hidden -> Card 2 turns invisible leaving a blank hole.\nVoiceover: Want an element gone AND its space collapsed? Use display: none! Elements below snap right up. Watch what visibility: hidden or opacity: 0 do instead—they turn the card invisible like a magic cloak, leaving an awkward empty hole behind!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`display: none` completely removes the element from layout so elements below move up into its space. By contrast, `visibility: hidden` and `opacity: 0` hide the element visually while keeping its empty space reserved.",
+        "missing_basics": [
+          {
+            "term": "visibility: hidden vs opacity: 0",
+            "explanation": "Both reserve space on screen, but opacity: 0 elements STILL respond to clicks/taps, whereas visibility: hidden elements don't!"
+          }
+        ],
+        "real_life_example": "Accordions, closed modals, and mobile dropdown menus toggle `display: none` so hidden panels don't leave giant blank holes on screen.",
+        "funny_example": "`display: none` fires the person from the room (seat opens up!). `visibility: hidden` puts an invisibility cloak on them—you can't see them, yet their chair is STILL taken!",
+        "exam_answer": "Correct Option: b) display: none\n\nComparison:\n- display: none -> Hidden AND removed from document flow (no space reserved; siblings shift up).\n- visibility: hidden -> Invisible, but space remains reserved (not clickable).\n- opacity: 0 -> Fully transparent, space remains reserved (still clickable).\n- overflow: hidden -> Only clips overflowing child content.",
+        "key_points": [
+          "display: none hides the element AND collapses its space.",
+          "visibility: hidden and opacity: 0 keep the element's space reserved.",
+          "opacity: 0 stays interactive/clickable; visibility: hidden does not."
+        ],
+        "game_explanations": {
+          "g1": "visibility: hidden hides visuals while keeping layout space intact.",
+          "g2": "True! display: none removes the element from layout flow.",
+          "g3": "opacity: 0 renders transparently while remaining interactive."
+        },
+        "voice_script": "Let's see the difference between hiding an element and removing its space! With display: none, the element disappears from layout completely and everything below slides up. With visibility: hidden or opacity: 0, the element turns invisible, but its empty box stays right there taking up space. Also, opacity: 0 can still be clicked, while visibility: hidden cannot. Got it? Nice!",
+        "ssml": "<speak>Let's see the difference between hiding an element and removing its space! <break time=\"300ms\"/> With <prosody rate=\"92%\">display: none</prosody>, the element disappears from layout and everything below slides up. <break time=\"300ms\"/> With <prosody rate=\"92%\">visibility: hidden</prosody> or <prosody rate=\"92%\">opacity: 0</prosody>, it turns invisible but keeps its empty space. <break time=\"300ms\"/> Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch4-q12/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`display: none` एलिमेंट को लेआउट से पूरी तरह हटा देता है ताकि नीचे के एलिमेंट ऊपर खिसक आएं। इसके उलट, `visibility: hidden` और `opacity: 0` एलिमेंट को सिर्फ अदृश्य करते हैं, लेकिन उसकी खाली जगह स्क्रीन पर बनी रहती है।",
+        "missing_basics": [
+          {
+            "term": "visibility: hidden बनाम opacity: 0",
+            "explanation": "दोनों स्क्रीन पर जगह घेरे रखते हैं, लेकिन opacity: 0 वाले एलिमेंट पर क्लिक काम करता है, जबकि visibility: hidden पर नहीं!"
+          }
+        ],
+        "real_life_example": "अकॉर्डियन, बंद मोडल और मोबाइल ड्रॉपडाउन मेन्यू `display: none` का उपयोग करते हैं ताकि छुपी हुई चीज़ें स्क्रीन पर खाली जगह न छोड़ें।",
+        "funny_example": "`display: none` कमरे से आदमी को बाहर भेज देता है (कुर्सी खाली हो गई!)। `visibility: hidden` उसे गायब होने का चोगा पहना देता है—वो दिखता नहीं, पर उसकी कुर्सी अभी भी भरी है!",
+        "exam_answer": "सही विकल्प: b) display: none\n\nतुलना:\n- display: none -> छुप जाता है और डॉक्यूमेंट फ्लो से हट जाता है (कोई जगह नहीं घेरता; नीचे के एलिमेंट ऊपर आते हैं)।\n- visibility: hidden -> अदृश्य, पर जगह बनी रहती है (क्लिक नहीं होता)।\n- opacity: 0 -> पूरी तरह पारदर्शी, जगह बनी रहती है (क्लिक अभी भी होता है)।\n- overflow: hidden -> सिर्फ बाहर निकलने वाले हिस्से को काटता है।",
+        "key_points": [
+          "display: none एलिमेंट को छुपाता है और उसकी जगह भी हटा देता है।",
+          "visibility: hidden और opacity: 0 एलिमेंट की जगह घेरे रखते हैं।",
+          "opacity: 0 क्लिकेबल रहता है; visibility: hidden नहीं।"
+        ],
+        "game_explanations": {
+          "g1": "visibility: hidden दिखना बंद करता है लेकिन लेआउट की जगह बनाए रखता है।",
+          "g2": "सही! display: none एलिमेंट को लेआउट फ्लो से हटा देता है।",
+          "g3": "opacity: 0 पारदर्शी दिखता है लेकिन इंटरैक्टिव बना रहता है।"
+        },
+        "voice_script": "देखो, किसी एलिमेंट को छुपाने के तरीकों में क्या फर्क है! जब आप display: none लगाते हो, तो एलिमेंट लेआउट से ही गायब हो जाता है और नीचे की चीज़ें ऊपर खिसक आती हैं। लेकिन visibility: hidden या opacity: 0 से वो सिर्फ अदृश्य होता है—उसकी खाली जगह वहीं बनी रहती है। फर्क बस इतना कि opacity: 0 पर क्लिक हो सकता है, visibility: hidden पर नहीं। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, किसी एलिमेंट को छुपाने के तरीकों में क्या फर्क है! <break time=\"300ms\"/> <prosody rate=\"92%\">display: none</prosody> एलिमेंट को लेआउट से हटा देता है और नीचे की चीज़ें ऊपर आ जाती हैं। <break time=\"300ms\"/> जबकि <prosody rate=\"92%\">visibility: hidden</prosody> और <prosody rate=\"92%\">opacity: 0</prosody> में खाली जगह बनी रहती है। <break time=\"300ms\"/> समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch4-q12/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`display: none` element ko layout se completely hata deta hai taaki neeche ke elements upar slide ho jaayein. Iske opposite, `visibility: hidden` aur `opacity: 0` element ko sirf invisible karte hain jabki uski empty space reserved rehti hai.",
+        "missing_basics": [
+          {
+            "term": "visibility: hidden vs opacity: 0",
+            "explanation": "Dono screen par space reserve karte hain, par opacity: 0 elements STILL clicks par respond karte hain, jabki visibility: hidden elements nahi!"
+          }
+        ],
+        "real_life_example": "Accordions, closed modals, aur mobile dropdown menus `display: none` toggle karte hain taaki hidden panels blank holes na chhodein.",
+        "funny_example": "`display: none` person ko room se fire kar deta hai (seat khali!). `visibility: hidden` unhe invisibility cloak pehna deta hai—dikhte nahi, par chair STILL occupied hai!",
+        "exam_answer": "Correct Option: b) display: none\n\nComparison:\n- display: none -> Hidden AND document flow se removed (koi space reserve nahi; siblings upar shift hote hain).\n- visibility: hidden -> Invisible, par space reserved rehta hai (clickable nahi).\n- opacity: 0 -> Fully transparent, space reserved rehta hai (still clickable).\n- overflow: hidden -> Sirf overflowing child content clip karta hai.",
+        "key_points": [
+          "display: none element ko hide karta hai AUR uski space collapse karta hai.",
+          "visibility: hidden aur opacity: 0 element ki space reserved rakhte hain.",
+          "opacity: 0 interactive/clickable rehta hai; visibility: hidden nahi."
+        ],
+        "game_explanations": {
+          "g1": "visibility: hidden visuals chhupata hai jabki layout space intact rakhta hai.",
+          "g2": "True! display: none element ko layout flow se hata deta hai.",
+          "g3": "opacity: 0 transparently render hota hai aur interactive rehta hai."
+        },
+        "voice_script": "Dekho, element ko hide karne ke tareekon mein kya farak hai! display: none lagane par element layout se hat jaata hai aur neeche wale elements upar aa jaate hain. Lekin visibility: hidden aur opacity: 0 mein element sirf invisible hota hai—uski empty space wahin rehti hai. Bas opacity: 0 par click kaam karta hai, visibility: hidden par nahi. Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, element ko hide karne ke tareekon mein kya farak hai! <break time=\"300ms\"/> <prosody rate=\"92%\">display: none</prosody> se element layout se hat jaata hai aur neeche ke elements upar aa jaate hain. <break time=\"300ms\"/> Jabki <prosody rate=\"92%\">visibility: hidden</prosody> aur <prosody rate=\"92%\">opacity: 0</prosody> mein space wahin rehti hai. <break time=\"300ms\"/> Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/html-ch4-q12/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch4-q13",
@@ -687,7 +1719,9 @@
     "topic": "display: block vs inline vs inline-block",
     "order": 13,
     "marks": null,
-    "prerequisites": ["html-ch4-q12"],
+    "prerequisites": [
+      "html-ch4-q12"
+    ],
     "question": "Differentiate between display: block, display: inline and display: inline-block, with one example element for each.",
     "simple_explanation": "`block` (like `<div>`, `<p>`, `<h1>`) hogs the whole row on a new line and respects width/height. `inline` (like `<span>`, `<a>`, `<b>`) sits nicely side-by-side inside a sentence, EXCEPT it completely ignores `width`, `height`, and top/bottom `margin`! `inline-block` (like `<button>`, `<input>`) gives you the best of both worlds: sits side-by-side AND respects width/height/margins!",
     "missing_basics": [
@@ -710,9 +1744,18 @@
         "type": "match",
         "prompt": "Match each display mode to its default HTML element & behaviour",
         "pairs": [
-          { "left": "block (<div>, <p>)", "right": "New line; respects width & height" },
-          { "left": "inline (<span>, <a>)", "right": "Same line; ignores width & height" },
-          { "left": "inline-block (<button>)", "right": "Same line; respects width & height" }
+          {
+            "left": "block (<div>, <p>)",
+            "right": "New line; respects width & height"
+          },
+          {
+            "left": "inline (<span>, <a>)",
+            "right": "Same line; ignores width & height"
+          },
+          {
+            "left": "inline-block (<button>)",
+            "right": "Same line; respects width & height"
+          }
         ],
         "explanation": "inline-block combines side-by-side flow with full box sizing."
       },
@@ -727,7 +1770,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "To make <a> links sit side by side while respecting width and vertical padding, set display: _____.",
-        "acceptable_answers": ["inline-block"],
+        "acceptable_answers": [
+          "inline-block"
+        ],
         "hint": "Hybrid of inline and block.",
         "explanation": "display: inline-block allows side-by-side sizing."
       }
@@ -735,7 +1780,84 @@
     "video_file": "",
     "video_title": "block vs inline vs inline-block in 40s",
     "video_duration_seconds": 40,
-    "video_script": "Visual: <div> spans full width on new lines; <span> flows inline ignoring width/height; <button> sits inline-block side by side obeying 120px width.\nVoiceover: Three CSS display modes you must know! `block`—like <div> and <p>—starts on a new line and obeys width and height. `inline`—like <span> and <a>—flows inside text on one line, but ignores width, height, and vertical margin! Need buttons or nav links side-by-side WITH custom width and padding? Use `inline-block`!"
+    "video_script": "Visual: <div> spans full width on new lines; <span> flows inline ignoring width/height; <button> sits inline-block side by side obeying 120px width.\nVoiceover: Three CSS display modes you must know! `block`—like <div> and <p>—starts on a new line and obeys width and height. `inline`—like <span> and <a>—flows inside text on one line, but ignores width, height, and vertical margin! Need buttons or nav links side-by-side WITH custom width and padding? Use `inline-block`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`block` elements (like `<div>`, `<p>`) start on a new line and respect width and height. `inline` elements (like `<span>`, `<a>`) sit side-by-side on the same line, but ignore width, height, and top/bottom margin. `inline-block` elements (like `<button>`, `<input>`) sit side-by-side while respecting width, height, and all margins.",
+        "missing_basics": [
+          {
+            "term": "Why Nav Links Often Use inline-block",
+            "explanation": "Plain <a> links are inline, so padding/width on top/bottom misbehaves until you set display: inline-block (or flex)."
+          }
+        ],
+        "real_life_example": "Horizontal nav pills or button groups use `display: inline-block` (or Flexbox) so buttons sit side-by-side with full clickable height.",
+        "funny_example": "`block` is a bus taking the whole lane; `inline` is a motorcycle weaving inside text that refuses width/height orders; `inline-block` is a compact car sitting side-by-side while obeying width & height!",
+        "exam_answer": "Comparison:\n1. display: block (e.g. <div>, <p>, <h1>, <section>)\n   - Starts on a new line, stretches full parent width by default.\n   - Respects width, height, margin, and padding on all 4 sides.\n\n2. display: inline (e.g. <span>, <a>, <strong>)\n   - Flows side-by-side on the same line (no line break).\n   - Ignores width, height, and top/bottom margin.\n\n3. display: inline-block (e.g. <button>, <input>, <select>)\n   - Flows side-by-side like inline, BUT respects width, height, and all 4 margins/paddings like block.\n\nExample: nav a { display: inline-block; width: 120px; padding: 10px; text-align: center; }",
+        "key_points": [
+          "block: new line + full width + respects width/height (<div>, <p>).",
+          "inline: same line + ignores width/height & top/bottom margin (<span>, <a>).",
+          "inline-block: same line + respects width/height/all margins (<button>, <input>)."
+        ],
+        "game_explanations": {
+          "g1": "inline-block combines side-by-side flow with full box sizing.",
+          "g2": "False! inline elements ignore width and height unless changed to inline-block or block.",
+          "g3": "display: inline-block allows side-by-side sizing."
+        },
+        "voice_script": "Let's see the three classic CSS display modes! Block elements like div and p always start on a new line and obey width and height. Inline elements like span and a sit side-by-side in text, but they completely ignore width, height, and top-bottom margin. Want links or buttons side-by-side AND obeying width and height? Use inline-block, just like button and input! Got it? Awesome!",
+        "ssml": "<speak>Let's see the three classic CSS display modes! <break time=\"300ms\"/> <prosody rate=\"92%\">block</prosody> elements like div and p start on a new line and obey width and height. <prosody rate=\"92%\">inline</prosody> elements like span and a sit on one line, but ignore width and height. <break time=\"300ms\"/> Use <prosody rate=\"92%\">inline-block</prosody> when you want side-by-side flow that still obeys width and height! <break time=\"300ms\"/> Got it? Awesome!</speak>",
+        "audio_file": "/audio/html-ch4-q13/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`block` एलिमेंट्स (जैसे `<div>`, `<p>`) नई लाइन से शुरू होते हैं और width व height मानते हैं। `inline` एलिमेंट्स (जैसे `<span>`, `<a>`) एक ही लाइन में अगल-बगल रहते हैं, लेकिन width, height और ऊपर-नीचे के margin को अनदेखा करते हैं। `inline-block` (जैसे `<button>`, `<input>`) अगल-बगल भी रहते हैं और width, height व सारे margin भी मानते हैं।",
+        "missing_basics": [
+          {
+            "term": "Nav Links में अक्सर inline-block क्यों लगता है",
+            "explanation": "साधारण <a> लिंक inline होते हैं, इसलिए ऊपर-नीचे padding या width ठीक से काम नहीं करती जब तक display: inline-block (या flex) न लगाया जाए।"
+          }
+        ],
+        "real_life_example": "हॉरिजॉन्टल नेविगेशन पिल्स या बटन ग्रुप में `display: inline-block` (या Flexbox) इस्तेमाल होता है ताकि बटन अगल-बगल दिखें और पूरी ऊंचाई पर क्लिक हों।",
+        "funny_example": "`block` पूरी लेन घेरने वाली बस है; `inline` टेक्स्ट के बीच से निकलती बाइक है जो width/height का हुक्म नहीं मानती; `inline-block` कॉम्पैक्ट कार है जो साथ-साथ चलती है और width व height भी मानती है!",
+        "exam_answer": "तुलना:\n1. display: block (उदा. <div>, <p>, <h1>, <section>)\n   - नई लाइन से शुरू होता है, डिफ़ॉल्ट रूप से पूरी चौड़ाई लेता है।\n   - चारों तरफ width, height, margin और padding मानता है।\n\n2. display: inline (उदा. <span>, <a>, <strong>)\n   - एक ही लाइन में अगल-बगल चलता है।\n   - width, height और ऊपर/नीचे के margin को अनदेखा करता है।\n\n3. display: inline-block (उदा. <button>, <input>, <select>)\n   - inline की तरह अगल-बगल चलता है, लेकिन block की तरह width, height और चारों margin/padding मानता है।\n\nउदाहरण: nav a { display: inline-block; width: 120px; padding: 10px; text-align: center; }",
+        "key_points": [
+          "block: नई लाइन + पूरी चौड़ाई + width/height मानता है (<div>, <p>)।",
+          "inline: एक ही लाइन + width/height व ऊपर/नीचे margin अनदेखा करता है (<span>, <a>)।",
+          "inline-block: एक ही लाइन + width/height/सभी margin मानता है (<button>, <input>)।"
+        ],
+        "game_explanations": {
+          "g1": "inline-block अगल-बगल फ्लो के साथ पूरी बॉक्स साइजिंग देता है।",
+          "g2": "गलत! जब तक inline-block या block न किया जाए, inline एलिमेंट width और height को अनदेखा करते हैं।",
+          "g3": "display: inline-block अगल-बगल साइजिंग की अनुमति देता है।"
+        },
+        "voice_script": "देखो, CSS के तीन ज़रूरी display मोड! block एलिमेंट जैसे div और p नई लाइन से शुरू होते हैं और width व height मानते हैं। inline एलिमेंट जैसे span और a एक ही लाइन में रहते हैं, पर width, height और ऊपर-नीचे का margin नहीं मानते। अगर दोनों के फायदे चाहिए—एक लाइन में भी रहें और width-height भी मानें—तो inline-block लगाओ! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, CSS के तीन ज़रूरी display मोड! <break time=\"300ms\"/> <prosody rate=\"92%\">block</prosody> नई लाइन से शुरू होता है और width-height मानता है। <prosody rate=\"92%\">inline</prosody> एक लाइन में रहता है, पर width-height नहीं मानता। <break time=\"300ms\"/> अगर दोनों के फायदे चाहिए तो <prosody rate=\"92%\">inline-block</prosody> लगाओ! <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch4-q13/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`block` elements (jaise `<div>`, `<p>`) nayi line se start hote hain aur width/height maante hain. `inline` elements (jaise `<span>`, `<a>`) ek hi line mein side-by-side rehte hain, par width, height aur top/bottom margin ignore karte hain. `inline-block` (jaise `<button>`, `<input>`) side-by-side bhi rehta hai aur width/height/margins bhi maanta hai.",
+        "missing_basics": [
+          {
+            "term": "Nav Links Aksar inline-block Kyun Use Karte Hain",
+            "explanation": "Plain <a> links inline hote hain, isliye top/bottom padding ya width theek se kaam nahi karti jab tak display: inline-block (ya flex) na lagayein."
+          }
+        ],
+        "real_life_example": "Horizontal nav pills ya button groups `display: inline-block` (ya Flexbox) use karte hain taaki buttons side-by-side rahein with full clickable height.",
+        "funny_example": "`block` poori lane lene wali bus hai; `inline` text ke beech chalne wali bike hai jo width/height orders nahi maanti; `inline-block` compact car hai jo side-by-side bhi chalti hai aur width/height bhi maanti hai!",
+        "exam_answer": "Comparison:\n1. display: block (e.g. <div>, <p>, <h1>, <section>)\n   - Nayi line par start hota hai, default full parent width leta hai.\n   - Width, height, margin, aur padding chaaro sides par respect karta hai.\n\n2. display: inline (e.g. <span>, <a>, <strong>)\n   - Same line par side-by-side flow karta hai.\n   - Width, height, aur top/bottom margin ignore karta hai.\n\n3. display: inline-block (e.g. <button>, <input>, <select>)\n   - Inline ki tarah side-by-side flow karta hai, PAR block ki tarah width, height, aur chaaro margins/paddings respect karta hai.\n\nExample: nav a { display: inline-block; width: 120px; padding: 10px; text-align: center; }",
+        "key_points": [
+          "block: new line + full width + width/height respect karta hai (<div>, <p>).",
+          "inline: same line + width/height & top/bottom margin ignore karta hai (<span>, <a>).",
+          "inline-block: same line + width/height/all margins respect karta hai (<button>, <input>)."
+        ],
+        "game_explanations": {
+          "g1": "inline-block side-by-side flow ke saath full box sizing combine karta hai.",
+          "g2": "False! inline elements width aur height ignore karte hain jab tak inline-block ya block na kiya jaaye.",
+          "g3": "display: inline-block side-by-side sizing allow karta hai."
+        },
+        "voice_script": "Dekho, CSS ke teen classic display modes! block jaise div aur p nayi line se start hote hain aur width-height maante hain. inline jaise span aur a ek line mein rehte hain, par width, height aur top-bottom margin ignore karte hain. Aur agar side-by-side bhi chahiye aur width-height bhi maanni hai, toh inline-block use karo! Samajh aaya? Ekdum badhiya!",
+        "ssml": "<speak>Dekho, CSS ke teen classic display modes! <break time=\"300ms\"/> <prosody rate=\"92%\">block</prosody> nayi line se start hota hai aur width-height maanta hai. <prosody rate=\"92%\">inline</prosody> ek line mein rehta hai, par width-height ignore karta hai. <break time=\"300ms\"/> Dono ka combo chahiye toh <prosody rate=\"92%\">inline-block</prosody> use karo! <break time=\"300ms\"/> Samajh aaya? Ekdum badhiya!</speak>",
+        "audio_file": "/audio/html-ch4-q13/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch4-q14",
@@ -745,7 +1867,9 @@
     "topic": "border Shorthand & Circular Avatar (border-radius: 50%)",
     "order": 14,
     "marks": null,
-    "prerequisites": ["html-ch4-q1"],
+    "prerequisites": [
+      "html-ch4-q1"
+    ],
     "question": "Explain the border shorthand and the border-radius property. Write CSS to turn a 120px x 120px profile image into a circle with a 4px solid green border.",
     "simple_explanation": "`border` combines 3 pieces in one clean line: `4px solid green` (width, style, color—remember `style` like `solid`/`dashed`/`dotted` is REQUIRED, or no border draws!). Then `border-radius: 50%` rounds every corner to half the box—turning a 120x120 square into a perfect circle! Add `object-fit: cover` so photos don't squish!",
     "missing_basics": [
@@ -768,7 +1892,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To turn a 120px x 120px square avatar into a circle, set border-radius: _____.",
-        "acceptable_answers": ["50%"],
+        "acceptable_answers": [
+          "50%"
+        ],
         "hint": "Half of each edge in percentage.",
         "explanation": "border-radius: 50% makes a square perfectly circular."
       },
@@ -783,7 +1909,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "Which property stops a rectangular portrait photo from looking squished inside a 120px x 120px circle?",
-        "options": ["background-repeat: no-repeat", "object-fit: cover", "display: inline", "overflow: visible"],
+        "options": [
+          "background-repeat: no-repeat",
+          "object-fit: cover",
+          "display: inline",
+          "overflow: visible"
+        ],
         "answer_index": 1,
         "explanation": "object-fit: cover crops smoothly while preserving aspect ratio."
       }
@@ -791,6 +1922,86 @@
     "video_file": "",
     "video_title": "Circular Profile Avatar With border-radius: 50%",
     "video_duration_seconds": 35,
-    "video_script": "Visual: 120x120 photo gets a 4px solid green border, corners curve at border-radius: 50%, and object-fit: cover fixes stretching.\nVoiceover: Want a crisp circular profile pic? First, make it a true square: width 120px, height 120px—a rectangle gives an oval! Add border: 4px solid green—remember, never skip `solid` or no border shows! Next, border-radius: 50% rounds it into a circle. Bonus pro tip: add object-fit: cover so faces never look stretched!"
+    "video_script": "Visual: 120x120 photo gets a 4px solid green border, corners curve at border-radius: 50%, and object-fit: cover fixes stretching.\nVoiceover: Want a crisp circular profile pic? First, make it a true square: width 120px, height 120px—a rectangle gives an oval! Add border: 4px solid green—remember, never skip `solid` or no border shows! Next, border-radius: 50% rounds it into a circle. Bonus pro tip: add object-fit: cover so faces never look stretched!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`border` shorthand combines width, style, and color in one line—like `4px solid green`—where `style` (such as `solid` or `dashed`) is required or nothing draws. `border-radius: 50%` on a 120x120 square turns it into a perfect circle, and `object-fit: cover` prevents photos from squishing.",
+        "missing_basics": [
+          {
+            "term": "Why border: 4px green Draws Nothing",
+            "explanation": "border-style defaults to 'none'! Without a style keyword (solid, dashed, dotted, double), the border stays invisible."
+          }
+        ],
+        "real_life_example": "Every social media profile avatar, story ring, and status dot uses a square size + `border-radius: 50%` + `object-fit: cover`.",
+        "funny_example": "Using `border-radius: 50%` on a wide rectangle (`200px x 100px`) doesn't give a circle—it gives an egg/oval! Always make width === height for a true circle!",
+        "exam_answer": "1. border shorthand: border: <width> <style> <color>;\n   - Example: border: 4px solid green; (style like solid/dashed/dotted is required).\n\n2. border-radius: Rounds the corners of the box.\n   - Using 50% on a square element turns it into a circle.\n\nProfile Image CSS:\n.profile {\n  width: 120px;\n  height: 120px;\n  border: 4px solid green;\n  border-radius: 50%;\n  object-fit: cover;\n}",
+        "key_points": [
+          "border shorthand order: width, style, color (e.g. 4px solid green).",
+          "border-style (solid, dashed, etc.) is mandatory for a border to appear.",
+          "border-radius: 50% on a square (120px x 120px) creates a circle.",
+          "Add object-fit: cover so rectangular photos crop cleanly without squishing."
+        ],
+        "game_explanations": {
+          "g1": "border-radius: 50% makes a square perfectly circular.",
+          "g2": "False! border-style defaults to none, so omitting solid/dashed draws nothing.",
+          "g3": "object-fit: cover crops smoothly while preserving aspect ratio."
+        },
+        "voice_script": "Let's see how to make a crisp circular profile image! First, set width: 120px and height: 120px so it's a true square—otherwise you get an oval. Next, add border: 4px solid green; never skip solid or no border shows! Then set border-radius: 50% for a circle, and add object-fit: cover so the photo never stretches. Got it? You nailed Chapter 4!",
+        "ssml": "<speak>Let's see how to make a crisp circular profile image! <break time=\"300ms\"/> Set width and height to <prosody rate=\"92%\">120px</prosody> so it's a true square. Add <prosody rate=\"92%\">border: 4px solid green</prosody>—never skip the style! <break time=\"300ms\"/> Then set <prosody rate=\"92%\">border-radius: 50%</prosody> and <prosody rate=\"92%\">object-fit: cover</prosody> so the photo never stretches. <break time=\"300ms\"/> Got it? You nailed Chapter 4!</speak>",
+        "audio_file": "/audio/html-ch4-q14/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`border` शॉर्टहैंड एक ही लाइन में चौड़ाई, स्टाइल और रंग जोड़ता है—जैसे `4px solid green`—जहां `solid` या `dashed` जैसा स्टाइल लिखना ज़रूरी है वरना बॉर्डर नहीं दिखता। 120x120 के चौकोर बॉक्स पर `border-radius: 50%` लगाने से वह गोल बन जाता है, और `object-fit: cover` फोटो को पिचकने से बचाता है।",
+        "missing_basics": [
+          {
+            "term": "border: 4px green कुछ क्यों नहीं दिखाता",
+            "explanation": "border-style डिफ़ॉल्ट रूप से 'none' होता है! बिना स्टाइल (solid, dashed, dotted, double) के बॉर्डर अदृश्य रहता है।"
+          }
+        ],
+        "real_life_example": "हर सोशल मीडिया प्रोफाइल फोटो, स्टोरी रिंग और स्टेटस डॉट में चौकोर साइज + `border-radius: 50%` + `object-fit: cover` इस्तेमाल होता है।",
+        "funny_example": "चौड़े आयत (`200px x 100px`) पर `border-radius: 50%` लगाने से गोला नहीं, अंडा बनता है! असली गोले के लिए width और height हमेशा बराबर रखें।",
+        "exam_answer": "1. border शॉर्टहैंड: border: <width> <style> <color>;\n   - उदाहरण: border: 4px solid green; (solid/dashed/dotted जैसा स्टाइल ज़रूरी है)।\n\n2. border-radius: बॉक्स के कोनों को गोल करता है।\n   - चौकोर एलिमेंट पर 50% लगाने से वह गोला बन जाता है।\n\nप्रोफाइल इमेज CSS:\n.profile {\n  width: 120px;\n  height: 120px;\n  border: 4px solid green;\n  border-radius: 50%;\n  object-fit: cover;\n}",
+        "key_points": [
+          "border शॉर्टहैंड का क्रम: width, style, color (जैसे 4px solid green)।",
+          "बॉर्डर दिखने के लिए border-style (solid, dashed, आदि) अनिवार्य है।",
+          "चौकोर (120px x 120px) पर border-radius: 50% गोला बनाता है।",
+          "फोटो बिना पिचके क्रॉप हो, इसके लिए object-fit: cover जोड़ें।"
+        ],
+        "game_explanations": {
+          "g1": "border-radius: 50% चौकोर को बिल्कुल गोल बना देता है।",
+          "g2": "गलत! border-style डिफ़ॉल्ट रूप से none होता है, इसलिए solid/dashed न लिखने पर कुछ नहीं बनता।",
+          "g3": "object-fit: cover अनुपात बनाए रखते हुए फोटो को साफ क्रॉप करता है।"
+        },
+        "voice_script": "देखो, गोल प्रोफाइल फोटो बनाना कितना आसान है! पहले width और height दोनों 120px रखो ताकि यह सही चौकोर बने। फिर border: 4px solid green लिखो—solid लिखना मत भूलना, वरना बॉर्डर दिखेगा ही नहीं! अब border-radius: 50% से गोला बनाओ और object-fit: cover जोड़ दो ताकि चेहरा खिंचे नहीं। समझ आया? चैप्टर 4 पूरा हो गया, शाबाश!",
+        "ssml": "<speak>देखो, गोल प्रोफाइल फोटो बनाना कितना आसान है! <break time=\"300ms\"/> पहले width और height दोनों <prosody rate=\"92%\">120px</prosody> रखो। फिर <prosody rate=\"92%\">border: 4px solid green</prosody> लिखो—solid मत भूलना! <break time=\"300ms\"/> अब <prosody rate=\"92%\">border-radius: 50%</prosody> और <prosody rate=\"92%\">object-fit: cover</prosody> जोड़ दो। <break time=\"300ms\"/> समझ आया? चैप्टर 4 पूरा हो गया, शाबाश!</speak>",
+        "audio_file": "/audio/html-ch4-q14/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`border` shorthand ek line mein width, style, aur color combine karta hai—jaise `4px solid green`—jisme `style` (jaise `solid` ya `dashed`) zaroori hai warna border draw nahi hota. 120x120 square par `border-radius: 50%` use perfect circle banata hai, aur `object-fit: cover` photo ko squish hone se bachata hai.",
+        "missing_basics": [
+          {
+            "term": "border: 4px green Kuch Draw Kyun Nahi Karta",
+            "explanation": "border-style default 'none' hota hai! Bina style keyword (solid, dashed, dotted, double) ke border invisible rehta hai."
+          }
+        ],
+        "real_life_example": "Har social media profile avatar, story ring, aur status dot square size + `border-radius: 50%` + `object-fit: cover` use karta hai.",
+        "funny_example": "Wide rectangle (`200px x 100px`) par `border-radius: 50%` lagane se circle nahi, egg/oval banta hai! True circle ke liye width aur height hamesha equal rakho!",
+        "exam_answer": "1. border shorthand: border: <width> <style> <color>;\n   - Example: border: 4px solid green; (solid/dashed/dotted jaisa style zaroori hai).\n\n2. border-radius: Box ke corners round karta hai.\n   - Square element par 50% use karne se circle ban jaata hai.\n\nProfile Image CSS:\n.profile {\n  width: 120px;\n  height: 120px;\n  border: 4px solid green;\n  border-radius: 50%;\n  object-fit: cover;\n}",
+        "key_points": [
+          "border shorthand order: width, style, color (e.g. 4px solid green).",
+          "Border dikhne ke liye border-style (solid, dashed, etc.) mandatory hai.",
+          "Square (120px x 120px) par border-radius: 50% circle banata hai.",
+          "Rectangular photos bina squish hue crop hon, iske liye object-fit: cover add karein."
+        ],
+        "game_explanations": {
+          "g1": "border-radius: 50% square ko perfectly circular banata hai.",
+          "g2": "False! border-style default none hota hai, isliye solid/dashed chhodne par kuch draw nahi hota.",
+          "g3": "object-fit: cover aspect ratio preserve karte hue smoothly crop karta hai."
+        },
+        "voice_script": "Dekho, crisp circular profile pic kaise banate hain! Pehle width: 120px aur height: 120px rakho taaki true square bane. Phir border: 4px solid green lagao—solid likhna mat bhoolna warna border nahi dikhega! Ab border-radius: 50% se circle banao aur object-fit: cover add kar do taaki photo stretch na ho. Samajh aaya? Chapter 4 complete, shabash!",
+        "ssml": "<speak>Dekho, crisp circular profile pic kaise banate hain! <break time=\"300ms\"/> Pehle width aur height <prosody rate=\"92%\">120px</prosody> rakho. Phir <prosody rate=\"92%\">border: 4px solid green</prosody> lagao—solid mat bhoolna! <break time=\"300ms\"/> Ab <prosody rate=\"92%\">border-radius: 50%</prosody> aur <prosody rate=\"92%\">object-fit: cover</prosody> add kar do. <break time=\"300ms\"/> Samajh aaya? Chapter 4 complete, shabash!</speak>",
+        "audio_file": "/audio/html-ch4-q14/hinglish.mp3"
+      }
+    }
   }
 ]

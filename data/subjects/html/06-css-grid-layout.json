@@ -7,7 +7,9 @@
     "topic": "Calculating Column Widths with fr Units",
     "order": 1,
     "marks": null,
-    "prerequisites": ["html-ch5-q3"],
+    "prerequisites": [
+      "html-ch5-q3"
+    ],
     "question": "A grid container is 800px wide, has no gap, and uses grid-template-columns: 1fr 3fr;. How wide is the second column?\na) 200px\nb) 400px\nc) 600px\nd) 800px",
     "simple_explanation": "`fr` stands for 'fraction of free space'! Total shares = `1 + 3 = 4` parts. Divide 800px by 4 = `200px` per `1fr`. So the first column gets `1 x 200 = 200px`, and the second column gets `3 x 200 = 600px`!",
     "missing_basics": [
@@ -29,7 +31,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In a 900px container with no gap and grid-template-columns: 1fr 2fr;, 1fr equals _____px.",
-        "acceptable_answers": ["300", "300px"],
+        "acceptable_answers": [
+          "300",
+          "300px"
+        ],
         "hint": "900 / (1 + 2).",
         "explanation": "1 + 2 = 3 parts; 900 / 3 = 300px."
       },
@@ -44,7 +49,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "If a 932px container has gap: 16px and repeat(3, 1fr), how much width is left for the 3fr tracks BEFORE dividing by 3?",
-        "options": ["932px", "916px", "900px", "884px"],
+        "options": [
+          "932px",
+          "916px",
+          "900px",
+          "884px"
+        ],
         "answer_index": 2,
         "explanation": "3 columns have 2 gaps between them: 932 - 2(16) = 900px, so each 1fr = 300px!"
       }
@@ -52,7 +62,84 @@
     "video_file": "",
     "video_title": "CSS Grid fr Units in 30 Seconds",
     "video_duration_seconds": 30,
-    "video_script": "Visual: 800px grid splits into 4 equal 200px chunks; 1 chunk goes to column 1 (200px) and 3 chunks merge into column 2 (600px).\nVoiceover: What does `1fr 3fr` mean in CSS Grid? Think of `fr` as shares of leftover space! Total shares: 1 plus 3 equals 4. Divide 800px by 4 to get 200px per share. Column one gets 1 share (200px); column two gets 3 shares (600px)! If there's a gap, subtract gaps first—fr shares the rest!"
+    "video_script": "Visual: 800px grid splits into 4 equal 200px chunks; 1 chunk goes to column 1 (200px) and 3 chunks merge into column 2 (600px).\nVoiceover: What does `1fr 3fr` mean in CSS Grid? Think of `fr` as shares of leftover space! Total shares: 1 plus 3 equals 4. Divide 800px by 4 to get 200px per share. Column one gets 1 share (200px); column two gets 3 shares (600px)! If there's a gap, subtract gaps first—fr shares the rest!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`fr` stands for a fraction of free space in a grid container. With `grid-template-columns: 1fr 3fr;`, total shares are `1 + 3 = 4`. In an 800px container with no gap, `1fr` equals `800 / 4 = 200px`, so the second column (`3fr`) is `3 x 200 = 600px` wide.",
+        "missing_basics": [
+          {
+            "term": "The fr Unit",
+            "explanation": "fr divides REMAINING free space in a grid container after fixed pixel tracks and gaps are subtracted."
+          }
+        ],
+        "real_life_example": "Sidebar + main content layouts use `1fr 3fr` so the main area is always 3x wider than the sidebar on any screen size.",
+        "funny_example": "Think of `1fr 3fr` like splitting an 8-slice pizza 1-to-3: you eat 2 slices (`200px`), your friend eats 6 slices (`600px`)!",
+        "exam_answer": "Correct Option: c) 600px\n\nWorking:\n- Total fraction units = 1fr + 3fr = 4fr.\n- Container width (with 0 gap) = 800px.\n- 1fr = 800px / 4 = 200px.\n- Second column (3fr) = 3 x 200px = 600px.",
+        "key_points": [
+          "fr splits remaining container space proportionally.",
+          "Total shares = sum of all fr values (1 + 3 = 4).",
+          "With 0 gap in 800px: 1fr = 200px, 3fr = 600px."
+        ],
+        "game_explanations": {
+          "g1": "1 + 2 = 3 parts; 900 / 3 = 300px.",
+          "g2": "False! fr stands for a 'fraction' of free space in the grid container.",
+          "g3": "3 columns have 2 gaps between them: 932 - 2(16) = 900px, so each 1fr = 300px!"
+        },
+        "voice_script": "Let's see how fr units work in CSS Grid! Think of fr as a fraction of the remaining free space. In 1fr 3fr, the total shares are 1 plus 3, which is 4. Divide 800px by 4 and you get 200px per 1fr. So column one is 200px and column two—3fr—is 600px! If there is a gap, subtract the gaps first. Got it? Great start!",
+        "ssml": "<speak>Let's see how <prosody rate=\"92%\">fr</prosody> units work in CSS Grid! <break time=\"300ms\"/> Think of fr as a fraction of the remaining free space. In <prosody rate=\"92%\">1fr 3fr</prosody>, total shares are 4. <break time=\"300ms\"/> Divide 800px by 4 to get 200px per 1fr, so the second column (<prosody rate=\"92%\">3fr</prosody>) is 600px! <break time=\"300ms\"/> Got it? Great start!</speak>",
+        "audio_file": "/audio/html-ch6-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`fr` का मतलब ग्रिड कंटेनर में बची हुई खाली जगह का हिस्सा (fraction) होता है। `grid-template-columns: 1fr 3fr;` में कुल हिस्से `1 + 3 = 4` हैं। बिना किसी गैप वाले 800px कंटेनर में `1fr = 800 / 4 = 200px` होगा, इसलिए दूसरा कॉलम (`3fr`) `3 x 200 = 600px` चौड़ा होगा।",
+        "missing_basics": [
+          {
+            "term": "fr यूनिट",
+            "explanation": "fr ग्रिड कंटेनर में फिक्स्ड पिक्सल ट्रैक और गैप घटाने के बाद बची हुई खाली जगह को बांटता है।"
+          }
+        ],
+        "real_life_example": "साइडबार और मुख्य सामग्री वाले लेआउट में `1fr 3fr` का उपयोग होता है ताकि हर स्क्रीन पर मुख्य हिस्सा साइडबार से 3 गुना चौड़ा रहे।",
+        "funny_example": "`1fr 3fr` को 8 स्लाइस वाले पिज़्ज़ा को 1:3 में बांटने जैसा समझें: आप 2 स्लाइस (`200px`) खाते हैं, और आपका दोस्त 6 स्लाइस (`600px`)!",
+        "exam_answer": "सही विकल्प: c) 600px\n\nगणना:\n- कुल fraction यूनिट = 1fr + 3fr = 4fr।\n- कंटेनर की चौड़ाई (0 गैप के साथ) = 800px।\n- 1fr = 800px / 4 = 200px।\n- दूसरा कॉलम (3fr) = 3 x 200px = 600px।",
+        "key_points": [
+          "fr बची हुई कंटेनर जगह को अनुपात में बांटता है।",
+          "कुल हिस्से = सभी fr वैल्यू का योग (1 + 3 = 4)।",
+          "800px में 0 गैप के साथ: 1fr = 200px, 3fr = 600px।"
+        ],
+        "game_explanations": {
+          "g1": "1 + 2 = 3 हिस्से; 900 / 3 = 300px।",
+          "g2": "गलत! fr का मतलब ग्रिड कंटेनर में खाली जगह का 'fraction' होता है।",
+          "g3": "3 कॉलम के बीच 2 गैप होते हैं: 932 - 2(16) = 900px, इसलिए हर 1fr = 300px!"
+        },
+        "voice_script": "देखो, CSS Grid में fr का मतलब है बची हुई खाली जगह का हिस्सा! 1fr 3fr में कुल हिस्से हुए 1 और 3 मिलाकर 4। 800px को 4 से भाग दो तो 1fr मिला 200px। मतलब पहला कॉलम 200px और दूसरा कॉलम 3fr यानी 600px! अगर बीच में gap हो तो पहले gap घटा लेना। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, CSS Grid में <prosody rate=\"92%\">fr</prosody> का मतलब है बची हुई खाली जगह का हिस्सा! <break time=\"300ms\"/> <prosody rate=\"92%\">1fr 3fr</prosody> में कुल 4 हिस्से हुए। 800px को 4 से भाग दो तो 1fr मिला 200px। <break time=\"300ms\"/> तो दूसरा कॉलम <prosody rate=\"92%\">3fr</prosody> यानी 600px का होगा! <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch6-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`fr` ka matlab grid container mein bachi hui free space ka fraction hota hai. `grid-template-columns: 1fr 3fr;` mein total shares `1 + 3 = 4` hain. Bina gap wale 800px container mein `1fr` = `800 / 4 = 200px`, isliye second column (`3fr`) `3 x 200 = 600px` wide hoga.",
+        "missing_basics": [
+          {
+            "term": "fr Unit",
+            "explanation": "fr fixed pixel tracks aur gaps subtract karne ke baad bachi hui REMAINING free space ko divide karta hai."
+          }
+        ],
+        "real_life_example": "Sidebar + main content layouts `1fr 3fr` use karte hain taaki main area har screen par sidebar se 3x wide rahe.",
+        "funny_example": "`1fr 3fr` ko 8-slice pizza ko 1-to-3 split karne jaisa samjho: aap 2 slices (`200px`) khaate ho, aur aapka friend 6 slices (`600px`)!",
+        "exam_answer": "Correct Option: c) 600px\n\nWorking:\n- Total fraction units = 1fr + 3fr = 4fr.\n- Container width (0 gap ke saath) = 800px.\n- 1fr = 800px / 4 = 200px.\n- Second column (3fr) = 3 x 200px = 600px.",
+        "key_points": [
+          "fr remaining container space ko proportionally split karta hai.",
+          "Total shares = sabhi fr values ka sum (1 + 3 = 4).",
+          "800px mein 0 gap ke saath: 1fr = 200px, 3fr = 600px."
+        ],
+        "game_explanations": {
+          "g1": "1 + 2 = 3 parts; 900 / 3 = 300px.",
+          "g2": "False! fr ka matlab grid container mein free space ka 'fraction' hota hai.",
+          "g3": "3 columns ke beech 2 gaps hote hain: 932 - 2(16) = 900px, toh har 1fr = 300px!"
+        },
+        "voice_script": "Dekho, CSS Grid mein fr ka matlab hai free space ka fraction! 1fr 3fr mein total shares hue 1 + 3 = 4. 800px ko 4 se divide karo toh 1fr aaya 200px. Toh pehla column 200px aur doosra column 3fr yaani 600px! Agar gap ho toh pehle gaps minus kar lena. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, CSS Grid mein <prosody rate=\"92%\">fr</prosody> ka matlab hai free space ka fraction! <break time=\"300ms\"/> <prosody rate=\"92%\">1fr 3fr</prosody> mein total shares hue 4. 800px ko 4 se divide karo toh 1fr aaya 200px. <break time=\"300ms\"/> Toh second column <prosody rate=\"92%\">3fr</prosody> yaani 600px! <break time=\"300ms\"/> Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch6-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch6-q2",
@@ -62,7 +149,9 @@
     "topic": "Middle Column Twice as Wide (1fr 2fr 1fr)",
     "order": 2,
     "marks": null,
-    "prerequisites": ["html-ch6-q1"],
+    "prerequisites": [
+      "html-ch6-q1"
+    ],
     "question": "Which declaration creates three columns in which the middle column is twice as wide as each of the side columns?\na) grid-template-columns: 1fr 1fr 2fr;\nb) grid-template-columns: 1fr 2fr 1fr;\nc) grid-template-columns: repeat(3, 2fr);\nd) grid-template-columns: 2fr 1fr 2fr;",
     "simple_explanation": "Read the column widths left-to-right! Left = `1fr`, Middle = `2fr` (twice as wide!), Right = `1fr`. Together: `1fr 2fr 1fr` (creating 25% | 50% | 25% automatically!).",
     "missing_basics": [
@@ -84,7 +173,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "What column widths does grid-template-columns: repeat(3, 2fr); create in a 600px gapless container?",
-        "options": ["150px, 300px, 150px", "200px, 200px, 200px", "2px, 2px, 2px", "100px, 200px, 300px"],
+        "options": [
+          "150px, 300px, 150px",
+          "200px, 200px, 200px",
+          "2px, 2px, 2px",
+          "100px, 200px, 300px"
+        ],
         "answer_index": 1,
         "explanation": "Equal fr values (2fr, 2fr, 2fr) divide space equally: 200px each."
       },
@@ -92,7 +186,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "In grid-template-columns: 1fr 2fr 1fr;, the middle column takes _____% of a gapless container.",
-        "acceptable_answers": ["50", "50%"],
+        "acceptable_answers": [
+          "50",
+          "50%"
+        ],
         "hint": "2 out of 4 shares.",
         "explanation": "2 / (1 + 2 + 1) = 2/4 = 50%."
       },
@@ -107,7 +204,84 @@
     "video_file": "",
     "video_title": "1fr 2fr 1fr Classic 3-Column Proportions",
     "video_duration_seconds": 30,
-    "video_script": "Visual: 3-column layout shows left 1fr (25%), wide middle 2fr (50%), right 1fr (25%), contrasted with equal repeat(3, 2fr).\nVoiceover: Need 3 columns where the middle is twice as wide as the sides? Write them left-to-right: `grid-template-columns: 1fr 2fr 1fr;`! That splits space into 25%, 50%, 25%. Don't fall for `repeat(3, 2fr)`—three identical 2fr columns just give three equal thirds!"
+    "video_script": "Visual: 3-column layout shows left 1fr (25%), wide middle 2fr (50%), right 1fr (25%), contrasted with equal repeat(3, 2fr).\nVoiceover: Need 3 columns where the middle is twice as wide as the sides? Write them left-to-right: `grid-template-columns: 1fr 2fr 1fr;`! That splits space into 25%, 50%, 25%. Don't fall for `repeat(3, 2fr)`—three identical 2fr columns just give three equal thirds!",
+    "languages": {
+      "en": {
+        "simple_explanation": "List the column widths from left to right: left = `1fr`, middle = `2fr` (twice each side), right = `1fr`, giving `grid-template-columns: 1fr 2fr 1fr;` (25%, 50%, 25%). Option `repeat(3, 2fr)` is a trap because three equal `2fr` columns just divide space into three equal thirds.",
+        "missing_basics": [
+          {
+            "term": "Space-Separated Track List",
+            "explanation": "The number of values in grid-template-columns directly sets the number of columns (3 values = 3 columns)."
+          }
+        ],
+        "real_life_example": "Three-column app shells (left nav, wide central feed, right activity bar) use `1fr 2fr 1fr`.",
+        "funny_example": "Option c) `repeat(3, 2fr)` is the sneaky trap—giving ALL three columns `2fr` makes them EQUAL (`2:2:2` is the same as `1:1:1`), not twice as wide in the middle!",
+        "exam_answer": "Correct Option: b) grid-template-columns: 1fr 2fr 1fr;\n\nExplanation:\n- Three values define 3 columns.\n- Left = 1fr (25%), Middle = 2fr (50%, twice each side), Right = 1fr (25%).\n- Option c) repeat(3, 2fr) creates three EQUAL columns.",
+        "key_points": [
+          "Each value in grid-template-columns defines one column track.",
+          "1fr 2fr 1fr creates 25% | 50% | 25% proportions.",
+          "repeat(3, 2fr) makes all three columns equal width."
+        ],
+        "game_explanations": {
+          "g1": "Equal fr values (2fr, 2fr, 2fr) divide space equally: 200px each.",
+          "g2": "2 / (1 + 2 + 1) = 2/4 = 50%.",
+          "g3": "False! It creates 3 columns (one per value listed), sized in 1:2:1 ratio."
+        },
+        "voice_script": "Let's see how to make three columns where the middle one is twice as wide as the sides! Just write them left to right: 1fr 2fr 1fr. That gives 25%, 50%, and 25%. Don't fall for repeat(3, 2fr)—making all three columns 2fr just creates three equal columns! Got it? Nice!",
+        "ssml": "<speak>Let's see how to make three columns where the middle one is twice as wide as the sides! <break time=\"300ms\"/> Write them left to right: <prosody rate=\"92%\">grid-template-columns: 1fr 2fr 1fr;</prosody>. That gives 25%, 50%, and 25%. <break time=\"300ms\"/> Don't fall for <prosody rate=\"92%\">repeat(3, 2fr)</prosody>—three identical 2fr columns are still equal thirds! <break time=\"300ms\"/> Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch6-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "बाएं से दाएं कॉलम की चौड़ाई लिखें: बायां = `1fr`, बीच का = `2fr` (दोनों किनारों से दोगुना), दायां = `1fr`, यानी `grid-template-columns: 1fr 2fr 1fr;` (25%, 50%, 25%)। `repeat(3, 2fr)` एक जाल है क्योंकि तीनों को `2fr` देने से तीनों कॉलम बराबर ही बनेंगे।",
+        "missing_basics": [
+          {
+            "term": "स्पेस से अलग ट्रैक सूची",
+            "explanation": "grid-template-columns में जितनी वैल्यू लिखी जाती हैं, उतने ही कॉलम बनते हैं (3 वैल्यू = 3 कॉलम)।"
+          }
+        ],
+        "real_life_example": "तीन-कॉलम वाले ऐप लेआउट (बायां नेव, चौड़ा बीच का फीड, दायां एक्टिविटी बार) `1fr 2fr 1fr` का उपयोग करते हैं।",
+        "funny_example": "विकल्प c) `repeat(3, 2fr)` एक चालाक जाल है—तीनों कॉलम को `2fr` देने से वे बराबर (`2:2:2` यानी `1:1:1`) हो जाते हैं, बीच वाला दोगुना नहीं होता!",
+        "exam_answer": "सही विकल्प: b) grid-template-columns: 1fr 2fr 1fr;\n\nव्याख्या:\n- तीन वैल्यू 3 कॉलम बनाती हैं।\n- बायां = 1fr (25%), बीच = 2fr (50%, किनारों से दोगुना), दायां = 1fr (25%)।\n- विकल्प c) repeat(3, 2fr) तीन बराबर कॉलम बनाता है।",
+        "key_points": [
+          "grid-template-columns की हर वैल्यू एक कॉलम ट्रैक तय करती है।",
+          "1fr 2fr 1fr से 25% | 50% | 25% अनुपात बनता है।",
+          "repeat(3, 2fr) तीनों कॉलम को बराबर चौड़ाई का बनाता है।"
+        ],
+        "game_explanations": {
+          "g1": "बराबर fr वैल्यू (2fr, 2fr, 2fr) जगह को बराबर बांटती हैं: हर कॉलम 200px।",
+          "g2": "2 / (1 + 2 + 1) = 2/4 = 50%।",
+          "g3": "गलत! यह 3 कॉलम (प्रति वैल्यू एक) बनाता है, जिनका अनुपात 1:2:1 होता है।"
+        },
+        "voice_script": "देखो, अगर तीन कॉलम बनाने हों और बीच वाला दोनों किनारों से दोगुना चौड़ा हो, तो बाएं से दाएं लिख दो: 1fr 2fr 1fr! इससे 25%, 50% और 25% जगह बंट जाती है। repeat(3, 2fr) के जाल में मत फंसना—क्योंकि तीनों 2fr होने का मतलब तीनों बराबर ही होंगे! समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, अगर तीन कॉलम बनाने हों और बीच वाला किनारों से दोगुना चौड़ा हो, तो बाएं से दाएं लिख दो: <prosody rate=\"92%\">1fr 2fr 1fr</prosody>! <break time=\"300ms\"/> इससे 25%, 50%, 25% जगह बंट जाती है। <prosody rate=\"92%\">repeat(3, 2fr)</prosody> से तो तीनों कॉलम बराबर ही बनेंगे! <break time=\"300ms\"/> समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch6-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Left-to-right column widths likho: left = `1fr`, middle = `2fr` (dono sides se twice wide), right = `1fr`, yaani `grid-template-columns: 1fr 2fr 1fr;` (25%, 50%, 25%). `repeat(3, 2fr)` ek trap hai kyunki teeno columns ko `2fr` dene se teeno equal thirds hi bante hain.",
+        "missing_basics": [
+          {
+            "term": "Space-Separated Track List",
+            "explanation": "grid-template-columns mein jitni values hoti hain, utne hi columns bante hain (3 values = 3 columns)."
+          }
+        ],
+        "real_life_example": "Three-column app shells (left nav, wide central feed, right activity bar) `1fr 2fr 1fr` use karte hain.",
+        "funny_example": "Option c) `repeat(3, 2fr)` sneaky trap hai—TEENO columns ko `2fr` dene se wo EQUAL (`2:2:2` yaani `1:1:1`) ban jaate hain, middle wala twice wide nahi hota!",
+        "exam_answer": "Correct Option: b) grid-template-columns: 1fr 2fr 1fr;\n\nExplanation:\n- Teen values 3 columns define karti hain.\n- Left = 1fr (25%), Middle = 2fr (50%, har side se twice), Right = 1fr (25%).\n- Option c) repeat(3, 2fr) teen EQUAL columns banata hai.",
+        "key_points": [
+          "grid-template-columns mein har value ek column track define karti hai.",
+          "1fr 2fr 1fr 25% | 50% | 25% proportions banata hai.",
+          "repeat(3, 2fr) teeno columns ko equal width ka banata hai."
+        ],
+        "game_explanations": {
+          "g1": "Equal fr values (2fr, 2fr, 2fr) space ko equally divide karti hain: 200px each.",
+          "g2": "2 / (1 + 2 + 1) = 2/4 = 50%.",
+          "g3": "False! Ye 3 columns banata hai (har listed value ke liye ek), 1:2:1 ratio mein."
+        },
+        "voice_script": "Dekho, agar 3 columns chahiye jahan middle wala sides se double wide ho, toh left-to-right likho: 1fr 2fr 1fr! Ye 25%, 50%, 25% split karta hai. repeat(3, 2fr) ke trap mein mat aana—teeno 2fr hone se teeno equal thirds hi banenge! Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, agar 3 columns chahiye jahan middle wala sides se double wide ho, toh likho: <prosody rate=\"92%\">1fr 2fr 1fr</prosody>! <break time=\"300ms\"/> Ye 25%, 50%, 25% split karta hai. <prosody rate=\"92%\">repeat(3, 2fr)</prosody> mein teeno equal thirds hi banenge! <break time=\"300ms\"/> Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/html-ch6-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch6-q3",
@@ -117,7 +291,9 @@
     "topic": "Grid gap Shorthand (row-gap then column-gap)",
     "order": 3,
     "marks": null,
-    "prerequisites": ["html-ch6-q1"],
+    "prerequisites": [
+      "html-ch6-q1"
+    ],
     "question": "Which declaration on a grid container gives 10px of space between rows and 30px of space between columns?\na) gap: 30px 10px;\nb) gap: 10px 30px;\nc) margin: 10px 30px;\nd) padding: 10px 30px;",
     "simple_explanation": "Remember `gap: <row-gap> <column-gap>;` — **Rows first, Columns second**! So `gap: 10px 30px;` puts `10px` between rows and `30px` between columns (without adding extra margin around the outer container edges!).",
     "missing_basics": [
@@ -139,7 +315,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In gap: 12px 24px;, the space between COLUMNS is _____px.",
-        "acceptable_answers": ["24", "24px"],
+        "acceptable_answers": [
+          "24",
+          "24px"
+        ],
         "hint": "Row first, column second.",
         "explanation": "The second value (24px) is column-gap."
       },
@@ -154,7 +333,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "Which property replaces the older grid-gap name in modern CSS (and works in Flexbox too)?",
-        "options": ["spacing", "gutter", "gap", "track-gap"],
+        "options": [
+          "spacing",
+          "gutter",
+          "gap",
+          "track-gap"
+        ],
         "answer_index": 2,
         "explanation": "gap works in both CSS Grid and CSS Flexbox."
       }
@@ -162,7 +346,84 @@
     "video_file": "",
     "video_title": "Grid gap Order: Row First, Column Second",
     "video_duration_seconds": 30,
-    "video_script": "Visual: 2x2 card grid shows 10px horizontal gap bars between rows and 30px vertical gap bars between columns, with gap: 10px 30px.\nVoiceover: Two-value `gap` in CSS Grid—which comes first, rows or columns? Think matrix order: Row first, Column second! So 10px between rows and 30px between columns is `gap: 10px 30px;`. And remember, `gap` only puts gutters BETWEEN cards, never on the outer walls!"
+    "video_script": "Visual: 2x2 card grid shows 10px horizontal gap bars between rows and 30px vertical gap bars between columns, with gap: 10px 30px.\nVoiceover: Two-value `gap` in CSS Grid—which comes first, rows or columns? Think matrix order: Row first, Column second! So 10px between rows and 30px between columns is `gap: 10px 30px;`. And remember, `gap` only puts gutters BETWEEN cards, never on the outer walls!",
+    "languages": {
+      "en": {
+        "simple_explanation": "In 2-value `gap` shorthand, the order is `gap: <row-gap> <column-gap>;`—rows first, columns second. So `gap: 10px 30px;` puts 10px between rows and 30px between columns, without adding space around the outer edges.",
+        "missing_basics": [
+          {
+            "term": "gap vs margin/padding",
+            "explanation": "gap ONLY adds space BETWEEN adjacent grid/flex items—never around the outer container walls."
+          }
+        ],
+        "real_life_example": "Card grids often use tight vertical spacing (`10px`) or generous horizontal gutters (`30px`) with `gap: 10px 30px`.",
+        "funny_example": "Rows come before columns in `gap: 10px 30px`—just like saying 'row i, column j' in matrices!",
+        "exam_answer": "Correct Option: b) gap: 10px 30px;\n\nExplanation:\n- 2-value gap shorthand: gap: <row-gap> <column-gap>;\n- First value (10px) = space between rows.\n- Second value (30px) = space between columns.",
+        "key_points": [
+          "gap: <row-gap> <column-gap> (Row first, Column second).",
+          "Single value (e.g. gap: 16px) sets both row and column gaps.",
+          "gap only puts space BETWEEN items, not on outer edges."
+        ],
+        "game_explanations": {
+          "g1": "The second value (24px) is column-gap.",
+          "g2": "False! gap only creates gutters BETWEEN tracks, not outside.",
+          "g3": "gap works in both CSS Grid and CSS Flexbox."
+        },
+        "voice_script": "Let's see the order for 2-value gap in CSS Grid! Just like matrices, it's always row first, column second. So 10px between rows and 30px between columns is gap: 10px 30px. And remember, gap only puts space between items, never on the outside edges. Got it? Awesome!",
+        "ssml": "<speak>Let's see the order for 2-value <prosody rate=\"92%\">gap</prosody> in CSS Grid! <break time=\"300ms\"/> It's always row first, column second: <prosody rate=\"92%\">gap: 10px 30px;</prosody> puts 10px between rows and 30px between columns. <break time=\"300ms\"/> And <prosody rate=\"92%\">gap</prosody> only puts space between items, never on outer edges. <break time=\"300ms\"/> Got it? Awesome!</speak>",
+        "audio_file": "/audio/html-ch6-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "2-वैल्यू `gap` शॉर्टहैंड का क्रम `gap: <row-gap> <column-gap>;` होता है—पहले पंक्तियां (rows), फिर कॉलम (columns)। इसलिए `gap: 10px 30px;` पंक्तियों के बीच 10px और कॉलम के बीच 30px जगह देता है, और बाहरी किनारों पर कोई अतिरिक्त जगह नहीं जोड़ता।",
+        "missing_basics": [
+          {
+            "term": "gap बनाम margin/padding",
+            "explanation": "gap सिर्फ आसपास के grid/flex आइटम्स के बीच जगह जोड़ता है—कंटेनर की बाहरी दीवारों पर कभी नहीं।"
+          }
+        ],
+        "real_life_example": "कार्ड ग्रिड में अक्सर `gap: 10px 30px` का उपयोग होता है ताकि ऊपर-नीचे कम जगह और दाएं-बाएं चौड़ा गैप रहे।",
+        "funny_example": "`gap: 10px 30px` में पहले पंक्ति फिर कॉलम आता है—बिल्कुल मैट्रिक्स में 'row i, column j' बोलने जैसा!",
+        "exam_answer": "सही विकल्प: b) gap: 10px 30px;\n\nव्याख्या:\n- 2-वैल्यू gap शॉर्टहैंड: gap: <row-gap> <column-gap>;\n- पहली वैल्यू (10px) = पंक्तियों के बीच की जगह।\n- दूसरी वैल्यू (30px) = कॉलम के बीच की जगह।",
+        "key_points": [
+          "gap: <row-gap> <column-gap> (पहले Row, फिर Column)।",
+          "एक वैल्यू (जैसे gap: 16px) दोनों के लिए एक ही गैप सेट करती है।",
+          "gap सिर्फ आइटम्स के बीच जगह रखता है, बाहरी किनारों पर नहीं।"
+        ],
+        "game_explanations": {
+          "g1": "दूसरी वैल्यू (24px) column-gap है।",
+          "g2": "गलत! gap सिर्फ ट्रैक्स के बीच गटर बनाता है, बाहर नहीं।",
+          "g3": "gap CSS Grid और CSS Flexbox दोनों में काम करता है।"
+        },
+        "voice_script": "देखो, CSS Grid में दो वैल्यू वाले gap का क्रम बहुत आसान है: पहले row, फिर column! इसलिए पंक्तियों के बीच 10px और कॉलम के बीच 30px के लिए लिखो gap: 10px 30px। और हां, gap सिर्फ आइटम्स के बीच में जगह बनाता है, बाहर के किनारों पर नहीं। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, CSS Grid में दो वैल्यू वाले <prosody rate=\"92%\">gap</prosody> का क्रम बहुत आसान है: पहले row, फिर column! <break time=\"300ms\"/> इसलिए <prosody rate=\"92%\">gap: 10px 30px;</prosody> पंक्तियों के बीच 10px और कॉलम के बीच 30px जगह देता है। <break time=\"300ms\"/> याद रखना, gap सिर्फ आइटम्स के बीच में जगह बनाता है। <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch6-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "2-value `gap` shorthand ka order `gap: <row-gap> <column-gap>;` hota hai—Rows pehle, Columns baad mein. Isliye `gap: 10px 30px;` rows ke beech 10px aur columns ke beech 30px space deta hai, bina outer edges par space add kiye.",
+        "missing_basics": [
+          {
+            "term": "gap vs margin/padding",
+            "explanation": "gap SIRF adjacent grid/flex items ke BEECH space add karta hai—outer container walls par kabhi nahi."
+          }
+        ],
+        "real_life_example": "Card grids mein tight vertical spacing (`10px`) aur wide horizontal gutters (`30px`) ke liye `gap: 10px 30px` use hota hai.",
+        "funny_example": "`gap: 10px 30px` mein rows columns se pehle aati hain—bilkul matrices mein 'row i, column j' bolne jaisa!",
+        "exam_answer": "Correct Option: b) gap: 10px 30px;\n\nExplanation:\n- 2-value gap shorthand: gap: <row-gap> <column-gap>;\n- First value (10px) = rows ke beech space.\n- Second value (30px) = columns ke beech space.",
+        "key_points": [
+          "gap: <row-gap> <column-gap> (Row pehle, Column baad mein).",
+          "Single value (e.g. gap: 16px) row aur column dono gaps set karti hai.",
+          "gap sirf items ke BEECH space deta hai, outer edges par nahi."
+        ],
+        "game_explanations": {
+          "g1": "Second value (24px) column-gap hai.",
+          "g2": "False! gap sirf tracks ke BEECH gutters banata hai, bahar nahi.",
+          "g3": "gap CSS Grid aur CSS Flexbox dono mein kaam karta hai."
+        },
+        "voice_script": "Dekho, CSS Grid mein 2-value gap ka order yaad rakhna: Row pehle, Column baad mein! Toh rows ke beech 10px aur columns ke beech 30px ke liye likho gap: 10px 30px. Aur yaad rakhna, gap sirf items ke beech space deta hai, outer edges par nahi. Samajh aaya? Ekdum sahi!",
+        "ssml": "<speak>Dekho, CSS Grid mein 2-value <prosody rate=\"92%\">gap</prosody> ka order: Row pehle, Column baad mein! <break time=\"300ms\"/> Toh <prosody rate=\"92%\">gap: 10px 30px;</prosody> rows ke beech 10px aur columns ke beech 30px space deta hai. <break time=\"300ms\"/> Aur gap sirf items ke beech lagta hai, outer edges par nahi. <break time=\"300ms\"/> Samajh aaya? Ekdum sahi!</speak>",
+        "audio_file": "/audio/html-ch6-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch6-q4",
@@ -172,7 +433,9 @@
     "topic": "Grid Lines, span 2 & Full-Width 1 / -1",
     "order": 4,
     "marks": null,
-    "prerequisites": ["html-ch6-q2"],
+    "prerequisites": [
+      "html-ch6-q2"
+    ],
     "question": "In a grid with grid-template-columns: repeat(4, 1fr);, explain what each of these does to an item:\ngrid-column: 1 / 3;\ngrid-column: span 2;\ngrid-column: 1 / -1;",
     "simple_explanation": "CSS Grid numbers the **vertical divider lines**, NOT the boxes! A 4-column grid has **5 divider lines**: `1, 2, 3, 4, 5` (or counting backwards from the right end: `-1` is the far-right line!). So `1 / 3` stretches from line 1 to line 3 (covering columns 1 and 2!). `span 2` spans 2 columns wherever it lands. And `1 / -1` stretches all the way from line 1 to the very last line—spanning the full width!",
     "missing_basics": [
@@ -195,7 +458,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "In a 4-column grid, how many columns does grid-column: 1 / 3; occupy?",
-        "options": ["3 columns", "2 columns (cols 1 and 2)", "1 column", "4 columns"],
+        "options": [
+          "3 columns",
+          "2 columns (cols 1 and 2)",
+          "1 column",
+          "4 columns"
+        ],
         "answer_index": 1,
         "explanation": "From line 1 to line 3 spans 2 columns (columns 1 and 2)."
       },
@@ -203,7 +471,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "To make a grid item ALWAYS stretch across the entire row regardless of column count, write grid-column: _____.",
-        "acceptable_answers": ["1 / -1", "1/-1"],
+        "acceptable_answers": [
+          "1 / -1",
+          "1/-1"
+        ],
         "hint": "Start line 1 to negative last line.",
         "explanation": "1 / -1 always spans from first to last line."
       },
@@ -218,7 +489,87 @@
     "video_file": "",
     "video_title": "Grid Line Fence Posts & The 1 / -1 Full-Width Trick",
     "video_duration_seconds": 40,
-    "video_script": "Visual: 4-column grid labels vertical divider lines 1, 2, 3, 4, 5 (and -1 at line 5); highlights 1/3 covering cols 1-2, span 2 shifting automatically, and 1/-1 filling the whole row.\nVoiceover: Big Grid secret: line numbers count the divider LINES, not the boxes! Four columns have FIVE lines: 1, 2, 3, 4, 5—and counting from the right, line 5 is `-1`. So `1 / 3` runs from line 1 to line 3—two columns! `span 2` takes 2 columns wherever it lands. And `1 / -1` stretches from start to finish across ANY number of columns!"
+    "video_script": "Visual: 4-column grid labels vertical divider lines 1, 2, 3, 4, 5 (and -1 at line 5); highlights 1/3 covering cols 1-2, span 2 shifting automatically, and 1/-1 filling the whole row.\nVoiceover: Big Grid secret: line numbers count the divider LINES, not the boxes! Four columns have FIVE lines: 1, 2, 3, 4, 5—and counting from the right, line 5 is `-1`. So `1 / 3` runs from line 1 to line 3—two columns! `span 2` takes 2 columns wherever it lands. And `1 / -1` stretches from start to finish across ANY number of columns!",
+    "languages": {
+      "en": {
+        "simple_explanation": "CSS Grid numbers the vertical divider lines, not the boxes—a 4-column grid has 5 lines (1 to 5, where `-1` is the last line). So `1 / 3` spans from line 1 to line 3 (columns 1 and 2), `span 2` spans 2 columns from wherever it starts, and `1 / -1` stretches from the first line to the last line across the full width.",
+        "missing_basics": [
+          {
+            "term": "4 Columns = 5 Grid Lines",
+            "explanation": "Grid lines wrap both sides of every column: [1] Col1 [2] Col2 [3] Col3 [4] Col4 [5 / -1]."
+          }
+        ],
+        "real_life_example": "Using `grid-column: 1 / -1` makes a banner or footer span 100% of any grid—even if you change from 2 columns to 4 columns in a media query!",
+        "funny_example": "Think of fence posts: 4 panels need 5 fence posts! `1 / 3` goes from post 1 to post 3 (2 panels wide), and `-1` is ALWAYS the last post on the right!",
+        "exam_answer": "In a 4-column grid (vertical grid lines 1, 2, 3, 4, 5, where 5 is also -1):\n1. grid-column: 1 / 3;\n   Places the item starting at line 1 and ending at line 3 -> occupies columns 1 and 2.\n\n2. grid-column: span 2;\n   Keeps the item's auto-placed starting column and stretches it across 2 columns.\n\n3. grid-column: 1 / -1;\n   Starts at the first grid line (1) and ends at the last grid line (-1) -> spans ALL 4 columns (full row width regardless of column count).",
+        "key_points": [
+          "Grid line numbers count divider lines (4 columns = lines 1 to 5).",
+          "grid-column: 1 / 3 spans columns 1 and 2 (lines 1 to 3).",
+          "grid-column: span 2 spans 2 columns from its auto-placed position.",
+          "grid-column: 1 / -1 spans from the very first line to the very last line (full width)."
+        ],
+        "game_explanations": {
+          "g1": "From line 1 to line 3 spans 2 columns (columns 1 and 2).",
+          "g2": "1 / -1 always spans from first to last line.",
+          "g3": "False! A 4-column grid has 5 vertical grid lines (1 through 5)."
+        },
+        "voice_script": "Let's see the biggest Grid secret: line numbers count the divider lines, not the boxes! A 4-column grid has 5 vertical lines—1 through 5, and -1 is the last line on the right. So grid-column: 1 / 3 goes from line 1 to line 3, covering columns 1 and 2. Span 2 takes 2 columns wherever it lands. And 1 / -1 stretches across the whole row, no matter how many columns you have! Got it? Nice!",
+        "ssml": "<speak>Let's see the biggest Grid secret: line numbers count the divider lines, not the boxes! <break time=\"300ms\"/> A 4-column grid has 5 vertical lines, and <prosody rate=\"92%\">-1</prosody> is the last line. <prosody rate=\"92%\">1 / 3</prosody> covers columns 1 and 2. <prosody rate=\"92%\">span 2</prosody> takes 2 columns wherever it lands. <break time=\"300ms\"/> And <prosody rate=\"92%\">1 / -1</prosody> stretches across the full row! <break time=\"300ms\"/> Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch6-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "CSS Grid बॉक्स को नहीं, बल्कि बीच की वर्टिकल लाइनों को गिनता है—4 कॉलम वाले ग्रिड में 5 लाइनें (1 से 5, जहां `-1` आखिरी लाइन है) होती हैं। इसलिए `1 / 3` लाइन 1 से लाइन 3 तक (कॉलम 1 और 2) फैलता है, `span 2` अपनी जगह से 2 कॉलम घेरता है, और `1 / -1` पहली लाइन से आखिरी लाइन तक पूरी चौड़ाई में फैलता है।",
+        "missing_basics": [
+          {
+            "term": "4 कॉलम = 5 ग्रिड लाइनें",
+            "explanation": "ग्रिड लाइनें हर कॉलम के दोनों तरफ होती हैं: [1] Col1 [2] Col2 [3] Col3 [4] Col4 [5 / -1]।"
+          }
+        ],
+        "real_life_example": "`grid-column: 1 / -1` लगाने से बैनर या फुटर किसी भी ग्रिड की 100% चौड़ाई घेरता है—भले ही मीडिया क्वेरी में 2 से 4 कॉलम हो जाएं!",
+        "funny_example": "बाड़ के खंभों जैसा सोचें: 4 पैनल के लिए 5 खंभे चाहिए! `1 / 3` खंभे 1 से खंभे 3 तक जाता है (2 पैनल चौड़ा), और `-1` हमेशा दाईं ओर का आखिरी खंभा होता है!",
+        "exam_answer": "4-कॉलम ग्रिड में (वर्टिकल ग्रिड लाइनें 1, 2, 3, 4, 5, जहां 5 ही -1 है):\n1. grid-column: 1 / 3;\n   आइटम को लाइन 1 से लाइन 3 तक रखता है -> कॉलम 1 और 2 घेरता है।\n\n2. grid-column: span 2;\n   आइटम की अपने आप तय हुई जगह से उसे 2 कॉलम में फैलाता है।\n\n3. grid-column: 1 / -1;\n   पहली ग्रिड लाइन (1) से आखिरी ग्रिड लाइन (-1) तक -> सभी 4 कॉलम (पूरी रो की चौड़ाई) घेरता है।",
+        "key_points": [
+          "ग्रिड लाइन नंबर विभाजन रेखाओं को गिनते हैं (4 कॉलम = लाइन 1 से 5)।",
+          "grid-column: 1 / 3 कॉलम 1 और 2 को घेरता है (लाइन 1 से 3)।",
+          "grid-column: span 2 अपनी ऑटो पोजीशन से 2 कॉलम फैलाता है।",
+          "grid-column: 1 / -1 पहली लाइन से आखिरी लाइन (पूरी चौड़ाई) तक फैलाता है।"
+        ],
+        "game_explanations": {
+          "g1": "लाइन 1 से लाइन 3 तक 2 कॉलम (कॉलम 1 और 2) घिरते हैं।",
+          "g2": "1 / -1 हमेशा पहली से आखिरी लाइन तक फैलाता है।",
+          "g3": "गलत! 4-कॉलम ग्रिड में 5 वर्टिकल ग्रिड लाइनें (1 से 5) होती हैं।"
+        },
+        "voice_script": "देखो, CSS Grid की सबसे बड़ी बात: नंबर बॉक्स के नहीं, बीच की लाइनों के होते हैं! 4 कॉलम के ग्रिड में 5 वर्टिकल लाइनें होती हैं, और -1 का मतलब आखिरी लाइन होता है। इसलिए 1 / 3 लाइन 1 से 3 तक यानी 2 कॉलम घेरता है। span 2 अपनी जगह से 2 कॉलम लेता है। और 1 / -1 पहली से आखिरी लाइन तक पूरी चौड़ाई ले लेता है! समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, CSS Grid की सबसे बड़ी बात: नंबर बॉक्स के नहीं, बीच की लाइनों के होते हैं! <break time=\"300ms\"/> 4 कॉलम में 5 लाइनें होती हैं, और <prosody rate=\"92%\">-1</prosody> आखिरी लाइन है। <prosody rate=\"92%\">1 / 3</prosody> कॉलम 1 और 2 घेरता है। <prosody rate=\"92%\">span 2</prosody> अपनी जगह से 2 कॉलम लेता है। <break time=\"300ms\"/> और <prosody rate=\"92%\">1 / -1</prosody> पूरी चौड़ाई में फैलता है! <break time=\"300ms\"/> समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch6-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "CSS Grid boxes ko nahi, vertical divider lines ko number karta hai—4-column grid mein 5 lines (1 se 5, jahan `-1` last line hai) hoti hain. Isliye `1 / 3` line 1 se line 3 tak (columns 1 aur 2) jaata hai, `span 2` apni jagah se 2 columns span karta hai, aur `1 / -1` first line se last line tak full width cover karta hai.",
+        "missing_basics": [
+          {
+            "term": "4 Columns = 5 Grid Lines",
+            "explanation": "Grid lines har column ke dono sides par hoti hain: [1] Col1 [2] Col2 [3] Col3 [4] Col4 [5 / -1]."
+          }
+        ],
+        "real_life_example": "`grid-column: 1 / -1` use karne se banner ya footer kisi bhi grid ka 100% span karta hai—chahe media query mein 2 se 4 columns ho jaayein!",
+        "funny_example": "Fence posts socho: 4 panels ke liye 5 fence posts chahiye! `1 / 3` post 1 se post 3 tak jaata hai (2 panels wide), aur `-1` HAMESHA right ka last post hota hai!",
+        "exam_answer": "4-column grid mein (vertical grid lines 1, 2, 3, 4, 5, jahan 5 hi -1 hai):\n1. grid-column: 1 / 3;\n   Item ko line 1 se line 3 tak place karta hai -> columns 1 aur 2 occupy karta hai.\n\n2. grid-column: span 2;\n   Item ki auto-placed starting column se 2 columns across stretch karta hai.\n\n3. grid-column: 1 / -1;\n   First grid line (1) se last grid line (-1) tak -> SAARE 4 columns (full row width) span karta hai.",
+        "key_points": [
+          "Grid line numbers divider lines count karte hain (4 columns = lines 1 to 5).",
+          "grid-column: 1 / 3 columns 1 aur 2 span karta hai (lines 1 to 3).",
+          "grid-column: span 2 auto-placed position se 2 columns span karta hai.",
+          "grid-column: 1 / -1 very first line se very last line tak (full width) span karta hai."
+        ],
+        "game_explanations": {
+          "g1": "Line 1 se line 3 tak 2 columns (columns 1 aur 2) span hote hain.",
+          "g2": "1 / -1 hamesha first se last line tak span karta hai.",
+          "g3": "False! 4-column grid mein 5 vertical grid lines (1 through 5) hoti hain."
+        },
+        "voice_script": "Dekho, CSS Grid ka bada secret: line numbers boxes ke nahi, divider lines ke hote hain! 4 columns mein 5 lines hoti hain, aur right side ki last line -1 hoti hai. Toh 1 / 3 line 1 se 3 tak yaani 2 columns leta hai. span 2 jahan baithe wahin se 2 columns leta hai. Aur 1 / -1 first se last line tak poori row bhar deta hai! Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, CSS Grid ka bada secret: line numbers boxes ke nahi, divider lines ke hote hain! <break time=\"300ms\"/> 4 columns mein 5 lines hoti hain, aur last line <prosody rate=\"92%\">-1</prosody> hoti hai. <prosody rate=\"92%\">1 / 3</prosody> columns 1 aur 2 leta hai. <prosody rate=\"92%\">span 2</prosody> 2 columns leta hai. <break time=\"300ms\"/> Aur <prosody rate=\"92%\">1 / -1</prosody> poori row bhar deta hai! <break time=\"300ms\"/> Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/html-ch6-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch6-q5",
@@ -228,7 +579,10 @@
     "topic": "Grid Columns, Rows, gap, fr & repeat() Example",
     "order": 5,
     "marks": null,
-    "prerequisites": ["html-ch6-q3", "html-ch6-q4"],
+    "prerequisites": [
+      "html-ch6-q3",
+      "html-ch6-q4"
+    ],
     "question": "Explain CSS Grid: grid-template-columns, grid-template-rows, gap, the fr unit and the repeat() function, with an example layout.",
     "simple_explanation": "CSS Grid builds true **2D rows + columns**! Set `display: grid`, define columns with `grid-template-columns: repeat(3, 1fr)` (cleaner than typing `1fr 1fr 1fr`!), set row heights with `grid-template-rows: 200px 200px`, and space tracks cleanly with `gap: 16px`!",
     "missing_basics": [
@@ -250,7 +604,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "The shorthand for grid-template-columns: 1fr 1fr 1fr 1fr; is grid-template-columns: _____;",
-        "acceptable_answers": ["repeat(4, 1fr)", "repeat(4,1fr)"],
+        "acceptable_answers": [
+          "repeat(4, 1fr)",
+          "repeat(4,1fr)"
+        ],
         "hint": "Use repeat(count, size).",
         "explanation": "repeat(4, 1fr) creates 4 equal 1fr columns."
       },
@@ -266,10 +623,22 @@
         "type": "match",
         "prompt": "Match each CSS Grid tool to its role",
         "pairs": [
-          { "left": "grid-template-columns", "right": "Defines column tracks" },
-          { "left": "grid-template-rows", "right": "Defines row heights" },
-          { "left": "repeat(3, 1fr)", "right": "3 equal fractional columns" },
-          { "left": "gap: 16px", "right": "Space between tracks" }
+          {
+            "left": "grid-template-columns",
+            "right": "Defines column tracks"
+          },
+          {
+            "left": "grid-template-rows",
+            "right": "Defines row heights"
+          },
+          {
+            "left": "repeat(3, 1fr)",
+            "right": "3 equal fractional columns"
+          },
+          {
+            "left": "gap: 16px",
+            "right": "Space between tracks"
+          }
         ],
         "explanation": "Core building blocks of a 2D CSS Grid."
       }
@@ -277,7 +646,84 @@
     "video_file": "",
     "video_title": "4-Line CSS Grid Gallery (With repeat() & gap)",
     "video_duration_seconds": 40,
-    "video_script": "Visual: 932px gallery with repeat(3, 1fr), two 200px rows, and 16px gaps calculates 932 - 32 = 900 -> 300px per photo.\nVoiceover: Build a 3-column photo gallery in 4 lines of CSS Grid! Set display: grid. Instead of writing 1fr three times, write repeat(3, 1fr). Set row heights with grid-template-rows: 200px 200px, and gap: 16px. Inside a 932px box, 2 gaps take 32px, leaving 900px split cleanly into three 300px columns!"
+    "video_script": "Visual: 932px gallery with repeat(3, 1fr), two 200px rows, and 16px gaps calculates 932 - 32 = 900 -> 300px per photo.\nVoiceover: Build a 3-column photo gallery in 4 lines of CSS Grid! Set display: grid. Instead of writing 1fr three times, write repeat(3, 1fr). Set row heights with grid-template-rows: 200px 200px, and gap: 16px. Inside a 932px box, 2 gaps take 32px, leaving 900px split cleanly into three 300px columns!",
+    "languages": {
+      "en": {
+        "simple_explanation": "CSS Grid creates 2D rows and columns together. Turn it on with `display: grid`, define columns with `grid-template-columns: repeat(3, 1fr)` (shorthand for `1fr 1fr 1fr`), set row heights with `grid-template-rows: 200px 200px`, and space tracks cleanly with `gap: 16px`.",
+        "missing_basics": [
+          {
+            "term": "Explicit vs Implicit Rows",
+            "explanation": "grid-template-rows sizes explicit rows; extra items create implicit rows sized by grid-auto-rows (or content height)."
+          }
+        ],
+        "real_life_example": "Photo galleries, dashboards, and product grids use `repeat(3, 1fr)` + `gap: 16px` cleanly in 4 lines of CSS.",
+        "funny_example": "Typing `1fr 1fr 1fr 1fr 1fr 1fr` by hand looks silly—`repeat(6, 1fr)` says the exact same thing in 12 characters!",
+        "exam_answer": "Five Core Grid Features:\n- grid-template-columns: Sets column count & track widths.\n- grid-template-rows: Sets explicit row heights.\n- gap: Space between rows & columns.\n- fr: Fraction of remaining free space after fixed sizes & gaps.\n- repeat(count, pattern): Shorthand to repeat column/row patterns.\n\nExample 3-Column Photo Gallery (932px container):\n.gallery {\n  display: grid;\n  width: 932px;\n  grid-template-columns: repeat(3, 1fr);\n  grid-template-rows: 200px 200px;\n  gap: 16px;\n}\n/* 2 gaps x 16px = 32px -> 900px / 3 = 300px per column */",
+        "key_points": [
+          "display: grid enables 2D row + column layouts.",
+          "repeat(3, 1fr) is shorthand for 1fr 1fr 1fr.",
+          "In 932px with gap: 16px, two gaps take 32px, leaving 300px per 1fr column."
+        ],
+        "game_explanations": {
+          "g1": "repeat(4, 1fr) creates 4 equal 1fr columns.",
+          "g2": "False! 3 columns have only 2 gaps between them (2 x 16 = 32px).",
+          "g3": "Core building blocks of a 2D CSS Grid."
+        },
+        "voice_script": "Let's see how to build a 3-column photo gallery in just four lines of CSS Grid! Turn it on with display: grid. Instead of typing 1fr three times, write grid-template-columns: repeat(3, 1fr). Set row heights with grid-template-rows: 200px 200px, and add gap: 16px. Inside a 932px box, 2 gaps take 32px, leaving 900px—so each column is 300px! Got it? Awesome!",
+        "ssml": "<speak>Let's see how to build a 3-column photo gallery in just four lines of CSS Grid! <break time=\"300ms\"/> Set <prosody rate=\"92%\">display: grid</prosody>, <prosody rate=\"92%\">grid-template-columns: repeat(3, 1fr)</prosody>, <prosody rate=\"92%\">grid-template-rows: 200px 200px</prosody>, and <prosody rate=\"92%\">gap: 16px</prosody>. <break time=\"300ms\"/> In 932px, 2 gaps take 32px, leaving 300px per column! <break time=\"300ms\"/> Got it? Awesome!</speak>",
+        "audio_file": "/audio/html-ch6-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "CSS Grid एक साथ 2D रो और कॉलम बनाता है। इसे `display: grid` से चालू करें, `grid-template-columns: repeat(3, 1fr)` से कॉलम बनाएं (`1fr 1fr 1fr` का शॉर्टहैंड), `grid-template-rows: 200px 200px` से रो की ऊंचाई तय करें, और `gap: 16px` से बीच में साफ दूरी दें।",
+        "missing_basics": [
+          {
+            "term": "Explicit बनाम Implicit Rows",
+            "explanation": "grid-template-rows तय रो का साइज देता है; अतिरिक्त आइटम अपने आप implicit रो बनाते हैं जिनका साइज grid-auto-rows (या कंटेंट की ऊंचाई) से तय होता है।"
+          }
+        ],
+        "real_life_example": "फोटो गैलरी, डैशबोर्ड और प्रोडक्ट ग्रिड में सिर्फ 4 लाइन के CSS में `repeat(3, 1fr)` + `gap: 16px` इस्तेमाल होता है।",
+        "funny_example": "हाथ से `1fr 1fr 1fr 1fr 1fr 1fr` टाइप करना अजीब लगता है—`repeat(6, 1fr)` ठीक वही बात सिर्फ 12 अक्षरों में कह देता है!",
+        "exam_answer": "पांच मुख्य Grid फीचर्स:\n- grid-template-columns: कॉलम की संख्या और चौड़ाई तय करता है।\n- grid-template-rows: रो की ऊंचाई तय करता है।\n- gap: रो और कॉलम के बीच की जगह।\n- fr: फिक्स्ड साइज और गैप घटाने के बाद बची हुई खाली जगह का हिस्सा।\n- repeat(count, pattern): कॉलम/रो पैटर्न दोहराने का शॉर्टहैंड।\n\nउदाहरण 3-कॉलम फोटो गैलरी (932px कंटेनर):\n.gallery {\n  display: grid;\n  width: 932px;\n  grid-template-columns: repeat(3, 1fr);\n  grid-template-rows: 200px 200px;\n  gap: 16px;\n}\n/* 2 गैप x 16px = 32px -> 900px / 3 = 300px प्रति कॉलम */",
+        "key_points": [
+          "display: grid 2D रो + कॉलम लेआउट चालू करता है।",
+          "repeat(3, 1fr) असल में 1fr 1fr 1fr का शॉर्टहैंड है।",
+          "932px में gap: 16px होने पर दो गैप 32px लेते हैं, जिससे हर 1fr कॉलम 300px का बनता है।"
+        ],
+        "game_explanations": {
+          "g1": "repeat(4, 1fr) 4 बराबर 1fr कॉलम बनाता है।",
+          "g2": "गलत! 3 कॉलम के बीच केवल 2 गैप होते हैं (2 x 16 = 32px)।",
+          "g3": "2D CSS Grid के मुख्य बिल्डिंग ब्लॉक्स।"
+        },
+        "voice_script": "देखो, CSS Grid की सिर्फ 4 लाइनों में 3-कॉलम की फोटो गैलरी तैयार! display: grid लगाओ। तीन बार 1fr लिखने के बजाय repeat(3, 1fr) लिखो। फिर grid-template-rows: 200px 200px और gap: 16px दे दो। 932px के बॉक्स में 2 गैप के 32px निकलने पर 900px बचेगा, यानी हर कॉलम 300px का! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, CSS Grid की सिर्फ 4 लाइनों में 3-कॉलम की फोटो गैलरी तैयार! <break time=\"300ms\"/> <prosody rate=\"92%\">display: grid</prosody>, <prosody rate=\"92%\">repeat(3, 1fr)</prosody>, <prosody rate=\"92%\">grid-template-rows: 200px 200px</prosody> और <prosody rate=\"92%\">gap: 16px</prosody> लगाओ। <break time=\"300ms\"/> 932px में 2 गैप के 32px निकलकर हर कॉलम 300px का बनेगा! <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch6-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "CSS Grid true 2D rows aur columns banata hai. `display: grid` on karo, `grid-template-columns: repeat(3, 1fr)` se columns banao (`1fr 1fr 1fr` ka shorthand), `grid-template-rows: 200px 200px` se row heights set karo, aur `gap: 16px` se clean spacing do.",
+        "missing_basics": [
+          {
+            "term": "Explicit vs Implicit Rows",
+            "explanation": "grid-template-rows explicit rows size karta hai; extra items implicit rows banate hain jo grid-auto-rows (ya content height) se size hoti hain."
+          }
+        ],
+        "real_life_example": "Photo galleries, dashboards, aur product grids 4 lines ki CSS mein `repeat(3, 1fr)` + `gap: 16px` cleanly use karte hain.",
+        "funny_example": "Haath se `1fr 1fr 1fr 1fr 1fr 1fr` type karna silly lagta hai—`repeat(6, 1fr)` bilkul wahi baat 12 characters mein bol deta hai!",
+        "exam_answer": "Five Core Grid Features:\n- grid-template-columns: Column count & track widths set karta hai.\n- grid-template-rows: Explicit row heights set karta hai.\n- gap: Rows & columns ke beech space.\n- fr: Fixed sizes & gaps ke baad remaining free space ka fraction.\n- repeat(count, pattern): Column/row patterns repeat karne ka shorthand.\n\nExample 3-Column Photo Gallery (932px container):\n.gallery {\n  display: grid;\n  width: 932px;\n  grid-template-columns: repeat(3, 1fr);\n  grid-template-rows: 200px 200px;\n  gap: 16px;\n}\n/* 2 gaps x 16px = 32px -> 900px / 3 = 300px per column */",
+        "key_points": [
+          "display: grid 2D row + column layouts enable karta hai.",
+          "repeat(3, 1fr) 1fr 1fr 1fr ka shorthand hai.",
+          "932px mein gap: 16px ke saath do gaps 32px lete hain, jisse 300px per 1fr column bachta hai."
+        ],
+        "game_explanations": {
+          "g1": "repeat(4, 1fr) 4 equal 1fr columns banata hai.",
+          "g2": "False! 3 columns ke beech sirf 2 gaps hote hain (2 x 16 = 32px).",
+          "g3": "2D CSS Grid ke core building blocks."
+        },
+        "voice_script": "Dekho, CSS Grid ki 4 lines mein 3-column photo gallery ready! display: grid lagao, 1fr teen baar likhne ke bajay repeat(3, 1fr) likho, grid-template-rows: 200px 200px aur gap: 16px add karo. 932px container mein 2 gaps ke 32px minus ho kar 900px bacha, yaani har column 300px ka! Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, CSS Grid ki 4 lines mein 3-column photo gallery ready! <break time=\"300ms\"/> <prosody rate=\"92%\">display: grid</prosody>, <prosody rate=\"92%\">repeat(3, 1fr)</prosody>, <prosody rate=\"92%\">grid-template-rows: 200px 200px</prosody>, aur <prosody rate=\"92%\">gap: 16px</prosody> add karo. <break time=\"300ms\"/> 932px mein 2 gaps minus ho kar har column 300px ka banega! <break time=\"300ms\"/> Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch6-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch6-q6",
@@ -287,7 +733,10 @@
     "topic": "Mobile-First Product Grid & Featured Deal Span",
     "order": 6,
     "marks": null,
-    "prerequisites": ["html-ch5-q10", "html-ch6-q5"],
+    "prerequisites": [
+      "html-ch5-q10",
+      "html-ch6-q5"
+    ],
     "question": "An online store's product list must show 1 per row below 600px, 2 per row from 600px to 1023px, 4 per row from 1024px, with 20px gap. On large screens, the first product (.deal) is twice as wide (2 cols). Write mobile-first CSS and find how many rows 10 products need on a large screen.",
     "simple_explanation": "Mobile-first Grid is super clean: base = `1fr` (1 column). At `600px` -> `repeat(2, 1fr)`. At `1024px` -> `repeat(4, 1fr)` plus `.products .deal { grid-column: span 2; }`! Now count cells for 10 products on a 4-column large screen: `.deal` takes **2 cells** + the other 9 products take **9 cells** = **11 cells total**! Since 2 rows hold only 8 cells, `11 / 4 = 2.75` -> **3 rows** needed (row 3 has 3 products and 1 empty slot)!",
     "missing_basics": [
@@ -309,7 +758,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "With 1 double-wide .deal card + 9 normal cards (11 cells total) in a 4-column grid, how many rows are needed? _____",
-        "acceptable_answers": ["3", "three"],
+        "acceptable_answers": [
+          "3",
+          "three"
+        ],
         "hint": "2 rows hold 8 cells; 3 rows hold 12 cells.",
         "explanation": "11 cells require 3 rows (last row has 3 items)."
       },
@@ -337,7 +789,84 @@
     "video_file": "",
     "video_title": "Responsive Store Grid + Deal Card Span",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Store grid grows 1 -> 2 -> 4 columns; at 1024px, Card 1 (.deal) widens across 2 slots and 10 products pack into 3 rows (11 cells total).\nVoiceover: Build a mobile-first store grid! Base is 1 column: `1fr` with 20px gap. At 600px, switch to `repeat(2, 1fr)`. At 1024px, switch to `repeat(4, 1fr)` and widen the Deal card with `grid-column: span 2`—keep that inside the 1024px query so phones don't overflow! How many rows for 10 products? Deal takes 2 cells plus 9 others = 11 cells, fitting neatly into 3 rows!"
+    "video_script": "Visual: Store grid grows 1 -> 2 -> 4 columns; at 1024px, Card 1 (.deal) widens across 2 slots and 10 products pack into 3 rows (11 cells total).\nVoiceover: Build a mobile-first store grid! Base is 1 column: `1fr` with 20px gap. At 600px, switch to `repeat(2, 1fr)`. At 1024px, switch to `repeat(4, 1fr)` and widen the Deal card with `grid-column: span 2`—keep that inside the 1024px query so phones don't overflow! How many rows for 10 products? Deal takes 2 cells plus 9 others = 11 cells, fitting neatly into 3 rows!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Start mobile-first with `1fr` (1 column) and `gap: 20px`. At `600px`, switch to `repeat(2, 1fr)`. At `1024px`, switch to `repeat(4, 1fr)` and add `.products .deal { grid-column: span 2; }`. For 10 products on a 4-column screen, `.deal` takes 2 cells plus 9 normal items take 9 cells = 11 cells total, which requires 3 rows (row 3 has 3 items).",
+        "missing_basics": [
+          {
+            "term": "Counting Cells When One Item Spans 2",
+            "explanation": "Total grid cells occupied = sum of spans: 1 item x 2 cols + 9 items x 1 col = 11 cells. Divide 11 by 4 columns and round UP -> 3 rows."
+          }
+        ],
+        "real_life_example": "E-commerce sites highlight a 'Deal of the Day' card at 2x width on desktop grids using a single `grid-column: span 2` rule.",
+        "funny_example": "Ten products in 4 columns sounds like `ceil(10/4) = 3`—wait, what if `.deal` took 2 slots? `2 + 9 = 11` cells, STILL 3 rows (row 1: Deal + 2 items, row 2: 4 items, row 3: 3 items)!",
+        "exam_answer": "Mobile-First Grid CSS:\n.products {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 20px;\n}\n@media (min-width: 600px) {\n  .products { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1024px) {\n  .products { grid-template-columns: repeat(4, 1fr); }\n  .products .deal { grid-column: span 2; }\n}\n\nRow count for 10 products on large screens (4 cols):\n- .deal takes 2 cells; 9 normal products take 9 cells -> 2 + 9 = 11 cells.\n- 2 rows hold 8 cells; 3 rows hold 12 cells -> 3 rows needed (row 3 has 3 items).",
+        "key_points": [
+          "Mobile-first progression: 1fr -> 600px repeat(2, 1fr) -> 1024px repeat(4, 1fr).",
+          "Put .deal { grid-column: span 2; } inside the >=1024px media query only.",
+          "10 products (1 wide + 9 normal) occupy 11 cells -> 3 rows on a 4-column grid."
+        ],
+        "game_explanations": {
+          "g1": "11 cells require 3 rows (last row has 3 items).",
+          "g2": "Putting span 2 on a 1-column mobile grid creates an unwanted implicit 2nd column!",
+          "g3": "True! 800px >= 600px and < 1024px, so repeat(2, 1fr) applies."
+        },
+        "voice_script": "Let's build a mobile-first store grid! Start with 1fr and gap: 20px. At min-width: 600px, switch to repeat(2, 1fr). At 1024px, switch to repeat(4, 1fr) and put .deal with grid-column: span 2 inside that 1024px query so phones never get an accidental second column. With 10 products, the deal takes 2 cells plus 9 others—11 cells total, which needs 3 rows! Got it? Nice!",
+        "ssml": "<speak>Let's build a mobile-first store grid! <break time=\"300ms\"/> Start with <prosody rate=\"92%\">1fr</prosody> and <prosody rate=\"92%\">gap: 20px</prosody>. At 600px, switch to <prosody rate=\"92%\">repeat(2, 1fr)</prosody>. At 1024px, use <prosody rate=\"92%\">repeat(4, 1fr)</prosody> and add <prosody rate=\"92%\">grid-column: span 2</prosody> on .deal. <break time=\"300ms\"/> 10 products use 11 cells, which needs 3 rows! <break time=\"300ms\"/> Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch6-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "मोबाइल-फर्स्ट शुरुआत `1fr` (1 कॉलम) और `gap: 20px` से करें। `600px` पर `repeat(2, 1fr)` और `1024px` पर `repeat(4, 1fr)` के साथ `.products .deal { grid-column: span 2; }` लगाएं। 4-कॉलम बड़ी स्क्रीन पर 10 प्रोडक्ट्स में `.deal` 2 सेल और बाकी 9 प्रोडक्ट 9 सेल = कुल 11 सेल लेते हैं, जिनके लिए 3 रो चाहिए (तीसरी रो में 3 आइटम होंगे)।",
+        "missing_basics": [
+          {
+            "term": "एक आइटम के 2 कॉलम घेरने पर सेल गिनना",
+            "explanation": "कुल घिरे हुए ग्रिड सेल = स्पैन का योग: 1 आइटम x 2 कॉलम + 9 आइटम x 1 कॉलम = 11 सेल। 11 को 4 कॉलम से भाग देकर ऊपर राउंड करें -> 3 रो।"
+          }
+        ],
+        "real_life_example": "ई-कॉमर्स साइट्स डेस्कटॉप ग्रिड पर 'Deal of the Day' कार्ड को दोगुनी चौड़ाई दिखाने के लिए `grid-column: span 2` का इस्तेमाल करती हैं।",
+        "funny_example": "4 कॉलम में 10 प्रोडक्ट सुनकर `ceil(10/4) = 3` लगता है—और `.deal` के 2 स्लॉट लेने पर `2 + 9 = 11` सेल होते हैं, तब भी 3 ही रो लगती हैं (रो 3 में 3 आइटम)!",
+        "exam_answer": "मोबाइल-फर्स्ट Grid CSS:\n.products {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 20px;\n}\n@media (min-width: 600px) {\n  .products { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1024px) {\n  .products { grid-template-columns: repeat(4, 1fr); }\n  .products .deal { grid-column: span 2; }\n}\n\nबड़ी स्क्रीन (4 कॉलम) पर 10 प्रोडक्ट्स के लिए रो संख्या:\n- .deal 2 सेल लेता है; 9 सामान्य प्रोडक्ट 9 सेल लेते हैं -> 2 + 9 = 11 सेल।\n- 2 रो में 8 सेल आते हैं; 3 रो में 12 सेल -> 3 रो चाहिए (रो 3 में 3 आइटम)।",
+        "key_points": [
+          "मोबाइल-फर्स्ट क्रम: 1fr -> 600px repeat(2, 1fr) -> 1024px repeat(4, 1fr)।",
+          ".deal { grid-column: span 2; } को सिर्फ >=1024px मीडिया क्वेरी के अंदर रखें।",
+          "10 प्रोडक्ट (1 चौड़ा + 9 सामान्य) 11 सेल घेरते हैं -> 4-कॉलम ग्रिड पर 3 रो।"
+        ],
+        "game_explanations": {
+          "g1": "11 सेल के लिए 3 रो चाहिए (आखिरी रो में 3 आइटम)।",
+          "g2": "1-कॉलम मोबाइल ग्रिड पर span 2 लगाने से अनचाहा दूसरा कॉलम बन जाएगा!",
+          "g3": "सही! 800px >= 600px और < 1024px है, इसलिए repeat(2, 1fr) लागू होता है।"
+        },
+        "voice_script": "देखो, मोबाइल-फर्स्ट स्टोर ग्रिड बनाते हैं! बेस में 1fr और gap: 20px रखो। 600px पर repeat(2, 1fr), और 1024px पर repeat(4, 1fr) के साथ .deal को grid-column: span 2 दे दो—ध्यान रहे इसे 1024px के अंदर ही रखना वरना फोन पर लेआउट टूट जाएगा। अब 10 प्रोडक्ट कितने रो लेंगे? डील के 2 सेल और बाकी 9 मिलाकर 11 सेल—मतलब 3 रो! समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, मोबाइल-फर्स्ट स्टोर ग्रिड बनाते हैं! <break time=\"300ms\"/> बेस में <prosody rate=\"92%\">1fr</prosody> और <prosody rate=\"92%\">gap: 20px</prosody> रखो। 600px पर <prosody rate=\"92%\">repeat(2, 1fr)</prosody>, और 1024px पर <prosody rate=\"92%\">repeat(4, 1fr)</prosody> के साथ .deal पर <prosody rate=\"92%\">grid-column: span 2</prosody> लगाओ। <break time=\"300ms\"/> 10 प्रोडक्ट में कुल 11 सेल बनेंगे, यानी 3 रो लगेंगी! <break time=\"300ms\"/> समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch6-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Mobile-first start `1fr` (1 column) aur `gap: 20px` se karo. `600px` par `repeat(2, 1fr)` aur `1024px` par `repeat(4, 1fr)` ke saath `.products .deal { grid-column: span 2; }` lagao. 4-column large screen par 10 products mein `.deal` 2 cells + 9 normal items 9 cells = 11 cells lete hain, jinke liye 3 rows chahiye (row 3 mein 3 items).",
+        "missing_basics": [
+          {
+            "term": "Ek Item ke 2 Columns Span Karne par Cells Count Karna",
+            "explanation": "Total occupied grid cells = spans ka sum: 1 item x 2 cols + 9 items x 1 col = 11 cells. 11 ko 4 columns se divide karke round UP karo -> 3 rows."
+          }
+        ],
+        "real_life_example": "E-commerce sites desktop grids par 'Deal of the Day' card ko 2x width dikhane ke liye `grid-column: span 2` rule use karti hain.",
+        "funny_example": "4 columns mein 10 products sun kar `ceil(10/4) = 3` lagta hai—`.deal` ke 2 slots lene par `2 + 9 = 11` cells hote hain, STILL 3 rows (row 3 mein 3 items)!",
+        "exam_answer": "Mobile-First Grid CSS:\n.products {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 20px;\n}\n@media (min-width: 600px) {\n  .products { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1024px) {\n  .products { grid-template-columns: repeat(4, 1fr); }\n  .products .deal { grid-column: span 2; }\n}\n\nLarge screens (4 cols) par 10 products ke liye row count:\n- .deal 2 cells leta hai; 9 normal products 9 cells -> 2 + 9 = 11 cells.\n- 2 rows mein 8 cells aate hain; 3 rows mein 12 cells -> 3 rows needed (row 3 mein 3 items).",
+        "key_points": [
+          "Mobile-first progression: 1fr -> 600px repeat(2, 1fr) -> 1024px repeat(4, 1fr).",
+          ".deal { grid-column: span 2; } ko sirf >=1024px media query ke andar rakhein.",
+          "10 products (1 wide + 9 normal) 11 cells occupy karte hain -> 4-column grid par 3 rows."
+        ],
+        "game_explanations": {
+          "g1": "11 cells ko 3 rows chahiye (last row mein 3 items).",
+          "g2": "1-column mobile grid par span 2 lagane se unwanted implicit 2nd column aur horizontal scroll aa jayega!",
+          "g3": "True! 800px >= 600px aur < 1024px hai, toh repeat(2, 1fr) apply hota hai."
+        },
+        "voice_script": "Dekho, mobile-first store grid banate hain! Base mein 1fr aur gap: 20px rakho. 600px par repeat(2, 1fr), aur 1024px par repeat(4, 1fr) ke saath .deal par grid-column: span 2 lagao—ise 1024px query ke andar hi rakhna taaki phone par overflow na ho. Ab 10 products mein deal ke 2 cells + 9 normal = 11 cells, yaani 3 rows lagenge! Samajh aaya? Bahut badhiya!",
+        "ssml": "<speak>Dekho, mobile-first store grid banate hain! <break time=\"300ms\"/> Base mein <prosody rate=\"92%\">1fr</prosody> aur <prosody rate=\"92%\">gap: 20px</prosody> rakho. 600px par <prosody rate=\"92%\">repeat(2, 1fr)</prosody>, aur 1024px par <prosody rate=\"92%\">repeat(4, 1fr)</prosody> ke saath .deal par <prosody rate=\"92%\">grid-column: span 2</prosody> lagao. <break time=\"300ms\"/> 10 products 11 cells lete hain, yaani 3 rows! <break time=\"300ms\"/> Samajh aaya? Bahut badhiya!</speak>",
+        "audio_file": "/audio/html-ch6-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch6-q7",
@@ -347,7 +876,9 @@
     "topic": "grid-template-areas & auto-fit with minmax()",
     "order": 7,
     "marks": null,
-    "prerequisites": ["html-ch6-q6"],
+    "prerequisites": [
+      "html-ch6-q6"
+    ],
     "question": "Explain how grid-template-areas, auto-fit and minmax() are used to build a responsive grid layout.",
     "simple_explanation": "Two superpowers of CSS Grid! (1) `grid-template-areas` lets you draw an ASCII map of your page (`\"header header\" \"main aside\" \"footer footer\"`) and drop elements into named spots via `grid-area: header`! (2) `repeat(auto-fit, minmax(250px, 1fr))` makes cards wrap responsively across ANY screen width with **ZERO media queries**—each card stays at least 250px wide, and extra room stretches them evenly!",
     "missing_basics": [
@@ -369,7 +900,11 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In grid-template-areas, a single _____ character (e.g. \"header .\") leaves a grid cell empty.",
-        "acceptable_answers": [".", "dot", "period"],
+        "acceptable_answers": [
+          ".",
+          "dot",
+          "period"
+        ],
         "hint": "One punctuation mark.",
         "explanation": "A dot (.) denotes an empty grid area cell."
       },
@@ -397,7 +932,84 @@
     "video_file": "",
     "video_title": "Responsive Grid With Zero Media Queries (auto-fit + minmax)",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Card grid resizes smoothly from 4 cols down to 1 col with `repeat(auto-fit, minmax(250px, 1fr))`—zero media queries—alongside a visual `grid-template-areas` ASCII map.\nVoiceover: Want a responsive card grid with ZERO media queries? Memorize one magic line: `grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));`! Every card stays at least 250px wide and stretches to fill leftover space, wrapping automatically as the screen shrinks! And for full page layouts, `grid-template-areas` lets you draw your layout right in quotes!"
+    "video_script": "Visual: Card grid resizes smoothly from 4 cols down to 1 col with `repeat(auto-fit, minmax(250px, 1fr))`—zero media queries—alongside a visual `grid-template-areas` ASCII map.\nVoiceover: Want a responsive card grid with ZERO media queries? Memorize one magic line: `grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));`! Every card stays at least 250px wide and stretches to fill leftover space, wrapping automatically as the screen shrinks! And for full page layouts, `grid-template-areas` lets you draw your layout right in quotes!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`grid-template-areas` lets you map named regions visually with quoted strings (`.` marks an empty cell) and link children via `grid-area`. Meanwhile, `repeat(auto-fit, minmax(250px, 1fr))` creates responsive columns with zero media queries—each column stays at least 250px wide and stretches evenly into extra space.",
+        "missing_basics": [
+          {
+            "term": "auto-fit vs auto-fill",
+            "explanation": "When there are only 2 cards on a wide row, auto-fit collapses empty trailing tracks so the 2 cards stretch full width; auto-fill keeps empty tracks reserved."
+          }
+        ],
+        "real_life_example": "Card dashboards use `repeat(auto-fit, minmax(250px, 1fr))` so cards adapt from phones to 4K monitors without writing breakpoints.",
+        "funny_example": "`grid-template-areas` literally lets you draw your webpage layout in quotes like ASCII pixel art—if you want an empty cell, just type a dot `.`!",
+        "exam_answer": "1. grid-template-areas:\n- Assign names to children via grid-area: header / nav / main / aside / footer.\n- Draw rows as quoted strings in the container; use '.' for an empty cell.\n- Re-arranging mobile -> desktop only rewrites the area map in a media query.\n\n2. Responsive Grid Without Media Queries:\n.card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 16px;\n}\n- minmax(250px, 1fr): Each column is at least 250px wide and shares extra space equally.\n- auto-fit: Packs as many >=250px columns as fit and collapses empty tracks so cards fill the row.",
+        "key_points": [
+          "grid-template-areas maps named regions visually ('.' = empty cell).",
+          "repeat(auto-fit, minmax(250px, 1fr)) creates responsive columns without media queries.",
+          "auto-fit collapses empty tracks; auto-fill preserves empty tracks."
+        ],
+        "game_explanations": {
+          "g1": "A dot (.) denotes an empty grid area cell.",
+          "g2": "auto-fit + minmax() dynamically computes column count from available width.",
+          "g3": "False! grid-area: header; takes an unquoted name; quotes are only around row strings in grid-template-areas."
+        },
+        "voice_script": "Let's see two CSS Grid superpowers! First, grid-template-areas lets you draw your layout in quotes like a map, using a dot for an empty cell, and connect children with grid-area. Second, repeat(auto-fit, minmax(250px, 1fr)) builds a responsive card grid with zero media queries—cards stay at least 250px wide and stretch to fill extra space. Got it? Awesome!",
+        "ssml": "<speak>Let's see two CSS Grid superpowers! <break time=\"300ms\"/> First, <prosody rate=\"92%\">grid-template-areas</prosody> lets you draw your layout in quotes and connect children with <prosody rate=\"92%\">grid-area</prosody>. <break time=\"300ms\"/> Second, <prosody rate=\"92%\">repeat(auto-fit, minmax(250px, 1fr))</prosody> builds a responsive grid with zero media queries! <break time=\"300ms\"/> Got it? Awesome!</speak>",
+        "audio_file": "/audio/html-ch6-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`grid-template-areas` आपको कोट्स में लिखे नामों से लेआउट का नक्शा बनाने देता है (`.` खाली सेल दिखाता है) और बच्चों को `grid-area` से जोड़ता है। वहीं `repeat(auto-fit, minmax(250px, 1fr))` बिना किसी मीडिया क्वेरी के रिस्पॉन्सिव कॉलम बनाता है—हर कॉलम कम से कम 250px चौड़ा रहता है और बची जगह को बराबर भरता है।",
+        "missing_basics": [
+          {
+            "term": "auto-fit बनाम auto-fill",
+            "explanation": "जब चौड़ी रो में सिर्फ 2 कार्ड हों, तो auto-fit खाली ट्रैक्स को समेट देता है ताकि दोनों कार्ड पूरी चौड़ाई भरें; auto-fill खाली ट्रैक्स को बचाए रखता है।"
+          }
+        ],
+        "real_life_example": "कार्ड डैशबोर्ड में `repeat(auto-fit, minmax(250px, 1fr))` का उपयोग होता है ताकि बिना ब्रेकपॉइंट लिखे कार्ड फोन से 4K मॉनिटर तक ढल जाएं।",
+        "funny_example": "`grid-template-areas` सच में आपको कोट्स में ASCII आर्ट की तरह वेबपेज का नक्शा बनाने देता है—खाली सेल चाहिए तो बस एक डॉट `.` लिख दें!",
+        "exam_answer": "1. grid-template-areas:\n- बच्चों को grid-area: header / nav / main / aside / footer नाम दें।\n- कंटेनर में कोट्स में पंक्तियां लिखें; खाली सेल के लिए '.' उपयोग करें।\n- मोबाइल से डेस्कटॉप बदलने के लिए मीडिया क्वेरी में बस नक्शा बदलना होता है।\n\n2. बिना मीडिया क्वेरी के रिस्पॉन्सिव ग्रिड:\n.card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 16px;\n}\n- minmax(250px, 1fr): हर कॉलम कम से कम 250px चौड़ा और बची जगह में बराबर हिस्सेदार।\n- auto-fit: जितने >=250px कॉलम आ सकें उतने फिट करता है और खाली ट्रैक्स को समेट देता है।",
+        "key_points": [
+          "grid-template-areas नामित क्षेत्रों को विज़ुअल नक्शे में जोड़ता है ('.' = खाली सेल)।",
+          "repeat(auto-fit, minmax(250px, 1fr)) बिना मीडिया क्वेरी के रिस्पॉन्सिव कॉलम बनाता है।",
+          "auto-fit खाली ट्रैक्स को समेटता है; auto-fill खाली ट्रैक्स को बनाए रखता है।"
+        ],
+        "game_explanations": {
+          "g1": "डॉट (.) एक खाली ग्रिड एरिया सेल को दर्शाता है।",
+          "g2": "auto-fit + minmax() उपलब्ध चौड़ाई के हिसाब से अपने आप कॉलम गिनती तय करता है।",
+          "g3": "गलत! grid-area: header; बिना कोट्स के नाम लेता है; कोट्स सिर्फ grid-template-areas की रो में लगते हैं।"
+        },
+        "voice_script": "देखो, CSS Grid की दो सुपरपावर्स! पहला, grid-template-areas से आप कोट्स में अपने पेज का नक्शा बना सकते हो और खाली सेल के लिए बस एक डॉट लगा सकते हो। दूसरा, अगर बिना मीडिया क्वेरी के रिस्पॉन्सिव कार्ड ग्रिड चाहिए, तो लिखो repeat(auto-fit, minmax(250px, 1fr))! हर कार्ड कम से कम 250px रहेगा और स्क्रीन के हिसाब से खुद एडजस्ट हो जाएगा। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, CSS Grid की दो सुपरपावर्स! <break time=\"300ms\"/> पहला, <prosody rate=\"92%\">grid-template-areas</prosody> से आप कोट्स में अपने पेज का नक्शा बना सकते हो। <break time=\"300ms\"/> दूसरा, बिना मीडिया क्वेरी के रिस्पॉन्सिव ग्रिड के लिए लिखो <prosody rate=\"92%\">repeat(auto-fit, minmax(250px, 1fr))</prosody>! <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch6-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`grid-template-areas` aapko quoted strings mein named regions ka visual map draw karne deta hai (`.` empty cell mark karta hai) aur children ko `grid-area` se link karta hai. Wahin `repeat(auto-fit, minmax(250px, 1fr))` bina media queries ke responsive columns banata hai—har column kam se kam 250px wide rehta hai aur extra space equally fill karta hai.",
+        "missing_basics": [
+          {
+            "term": "auto-fit vs auto-fill",
+            "explanation": "Jab wide row par sirf 2 cards hon, toh auto-fit empty trailing tracks collapse kar deta hai taaki 2 cards full width stretch hon; auto-fill empty tracks reserved rakhta hai."
+          }
+        ],
+        "real_life_example": "Card dashboards `repeat(auto-fit, minmax(250px, 1fr))` use karte hain taaki cards bina breakpoints likhe phones se 4K monitors tak adapt ho jaayein.",
+        "funny_example": "`grid-template-areas` literally aapko quotes mein ASCII pixel art ki tarah webpage layout draw karne deta hai—empty cell chahiye toh bas ek dot `.` type karo!",
+        "exam_answer": "1. grid-template-areas:\n- Children ko grid-area: header / nav / main / aside / footer se names assign karein.\n- Container mein rows ko quoted strings mein draw karein; empty cell ke liye '.' use karein.\n- Mobile -> desktop rearrange karne ke liye media query mein sirf area map rewrite karna hota hai.\n\n2. Responsive Grid Without Media Queries:\n.card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 16px;\n}\n- minmax(250px, 1fr): Har column kam se kam 250px wide aur extra space equally share karta hai.\n- auto-fit: Jitne >=250px columns fit hon pack karta hai aur empty tracks collapse kar deta hai.",
+        "key_points": [
+          "grid-template-areas named regions visually map karta hai ('.' = empty cell).",
+          "repeat(auto-fit, minmax(250px, 1fr)) bina media queries ke responsive columns banata hai.",
+          "auto-fit empty tracks collapse karta hai; auto-fill empty tracks preserve karta hai."
+        ],
+        "game_explanations": {
+          "g1": "Ek dot (.) empty grid area cell denote karta hai.",
+          "g2": "auto-fit + minmax() available width se dynamically column count compute karta hai.",
+          "g3": "False! grid-area: header; unquoted name leta hai; quotes sirf grid-template-areas ke row strings mein lagte hain."
+        },
+        "voice_script": "Dekho, CSS Grid ki do superpowers! Pehla, grid-template-areas se aap quotes mein apna layout map draw kar sakte ho aur empty cell ke liye dot laga sakte ho. Doosra, bina media queries ke responsive card grid chahiye toh likho repeat(auto-fit, minmax(250px, 1fr))! Har card kam se kam 250px wide rahega aur screen ke hisaab se khud wrap hoga. Samajh aaya? Ekdum sahi!",
+        "ssml": "<speak>Dekho, CSS Grid ki do superpowers! <break time=\"300ms\"/> Pehla, <prosody rate=\"92%\">grid-template-areas</prosody> se aap quotes mein layout map draw kar sakte ho. <break time=\"300ms\"/> Doosra, bina media queries ke responsive grid ke liye likho <prosody rate=\"92%\">repeat(auto-fit, minmax(250px, 1fr))</prosody>! <break time=\"300ms\"/> Samajh aaya? Ekdum sahi!</speak>",
+        "audio_file": "/audio/html-ch6-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch6-q8",
@@ -407,7 +1019,9 @@
     "topic": "Default position: static",
     "order": 8,
     "marks": null,
-    "prerequisites": ["html-ch4-q1"],
+    "prerequisites": [
+      "html-ch4-q1"
+    ],
     "question": "What is the default value of the position property?\na) relative\nb) absolute\nc) fixed\nd) static",
     "simple_explanation": "Every HTML element starts with `position: static`! Static elements sit politely in normal document flow, and completely IGNORE `top`, `right`, `bottom`, `left`, and `z-index` until you change `position` to `relative`, `absolute`, `fixed`, or `sticky`!",
     "missing_basics": [
@@ -429,7 +1043,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "By default, every HTML element has position: _____.",
-        "acceptable_answers": ["static"],
+        "acceptable_answers": [
+          "static"
+        ],
         "hint": "Normal flow, doesn't respond to top/left.",
         "explanation": "position defaults to static."
       },
@@ -457,7 +1073,84 @@
     "video_file": "",
     "video_title": "Why top & z-index Fail on position: static",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Box with default position: static ignores top: 20px and z-index: 10 until switched to position: relative.\nVoiceover: Why does `z-index: 999` or `top: 10px` sometimes do NOTHING? Because every element defaults to `position: static`! Static elements sit in normal flow and completely ignore offsets and z-index. Switch to relative, absolute, fixed, or sticky to wake them up!"
+    "video_script": "Visual: Box with default position: static ignores top: 20px and z-index: 10 until switched to position: relative.\nVoiceover: Why does `z-index: 999` or `top: 10px` sometimes do NOTHING? Because every element defaults to `position: static`! Static elements sit in normal flow and completely ignore offsets and z-index. Switch to relative, absolute, fixed, or sticky to wake them up!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Every HTML element starts with `position: static`. Static elements follow normal document flow and completely ignore `top`, `right`, `bottom`, `left`, and `z-index` until you set `position` to `relative`, `absolute`, `fixed`, or `sticky`.",
+        "missing_basics": [
+          {
+            "term": "What Makes an Element 'Positioned'?",
+            "explanation": "An element is 'positioned' if its position is ANYTHING other than static (relative, absolute, fixed, or sticky)."
+          }
+        ],
+        "real_life_example": "When `z-index: 10` or `top: 5px` mysteriously does nothing in CSS, 90% of the time the element is still `position: static`!",
+        "funny_example": "`position: static` has its ears plugged—yell `top: 20px; z-index: 999;` at it all day and it won't budge a single pixel until you set `position: relative` (or absolute/fixed/sticky)!",
+        "exam_answer": "Correct Option: d) static\n\nExplanation:\n- Every element defaults to position: static (normal document flow).\n- Static elements ignore top, right, bottom, left, and z-index.\n- Setting relative, absolute, fixed, or sticky makes an element 'positioned'.",
+        "key_points": [
+          "Default CSS position is static.",
+          "Static elements ignore top/right/bottom/left and z-index.",
+          "Any non-static value makes an element 'positioned'."
+        ],
+        "game_explanations": {
+          "g1": "position defaults to static.",
+          "g2": "False! z-index only works on positioned elements (and flex/grid items).",
+          "g3": "Any position value other than static makes an element positioned."
+        },
+        "voice_script": "Let's see why top, left, or z-index sometimes do nothing at all! By default, every HTML element has position: static. Static elements sit in normal flow and ignore offsets and z-index completely. Once you change position to relative, absolute, fixed, or sticky, the element becomes positioned and starts responding. Got it? Keep going!",
+        "ssml": "<speak>Let's see why top, left, or <prosody rate=\"92%\">z-index</prosody> sometimes do nothing at all! <break time=\"300ms\"/> By default, every element has <prosody rate=\"92%\">position: static</prosody>, which ignores offsets and z-index. <break time=\"300ms\"/> Change it to <prosody rate=\"92%\">relative</prosody>, <prosody rate=\"92%\">absolute</prosody>, <prosody rate=\"92%\">fixed</prosody>, or <prosody rate=\"92%\">sticky</prosody> to make it positioned. <break time=\"300ms\"/> Got it? Keep going!</speak>",
+        "audio_file": "/audio/html-ch6-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "हर HTML एलिमेंट की डिफ़ॉल्ट वैल्यू `position: static` होती है। स्टैटिक एलिमेंट सामान्य फ्लो में रहते हैं और `top`, `right`, `bottom`, `left` व `z-index` को पूरी तरह अनदेखा करते हैं—जब तक कि आप `relative`, `absolute`, `fixed` या `sticky` न लगाएं।",
+        "missing_basics": [
+          {
+            "term": "एलिमेंट 'Positioned' कब कहलाता है?",
+            "explanation": "कोई एलिमेंट तब 'positioned' होता है जब उसकी position static के अलावा कुछ भी हो (relative, absolute, fixed, या sticky)।"
+          }
+        ],
+        "real_life_example": "जब CSS में `z-index: 10` या `top: 5px` कोई असर नहीं दिखाता, तो 90% मामलों में एलिमेंट अभी भी `position: static` ही होता है!",
+        "funny_example": "`position: static` ने कानों में रुई डाल रखी है—आप दिन भर `top: 20px; z-index: 999;` चिल्लाते रहो, वह एक पिक्सल नहीं हिलेगा जब तक `relative` (या absolute/fixed/sticky) न लगाओ!",
+        "exam_answer": "सही विकल्प: d) static\n\nव्याख्या:\n- हर एलिमेंट डिफ़ॉल्ट रूप से position: static (सामान्य डॉक्यूमेंट फ्लो) में होता है।\n- स्टैटिक एलिमेंट top, right, bottom, left और z-index को अनदेखा करते हैं।\n- relative, absolute, fixed या sticky लगाने से एलिमेंट 'positioned' बन जाता है।",
+        "key_points": [
+          "CSS position की डिफ़ॉल्ट वैल्यू static होती है।",
+          "स्टैटिक एलिमेंट top/right/bottom/left और z-index को अनदेखा करते हैं।",
+          "static के अलावा कोई भी वैल्यू एलिमेंट को 'positioned' बनाती है।"
+        ],
+        "game_explanations": {
+          "g1": "position की डिफ़ॉल्ट वैल्यू static होती है।",
+          "g2": "गलत! z-index सिर्फ positioned एलिमेंट्स (और flex/grid आइटम्स) पर काम करता है।",
+          "g3": "static के अलावा कोई भी position वैल्यू एलिमेंट को positioned बनाती है।"
+        },
+        "voice_script": "देखो, कई बार top, left या z-index लिखने पर भी कुछ क्यों नहीं होता? क्योंकि हर एलिमेंट डिफ़ॉल्ट रूप से position: static होता है! स्टैटिक एलिमेंट सामान्य फ्लो में रहते हैं और ऑफसेट व z-index को अनदेखा करते हैं। जैसे ही आप relative, absolute, fixed या sticky लगाते हो, वे काम करने लगते हैं। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, कई बार <prosody rate=\"92%\">z-index</prosody> लिखने पर भी कुछ क्यों नहीं होता? <break time=\"300ms\"/> क्योंकि हर एलिमेंट डिफ़ॉल्ट रूप से <prosody rate=\"92%\">position: static</prosody> होता है, जो ऑफसेट और z-index को अनदेखा करता है। <break time=\"300ms\"/> <prosody rate=\"92%\">relative</prosody>, <prosody rate=\"92%\">absolute</prosody>, <prosody rate=\"92%\">fixed</prosody> या <prosody rate=\"92%\">sticky</prosody> लगाने पर ही यह काम करता है। <break time=\"300ms\"/> समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch6-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Har HTML element `position: static` ke saath start hota hai. Static elements normal document flow mein rehte hain aur `top`, `right`, `bottom`, `left`, aur `z-index` ko completely ignore karte hain jab tak aap `relative`, `absolute`, `fixed`, ya `sticky` set na karein.",
+        "missing_basics": [
+          {
+            "term": "Element 'Positioned' Kab Hota Hai?",
+            "explanation": "Element tab 'positioned' hota hai jab uski position static ke alawa kuch bhi ho (relative, absolute, fixed, ya sticky)."
+          }
+        ],
+        "real_life_example": "Jab CSS mein `z-index: 10` ya `top: 5px` kuch nahi karta, toh 90% time element abhi bhi `position: static` hi hota hai!",
+        "funny_example": "`position: static` ne kaan band kar rakhe hain—din bhar `top: 20px; z-index: 999;` bolo, wo ek pixel nahi hilega jab tak `position: relative` (ya absolute/fixed/sticky) na lagao!",
+        "exam_answer": "Correct Option: d) static\n\nExplanation:\n- Har element position: static par default karta hai (normal document flow).\n- Static elements top, right, bottom, left, aur z-index ignore karte hain.\n- relative, absolute, fixed, ya sticky set karne se element 'positioned' banta hai.",
+        "key_points": [
+          "Default CSS position static hoti hai.",
+          "Static elements top/right/bottom/left aur z-index ignore karte hain.",
+          "Koi bhi non-static value element ko 'positioned' banati hai."
+        ],
+        "game_explanations": {
+          "g1": "position static par default karta hai.",
+          "g2": "False! z-index sirf positioned elements (aur flex/grid items) par kaam karta hai.",
+          "g3": "static ke alawa koi bhi position value element ko positioned banati hai."
+        },
+        "voice_script": "Dekho, kabhi-kabhi top, left ya z-index lagane par bhi koi asar kyun nahi hota? Kyunki har element default position: static par hota hai! Static elements normal flow mein rehte hain aur offsets ya z-index ignore karte hain. Jaise hi aap relative, absolute, fixed, ya sticky lagate ho, wo respond karne lagte hain. Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, kabhi-kabhi <prosody rate=\"92%\">z-index</prosody> lagane par bhi koi asar kyun nahi hota? <break time=\"300ms\"/> Kyunki har element default <prosody rate=\"92%\">position: static</prosody> par hota hai, jo offsets aur z-index ignore karta hai. <break time=\"300ms\"/> <prosody rate=\"92%\">relative</prosody>, <prosody rate=\"92%\">absolute</prosody>, <prosody rate=\"92%\">fixed</prosody>, ya <prosody rate=\"92%\">sticky</prosody> lagane par hi wo respond karta hai. <break time=\"300ms\"/> Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/html-ch6-q8/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch6-q9",
@@ -467,7 +1160,9 @@
     "topic": "position: fixed Anchor (Browser Viewport)",
     "order": 9,
     "marks": null,
-    "prerequisites": ["html-ch6-q8"],
+    "prerequisites": [
+      "html-ch6-q8"
+    ],
     "question": "A 'Help' button has position: fixed; bottom: 20px; right: 20px;. Its offsets are measured from the edges of which box?\na) its parent element\nb) the nearest positioned ancestor\nc) the browser viewport (visible window)\nd) the top-left corner of the whole document",
     "simple_explanation": "`position: fixed` pins an element directly to the **browser viewport** (your visible screen window)! Even as the user scrolls down a 50-page article, `bottom: 20px; right: 20px;` keeps that Help button glued 20px from the bottom-right corner of the screen!",
     "missing_basics": [
@@ -509,7 +1204,11 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "A fixed element is positioned relative to the browser _____.",
-        "acceptable_answers": ["viewport", "window", "screen"],
+        "acceptable_answers": [
+          "viewport",
+          "window",
+          "screen"
+        ],
         "hint": "Visible window area.",
         "explanation": "Fixed positioning anchors to the browser viewport."
       }
@@ -517,7 +1216,84 @@
     "video_file": "",
     "video_title": "position: fixed = Glued to the Viewport",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Page scrolls vertically while a bottom-right 'Help' button (position: fixed; bottom: 20px; right: 20px;) stays locked to the screen corner.\nVoiceover: Want a 'Help' or 'Chat' button that stays floating in the corner while the user scrolls? Use `position: fixed; bottom: 20px; right: 20px;`! Fixed elements ignore their parent completely and measure straight from the browser viewport—glued to your visible window!"
+    "video_script": "Visual: Page scrolls vertically while a bottom-right 'Help' button (position: fixed; bottom: 20px; right: 20px;) stays locked to the screen corner.\nVoiceover: Want a 'Help' or 'Chat' button that stays floating in the corner while the user scrolls? Use `position: fixed; bottom: 20px; right: 20px;`! Fixed elements ignore their parent completely and measure straight from the browser viewport—glued to your visible window!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`position: fixed` pins an element directly to the browser viewport (the visible window). With `bottom: 20px; right: 20px;`, the Help button stays locked 20px from the bottom-right corner of the screen even while scrolling.",
+        "missing_basics": [
+          {
+            "term": "fixed vs absolute Anchor",
+            "explanation": "fixed measures from the viewport (stays put when scrolling); absolute measures from the nearest positioned ancestor (scrolls with the page)."
+          }
+        ],
+        "real_life_example": "Floating 'Back to Top' buttons, chat widgets, and sticky top navigation bars use `position: fixed`.",
+        "funny_example": "`position: fixed` tapes a Post-it note straight onto your monitor glass—scroll the webpage behind it all you want, the Post-it stays in place!",
+        "exam_answer": "Correct Option: c) the browser viewport (visible window)\n\nExplanation:\n- position: fixed removes the element from normal flow and positions it relative to the browser viewport.\n- It stays fixed in place during page scrolling.\n- Option b) describes position: absolute.",
+        "key_points": [
+          "position: fixed anchors to the browser viewport.",
+          "Fixed elements stay in place when scrolling and leave normal flow.",
+          "position: absolute anchors to the nearest positioned ancestor instead."
+        ],
+        "game_explanations": {
+          "g1": "absolute anchors to the nearest ancestor with position != static.",
+          "g2": "True! Fixed elements stay pinned to the viewport.",
+          "g3": "Fixed positioning anchors to the browser viewport."
+        },
+        "voice_script": "Let's see what position: fixed anchors to! When a Help button has position: fixed; bottom: 20px; right: 20px;, it ignores its parent and measures straight from the browser viewport—your visible window. Even when you scroll down the page, that button stays glued right in the bottom-right corner. Got it? Nice!",
+        "ssml": "<speak>Let's see what <prosody rate=\"92%\">position: fixed</prosody> anchors to! <break time=\"300ms\"/> A Help button with <prosody rate=\"92%\">bottom: 20px; right: 20px;</prosody> measures straight from the <prosody rate=\"92%\">browser viewport</prosody>, not its parent. <break time=\"300ms\"/> So even when you scroll, it stays pinned to the screen corner. <break time=\"300ms\"/> Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch6-q9/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`position: fixed` एलिमेंट को सीधे ब्राउज़र व्यूपोर्ट (दिखने वाली विंडो) से जोड़ देता है। `bottom: 20px; right: 20px;` के साथ Help बटन पेज स्क्रॉल करने पर भी स्क्रीन के नीचे-दाएं कोने से 20px की दूरी पर टिका रहता है।",
+        "missing_basics": [
+          {
+            "term": "fixed बनाम absolute एंकर",
+            "explanation": "fixed व्यूपोर्ट से नापता है (स्क्रॉल करने पर वहीं रहता है); absolute सबसे नज़दीकी positioned ancestor से नापता है (पेज के साथ स्क्रॉल होता है)।"
+          }
+        ],
+        "real_life_example": "फ्लोटिंग 'Back to Top' बटन, चैट विजेट और फिक्स्ड टॉप नेविगेशन बार `position: fixed` का उपयोग करते हैं।",
+        "funny_example": "`position: fixed` आपके मॉनिटर के शीशे पर स्टिकी नोट चिपकाने जैसा है—पीछे वेबपेज कितना भी स्क्रॉल करें, नोट अपनी जगह पर ही रहता है!",
+        "exam_answer": "सही विकल्प: c) the browser viewport (visible window)\n\nव्याख्या:\n- position: fixed एलिमेंट को सामान्य फ्लो से हटाकर ब्राउज़र व्यूपोर्ट के हिसाब से रखता है।\n- पेज स्क्रॉल करने पर भी यह अपनी जगह पर टिका रहता है।\n- विकल्प b) position: absolute के बारे में है।",
+        "key_points": [
+          "position: fixed ब्राउज़र व्यूपोर्ट से जुड़ता है।",
+          "Fixed एलिमेंट स्क्रॉल करने पर वहीं रहते हैं और सामान्य फ्लो छोड़ देते हैं।",
+          "position: absolute इसके बजाय सबसे नज़दीकी positioned ancestor से जुड़ता है।"
+        ],
+        "game_explanations": {
+          "g1": "absolute सबसे नज़दीकी ऐसे ancestor से जुड़ता है जिसकी position != static हो।",
+          "g2": "सही! Fixed एलिमेंट व्यूपोर्ट से जुड़े रहते हैं।",
+          "g3": "Fixed पोजिशनिंग ब्राउज़र व्यूपोर्ट से जुड़ती है।"
+        },
+        "voice_script": "देखो, position: fixed किसके हिसाब से जगह तय करता है? अपने पैरेंट के नहीं, बल्कि सीधे ब्राउज़र व्यूपोर्ट यानी दिखने वाली स्क्रीन विंडो के हिसाब से! इसलिए जब आप bottom: 20px; right: 20px; लगाते हो, तो पेज स्क्रॉल होने पर भी Help बटन स्क्रीन के कोने में ही चिपका रहता है। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">position: fixed</prosody> किसके हिसाब से जगह तय करता है? <break time=\"300ms\"/> सीधे <prosody rate=\"92%\">ब्राउज़र व्यूपोर्ट</prosody> के हिसाब से! <break time=\"300ms\"/> इसलिए <prosody rate=\"92%\">bottom: 20px; right: 20px;</prosody> लगाने पर पेज स्क्रॉल होने पर भी बटन स्क्रीन के कोने में टिका रहता है। <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch6-q9/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`position: fixed` element ko directly browser viewport (visible window) se pin kar deta hai. `bottom: 20px; right: 20px;` ke saath Help button scroll karne par bhi screen ke bottom-right corner se 20px par locked rehta hai.",
+        "missing_basics": [
+          {
+            "term": "fixed vs absolute Anchor",
+            "explanation": "fixed viewport se measure karta hai (scroll par wahin rehta hai); absolute nearest positioned ancestor se measure karta hai (page ke saath scroll hota hai)."
+          }
+        ],
+        "real_life_example": "Floating 'Back to Top' buttons, chat widgets, aur sticky top navigation bars `position: fixed` use karte hain.",
+        "funny_example": "`position: fixed` monitor glass par seedha Post-it note chipkane jaisa hai—peeche webpage jitna marzi scroll karo, Post-it apni jagah rehta hai!",
+        "exam_answer": "Correct Option: c) the browser viewport (visible window)\n\nExplanation:\n- position: fixed element ko normal flow se hata kar browser viewport ke relative position karta hai.\n- Page scrolling ke dauran ye apni jagah fixed rehta hai.\n- Option b) position: absolute ko describe karta hai.",
+        "key_points": [
+          "position: fixed browser viewport se anchor hota hai.",
+          "Fixed elements scroll par wahin rehte hain aur normal flow chhod dete hain.",
+          "position: absolute nearest positioned ancestor se anchor hota hai."
+        ],
+        "game_explanations": {
+          "g1": "absolute nearest ancestor (jahan position != static) se anchor hota hai.",
+          "g2": "True! Fixed elements viewport par pinned rehte hain.",
+          "g3": "Fixed positioning browser viewport ke relative anchor hoti hai."
+        },
+        "voice_script": "Dekho, position: fixed apne parent se nahi, seedha browser viewport se measure hota hai! Jab aap bottom: 20px; right: 20px; lagate ho, toh user jitna bhi scroll kare, Help button screen ke bottom-right corner mein glued rehta hai. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">position: fixed</prosody> seedha <prosody rate=\"92%\">browser viewport</prosody> se measure hota hai! <break time=\"300ms\"/> Jab aap <prosody rate=\"92%\">bottom: 20px; right: 20px;</prosody> lagate ho, toh scroll karne par bhi button screen ke corner mein glued rehta hai. <break time=\"300ms\"/> Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch6-q9/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch6-q10",
@@ -527,7 +1303,9 @@
     "topic": "position: sticky Hybrid Behaviour",
     "order": 10,
     "marks": null,
-    "prerequisites": ["html-ch6-q9"],
+    "prerequisites": [
+      "html-ch6-q9"
+    ],
     "question": "Which position value lets a table header scroll normally with the page until it reaches top: 0, and then keeps it stuck there while its table is still on screen?\na) relative\nb) fixed\nc) sticky\nd) absolute",
     "simple_explanation": "`position: sticky` is the awesome hybrid of `relative` + `fixed`! First it scrolls normally like `relative` without overlapping anything; the instant it hits your threshold (like `top: 0`), it turns `fixed` and sticks there—until its parent table scrolls off screen, then it scrolls away cleanly with its parent!",
     "missing_basics": [
@@ -549,7 +1327,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "position: sticky requires an offset such as _____: 0 to know where to stick while scrolling.",
-        "acceptable_answers": ["top"],
+        "acceptable_answers": [
+          "top"
+        ],
         "hint": "Distance from the top edge.",
         "explanation": "Without an offset like top: 0, sticky behaves just like relative."
       },
@@ -564,7 +1344,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "Which CSS rule on a parent container commonly breaks position: sticky on a child?",
-        "options": ["display: block", "overflow: hidden", "background: white", "padding: 16px"],
+        "options": [
+          "display: block",
+          "overflow: hidden",
+          "background: white",
+          "padding: 16px"
+        ],
         "answer_index": 1,
         "explanation": "overflow: hidden on an ancestor prevents sticky from sticking to the page scroll."
       }
@@ -572,7 +1357,84 @@
     "video_file": "",
     "video_title": "position: sticky in 35 Seconds",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Long table scrolls up; its <thead> hits top: 0 and sticks until the last table row passes, then scrolls off cleanly.\nVoiceover: Want a table header that scrolls normally at first, sticks at the top while you read the rows, and leaves when the table ends? That's `position: sticky; top: 0;`! It's a smart hybrid: normal flow at first, pinned inside its parent once it hits top: 0. Just don't forget `top: 0`, and avoid overflow: hidden on parent boxes!"
+    "video_script": "Visual: Long table scrolls up; its <thead> hits top: 0 and sticks until the last table row passes, then scrolls off cleanly.\nVoiceover: Want a table header that scrolls normally at first, sticks at the top while you read the rows, and leaves when the table ends? That's `position: sticky; top: 0;`! It's a smart hybrid: normal flow at first, pinned inside its parent once it hits top: 0. Just don't forget `top: 0`, and avoid overflow: hidden on parent boxes!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`position: sticky` is a hybrid of `relative` and `fixed`. It scrolls normally at first, sticks at your threshold (like `top: 0`) while you scroll through its parent table, and then scrolls away cleanly once its parent leaves the screen. Remember to set an offset like `top: 0` and avoid `overflow: hidden` on ancestors.",
+        "missing_basics": [
+          {
+            "term": "sticky Needs a Threshold (like top: 0)",
+            "explanation": "Writing position: sticky WITHOUT top/bottom/left/right does nothing! Also avoid overflow: hidden on ancestors or sticky stops sticking."
+          }
+        ],
+        "real_life_example": "Alphabetical contact headers (A, B, C...), long table column headers, and sticky article sidebars all use `position: sticky; top: 0;`.",
+        "funny_example": "`position: sticky` behaves like a loyal dog on a leash: walks along normally until it reaches the top edge of the screen (`top: 0`), waits right there, and still follows its owner (`parent`) out when the section ends!",
+        "exam_answer": "Correct Option: c) sticky\n\nExplanation:\n- position: sticky toggles between relative (normal flow) and fixed (stuck at top: 0) based on scroll position.\n- Unlike fixed, it stays confined inside its parent container and never overlaps content outside that parent.\n- Requires an offset such as top: 0.",
+        "key_points": [
+          "position: sticky = relative until scroll threshold (e.g. top: 0), then fixed inside its parent.",
+          "Must specify an offset like top: 0.",
+          "Stops sticking once its parent container scrolls off screen."
+        ],
+        "game_explanations": {
+          "g1": "Without an offset like top: 0, sticky behaves just like relative.",
+          "g2": "False! A sticky element stops sticking once its parent container leaves the viewport.",
+          "g3": "overflow: hidden on an ancestor prevents sticky from sticking to the page scroll."
+        },
+        "voice_script": "Let's see how position: sticky works! It's a smart hybrid of relative and fixed. A sticky table header scrolls normally with the page until it hits top: 0, then sticks right there while you read the table, and finally scrolls away when the table ends. Just don't forget to add top: 0, and avoid overflow: hidden on parent containers! Got it? Awesome!",
+        "ssml": "<speak>Let's see how <prosody rate=\"92%\">position: sticky</prosody> works! <break time=\"300ms\"/> It scrolls normally until it hits <prosody rate=\"92%\">top: 0</prosody>, sticks there while its parent is on screen, and scrolls away when the parent ends. <break time=\"300ms\"/> Don't forget <prosody rate=\"92%\">top: 0</prosody>, and avoid <prosody rate=\"92%\">overflow: hidden</prosody> on ancestors! <break time=\"300ms\"/> Got it? Awesome!</speak>",
+        "audio_file": "/audio/html-ch6-q10/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`position: sticky`, `relative` और `fixed` का मिश्रण है। यह पहले सामान्य रूप से स्क्रॉल होता है, `top: 0` जैसी सीमा पर पहुंचते ही चिपक जाता है, और जब इसका पैरेंट (जैसे टेबल) स्क्रीन से बाहर जाता है तो उसके साथ ही ऊपर चला जाता है। इसके लिए `top: 0` जैसा ऑफसेट ज़रूरी है और पैरेंट्स पर `overflow: hidden` नहीं होना चाहिए।",
+        "missing_basics": [
+          {
+            "term": "sticky को एक सीमा (जैसे top: 0) चाहिए",
+            "explanation": "बिना top/bottom/left/right के position: sticky कुछ नहीं करता! साथ ही ancestors पर overflow: hidden लगाने से sticky काम करना बंद कर देता है।"
+          }
+        ],
+        "real_life_example": "कॉन्टैक्ट लिस्ट के A, B, C हेडर, लंबी टेबल के हेडर और स्टिकी साइडबार सभी `position: sticky; top: 0;` इस्तेमाल करते हैं।",
+        "funny_example": "`position: sticky` पट्टे से बंधे वफादार कुत्ते जैसा है: पहले साथ चलता है, स्क्रीन के ऊपरी किनारे (`top: 0`) पर पहुंचकर रुक जाता है, और सेक्शन खत्म होने पर मालिक (`parent`) के साथ बाहर निकल जाता है!",
+        "exam_answer": "सही विकल्प: c) sticky\n\nव्याख्या:\n- position: sticky स्क्रॉल के आधार पर relative (सामान्य फ्लो) और fixed (top: 0 पर चिपका हुआ) के बीच बदलता है।\n- fixed के विपरीत, यह अपने पैरेंट कंटेनर के अंदर ही सीमित रहता है।\n- इसके लिए top: 0 जैसा ऑफसेट देना ज़रूरी है।",
+        "key_points": [
+          "position: sticky = स्क्रॉल सीमा (जैसे top: 0) तक relative, फिर अपने पैरेंट के अंदर fixed।",
+          "top: 0 जैसा ऑफसेट लिखना अनिवार्य है।",
+          "पैरेंट कंटेनर के स्क्रीन से हटने पर यह चिपकना बंद कर देता है।"
+        ],
+        "game_explanations": {
+          "g1": "top: 0 जैसे ऑफसेट के बिना sticky बिल्कुल relative जैसा व्यवहार करता है।",
+          "g2": "गलत! पैरेंट कंटेनर के व्यूपोर्ट से बाहर जाने पर sticky एलिमेंट चिपकना बंद कर देता है।",
+          "g3": "ancestor पर overflow: hidden होने से sticky पेज स्क्रॉल पर चिपक नहीं पाता।"
+        },
+        "voice_script": "देखो, position: sticky बड़ा स्मार्ट है—यह relative और fixed दोनों का काम करता है! टेबल का हेडर पहले पेज के साथ स्क्रॉल होता है, फिर top: 0 पर पहुंचते ही वहीं चिपक जाता है जब तक आप टेबल पढ़ रहे हैं, और टेबल खत्म होते ही उसके साथ ऊपर चला जाता है। बस top: 0 लिखना मत भूलना और पैरेंट पर overflow: hidden मत लगाना। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">position: sticky</prosody> बड़ा स्मार्ट है—यह <prosody rate=\"92%\">relative</prosody> और <prosody rate=\"92%\">fixed</prosody> दोनों का काम करता है! <break time=\"300ms\"/> पहले स्क्रॉल होता है, <prosody rate=\"92%\">top: 0</prosody> पर चिपकता है, और पैरेंट खत्म होते ही चला जाता है। <break time=\"300ms\"/> बस पैरेंट पर <prosody rate=\"92%\">overflow: hidden</prosody> मत लगाना। <break time=\"300ms\"/> समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch6-q10/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`position: sticky`, `relative` aur `fixed` ka hybrid hai. Ye pehle normally scroll hota hai, `top: 0` par pahunchte hi stick ho jaata hai jab tak iska parent table screen par hai, aur phir parent ke saath hi scroll off ho jaata hai. Iske liye `top: 0` jaisa offset zaroori hai aur ancestors par `overflow: hidden` nahi hona chahiye.",
+        "missing_basics": [
+          {
+            "term": "sticky ko Threshold Chahiye (jaise top: 0)",
+            "explanation": "Bina top/bottom/left/right ke position: sticky kuch nahi karta! Ancestors par overflow: hidden lagane se bhi sticky ruk jaata hai."
+          }
+        ],
+        "real_life_example": "Alphabetical contact headers (A, B, C...), long table headers, aur sticky sidebars sab `position: sticky; top: 0;` use karte hain.",
+        "funny_example": "`position: sticky` leash par loyal dog jaisa hai: normally chalta hai, screen ke top (`top: 0`) par rukta hai, aur section khatam hone par apne owner (`parent`) ke saath bahar nikal jaata hai!",
+        "exam_answer": "Correct Option: c) sticky\n\nExplanation:\n- position: sticky scroll position ke hisaab se relative aur fixed ke beech toggle karta hai.\n- fixed ke opposite, ye apne parent container ke andar confined rehta hai.\n- top: 0 jaisa offset zaroori hai.",
+        "key_points": [
+          "position: sticky = scroll threshold (e.g. top: 0) tak relative, phir parent ke andar fixed.",
+          "top: 0 jaisa offset specify karna zaroori hai.",
+          "Parent container scroll off hone par stick karna band kar deta hai."
+        ],
+        "game_explanations": {
+          "g1": "top: 0 jaise offset ke bina sticky bilkul relative ki tarah behave karta hai.",
+          "g2": "False! Parent container viewport chhodne par sticky element stick karna band kar deta hai.",
+          "g3": "Ancestor par overflow: hidden hone se sticky page scroll par stick nahi ho paata."
+        },
+        "voice_script": "Dekho, position: sticky ek smart hybrid hai! Table header pehle normally scroll hota hai, top: 0 par pahunchte hi stick ho jaata hai jab tak table screen par hai, aur table khatam hote hi uske saath chala jaata hai. Bas top: 0 lagana mat bhoolna aur parents par overflow: hidden mat rakhna! Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">position: sticky</prosody> ek smart hybrid hai! <break time=\"300ms\"/> Pehle scroll hota hai, <prosody rate=\"92%\">top: 0</prosody> par stick hota hai, aur parent khatam hote hi chala jaata hai. <break time=\"300ms\"/> Bas <prosody rate=\"92%\">top: 0</prosody> lagana aur parents par <prosody rate=\"92%\">overflow: hidden</prosody> mat rakhna! <break time=\"300ms\"/> Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/html-ch6-q10/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch6-q11",
@@ -582,7 +1444,11 @@
     "topic": "All 5 position Values & Positioned Ancestors",
     "order": 11,
     "marks": null,
-    "prerequisites": ["html-ch6-q8", "html-ch6-q9", "html-ch6-q10"],
+    "prerequisites": [
+      "html-ch6-q8",
+      "html-ch6-q9",
+      "html-ch6-q10"
+    ],
     "question": "Explain the values of the position property and the role of positioned ancestors, and compare fixed with absolute positioning.",
     "simple_explanation": "All 5 values in one clear mental model: `static` (normal flow), `relative` (nudge from own spot + keeps original space + acts as anchor for children!), `absolute` (leaves flow, jumps to nearest **positioned ancestor**), `fixed` (leaves flow, pins to **viewport**), `sticky` (relative then fixed inside parent). The golden combo: `.card { position: relative; }` + `.card .badge { position: absolute; top: 8px; right: 8px; }`!",
     "missing_basics": [
@@ -619,10 +1485,22 @@
         "type": "match",
         "prompt": "Match each position value to its reference/behaviour",
         "pairs": [
-          { "left": "static", "right": "Normal flow; ignores offsets" },
-          { "left": "relative", "right": "Nudges from own spot; keeps space" },
-          { "left": "absolute", "right": "Anchors to nearest positioned ancestor" },
-          { "left": "fixed", "right": "Pins to browser viewport" }
+          {
+            "left": "static",
+            "right": "Normal flow; ignores offsets"
+          },
+          {
+            "left": "relative",
+            "right": "Nudges from own spot; keeps space"
+          },
+          {
+            "left": "absolute",
+            "right": "Anchors to nearest positioned ancestor"
+          },
+          {
+            "left": "fixed",
+            "right": "Pins to browser viewport"
+          }
         ],
         "explanation": "Clear mental model for CSS positioning."
       },
@@ -637,7 +1515,87 @@
     "video_file": "",
     "video_title": "The Card + Badge Secret (relative + absolute)",
     "video_duration_seconds": 45,
-    "video_script": "Visual: .badge with position: absolute; top: 8px; right: 8px flies to the page corner until .card receives position: relative, snapping the badge neatly into the card's corner.\nVoiceover: All 5 CSS position values! `static` is default normal flow. `relative` keeps its space and acts as an anchor. `absolute` leaves flow and anchors to the nearest positioned ancestor—that's why you put `position: relative` on a `.card` so its `position: absolute` SALE badge stays inside the card instead of flying to the top of the page! `fixed` pins to the viewport, and `sticky` sticks inside its parent while scrolling!"
+    "video_script": "Visual: .badge with position: absolute; top: 8px; right: 8px flies to the page corner until .card receives position: relative, snapping the badge neatly into the card's corner.\nVoiceover: All 5 CSS position values! `static` is default normal flow. `relative` keeps its space and acts as an anchor. `absolute` leaves flow and anchors to the nearest positioned ancestor—that's why you put `position: relative` on a `.card` so its `position: absolute` SALE badge stays inside the card instead of flying to the top of the page! `fixed` pins to the viewport, and `sticky` sticks inside its parent while scrolling!",
+    "languages": {
+      "en": {
+        "simple_explanation": "The 5 position values: `static` (normal flow), `relative` (offsets from its own spot, keeps space, and acts as an anchor), `absolute` (leaves flow, anchors to nearest positioned ancestor), `fixed` (leaves flow, anchors to viewport), and `sticky` (relative then fixed inside parent). Pair `.card { position: relative; }` with `.card .badge { position: absolute; top: 8px; right: 8px; }` so badges stay inside cards.",
+        "missing_basics": [
+          {
+            "term": "Why Put position: relative on .card?",
+            "explanation": "With zero top/left offsets, position: relative doesn't move .card at all—it purely turns .card into the anchor box so an absolute badge inside sits in .card's corner instead of flying to the page corner!"
+          }
+        ],
+        "real_life_example": "E-commerce 'SALE' badges on product cards ALWAYS pair `position: relative` on the card with `position: absolute` on the badge.",
+        "funny_example": "Forget `position: relative` on `.card`, and your '50% OFF' badge with `position: absolute; top: 8px; right: 8px;` runs away all the way to the top-right corner of the whole website!",
+        "exam_answer": "Five Position Values:\n- static (default): Normal flow; ignores offsets/z-index.\n- relative: Stays in flow (space preserved), offsets from its own normal spot; acts as anchor for absolute children.\n- absolute: Removed from flow; positioned relative to nearest positioned ancestor (or page if none).\n- fixed: Removed from flow; positioned relative to browser viewport (stays put on scroll).\n- sticky: Normal flow until scroll threshold, then sticks inside parent.\n\nfixed vs absolute:\n- Reference box: fixed -> viewport | absolute -> nearest positioned ancestor.\n- Scrolling: fixed stays stationary on screen | absolute scrolls with page/ancestor.\n\nBadge Pattern:\n.card { position: relative; }\n.card .badge { position: absolute; top: 8px; right: 8px; }\n.chat-btn { position: fixed; bottom: 20px; right: 20px; }",
+        "key_points": [
+          "Five values: static, relative, absolute, fixed, sticky.",
+          "Positioned ancestor = nearest parent/ancestor with position != static.",
+          "fixed anchors to viewport; absolute anchors to nearest positioned ancestor.",
+          "Pair relative on parent (.card) with absolute on child (.badge)."
+        ],
+        "game_explanations": {
+          "g1": "position: relative makes .card a positioned ancestor without moving it.",
+          "g2": "Clear mental model for CSS positioning.",
+          "g3": "False! Both absolute and fixed remove the element from normal flow (unlike relative)."
+        },
+        "voice_script": "Let's see all five CSS position values together! Static is normal flow. Relative stays in flow and becomes an anchor for children. Absolute leaves flow and anchors to the nearest positioned ancestor—which is why you put position: relative on .card so a position: absolute badge stays inside the card! Fixed pins to the viewport, and sticky sticks inside its parent while scrolling. Got it? Great job!",
+        "ssml": "<speak>Let's see all five CSS <prosody rate=\"92%\">position</prosody> values together! <break time=\"300ms\"/> <prosody rate=\"92%\">static</prosody> is normal flow. <prosody rate=\"92%\">relative</prosody> keeps its space and acts as an anchor. <prosody rate=\"92%\">absolute</prosody> anchors to the nearest positioned ancestor—so pair relative on .card with absolute on .badge! <break time=\"300ms\"/> <prosody rate=\"92%\">fixed</prosody> pins to the viewport, and <prosody rate=\"92%\">sticky</prosody> sticks inside its parent. <break time=\"300ms\"/> Got it? Great job!</speak>",
+        "audio_file": "/audio/html-ch6-q11/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "पांच position वैल्यू: `static` (सामान्य फ्लो), `relative` (अपनी जगह बचाकर थोड़ा खिसकना व बच्चों के लिए एंकर बनना), `absolute` (फ्लो छोड़कर सबसे नज़दीकी positioned ancestor से जुड़ना), `fixed` (व्यूपोर्ट से चिपकना), और `sticky` (पहले relative फिर पैरेंट में fixed)। कार्ड पर `.card { position: relative; }` और बैज पर `.badge { position: absolute; top: 8px; right: 8px; }` लगाएं ताकि बैज कार्ड के अंदर रहे।",
+        "missing_basics": [
+          {
+            "term": ".card पर position: relative क्यों लगाते हैं?",
+            "explanation": "बिना top/left के position: relative लगाने से .card बिल्कुल नहीं हिलता—यह बस .card को एक एंकर बॉक्स बना देता है ताकि अंदर का absolute बैज पेज के कोने में भागने के बजाय कार्ड के कोने में रहे!"
+          }
+        ],
+        "real_life_example": "ई-कॉमर्स प्रोडक्ट कार्ड पर 'SALE' बैज लगाने के लिए हमेशा कार्ड पर `position: relative` और बैज पर `position: absolute` जोड़ा जाता है।",
+        "funny_example": "`.card` पर `position: relative` लगाना भूल जाओ, तो `position: absolute; top: 8px; right: 8px;` वाला '50% OFF' बैज भागकर पूरी वेबसाइट के ऊपरी-दाएं कोने में चला जाता है!",
+        "exam_answer": "पांच Position वैल्यू:\n- static (डिफ़ॉल्ट): सामान्य फ्लो; ऑफसेट/z-index को अनदेखा करता है।\n- relative: फ्लो में रहता है (जगह बची रहती है), अपनी जगह से खिसकता है; absolute बच्चों का एंकर बनता है।\n- absolute: फ्लो से हटता है; सबसे नज़दीकी positioned ancestor (या न होने पर पेज) से जुड़ता है।\n- fixed: फ्लो से हटता है; ब्राउज़र व्यूपोर्ट से जुड़ता है (स्क्रॉल पर वहीं रहता है)।\n- sticky: स्क्रॉल सीमा तक सामान्य फ्लो, फिर पैरेंट के अंदर चिपकता है।\n\nfixed बनाम absolute:\n- संदर्भ बॉक्स: fixed -> व्यूपोर्ट | absolute -> सबसे नज़दीकी positioned ancestor।\n- स्क्रॉलिंग: fixed स्क्रीन पर स्थिर रहता है | absolute पेज/ancestor के साथ स्क्रॉल होता है।\n\nबैज पैटर्न:\n.card { position: relative; }\n.card .badge { position: absolute; top: 8px; right: 8px; }\n.chat-btn { position: fixed; bottom: 20px; right: 20px; }",
+        "key_points": [
+          "पांच वैल्यू: static, relative, absolute, fixed, sticky।",
+          "Positioned ancestor = सबसे नज़दीकी पैरेंट/ancestor जिसकी position != static हो।",
+          "fixed व्यूपोर्ट से जुड़ता है; absolute सबसे नज़दीकी positioned ancestor से जुड़ता है।",
+          "पैरेंट (.card) पर relative और चाइल्ड (.badge) पर absolute की जोड़ी बनाएं।"
+        ],
+        "game_explanations": {
+          "g1": "position: relative .card को बिना हिलाए एक positioned ancestor बना देता है।",
+          "g2": "CSS पोजिशनिंग का साफ मानसिक मॉडल।",
+          "g3": "गलत! absolute और fixed दोनों (relative के विपरीत) एलिमेंट को सामान्य फ्लो से हटा देते हैं।"
+        },
+        "voice_script": "देखो, CSS position की पांचों वैल्यू एक साथ समझते हैं! static मतलब सामान्य फ्लो। relative अपनी जगह रखता है और बच्चों के लिए एंकर बनता है। absolute फ्लो छोड़कर सबसे नज़दीकी positioned ancestor से जुड़ता है—इसलिए कार्ड पर relative और बैज पर absolute लगाते हैं ताकि बैज कार्ड के कोने में रहे! fixed व्यूपोर्ट से चिपकता है, और sticky पैरेंट के अंदर। समझ आया? शाबाश!",
+        "ssml": "<speak>देखो, CSS <prosody rate=\"92%\">position</prosody> की पांचों वैल्यू एक साथ समझते हैं! <break time=\"300ms\"/> <prosody rate=\"92%\">static</prosody> सामान्य फ्लो है। <prosody rate=\"92%\">relative</prosody> अपनी जगह रखता है और एंकर बनता है। <prosody rate=\"92%\">absolute</prosody> सबसे नज़दीकी positioned ancestor से जुड़ता है—तो .card पर relative और .badge पर absolute लगाओ! <break time=\"300ms\"/> <prosody rate=\"92%\">fixed</prosody> व्यूपोर्ट से चिपकता है, और <prosody rate=\"92%\">sticky</prosody> पैरेंट के अंदर। <break time=\"300ms\"/> समझ आया? शाबाश!</speak>",
+        "audio_file": "/audio/html-ch6-q11/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Paanch position values: `static` (normal flow), `relative` (apni jagah rakhta hai aur children ke liye anchor banta hai), `absolute` (flow chhod kar nearest positioned ancestor se anchor hota hai), `fixed` (viewport se pin hota hai), aur `sticky` (relative phir parent ke andar fixed). `.card { position: relative; }` aur `.badge { position: absolute; top: 8px; right: 8px; }` pair karo taaki badge card ke andar rahe.",
+        "missing_basics": [
+          {
+            "term": ".card par position: relative Kyun Lagate Hain?",
+            "explanation": "Bina top/left offsets ke position: relative .card ko bilkul move nahi karta—ye sirf .card ko anchor box banata hai taaki andar ka absolute badge page corner par bhaagne ke bajay .card ke corner mein rahe!"
+          }
+        ],
+        "real_life_example": "E-commerce 'SALE' badges product cards par HAMESHA card par `position: relative` aur badge par `position: absolute` pair karte hain.",
+        "funny_example": "`.card` par `position: relative` bhool jao, toh `position: absolute; top: 8px; right: 8px;` wala '50% OFF' badge bhaag kar poori website ke top-right corner par chala jaata hai!",
+        "exam_answer": "Five Position Values:\n- static (default): Normal flow; offsets/z-index ignore karta hai.\n- relative: Flow mein rehta hai (space preserved), apni spot se offset hota hai; absolute children ke liye anchor banta hai.\n- absolute: Flow se removed; nearest positioned ancestor (ya page) ke relative position hota hai.\n- fixed: Flow se removed; browser viewport ke relative position hota hai (scroll par wahin rehta hai).\n- sticky: Scroll threshold tak normal flow, phir parent ke andar stick karta hai.\n\nfixed vs absolute:\n- Reference box: fixed -> viewport | absolute -> nearest positioned ancestor.\n- Scrolling: fixed screen par stationary rehta hai | absolute page/ancestor ke saath scroll hota hai.\n\nBadge Pattern:\n.card { position: relative; }\n.card .badge { position: absolute; top: 8px; right: 8px; }\n.chat-btn { position: fixed; bottom: 20px; right: 20px; }",
+        "key_points": [
+          "Paanch values: static, relative, absolute, fixed, sticky.",
+          "Positioned ancestor = nearest parent/ancestor jahan position != static.",
+          "fixed viewport se anchor hota hai; absolute nearest positioned ancestor se anchor hota hai.",
+          "Parent (.card) par relative aur child (.badge) par absolute pair karein."
+        ],
+        "game_explanations": {
+          "g1": "position: relative .card ko move kiye bina positioned ancestor bana deta hai.",
+          "g2": "CSS positioning ka clear mental model.",
+          "g3": "False! absolute aur fixed dono element ko normal flow se remove karte hain (relative ke opposite)."
+        },
+        "voice_script": "Dekho, CSS position ki paancho values ek saath! static matlab normal flow. relative apni space rakhta hai aur anchor banta hai. absolute flow chhod kar nearest positioned ancestor se judta hai—isliye .card par relative aur .badge par absolute lagate hain taaki badge card mein rahe! fixed viewport se chipakta hai, aur sticky parent ke andar. Samajh aaya? Ekdum badhiya!",
+        "ssml": "<speak>Dekho, CSS <prosody rate=\"92%\">position</prosody> ki paancho values ek saath! <break time=\"300ms\"/> <prosody rate=\"92%\">static</prosody> normal flow hai. <prosody rate=\"92%\">relative</prosody> space rakhta hai aur anchor banta hai. <prosody rate=\"92%\">absolute</prosody> nearest positioned ancestor se judta hai—toh .card par relative aur .badge par absolute lagao! <break time=\"300ms\"/> <prosody rate=\"92%\">fixed</prosody> viewport se aur <prosody rate=\"92%\">sticky</prosody> parent ke andar stick karta hai. <break time=\"300ms\"/> Samajh aaya? Ekdum badhiya!</speak>",
+        "audio_file": "/audio/html-ch6-q11/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch6-q12",
@@ -647,7 +1605,9 @@
     "topic": "Fixing Fixed Navbar Overlap, Full Width & z-index Stacking",
     "order": 12,
     "marks": null,
-    "prerequisites": ["html-ch6-q11"],
+    "prerequisites": [
+      "html-ch6-q11"
+    ],
     "question": "A 70px-tall .navbar has position: fixed; top: 0;. Three bugs appear: (1) first heading is hidden underneath; (2) a carousel with position: relative; z-index: 5; slides OVER the navbar when scrolling; (3) navbar doesn't stretch full width. Explain each cause, write fixed CSS, and explain z-index.",
     "simple_explanation": "All 3 fixed-navbar bugs happen in real projects! (1) Because `fixed` leaves normal flow, the page starts at `y=0` behind the 70px bar—fix it with `body { margin: 0; padding-top: 70px; }`! (2) Fixed elements shrink-to-fit content width—fix with `left: 0; width: 100%;`! (3) Both navbar and carousel are positioned; navbar had default `z-index: auto` (0) while carousel had `z-index: 5`—give `.navbar { z-index: 100; }` so it stays on top!",
     "missing_basics": [
@@ -669,7 +1629,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To prevent a 70px fixed navbar from covering the first heading, add _____: 70px; to body.",
-        "acceptable_answers": ["padding-top"],
+        "acceptable_answers": [
+          "padding-top"
+        ],
         "hint": "Top space inside body.",
         "explanation": "body { padding-top: 70px; } pushes page content below the 70px fixed navbar."
       },
@@ -677,7 +1639,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "If .carousel has position: relative; z-index: 5;, what z-index keeps .navbar in front of it?",
-        "options": ["z-index: 0", "z-index: -1", "z-index: 100 (any > 5)", "z-index: 3"],
+        "options": [
+          "z-index: 0",
+          "z-index: -1",
+          "z-index: 100 (any > 5)",
+          "z-index: 3"
+        ],
         "answer_index": 2,
         "explanation": "Higher z-index sits in front (e.g. 100 > 5)."
       },
@@ -692,7 +1659,84 @@
     "video_file": "",
     "video_title": "Fixing the 3 Fixed-Navbar Bugs",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Broken navbar (narrow, covers heading, carousel slides over it) gets fixed one rule at a time: left:0 width:100%, body padding-top:70px, z-index:100.\nVoiceover: Three classic fixed-navbar bugs and their instant fixes! Bug 1: navbar shrinks to its text width—fixed elements shrink-wrap, so add `left: 0; width: 100%;`. Bug 2: your first heading hides behind the 70px bar—fixed leaves normal flow, so add `body { padding-top: 70px; }`. Bug 3: a carousel with `z-index: 5` slides OVER your bar—give `.navbar` `z-index: 100` so higher z-index wins!"
+    "video_script": "Visual: Broken navbar (narrow, covers heading, carousel slides over it) gets fixed one rule at a time: left:0 width:100%, body padding-top:70px, z-index:100.\nVoiceover: Three classic fixed-navbar bugs and their instant fixes! Bug 1: navbar shrinks to its text width—fixed elements shrink-wrap, so add `left: 0; width: 100%;`. Bug 2: your first heading hides behind the 70px bar—fixed leaves normal flow, so add `body { padding-top: 70px; }`. Bug 3: a carousel with `z-index: 5` slides OVER your bar—give `.navbar` `z-index: 100` so higher z-index wins!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Fixing the three fixed-navbar bugs: (1) fixed elements leave normal flow so the page starts at `y=0` underneath—add `body { margin: 0; padding-top: 70px; }`; (2) fixed elements shrink-wrap content—add `left: 0; width: 100%;`; and (3) a carousel with `z-index: 5` slides over a navbar with default `z-index: auto` (0)—set `z-index: 100` on `.navbar`.",
+        "missing_basics": [
+          {
+            "term": "How z-index Works",
+            "explanation": "z-index controls front-to-back stacking order ONLY on positioned elements (or flex/grid items) inside the same stacking context—higher number sits closer to the viewer."
+          }
+        ],
+        "real_life_example": "Every sticky/fixed header in web apps needs `left: 0; width: 100%; z-index: 100;` plus matching top padding on `body` or `<main>`.",
+        "funny_example": "Leaving `z-index` off a fixed navbar when a carousel has `z-index: 5` makes photos casually slide right OVER your logo like a curtain!",
+        "exam_answer": "Causes & Fixes:\n1. Shrunk width: position: fixed shrink-wraps content -> add left: 0; width: 100%; (or right: 0).\n2. Hidden heading: Fixed navbar leaves normal flow, so body content starts at top: 0 underneath it -> add body { margin: 0; padding-top: 70px; }.\n3. Carousel sliding over navbar: Carousel has z-index: 5 while navbar has default z-index: auto (0) -> set z-index: 100 on .navbar.\n\nCorrected CSS:\nbody {\n  margin: 0;\n  padding-top: 70px;\n}\n.navbar {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 70px;\n  z-index: 100;\n}\n\nHow z-index works:\nControls front-to-back order along the z-axis for positioned elements (and flex/grid children) within a stacking context; higher values stack in front of lower ones.",
+        "key_points": [
+          "Fixed elements leave normal flow, so add padding-top: 70px on body.",
+          "Fixed elements shrink-wrap unless left: 0; width: 100%; is set.",
+          "Set z-index: 100 (> carousel's 5) so the navbar stays on top."
+        ],
+        "game_explanations": {
+          "g1": "body { padding-top: 70px; } pushes page content below the 70px fixed navbar.",
+          "g2": "Higher z-index sits in front (e.g. 100 > 5).",
+          "g3": "False! Fixed elements shrink-to-fit unless width: 100% (or left: 0; right: 0;) is set."
+        },
+        "voice_script": "Let's fix three classic fixed-navbar bugs! First, fixed elements shrink to their content width, so add left: 0 and width: 100%. Second, fixed leaves normal flow and hides your first heading underneath, so add padding-top: 70px on body. Third, the carousel has z-index: 5 while the navbar is at auto, so give .navbar z-index: 100 so higher z-index stays in front! Got it? Nice!",
+        "ssml": "<speak>Let's fix three classic fixed-navbar bugs! <break time=\"300ms\"/> First, add <prosody rate=\"92%\">left: 0; width: 100%;</prosody> because fixed elements shrink-wrap. Second, add <prosody rate=\"92%\">padding-top: 70px</prosody> on body so the first heading isn't hidden. <break time=\"300ms\"/> Third, give .navbar <prosody rate=\"92%\">z-index: 100</prosody> so it stays in front of the carousel! <break time=\"300ms\"/> Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch6-q12/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "फिक्स्ड नैवबार के तीन बग ठीक करना: (1) fixed सामान्य फ्लो से हट जाता है जिससे पहला हेडिंग नीचे छुपता है—`body { margin: 0; padding-top: 70px; }` जोड़ें; (2) fixed कंटेंट के बराबर सिकुड़ जाता है—`left: 0; width: 100%;` जोड़ें; और (3) `z-index: 5` वाला कैरोसेल डिफ़ॉल्ट `z-index: auto` (0) वाले नैवबार के ऊपर आ जाता है—`.navbar` पर `z-index: 100` लगाएं।",
+        "missing_basics": [
+          {
+            "term": "z-index कैसे काम करता है",
+            "explanation": "z-index एक ही स्टैकिंग कॉन्टेक्स्ट के अंदर केवल positioned एलिमेंट्स (या flex/grid आइटम्स) का आगे-पीछे का क्रम तय करता है—बड़ा नंबर देखने वाले के ज्यादा करीब रहता है।"
+          }
+        ],
+        "real_life_example": "वेब ऐप्स में हर स्टिकी/फिक्स्ड हेडर को `left: 0; width: 100%; z-index: 100;` और `body` या `<main>` पर उतनी ही टॉप पैडिंग की ज़रूरत होती है।",
+        "funny_example": "जब कैरोसेल पर `z-index: 5` हो और आप फिक्स्ड नैवबार पर `z-index` भूल जाएं, तो फोटो पर्दे की तरह आपके लोगो के ऊपर से सरकती हुई दिखती हैं!",
+        "exam_answer": "कारण और समाधान:\n1. कम चौड़ाई: position: fixed कंटेंट के हिसाब से सिकुड़ जाता है -> left: 0; width: 100%; (या right: 0) जोड़ें।\n2. छुपा हुआ हेडिंग: फिक्स्ड नैवबार सामान्य फ्लो से हट जाता है, इसलिए बॉडी का कंटेंट top: 0 से उसके नीचे शुरू होता है -> body { margin: 0; padding-top: 70px; } जोड़ें।\n3. कैरोसेल का नैवबार के ऊपर आना: कैरोसेल पर z-index: 5 है जबकि नैवबार पर डिफ़ॉल्ट z-index: auto (0) -> .navbar पर z-index: 100 सेट करें।\n\nसही CSS:\nbody {\n  margin: 0;\n  padding-top: 70px;\n}\n.navbar {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 70px;\n  z-index: 100;\n}\n\nz-index कैसे काम करता है:\nयह positioned एलिमेंट्स (और flex/grid बच्चों) के लिए z-axis पर आगे-पीछे का क्रम तय करता है; बड़ा नंबर छोटे नंबर के ऊपर दिखता है।",
+        "key_points": [
+          "Fixed एलिमेंट सामान्य फ्लो छोड़ देते हैं, इसलिए body पर padding-top: 70px जोड़ें।",
+          "जब तक left: 0; width: 100%; न दिया जाए, fixed एलिमेंट सिकुड़े रहते हैं।",
+          "z-index: 100 (> कैरोसेल का 5) सेट करें ताकि नैवबार सबसे ऊपर रहे।"
+        ],
+        "game_explanations": {
+          "g1": "body { padding-top: 70px; } पेज कंटेंट को 70px फिक्स्ड नैवबार के नीचे खिसकाता है।",
+          "g2": "बड़ा z-index आगे (ऊपर) रहता है (जैसे 100 > 5)।",
+          "g3": "गलत! जब तक width: 100% (या left: 0; right: 0;) न हो, position: fixed अपने आप 100% चौड़ा नहीं होता।"
+        },
+        "voice_script": "देखो, फिक्स्ड नैवबार की तीन आम गलतियों को तुरंत ठीक करते हैं! पहला, नैवबार की चौड़ाई कम दिखे तो left: 0 और width: 100% लगाओ। दूसरा, पहला हेडिंग उसके नीचे छुपे तो body पर padding-top: 70px दे दो। तीसरा, अगर z-index: 5 वाला कैरोसेल उसके ऊपर आ रहा है, तो .navbar को z-index: 100 दे दो—जिसका नंबर बड़ा, वह सबसे ऊपर! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, फिक्स्ड नैवबार की तीन आम गलतियों को तुरंत ठीक करते हैं! <break time=\"300ms\"/> पहला, पूरी चौड़ाई के लिए <prosody rate=\"92%\">left: 0; width: 100%;</prosody> लगाओ। दूसरा, हेडिंग बचाने के लिए body पर <prosody rate=\"92%\">padding-top: 70px</prosody> दो। <break time=\"300ms\"/> तीसरा, कैरोसेल से ऊपर रहने के लिए <prosody rate=\"92%\">z-index: 100</prosody> सेट करो! <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch6-q12/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Fixed navbar ke 3 bugs fix karna: (1) fixed normal flow chhod deta hai jisse first heading neeche chhupti hai—`body { margin: 0; padding-top: 70px; }` add karo; (2) fixed shrink-wrap hota hai—`left: 0; width: 100%;` lagao; aur (3) `z-index: 5` wala carousel default `z-index: auto` (0) wale navbar ke upar aata hai—`.navbar` par `z-index: 100` set karo.",
+        "missing_basics": [
+          {
+            "term": "z-index Kaise Kaam Karta Hai",
+            "explanation": "z-index same stacking context ke andar SIRF positioned elements (ya flex/grid items) par front-to-back stacking order control karta hai—higher number viewer ke paas hota hai."
+          }
+        ],
+        "real_life_example": "Web apps mein har sticky/fixed header ko `left: 0; width: 100%; z-index: 100;` plus `body` ya `<main>` par matching top padding chahiye hoti hai.",
+        "funny_example": "Jab carousel par `z-index: 5` ho aur fixed navbar par `z-index` bhool jao, toh photos parde ki tarah aapke logo ke UPAR se slide hoti hain!",
+        "exam_answer": "Causes & Fixes:\n1. Shrunk width: position: fixed content ko shrink-wrap karta hai -> left: 0; width: 100%; (ya right: 0) add karein.\n2. Hidden heading: Fixed navbar normal flow chhod deta hai, toh body content top: 0 par uske neeche start hota hai -> body { margin: 0; padding-top: 70px; } add karein.\n3. Carousel navbar ke upar slide hona: Carousel par z-index: 5 hai jabki navbar par default z-index: auto (0) -> .navbar par z-index: 100 set karein.\n\nCorrected CSS:\nbody {\n  margin: 0;\n  padding-top: 70px;\n}\n.navbar {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 70px;\n  z-index: 100;\n}\n\nz-index kaise kaam karta hai:\nPositioned elements (aur flex/grid children) ke liye stacking context mein z-axis par front-to-back order control karta hai; higher values lower values ke front mein stack hoti hain.",
+        "key_points": [
+          "Fixed elements normal flow chhod dete hain, isliye body par padding-top: 70px add karein.",
+          "Fixed elements shrink-wrap karte hain jab tak left: 0; width: 100%; set na ho.",
+          "z-index: 100 (> carousel ka 5) set karein taaki navbar top par rahe."
+        ],
+        "game_explanations": {
+          "g1": "body { padding-top: 70px; } page content ko 70px fixed navbar ke neeche push karta hai.",
+          "g2": "Higher z-index front mein baith-ta hai (e.g. 100 > 5).",
+          "g3": "False! Fixed elements shrink-to-fit karte hain jab tak width: 100% (ya left: 0; right: 0;) set na ho."
+        },
+        "voice_script": "Dekho, fixed navbar ke teen classic bugs aur unke instant fixes! Pehla, navbar shrink ho toh left: 0 aur width: 100% lagao. Doosra, pehla heading neeche chhupe toh body par padding-top: 70px add karo. Teesra, z-index: 5 wala carousel upar aa raha ho toh .navbar ko z-index: 100 de do—higher number hamesha front mein rehta hai! Samajh aaya? Ekdum sahi!",
+        "ssml": "<speak>Dekho, fixed navbar ke teen classic bugs aur unke instant fixes! <break time=\"300ms\"/> Pehla, <prosody rate=\"92%\">left: 0; width: 100%;</prosody> lagao. Doosra, body par <prosody rate=\"92%\">padding-top: 70px</prosody> add karo. <break time=\"300ms\"/> Teesra, carousel ke upar rehne ke liye .navbar ko <prosody rate=\"92%\">z-index: 100</prosody> de do! <break time=\"300ms\"/> Samajh aaya? Ekdum sahi!</speak>",
+        "audio_file": "/audio/html-ch6-q12/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch6-q13",
@@ -702,7 +1746,11 @@
     "topic": "3 Ways to Center a Box Both Horizontally & Vertically",
     "order": 13,
     "marks": null,
-    "prerequisites": ["html-ch5-q3", "html-ch6-q5", "html-ch6-q11"],
+    "prerequisites": [
+      "html-ch5-q3",
+      "html-ch6-q5",
+      "html-ch6-q11"
+    ],
     "question": "Explain three different ways to centre a 200px x 100px box both horizontally and vertically inside a 400px-tall container: using Flexbox, using Grid, and using absolute positioning with transform. State when each is suitable.",
     "simple_explanation": "Master all 3 centering techniques! (1) **Flexbox**: `display: flex; justify-content: center; align-items: center;` (great for centring a button row or hero content). (2) **Grid**: `display: grid; place-items: center;` (shortest 2-line trick for one element!). (3) **Absolute + Transform**: `top: 50%; left: 50%; transform: translate(-50%, -50%);` (needed when floating an overlay icon like a Play button on top of a video thumbnail!).",
     "missing_basics": [
@@ -724,7 +1772,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "The 2-line CSS Grid centering trick sets display: grid; and _____: center;.",
-        "acceptable_answers": ["place-items"],
+        "acceptable_answers": [
+          "place-items"
+        ],
         "hint": "Shorthand for align-items + justify-items.",
         "explanation": "place-items: center centres along both axes."
       },
@@ -746,9 +1796,18 @@
         "type": "match",
         "prompt": "Match each centering method to its best use case",
         "pairs": [
-          { "left": "Grid (place-items: center)", "right": "Simplest 2-line single-item centering" },
-          { "left": "Flexbox (justify + align center)", "right": "Centering a group/row of items" },
-          { "left": "Absolute + translate(-50%, -50%)", "right": "Overlaying a Play icon on an image" }
+          {
+            "left": "Grid (place-items: center)",
+            "right": "Simplest 2-line single-item centering"
+          },
+          {
+            "left": "Flexbox (justify + align center)",
+            "right": "Centering a group/row of items"
+          },
+          {
+            "left": "Absolute + translate(-50%, -50%)",
+            "right": "Overlaying a Play icon on an image"
+          }
         ],
         "explanation": "Each centering pattern fits a specific layout scenario."
       }
@@ -756,7 +1815,84 @@
     "video_file": "",
     "video_title": "3 Ways to Dead-Center Any Box in CSS",
     "video_duration_seconds": 40,
-    "video_script": "Visual: 200x100 box centers inside a 400px container via Flexbox (3 lines), Grid `place-items: center` (2 lines), and Absolute `top/left 50% + translate(-50%,-50%)` over a photo.\nVoiceover: Three ways to center a box vertically and horizontally! Way 1, Flexbox: `display: flex; justify-content: center; align-items: center;`—awesome for groups of items. Way 2, Grid: `display: grid; place-items: center;`—just 2 lines! Way 3, overlays like a Play button on a photo: parent `position: relative`, child `position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);`!"
+    "video_script": "Visual: 200x100 box centers inside a 400px container via Flexbox (3 lines), Grid `place-items: center` (2 lines), and Absolute `top/left 50% + translate(-50%,-50%)` over a photo.\nVoiceover: Three ways to center a box vertically and horizontally! Way 1, Flexbox: `display: flex; justify-content: center; align-items: center;`—awesome for groups of items. Way 2, Grid: `display: grid; place-items: center;`—just 2 lines! Way 3, overlays like a Play button on a photo: parent `position: relative`, child `position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Three ways to center a box both horizontally and vertically: (1) Flexbox (`display: flex; justify-content: center; align-items: center;`), great for rows or groups; (2) Grid (`display: grid; place-items: center;`), the shortest 2-line method for a single item; and (3) Absolute + Transform (`position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);` inside a `position: relative` parent), ideal for overlays like a Play button on an image.",
+        "missing_basics": [
+          {
+            "term": "Why transform: translate(-50%, -50%)?",
+            "explanation": "top: 50%; left: 50% puts the box's TOP-LEFT corner at the center! translate(-50%, -50%) shifts it back by half its own width & height so its center lands dead center."
+          }
+        ],
+        "real_life_example": "Video thumbnails use absolute + transform to overlay a centered Play button without moving the thumbnail underneath.",
+        "funny_example": "Grid's `display: grid; place-items: center;` centers anything in 2 lines—if CSS had a cheat code, that's it!",
+        "exam_answer": "1. Flexbox (best for centring multiple/row items):\n.parent { height: 400px; display: flex; justify-content: center; align-items: center; }\n\n2. CSS Grid (simplest 2-line centring for a single box):\n.parent { height: 400px; display: grid; place-items: center; }\n\n3. Absolute + Transform (best for overlays like Play icon on an image):\n.parent { height: 400px; position: relative; }\n.child {\n  width: 200px; height: 100px;\n  position: absolute;\n  top: 50%; left: 50%;\n  transform: translate(-50%, -50%);\n}",
+        "key_points": [
+          "Flexbox: display: flex; justify-content: center; align-items: center;.",
+          "Grid: display: grid; place-items: center; (shortest).",
+          "Absolute + transform: top: 50%; left: 50%; transform: translate(-50%, -50%); (for overlays)."
+        ],
+        "game_explanations": {
+          "g1": "place-items: center centres along both axes.",
+          "g2": "Percentage in transform refers to the child's own dimensions!",
+          "g3": "Each centering pattern fits a specific layout scenario."
+        },
+        "voice_script": "Let's see three great ways to center a box both horizontally and vertically! First, Flexbox: display: flex, justify-content: center, align-items: center—great for groups. Second, Grid: display: grid and place-items: center—just two lines! Third, for overlays like a Play button on an image, use position: relative on the parent and position: absolute, top: 50%, left: 50%, transform: translate(-50%, -50%) on the child. Got it? Awesome!",
+        "ssml": "<speak>Let's see three great ways to center a box both horizontally and vertically! <break time=\"300ms\"/> Flexbox: <prosody rate=\"92%\">justify-content: center</prosody> and <prosody rate=\"92%\">align-items: center</prosody>. Grid: <prosody rate=\"92%\">display: grid; place-items: center;</prosody> in just two lines! <break time=\"300ms\"/> And for overlays, use <prosody rate=\"92%\">top: 50%; left: 50%; transform: translate(-50%, -50%);</prosody>. <break time=\"300ms\"/> Got it? Awesome!</speak>",
+        "audio_file": "/audio/html-ch6-q13/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "बॉक्स को हॉरिजॉन्टल और वर्टिकल दोनों तरफ से सेंटर करने के तीन तरीके: (1) Flexbox (`display: flex; justify-content: center; align-items: center;`), समूहों के लिए बढ़िया; (2) Grid (`display: grid; place-items: center;`), सबसे छोटा 2-लाइन तरीका; और (3) Absolute + Transform (`position: relative` पैरेंट के अंदर `top: 50%; left: 50%; transform: translate(-50%, -50%);`), इमेज के ऊपर Play आइकन जैसे ओवरले के लिए।",
+        "missing_basics": [
+          {
+            "term": "transform: translate(-50%, -50%) क्यों?",
+            "explanation": "top: 50%; left: 50% बॉक्स के ऊपरी-बाएं कोने को बीच में रखता है! translate(-50%, -50%) उसे अपनी आधी चौड़ाई और ऊंचाई पीछे खिसकाकर बिल्कुल बीच में लाता है।"
+          }
+        ],
+        "real_life_example": "वीडियो थंबनेल के ऊपर बीच में Play बटन रखने के लिए absolute + transform का उपयोग होता है ताकि नीचे की तस्वीर न हिले।",
+        "funny_example": "Grid का `display: grid; place-items: center;` किसी भी चीज़ को सिर्फ 2 लाइनों में सेंटर कर देता है—CSS का असली शॉर्टकट यही है!",
+        "exam_answer": "1. Flexbox (कई/रो आइटम्स सेंटर करने के लिए):\n.parent { height: 400px; display: flex; justify-content: center; align-items: center; }\n\n2. CSS Grid (एक बॉक्स के लिए सबसे आसान 2-लाइन तरीका):\n.parent { height: 400px; display: grid; place-items: center; }\n\n3. Absolute + Transform (इमेज पर Play आइकन जैसे ओवरले के लिए):\n.parent { height: 400px; position: relative; }\n.child {\n  width: 200px; height: 100px;\n  position: absolute;\n  top: 50%; left: 50%;\n  transform: translate(-50%, -50%);\n}",
+        "key_points": [
+          "Flexbox: display: flex; justify-content: center; align-items: center;।",
+          "Grid: display: grid; place-items: center; (सबसे छोटा)।",
+          "Absolute + transform: top: 50%; left: 50%; transform: translate(-50%, -50%); (ओवरले के लिए)।"
+        ],
+        "game_explanations": {
+          "g1": "place-items: center दोनों अक्षों पर सेंटर करता है।",
+          "g2": "transform में प्रतिशत खुद चाइल्ड के साइज के हिसाब से होता है!",
+          "g3": "हर सेंटरिंग पैटर्न एक खास लेआउट स्थिति के लिए सही बैठता है।"
+        },
+        "voice_script": "देखो, किसी बॉक्स को ऊपर-नीचे और दाएं-बाएं बिल्कुल बीच में लाने के तीन तरीके! पहला, Flexbox: display: flex के साथ justify-content: center और align-items: center। दूसरा, Grid: सिर्फ दो लाइनें—display: grid और place-items: center! और तीसरा, अगर किसी फोटो के ऊपर Play बटन जैसा ओवरले रखना हो, तो पैरेंट पर relative और बच्चे पर top: 50%, left: 50% और transform: translate(-50%, -50%) लगाओ। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, किसी बॉक्स को बिल्कुल बीच में लाने के तीन तरीके! <break time=\"300ms\"/> पहला, Flexbox: <prosody rate=\"92%\">justify-content: center</prosody> और <prosody rate=\"92%\">align-items: center</prosody>। दूसरा, Grid: <prosody rate=\"92%\">display: grid; place-items: center;</prosody>। <break time=\"300ms\"/> और ओवरले के लिए <prosody rate=\"92%\">top: 50%; left: 50%; transform: translate(-50%, -50%);</prosody>। <break time=\"300ms\"/> समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch6-q13/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Box ko horizontally aur vertically dono center karne ke 3 ways: (1) Flexbox (`display: flex; justify-content: center; align-items: center;`), row ya group ke liye; (2) Grid (`display: grid; place-items: center;`), shortest 2-line trick; aur (3) Absolute + Transform (`position: relative` parent ke andar `top: 50%; left: 50%; transform: translate(-50%, -50%);`), image ke upar Play icon jaise overlays ke liye.",
+        "missing_basics": [
+          {
+            "term": "transform: translate(-50%, -50%) Kyun?",
+            "explanation": "top: 50%; left: 50% box ke TOP-LEFT corner ko center par rakhta hai! translate(-50%, -50%) use apni half width & height peeche shift karke dead center laata hai."
+          }
+        ],
+        "real_life_example": "Video thumbnails image ke upar centered Play button overlay karne ke liye absolute + transform use karte hain.",
+        "funny_example": "Grid ka `display: grid; place-items: center;` kisi bhi cheez ko 2 lines mein center kar deta hai—agar CSS ka cheat code hota toh yahi hota!",
+        "exam_answer": "1. Flexbox (multiple/row items center karne ke liye best):\n.parent { height: 400px; display: flex; justify-content: center; align-items: center; }\n\n2. CSS Grid (single box ke liye simplest 2-line centering):\n.parent { height: 400px; display: grid; place-items: center; }\n\n3. Absolute + Transform (image par Play icon jaise overlays ke liye best):\n.parent { height: 400px; position: relative; }\n.child {\n  width: 200px; height: 100px;\n  position: absolute;\n  top: 50%; left: 50%;\n  transform: translate(-50%, -50%);\n}",
+        "key_points": [
+          "Flexbox: display: flex; justify-content: center; align-items: center;.",
+          "Grid: display: grid; place-items: center; (shortest).",
+          "Absolute + transform: top: 50%; left: 50%; transform: translate(-50%, -50%); (overlays ke liye)."
+        ],
+        "game_explanations": {
+          "g1": "place-items: center dono axes ke along center karta hai.",
+          "g2": "transform mein percentage child ke khud ke dimensions ko refer karta hai!",
+          "g3": "Har centering pattern ek specific layout scenario mein fit hota hai."
+        },
+        "voice_script": "Dekho, kisi box ko horizontally aur vertically dead-center karne ke teen tareeke! Pehla, Flexbox: display: flex, justify-content: center, align-items: center. Doosra, Grid: display: grid aur place-items: center—sirf 2 lines! Aur teesra, agar image ke upar Play button overlay karna ho toh parent par relative aur child par top: 50%, left: 50%, transform: translate(-50%, -50%) lagao! Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, kisi box ko dead-center karne ke teen tareeke! <break time=\"300ms\"/> Flexbox: <prosody rate=\"92%\">justify-content: center</prosody> aur <prosody rate=\"92%\">align-items: center</prosody>. Grid: <prosody rate=\"92%\">display: grid; place-items: center;</prosody>. <break time=\"300ms\"/> Aur overlays ke liye <prosody rate=\"92%\">top: 50%; left: 50%; transform: translate(-50%, -50%);</prosody>. <break time=\"300ms\"/> Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/html-ch6-q13/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch6-q14",
@@ -766,7 +1902,10 @@
     "topic": "Choosing Between Flexbox and CSS Grid",
     "order": 14,
     "marks": null,
-    "prerequisites": ["html-ch6-q5", "html-ch6-q7"],
+    "prerequisites": [
+      "html-ch6-q5",
+      "html-ch6-q7"
+    ],
     "question": "Compare CSS Flexbox and CSS Grid. For each part, state which you would choose and why: a navigation bar, a photo gallery, the overall page layout (header, sidebar, main, footer), and the buttons inside a card.",
     "simple_explanation": "Golden rule: **Flexbox = 1D** (a single row OR single column, content-driven spacing). **Grid = 2D** (rows AND columns lined up together, layout-first). So Navbar -> **Flexbox** (one row). Card buttons -> **Flexbox** (one button row). Photo gallery -> **Grid** (2D rows & columns with `auto-fit`!). Overall page shell -> **Grid** (`grid-template-areas`!).",
     "missing_basics": [
@@ -790,10 +1929,22 @@
         "type": "match",
         "prompt": "Pick Flexbox (1D) or CSS Grid (2D) for each UI component",
         "pairs": [
-          { "left": "Navigation bar", "right": "Flexbox" },
-          { "left": "Photo gallery", "right": "CSS Grid" },
-          { "left": "Page shell (header/sidebar/main/footer)", "right": "CSS Grid" },
-          { "left": "Card action buttons", "right": "Flexbox" }
+          {
+            "left": "Navigation bar",
+            "right": "Flexbox"
+          },
+          {
+            "left": "Photo gallery",
+            "right": "CSS Grid"
+          },
+          {
+            "left": "Page shell (header/sidebar/main/footer)",
+            "right": "CSS Grid"
+          },
+          {
+            "left": "Card action buttons",
+            "right": "Flexbox"
+          }
         ],
         "explanation": "1D component rows use Flexbox; 2D layouts use Grid."
       },
@@ -808,7 +1959,11 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Flexbox is designed for _____-dimensional layouts, whereas Grid handles two-dimensional layouts.",
-        "acceptable_answers": ["1", "one", "1D"],
+        "acceptable_answers": [
+          "1",
+          "one",
+          "1D"
+        ],
         "hint": "Row OR column.",
         "explanation": "Flexbox is 1D; Grid is 2D."
       }
@@ -816,7 +1971,87 @@
     "video_file": "",
     "video_title": "Flexbox vs CSS Grid: Which One to Pick?",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Webpage splits into outer Grid skeleton (header, sidebar, main, footer + 2D gallery) and inner Flex pieces (navbar links + card buttons).\nVoiceover: Flexbox or Grid—which should you pick? Simple rule: Flexbox is 1D (one row or one column); Grid is 2D (rows AND columns together)! Use Flexbox for a navigation bar and buttons inside a card. Use CSS Grid for a photo gallery and the overall header-sidebar-main-footer page layout. Even better: use BOTH together!"
+    "video_script": "Visual: Webpage splits into outer Grid skeleton (header, sidebar, main, footer + 2D gallery) and inner Flex pieces (navbar links + card buttons).\nVoiceover: Flexbox or Grid—which should you pick? Simple rule: Flexbox is 1D (one row or one column); Grid is 2D (rows AND columns together)! Use Flexbox for a navigation bar and buttons inside a card. Use CSS Grid for a photo gallery and the overall header-sidebar-main-footer page layout. Even better: use BOTH together!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Flexbox is 1D (a single row or single column, content-first), while CSS Grid is 2D (rows and columns aligned together, layout-first). Use Flexbox for a navigation bar and card buttons; use CSS Grid for a photo gallery and the overall page shell (header, sidebar, main, footer)—and combine both together.",
+        "missing_basics": [
+          {
+            "term": "1D vs 2D Alignment",
+            "explanation": "Flexbox aligns along ONE line at a time (if items wrap, row 2 columns don't align strictly to row 1). Grid locks BOTH rows and columns into a strict 2D track grid."
+          }
+        ],
+        "real_life_example": "Real websites use BOTH together: Grid for the outer page shell and gallery, Flexbox inside the navbar and cards!",
+        "funny_example": "Flexbox vs Grid isn't a boxing match—use Grid for the apartment floorplan (2D rooms) and Flexbox for lining up books on a single shelf (1D row)!",
+        "exam_answer": "Flexbox vs Grid:\n- Flexbox: 1D (one row or one column at a time); content-first sizing.\n- Grid: 2D (rows and columns simultaneously); layout-first alignment.\n\nChoices:\n1. Navigation bar -> Flexbox (1D horizontal row with space-between and align-items: center).\n2. Photo gallery -> CSS Grid (2D equal columns/rows using repeat(auto-fit, minmax(200px, 1fr))).\n3. Overall page layout (header, sidebar, main, footer) -> CSS Grid (2D regions cleanly mapped with grid-template-areas).\n4. Buttons inside a card -> Flexbox (1D row/group with gap and alignment).",
+        "key_points": [
+          "Flexbox = 1D (single axis, content-first); Grid = 2D (rows & columns together, layout-first).",
+          "Navbar & card buttons -> Flexbox.",
+          "Photo gallery & full page layout -> CSS Grid.",
+          "Best practice: combine Grid for macro layout and Flexbox for micro components."
+        ],
+        "game_explanations": {
+          "g1": "1D component rows use Flexbox; 2D layouts use Grid.",
+          "g2": "False! Combining Grid for outer layout and Flexbox inside components is standard best practice.",
+          "g3": "Flexbox is 1D; Grid is 2D."
+        },
+        "voice_script": "Let's see when to pick Flexbox versus CSS Grid! The golden rule is simple: Flexbox is 1D—one row or one column at a time—while Grid is 2D—rows and columns lined up together. So pick Flexbox for a navigation bar and card buttons, and pick CSS Grid for a photo gallery and the overall page layout. Even better, use Grid for the outer page and Flexbox inside components! Got it? Nice!",
+        "ssml": "<speak>Let's see when to pick <prosody rate=\"92%\">Flexbox</prosody> versus <prosody rate=\"92%\">CSS Grid</prosody>! <break time=\"300ms\"/> Flexbox is 1D (one row or column), while Grid is 2D (rows and columns together). <break time=\"300ms\"/> Use Flexbox for a navbar and card buttons, and CSS Grid for a photo gallery and full page layout. <break time=\"300ms\"/> Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch6-q14/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Flexbox 1D है (एक समय में एक पंक्ति या एक कॉलम), जबकि CSS Grid 2D है (पंक्तियां और कॉलम एक साथ)। नेविगेशन बार और कार्ड के अंदर के बटनों के लिए Flexbox चुनें; फोटो गैलरी और पूरे पेज लेआउट (header, sidebar, main, footer) के लिए CSS Grid चुनें—और दोनों को साथ में भी इस्तेमाल करें।",
+        "missing_basics": [
+          {
+            "term": "1D बनाम 2D अलाइनमेंट",
+            "explanation": "Flexbox एक बार में एक लाइन को संभालता है (रैप होने पर दूसरी लाइन के कॉलम पहली लाइन से ठीक मेल नहीं खाते)। Grid रो और कॉलम दोनों को सख्त 2D ग्रिड में बांधता है।"
+          }
+        ],
+        "real_life_example": "असली वेबसाइट्स दोनों को एक साथ इस्तेमाल करती हैं: बाहरी पेज शेल व गैलरी के लिए Grid, और नैवबार व कार्ड्स के अंदर Flexbox!",
+        "funny_example": "Flexbox बनाम Grid कोई मुक्केबाजी का मैच नहीं है—अपार्टमेंट के नक्शे (2D कमरे) के लिए Grid इस्तेमाल करें और एक शेल्फ पर किताबें सजाने (1D पंक्ति) के लिए Flexbox!",
+        "exam_answer": "Flexbox बनाम Grid:\n- Flexbox: 1D (एक बार में एक रो या एक कॉलम); कंटेंट-फर्स्ट साइज़िंग।\n- Grid: 2D (एक साथ रो और कॉलम); लेआउट-फर्स्ट अलाइनमेंट।\n\nचयन:\n1. नेविगेशन बार -> Flexbox (space-between और align-items: center वाली 1D हॉरिजॉन्टल रो)।\n2. फोटो गैलरी -> CSS Grid (repeat(auto-fit, minmax(200px, 1fr)) वाले 2D बराबर कॉलम/रो)।\n3. पूरा पेज लेआउट (header, sidebar, main, footer) -> CSS Grid (grid-template-areas से 2D क्षेत्र)।\n4. कार्ड के अंदर बटन -> Flexbox (gap और अलाइनमेंट वाला 1D रो/ग्रुप)।",
+        "key_points": [
+          "Flexbox = 1D (एक अक्ष, कंटेंट-फर्स्ट); Grid = 2D (रो व कॉलम साथ में, लेआउट-फर्स्ट)।",
+          "नैवबार और कार्ड बटन -> Flexbox।",
+          "फोटो गैलरी और पूरा पेज लेआउट -> CSS Grid।",
+          "सर्वोत्तम तरीका: बड़े लेआउट के लिए Grid और छोटे घटकों के लिए Flexbox मिलाएं।"
+        ],
+        "game_explanations": {
+          "g1": "1D घटक रो के लिए Flexbox; 2D लेआउट के लिए Grid।",
+          "g2": "गलत! बाहरी लेआउट के लिए Grid और अंदर के घटकों में Flexbox मिलाना स्टैंडर्ड तरीका है।",
+          "g3": "Flexbox 1D है; Grid 2D है।"
+        },
+        "voice_script": "देखो, Flexbox और CSS Grid में से किसे कब चुनना है? सीधा नियम है: Flexbox 1D है—एक बार में एक लाइन या एक कॉलम। Grid 2D है—रो और कॉलम दोनों एक साथ। इसलिए नेविगेशन बार और कार्ड के बटनों के लिए Flexbox, और फोटो गैलरी व पूरे पेज के ढांचे के लिए Grid चुनो। असल वेबसाइट्स में तो दोनों साथ मिलकर काम करते हैं! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">Flexbox</prosody> और <prosody rate=\"92%\">CSS Grid</prosody> में से किसे कब चुनना है? <break time=\"300ms\"/> Flexbox 1D है और Grid 2D है। <break time=\"300ms\"/> नेविगेशन बार और कार्ड बटन के लिए Flexbox, और फोटो गैलरी व पूरे पेज के लिए Grid चुनो। <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch6-q14/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Flexbox 1D hai (ek single row ya column, content-first), jabki CSS Grid 2D hai (rows aur columns ek saath, layout-first). Navigation bar aur card buttons ke liye Flexbox use karo; photo gallery aur overall page layout (header, sidebar, main, footer) ke liye CSS Grid—aur dono ko saath mein combine karo.",
+        "missing_basics": [
+          {
+            "term": "1D vs 2D Alignment",
+            "explanation": "Flexbox ek time par EK line align karta hai (wrap hone par row 2 ke columns row 1 se strictly align nahi hote). Grid BOTH rows aur columns ko strict 2D track grid mein lock karta hai."
+          }
+        ],
+        "real_life_example": "Real websites DONO saath use karti hain: outer page shell aur gallery ke liye Grid, navbar aur cards ke andar Flexbox!",
+        "funny_example": "Flexbox vs Grid koi boxing match nahi hai—apartment floorplan (2D rooms) ke liye Grid use karo aur ek shelf par books line up karne (1D row) ke liye Flexbox!",
+        "exam_answer": "Flexbox vs Grid:\n- Flexbox: 1D (ek row ya ek column ek baar mein); content-first sizing.\n- Grid: 2D (rows aur columns simultaneously); layout-first alignment.\n\nChoices:\n1. Navigation bar -> Flexbox (space-between aur align-items: center ke saath 1D horizontal row).\n2. Photo gallery -> CSS Grid (repeat(auto-fit, minmax(200px, 1fr)) se 2D equal columns/rows).\n3. Overall page layout (header, sidebar, main, footer) -> CSS Grid (grid-template-areas se 2D regions).\n4. Card ke andar buttons -> Flexbox (gap aur alignment ke saath 1D row/group).",
+        "key_points": [
+          "Flexbox = 1D (single axis, content-first); Grid = 2D (rows & columns saath mein, layout-first).",
+          "Navbar & card buttons -> Flexbox.",
+          "Photo gallery & full page layout -> CSS Grid.",
+          "Best practice: macro layout ke liye Grid aur micro components ke liye Flexbox combine karein."
+        ],
+        "game_explanations": {
+          "g1": "1D component rows Flexbox use karti hain; 2D layouts Grid use karte hain.",
+          "g2": "False! Outer layout ke liye Grid aur components ke andar Flexbox combine karna standard best practice hai.",
+          "g3": "Flexbox 1D hai; Grid 2D hai."
+        },
+        "voice_script": "Dekho, Flexbox aur CSS Grid mein se kya choose karein? Golden rule simple hai: Flexbox 1D hai (ek row ya ek column), aur Grid 2D hai (rows aur columns saath mein). Toh navbar aur card buttons ke liye Flexbox, aur photo gallery aur pure page shell ke liye Grid use karo. Real projects mein dono saath chalte hain! Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">Flexbox</prosody> aur <prosody rate=\"92%\">CSS Grid</prosody> mein se kya choose karein? <break time=\"300ms\"/> Flexbox 1D hai aur Grid 2D hai. <break time=\"300ms\"/> Navbar aur card buttons ke liye Flexbox, aur photo gallery aur page layout ke liye Grid use karo. <break time=\"300ms\"/> Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch6-q14/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch6-q15",
@@ -826,7 +2061,10 @@
     "topic": "Fixing GenAI Code Issues & Safe GenAI Web Workflow",
     "order": 15,
     "marks": null,
-    "prerequisites": ["html-ch2-q4", "html-ch5-q9"],
+    "prerequisites": [
+      "html-ch2-q4",
+      "html-ch5-q9"
+    ],
     "question": "A GenAI tool generated a coffee shop page with 5 issues: (1) everything is a <div>; (2) wrapper has fixed width: 1200px; (3) images lack alt; (4) <head> lacks viewport meta; (5) inline style=\"...\" everywhere.\n(a) Explain why each issue is a problem and how to fix it.\n(b) Describe a better step-by-step workflow for building a responsive site with a GenAI tool.",
     "simple_explanation": "AI tools love pumping out quick ugly code unless you review it! Fix all 5 bugs: swap `<div>`s for semantic `<header>/<nav>/<main>/<footer>`, swap fixed `width: 1200px` for `max-width: 1200px; width: 100%; margin: 0 auto;` (so phones don't horizontally scroll!), add `alt` descriptions, add the viewport `<meta>` tag, and move inline `style=\"...\"` into clean external CSS classes! Always build in small parts and test at 360px, 768px, and 1280px!",
     "missing_basics": [
@@ -869,10 +2107,22 @@
         "type": "match",
         "prompt": "Match each GenAI code bug to its proper fix",
         "pairs": [
-          { "left": "All <div>s", "right": "Use <header>, <nav>, <main>, <footer>" },
-          { "left": "width: 1200px", "right": "max-width: 1200px; width: 100%;" },
-          { "left": "Missing alt", "right": "Add descriptive alt text on <img>" },
-          { "left": "Inline style=\"...\"", "right": "External CSS classes" }
+          {
+            "left": "All <div>s",
+            "right": "Use <header>, <nav>, <main>, <footer>"
+          },
+          {
+            "left": "width: 1200px",
+            "right": "max-width: 1200px; width: 100%;"
+          },
+          {
+            "left": "Missing alt",
+            "right": "Add descriptive alt text on <img>"
+          },
+          {
+            "left": "Inline style=\"...\"",
+            "right": "External CSS classes"
+          }
         ],
         "explanation": "Clean semantic, responsive, accessible code fixes all 4 issues."
       }
@@ -880,7 +2130,84 @@
     "video_file": "",
     "video_title": "5 Bugs in GenAI HTML/CSS (And How to Fix Them)",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Broken coffee shop site gets 5 quick patches—<div>s become semantic, width:1200px becomes max-width:1200px, alt added, viewport meta added, inline CSS moved to style.css—passing 360px/768px/1280px checks.\nVoiceover: Asked AI for a landing page and got messy code? Check these 5 traps! One: replace div soup with <header>, <nav>, <main>, <footer>. Two: replace fixed width: 1200px with max-width: 1200px and width: 100% so phones don't scroll sideways. Three: add alt text to images. Four: add the viewport meta tag. Five: move inline styles into an external stylesheet—then test at 360px, 768px, and 1280px!"
+    "video_script": "Visual: Broken coffee shop site gets 5 quick patches—<div>s become semantic, width:1200px becomes max-width:1200px, alt added, viewport meta added, inline CSS moved to style.css—passing 360px/768px/1280px checks.\nVoiceover: Asked AI for a landing page and got messy code? Check these 5 traps! One: replace div soup with <header>, <nav>, <main>, <footer>. Two: replace fixed width: 1200px with max-width: 1200px and width: 100% so phones don't scroll sideways. Three: add alt text to images. Four: add the viewport meta tag. Five: move inline styles into an external stylesheet—then test at 360px, 768px, and 1280px!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Fix all five GenAI code issues: replace `<div>` soup with semantic `<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`; change fixed `width: 1200px` to `max-width: 1200px; width: 100%; margin: 0 auto;`; add `alt` text to images; include the viewport `<meta>` tag in `<head>`; and move inline `style=\"...\"` into external CSS classes. Build in small steps, validate, and test at 360px, 768px, and 1280px.",
+        "missing_basics": [
+          {
+            "term": "width: 1200px vs max-width: 1200px",
+            "explanation": "width: 1200px forces a 360px phone to create an ugly horizontal scrollbar; max-width: 1200px; width: 100%; fits narrow phones while capping desktop width."
+          }
+        ],
+        "real_life_example": "Reviewing AI-generated HTML/CSS with a responsiveness and accessibility checklist is a core modern frontend engineering skill.",
+        "funny_example": "Blindly copy-pasting GenAI's `width: 1200px` div soup is like asking a robot to pack your suitcase and never checking if it fits on the plane!",
+        "exam_answer": "(a) Five Issues & Fixes:\n1. All <div>s -> Hurts accessibility & SEO. Fix: use <header>, <nav>, <main>, <section>, <footer>.\n2. Fixed width: 1200px -> Causes horizontal scroll on phones/tablets. Fix: max-width: 1200px; width: 100%; margin: 0 auto;.\n3. Missing alt on <img> -> Fails screen readers & broken-image fallback. Fix: add descriptive alt=\"...\".\n4. No viewport <meta> -> Phones zoom out to ~980px. Fix: <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">.\n5. Inline style=\"...\" -> Impossible to maintain or override with media queries. Fix: move styles into external CSS classes.\n\n(b) Better GenAI Workflow:\n1. Plan structure & write a clear prompt (mention semantic HTML5, mobile-first, external CSS).\n2. Generate small parts (HTML first, then CSS).\n3. Read & understand every line.\n4. Validate HTML/CSS & fix accessibility/viewport issues.\n5. Test at phone (360px), tablet (768px), and desktop (1280px) widths.",
+        "key_points": [
+          "Replace fixed width: 1200px with max-width: 1200px; width: 100%;.",
+          "Always include semantic tags, viewport meta, meaningful alt text, and external CSS.",
+          "Test GenAI output across 360px, 768px, and 1280px viewports."
+        ],
+        "game_explanations": {
+          "g1": "max-width: 1200px; width: 100%; caps desktop width without overflowing mobile screens.",
+          "g2": "False! Inline styles beat external selectors on specificity, making responsive overrides painful.",
+          "g3": "Clean semantic, responsive, accessible code fixes all 4 issues."
+        },
+        "voice_script": "Let's see how to clean up AI-generated HTML and CSS! Fix five common issues: swap div tags for semantic tags like header, nav, main, and footer; replace fixed width: 1200px with max-width: 1200px and width: 100%; add descriptive alt text to images; put the viewport meta tag in head; and move inline styles into an external stylesheet. Then test at 360px, 768px, and 1280px. Got it? Great job!",
+        "ssml": "<speak>Let's see how to clean up AI-generated HTML and CSS! <break time=\"300ms\"/> Swap div tags for semantic tags, replace fixed width: 1200px with <prosody rate=\"92%\">max-width: 1200px; width: 100%;</prosody>, add <prosody rate=\"92%\">alt</prosody> text, include the <prosody rate=\"92%\">viewport</prosody> meta tag, and move inline styles to external CSS. <break time=\"300ms\"/> Finally, test at 360px, 768px, and 1280px. <break time=\"300ms\"/> Got it? Great job!</speak>",
+        "audio_file": "/audio/html-ch6-q15/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "GenAI कोड की पांचों समस्याएं सुधारें: सिर्फ `<div>` के बजाय सिमेंटिक `<header>`, `<nav>`, `<main>`, `<section>`, `<footer>` लगाएं; फिक्स्ड `width: 1200px` को `max-width: 1200px; width: 100%; margin: 0 auto;` करें; इमेज में `alt` जोड़ें; `<head>` में viewport `<meta>` टैग लगाएं; और इनलाइन `style=\"...\"` को बाहरी CSS क्लास में ले जाएं। छोटे हिस्सों में बनाएं और 360px, 768px व 1280px पर जांचें।",
+        "missing_basics": [
+          {
+            "term": "width: 1200px बनाम max-width: 1200px",
+            "explanation": "width: 1200px 360px के फोन पर भी बेकार हॉरिजॉन्टल स्क्रॉलबार बना देता है; max-width: 1200px; width: 100%; फोन पर फिट रहता है और डेस्कटॉप पर सीमा रखता है।"
+          }
+        ],
+        "real_life_example": "रिस्पॉन्सिवनेस और एक्सेसिबिलिटी चेकलिस्ट से AI के बनाए HTML/CSS की समीक्षा करना आज के फ्रंटएंड इंजीनियर का अहम कौशल है।",
+        "funny_example": "GenAI के `width: 1200px` वाले div सूप को बिना देखे कॉपी-पेस्ट करना रोबोट से सूटकेस पैक करवाने जैसा है—बिना जांचे कि वह प्लेन में फिट होगा या नहीं!",
+        "exam_answer": "(a) पांच समस्याएं और समाधान:\n1. सभी <div> -> एक्सेसिबिलिटी व SEO को नुकसान। सुधार: <header>, <nav>, <main>, <section>, <footer> उपयोग करें।\n2. फिक्स्ड width: 1200px -> फोन/टैबलेट पर हॉरिजॉन्टल स्क्रॉल। सुधार: max-width: 1200px; width: 100%; margin: 0 auto;।\n3. <img> पर alt की कमी -> स्क्रीन रीडर और टूटी इमेज में दिक्कत। सुधार: सही alt=\"...\" जोड़ें।\n4. viewport <meta> नहीं -> फोन ~980px ज़ूम आउट दिखाते हैं। सुधार: <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">।\n5. इनलाइन style=\"...\" -> मेंटेन करना और मीडिया क्वेरी से बदलना कठिन। सुधार: बाहरी CSS क्लास में ले जाएं।\n\n(b) बेहतर GenAI वर्कफ़्लो:\n1. संरचना की योजना बनाएं और स्पष्ट प्रॉम्प्ट लिखें (सिमेंटिक HTML5, मोबाइल-फर्स्ट, एक्सटर्नल CSS)।\n2. छोटे हिस्सों में कोड बनाएं (पहले HTML, फिर CSS)।\n3. हर लाइन पढ़ें और समझें।\n4. HTML/CSS वैलिडेट करें और एक्सेसिबिलिटी/व्यूपोर्ट सुधारें।\n5. फोन (360px), टैबलेट (768px) और डेस्कटॉप (1280px) पर टेस्ट करें।",
+        "key_points": [
+          "फिक्स्ड width: 1200px को max-width: 1200px; width: 100%; से बदलें।",
+          "हमेशा सिमेंटिक टैग, viewport meta, सही alt टेक्स्ट और बाहरी CSS शामिल करें।",
+          "GenAI आउटपुट को 360px, 768px और 1280px व्यूपोर्ट पर टेस्ट करें।"
+        ],
+        "game_explanations": {
+          "g1": "max-width: 1200px; width: 100%; मोबाइल स्क्रीन पर ओवरफ्लो किए बिना डेस्कटॉप की चौड़ाई सीमित करता है।",
+          "g2": "गलत! इनलाइन स्टाइल स्पेसिफिसिटी में बाहरी सेलेक्टर से जीत जाते हैं, जिससे रिस्पॉन्सिव बदलाव मुश्किल होते हैं।",
+          "g3": "साफ सिमेंटिक, रिस्पॉन्सिव और एक्सेसिबल कोड चारों समस्याओं को ठीक करता है।"
+        },
+        "voice_script": "देखो, अगर AI से बनवाए गए वेबपेज में गड़बड़ हो तो इन पांच चीज़ों को ठीक करो! पहला, हर जगह div के बजाय header, nav, main और footer लगाओ। दूसरा, फिक्स्ड width: 1200px को max-width: 1200px और width: 100% कर दो। तीसरा, इमेज में alt टेक्स्ट जोड़ो। चौथा, viewport meta टैग लगाओ। पांचवां, इनलाइन स्टाइल हटाकर बाहरी CSS फाइल में रखो—और 360px, 768px व 1280px पर टेस्ट जरूर करो! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, AI से बनवाए गए वेबपेज में इन पांच चीज़ों को ठीक करो! <break time=\"300ms\"/> सिमेंटिक टैग लगाओ, फिक्स्ड width को <prosody rate=\"92%\">max-width: 1200px; width: 100%;</prosody> करो, इमेज में <prosody rate=\"92%\">alt</prosody> जोड़ो, <prosody rate=\"92%\">viewport</prosody> टैग लगाओ, और बाहरी CSS रखो। <break time=\"300ms\"/> फिर 360px, 768px और 1280px पर टेस्ट करो! <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch6-q15/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "GenAI code ke paancho issues fix karo: `<div>` soup ko semantic `<header>`, `<nav>`, `<main>`, `<section>`, `<footer>` se replace karo; fixed `width: 1200px` ko `max-width: 1200px; width: 100%; margin: 0 auto;` karo; images par `alt` add karo; `<head>` mein viewport `<meta>` tag daalo; aur inline `style=\"...\"` ko external CSS classes mein move karo. Chhote parts mein build karke 360px, 768px, aur 1280px par test karo.",
+        "missing_basics": [
+          {
+            "term": "width: 1200px vs max-width: 1200px",
+            "explanation": "width: 1200px 360px phone ko ugly horizontal scrollbar banane par force karta hai; max-width: 1200px; width: 100%; narrow phones par fit hota hai aur desktop width cap karta hai."
+          }
+        ],
+        "real_life_example": "Responsiveness aur accessibility checklist ke saath AI-generated HTML/CSS review karna ek core modern frontend engineering skill hai.",
+        "funny_example": "GenAI ke `width: 1200px` div soup ko blindly copy-paste karna robot se suitcase pack karwane jaisa hai bina check kiye ki plane mein fit hoga ya nahi!",
+        "exam_answer": "(a) Five Issues & Fixes:\n1. All <div>s -> Accessibility & SEO hurt karta hai. Fix: <header>, <nav>, <main>, <section>, <footer> use karein.\n2. Fixed width: 1200px -> Phones/tablets par horizontal scroll. Fix: max-width: 1200px; width: 100%; margin: 0 auto;.\n3. <img> par missing alt -> Screen readers & broken-image fallback fail hota hai. Fix: descriptive alt=\"...\" add karein.\n4. No viewport <meta> -> Phones ~980px zoom out karte hain. Fix: <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">.\n5. Inline style=\"...\" -> Maintain karna aur media queries se override karna mushkil. Fix: external CSS classes mein move karein.\n\n(b) Better GenAI Workflow:\n1. Structure plan karein aur clear prompt likhein (semantic HTML5, mobile-first, external CSS mention karein).\n2. Small parts mein generate karein (pehle HTML, phir CSS).\n3. Har line padhein aur samjhein.\n4. HTML/CSS validate karein aur accessibility/viewport issues fix karein.\n5. Phone (360px), tablet (768px), aur desktop (1280px) widths par test karein.",
+        "key_points": [
+          "Fixed width: 1200px ko max-width: 1200px; width: 100%; se replace karein.",
+          "Hamesha semantic tags, viewport meta, meaningful alt text, aur external CSS include karein.",
+          "GenAI output ko 360px, 768px, aur 1280px viewports par test karein."
+        ],
+        "game_explanations": {
+          "g1": "max-width: 1200px; width: 100%; mobile screens overflow kiye bina desktop width cap karta hai.",
+          "g2": "False! Inline styles specificity mein external selectors ko beat karte hain, jisse responsive overrides painful hote hain.",
+          "g3": "Clean semantic, responsive, accessible code chaaro issues fix karta hai."
+        },
+        "voice_script": "Dekho, AI-generated HTML aur CSS ke paanch bugs kaise fix karte hain! Pehla, div soup hata kar header, nav, main, footer lagao. Doosra, fixed width: 1200px ko max-width: 1200px aur width: 100% karo. Teesra, images par alt text daalo. Chautha, viewport meta tag add karo. Paanchwa, inline styles ko external CSS mein move karo—aur 360px, 768px, 1280px par test karo! Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, AI-generated HTML aur CSS ke paanch bugs kaise fix karte hain! <break time=\"300ms\"/> Semantic tags lagao, fixed width ko <prosody rate=\"92%\">max-width: 1200px; width: 100%;</prosody> karo, <prosody rate=\"92%\">alt</prosody> text daalo, <prosody rate=\"92%\">viewport</prosody> tag add karo, aur external CSS use karo. <break time=\"300ms\"/> Phir 360px, 768px, aur 1280px par test karo! <break time=\"300ms\"/> Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/html-ch6-q15/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch6-q16",
@@ -890,7 +2217,10 @@
     "topic": "Complete Responsive Blog Page (Semantic HTML5 + grid-template-areas)",
     "order": 16,
     "marks": null,
-    "prerequisites": ["html-ch6-q7", "html-ch6-q15"],
+    "prerequisites": [
+      "html-ch6-q7",
+      "html-ch6-q15"
+    ],
     "question": "Write the complete HTML and CSS for a simple responsive blog page with a header, navigation bar, main area containing two articles, sidebar and footer. Use semantic HTML5 and CSS Grid with grid-template-areas. On screens >= 768px, the sidebar sits right of main; on smaller screens, everything stacks in one column. Draw the two layouts.",
     "simple_explanation": "This capstone puts EVERYTHING together! HTML uses `<div class=\"page\">` wrapping `<header>`, `<nav>`, `<main>` (with 2 `<article>`s), `<aside>`, and `<footer>`. In CSS, start mobile-first with a 1-column `grid-template-areas` stack (`header`, `nav`, `main`, `aside`, `footer`). Then at `@media (min-width: 768px)`, switch to `grid-template-columns: 3fr 1fr` and stretch header, nav, and footer across both columns (`\"header header\" \"nav nav\" \"main aside\" \"footer footer\"`)!",
     "missing_basics": [
@@ -926,7 +2256,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "To connect <aside> to the \"aside\" area name in grid-template-areas, write aside { _____: aside; }.",
-        "acceptable_answers": ["grid-area"],
+        "acceptable_answers": [
+          "grid-area"
+        ],
         "hint": "Assigns a named grid area.",
         "explanation": "grid-area: aside; links the element to its named spot."
       },
@@ -941,6 +2273,86 @@
     "video_file": "",
     "video_title": "Capstone: Full Responsive Blog With grid-template-areas",
     "video_duration_seconds": 55,
-    "video_script": "Visual: Phone 1-column wireframe morphs smoothly at 768px into 2-column desktop wireframe (`header header`, `nav nav`, `main aside`, `footer footer`).\nVoiceover: Let's build a complete responsive blog page! In HTML, wrap semantic <header>, <nav>, <main> with two <article>s, <aside>, and <footer> inside a .page grid container. Name each piece with grid-area. On phones, stack them in 1 column. Then inside `@media (min-width: 768px)`, set `grid-template-columns: 3fr 1fr` and redraw the area map: header across both, nav across both, `main aside` side by side, footer across both. Done!"
+    "video_script": "Visual: Phone 1-column wireframe morphs smoothly at 768px into 2-column desktop wireframe (`header header`, `nav nav`, `main aside`, `footer footer`).\nVoiceover: Let's build a complete responsive blog page! In HTML, wrap semantic <header>, <nav>, <main> with two <article>s, <aside>, and <footer> inside a .page grid container. Name each piece with grid-area. On phones, stack them in 1 column. Then inside `@media (min-width: 768px)`, set `grid-template-columns: 3fr 1fr` and redraw the area map: header across both, nav across both, `main aside` side by side, footer across both. Done!",
+    "languages": {
+      "en": {
+        "simple_explanation": "In HTML, place semantic `<header>`, `<nav>`, `<main>` (with two `<article>`s), `<aside>`, and `<footer>` inside `.page`. In CSS, start mobile-first with `grid-template-columns: 1fr` and stack all 5 areas vertically. At `@media (min-width: 768px)`, switch to `grid-template-columns: 3fr 1fr` and update `grid-template-areas` so header, nav, and footer span both columns while main and aside sit side by side.",
+        "missing_basics": [
+          {
+            "term": "Connecting Children to grid-template-areas",
+            "explanation": "Each child gets grid-area: header / nav / main / aside / footer (no quotes) matching the exact names in the parent's grid-template-areas strings."
+          }
+        ],
+        "real_life_example": "Blogs, documentation sites, and news portals use this exact 25-line CSS Grid template for responsive desktop/mobile layouts.",
+        "funny_example": "Look how effortless mobile -> desktop is with `grid-template-areas`: you don't even touch the HTML—just rewrite 4 short text strings inside `@media (min-width: 768px)`!",
+        "exam_answer": "Layouts:\nPhone (<768px): [header] / [nav] / [main] / [aside] / [footer] (1 col)\nDesktop (>=768px): [header  header] / [nav  nav] / [main | aside] / [footer  footer] (3fr 1fr)\n\nindex.html:\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Tech Blog</title>\n  <link rel=\"stylesheet\" href=\"blog.css\">\n</head>\n<body>\n  <div class=\"page\">\n    <header><h1>Tech Blog</h1></header>\n    <nav><a href=\"#\">Home</a> <a href=\"#\">About</a></nav>\n    <main>\n      <article><h2>Post 1</h2><p>...</p></article>\n      <article><h2>Post 2</h2><p>...</p></article>\n    </main>\n    <aside><h3>Sidebar</h3><p>Recent links</p></aside>\n    <footer><p>&copy; 2026 Tech Blog</p></footer>\n  </div>\n</body>\n</html>\n\nblog.css:\n* { box-sizing: border-box; }\n.page {\n  display: grid;\n  grid-template-columns: 1fr;\n  grid-template-areas:\n    \"header\"\n    \"nav\"\n    \"main\"\n    \"aside\"\n    \"footer\";\n  gap: 16px;\n  max-width: 1100px;\n  margin: 0 auto;\n  padding: 16px;\n}\nheader { grid-area: header; }\nnav { grid-area: nav; }\nmain { grid-area: main; }\naside { grid-area: aside; }\nfooter { grid-area: footer; }\n\n@media (min-width: 768px) {\n  .page {\n    grid-template-columns: 3fr 1fr;\n    grid-template-areas:\n      \"header header\"\n      \"nav nav\"\n      \"main aside\"\n      \"footer footer\";\n  }\n}",
+        "key_points": [
+          "HTML uses semantic <header>, <nav>, <main> (with 2 <article>s), <aside>, <footer>.",
+          "Mobile base stacks 1 column (`1fr`) with 5 single-item rows.",
+          "At >=768px, switch to `3fr 1fr` and put `\"main aside\"` side by side.",
+          "Assign each region with `grid-area`."
+        ],
+        "game_explanations": {
+          "g1": "\"main aside\" places main in column 1 (3fr) and aside in column 2 (1fr).",
+          "g2": "grid-area: aside; links the element to its named spot.",
+          "g3": "True! All row strings in a grid-template-areas rule must form a valid rectangle (e.g. 2 names per row for 2 columns)."
+        },
+        "voice_script": "Let's wrap up Chapter 6 by building a complete responsive blog page! Use semantic header, nav, main with two articles, aside, and footer inside .page, and connect each one with grid-area. On phones, stack all five in 1 column. Then at min-width: 768px, switch to 3fr 1fr and update grid-template-areas so header, nav, and footer span both columns while main and aside sit side by side. Got it? You crushed all three chapters!",
+        "ssml": "<speak>Let's wrap up Chapter 6 by building a complete responsive blog page! <break time=\"300ms\"/> Use semantic header, nav, main, aside, and footer inside .page, connected with <prosody rate=\"92%\">grid-area</prosody>. <break time=\"300ms\"/> Stack them in 1 column on phones, then at <prosody rate=\"92%\">768px</prosody> switch to <prosody rate=\"92%\">3fr 1fr</prosody> and place main and aside side by side. <break time=\"300ms\"/> Got it? You crushed all three chapters!</speak>",
+        "audio_file": "/audio/html-ch6-q16/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "HTML में `.page` के अंदर सिमेंटिक `<header>`, `<nav>`, `<main>` (दो `<article>` के साथ), `<aside>`, और `<footer>` रखें। CSS में मोबाइल-फर्स्ट `grid-template-columns: 1fr` से पांचों को 1 कॉलम में स्टैक करें। `@media (min-width: 768px)` पर `grid-template-columns: 3fr 1fr` करें और `grid-template-areas` बदलकर header, nav व footer को दोनों कॉलम में फैलाएं तथा main और aside को अगल-बगल रखें।",
+        "missing_basics": [
+          {
+            "term": "बच्चों को grid-template-areas से जोड़ना",
+            "explanation": "हर चाइल्ड को grid-area: header / nav / main / aside / footer (बिना कोट्स) दिया जाता है जो पैरेंट की grid-template-areas स्ट्रिंग्स के नामों से मेल खाता है।"
+          }
+        ],
+        "real_life_example": "ब्लॉग, डॉक्यूमेंटेशन साइट्स और न्यूज़ पोर्टल रिस्पॉन्सिव डेस्कटॉप/मोबाइल लेआउट के लिए ठीक यही 25-लाइन का CSS Grid टेम्पलेट उपयोग करते हैं।",
+        "funny_example": "देखो `grid-template-areas` से मोबाइल से डेस्कटॉप बदलना कितना आसान है: HTML को छूना भी नहीं पड़ता—बस `@media (min-width: 768px)` के अंदर 4 छोटी टेक्स्ट स्ट्रिंग्स बदल दो!",
+        "exam_answer": "लेआउट:\nफोन (<768px): [header] / [nav] / [main] / [aside] / [footer] (1 कॉलम)\nडेस्कटॉप (>=768px): [header  header] / [nav  nav] / [main | aside] / [footer  footer] (3fr 1fr)\n\nindex.html:\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Tech Blog</title>\n  <link rel=\"stylesheet\" href=\"blog.css\">\n</head>\n<body>\n  <div class=\"page\">\n    <header><h1>Tech Blog</h1></header>\n    <nav><a href=\"#\">Home</a> <a href=\"#\">About</a></nav>\n    <main>\n      <article><h2>Post 1</h2><p>...</p></article>\n      <article><h2>Post 2</h2><p>...</p></article>\n    </main>\n    <aside><h3>Sidebar</h3><p>Recent links</p></aside>\n    <footer><p>&copy; 2026 Tech Blog</p></footer>\n  </div>\n</body>\n</html>\n\nblog.css:\n* { box-sizing: border-box; }\n.page {\n  display: grid;\n  grid-template-columns: 1fr;\n  grid-template-areas:\n    \"header\"\n    \"nav\"\n    \"main\"\n    \"aside\"\n    \"footer\";\n  gap: 16px;\n  max-width: 1100px;\n  margin: 0 auto;\n  padding: 16px;\n}\nheader { grid-area: header; }\nnav { grid-area: nav; }\nmain { grid-area: main; }\naside { grid-area: aside; }\nfooter { grid-area: footer; }\n\n@media (min-width: 768px) {\n  .page {\n    grid-template-columns: 3fr 1fr;\n    grid-template-areas:\n      \"header header\"\n      \"nav nav\"\n      \"main aside\"\n      \"footer footer\";\n  }\n}",
+        "key_points": [
+          "HTML में सिमेंटिक <header>, <nav>, <main> (2 <article> के साथ), <aside>, <footer> उपयोग होते हैं।",
+          "मोबाइल बेस 1 कॉलम (`1fr`) में 5 सिंगल-आइटम रो स्टैक करता है।",
+          ">=768px पर `3fr 1fr` पर स्विच करें और `\"main aside\"` को अगल-बगल रखें।",
+          "हर क्षेत्र को `grid-area` असाइन करें।"
+        ],
+        "game_explanations": {
+          "g1": "\"main aside\" main को कॉलम 1 (3fr) में और aside को कॉलम 2 (1fr) में रखता है।",
+          "g2": "grid-area: aside; एलिमेंट को उसके नामित स्थान से जोड़ता है।",
+          "g3": "सही! grid-template-areas नियम में हर रो स्ट्रिंग को एक सही आयत (जैसे 2 कॉलम के लिए 2 नाम प्रति रो) बनाना चाहिए।"
+        },
+        "voice_script": "देखो, चैप्टर 6 के आखिर में एक पूरा रिस्पॉन्सिव ब्लॉग पेज बनाते हैं! .page के अंदर सिमेंटिक header, nav, दो article वाला main, aside और footer रखो, और सबको grid-area से जोड़ दो। फोन पर पांचों को 1 कॉलम में रखो। फिर 768px पर 3fr 1fr करके grid-template-areas में header, nav, footer को पूरा फैलाओ और main व aside को अगल-बगल रख दो। समझ आया? तीनों चैप्टर शानदार तरीके से पूरे हुए, शाबाश!",
+        "ssml": "<speak>देखो, चैप्टर 6 के आखिर में एक पूरा रिस्पॉन्सिव ब्लॉग पेज बनाते हैं! <break time=\"300ms\"/> सिमेंटिक header, nav, main, aside और footer को <prosody rate=\"92%\">grid-area</prosody> से जोड़ो। <break time=\"300ms\"/> फोन पर 1 कॉलम, और <prosody rate=\"92%\">768px</prosody> पर <prosody rate=\"92%\">3fr 1fr</prosody> के साथ main और aside को अगल-बगल रख दो। <break time=\"300ms\"/> समझ आया? तीनों चैप्टर शानदार तरीके से पूरे हुए, शाबाश!</speak>",
+        "audio_file": "/audio/html-ch6-q16/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "HTML mein `.page` ke andar semantic `<header>`, `<nav>`, `<main>` (do `<article>`s ke saath), `<aside>`, aur `<footer>` rakho. CSS mein mobile-first `grid-template-columns: 1fr` se paancho ko vertically stack karo. `@media (min-width: 768px)` par `grid-template-columns: 3fr 1fr` karke `grid-template-areas` update karo taaki header, nav, footer dono columns span karein aur main aur aside side by side rahein.",
+        "missing_basics": [
+          {
+            "term": "Children ko grid-template-areas se Connect Karna",
+            "explanation": "Har child ko grid-area: header / nav / main / aside / footer (bina quotes) milta hai jo parent ke grid-template-areas strings ke exact names se match karta hai."
+          }
+        ],
+        "real_life_example": "Blogs, documentation sites, aur news portals responsive desktop/mobile layouts ke liye exact yahi 25-line CSS Grid template use karte hain.",
+        "funny_example": "Dekho `grid-template-areas` ke saath mobile -> desktop kitna effortless hai: HTML ko touch bhi nahi karna padta—bas `@media (min-width: 768px)` ke andar 4 short text strings rewrite karo!",
+        "exam_answer": "Layouts:\nPhone (<768px): [header] / [nav] / [main] / [aside] / [footer] (1 col)\nDesktop (>=768px): [header  header] / [nav  nav] / [main | aside] / [footer  footer] (3fr 1fr)\n\nindex.html:\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Tech Blog</title>\n  <link rel=\"stylesheet\" href=\"blog.css\">\n</head>\n<body>\n  <div class=\"page\">\n    <header><h1>Tech Blog</h1></header>\n    <nav><a href=\"#\">Home</a> <a href=\"#\">About</a></nav>\n    <main>\n      <article><h2>Post 1</h2><p>...</p></article>\n      <article><h2>Post 2</h2><p>...</p></article>\n    </main>\n    <aside><h3>Sidebar</h3><p>Recent links</p></aside>\n    <footer><p>&copy; 2026 Tech Blog</p></footer>\n  </div>\n</body>\n</html>\n\nblog.css:\n* { box-sizing: border-box; }\n.page {\n  display: grid;\n  grid-template-columns: 1fr;\n  grid-template-areas:\n    \"header\"\n    \"nav\"\n    \"main\"\n    \"aside\"\n    \"footer\";\n  gap: 16px;\n  max-width: 1100px;\n  margin: 0 auto;\n  padding: 16px;\n}\nheader { grid-area: header; }\nnav { grid-area: nav; }\nmain { grid-area: main; }\naside { grid-area: aside; }\nfooter { grid-area: footer; }\n\n@media (min-width: 768px) {\n  .page {\n    grid-template-columns: 3fr 1fr;\n    grid-template-areas:\n      \"header header\"\n      \"nav nav\"\n      \"main aside\"\n      \"footer footer\";\n  }\n}",
+        "key_points": [
+          "HTML semantic <header>, <nav>, <main> (2 <article>s ke saath), <aside>, <footer> use karta hai.",
+          "Mobile base 1 column (`1fr`) mein 5 single-item rows stack karta hai.",
+          ">=768px par `3fr 1fr` par switch karein aur `\"main aside\"` ko side by side rakhein.",
+          "Har region ko `grid-area` se assign karein."
+        ],
+        "game_explanations": {
+          "g1": "\"main aside\" main ko column 1 (3fr) mein aur aside ko column 2 (1fr) mein rakhta hai.",
+          "g2": "grid-area: aside; element ko uske named spot se link karta hai.",
+          "g3": "True! grid-template-areas rule mein har row string ko ek valid rectangle form karna chahiye (e.g. 2 columns ke liye 2 names per row)."
+        },
+        "voice_script": "Dekho, Chapter 6 ke capstone mein poora responsive blog page banate hain! .page ke andar semantic header, nav, do articles wala main, aside, aur footer rakho, aur sabko grid-area se connect karo. Phones par 1 column stack karo. Phir 768px par 3fr 1fr karke grid-template-areas mein header, nav, footer ko full width aur main, aside ko side by side rakho. Samajh aaya? Teeno chapters complete, zabardast!",
+        "ssml": "<speak>Dekho, Chapter 6 ke capstone mein poora responsive blog page banate hain! <break time=\"300ms\"/> Semantic header, nav, main, aside, aur footer ko <prosody rate=\"92%\">grid-area</prosody> se connect karo. <break time=\"300ms\"/> Phones par 1 column, aur <prosody rate=\"92%\">768px</prosody> par <prosody rate=\"92%\">3fr 1fr</prosody> ke saath main aur aside ko side by side rakho. <break time=\"300ms\"/> Samajh aaya? Teeno chapters complete, zabardast!</speak>",
+        "audio_file": "/audio/html-ch6-q16/hinglish.mp3"
+      }
+    }
   }
 ]

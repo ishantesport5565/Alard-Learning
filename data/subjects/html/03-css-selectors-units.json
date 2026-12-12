@@ -7,7 +7,9 @@
     "topic": "HTML id (#) vs class (.) Selectors",
     "order": 1,
     "marks": null,
-    "prerequisites": ["html-ch1-q2"],
+    "prerequisites": [
+      "html-ch1-q2"
+    ],
     "question": "Differentiate between the id and class attributes in HTML, and show how each is selected in CSS.",
     "simple_explanation": "Think of `id` like your college Roll Number—100% UNIQUE to one single element on the page, selected in CSS with a hash `#main-title`. Think of `class` like a Club Badge—many elements can share the same class (and one element can wear multiple classes!), selected in CSS with a dot `.card`.",
     "missing_basics": [
@@ -30,7 +32,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To style <h1 id=\"hero\"> in CSS, write the selector _____.",
-        "acceptable_answers": ["#hero"],
+        "acceptable_answers": [
+          "#hero"
+        ],
         "hint": "Hash symbol before the id name.",
         "explanation": "#hero selects the element with id=\"hero\"."
       },
@@ -58,7 +62,87 @@
     "video_file": "",
     "video_title": "#id vs .class: Roll Number vs Club Badge",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Unique student ID card lights up #main-title (1 element), while 4 identical cards share .card badges (many elements).\nVoiceover: Never mix up id and class! Think of id as your Roll Number—unique to ONE element on the page, selected with a hash: #main-title. Think of class as a Club Badge—shared by as many elements as you want, selected with a dot: .card! Even better, one element can wear multiple space-separated classes like class='card featured'!"
+    "video_script": "Visual: Unique student ID card lights up #main-title (1 element), while 4 identical cards share .card badges (many elements).\nVoiceover: Never mix up id and class! Think of id as your Roll Number—unique to ONE element on the page, selected with a hash: #main-title. Think of class as a Club Badge—shared by as many elements as you want, selected with a dot: .card! Even better, one element can wear multiple space-separated classes like class='card featured'!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Think of `id` like your college Roll Number—100% UNIQUE to one single element on the page, selected in CSS with a hash `#main-title`. Think of `class` like a Club Badge—many elements can share the same class (and one element can wear multiple classes!), selected in CSS with a dot `.card`.",
+        "missing_basics": [
+          {
+            "term": "Multiple Classes on One Element",
+            "explanation": "Write space-separated names inside class=\"btn btn-primary\", NOT two separate class attributes!"
+          }
+        ],
+        "real_life_example": "Websites use `.card` for 50 product cards that share styling, and `#checkout-btn` or `#contact` for one unique landmark.",
+        "funny_example": "Giving 5 elements the same `id` is like giving 5 students the same Aadhaar number—HTML gets confused, `#jumps` break, and only `.class` is built for sharing!",
+        "exam_answer": "Comparison:\n- id: Must be unique per page; 1 per element; selected with # (e.g. #main-title); high CSS specificity (1,0,0); also acts as a #fragment jump target.\n- class: Reusable across many elements; an element can have multiple space-separated classes; selected with . (e.g. .card); moderate specificity (0,1,0).\n\nCSS Example:\n#main-title { color: navy; }\n.card { padding: 16px; border: 1px solid #ccc; }",
+        "key_points": [
+          "id is unique to one element and selected with # in CSS.",
+          "class is reusable across many elements and selected with . in CSS.",
+          "An element can carry multiple classes (class=\"note alert\").",
+          "id has higher CSS specificity than class."
+        ],
+        "game_explanations": {
+          "g1": "#hero selects the element with id=\"hero\".",
+          "g2": "False! id must be unique on the page; use class for shared styles.",
+          "g3": "Separate multiple class names with a space inside one class attribute."
+        },
+        "voice_script": "Let's compare id and class in HTML and CSS! Think of id like your college Roll Number—it must be unique to one single element on the page, and in CSS you select it with a hash, like #main-title. Think of class like a Club Badge—many elements can share the same class, and one element can even carry multiple space-separated classes like class=\"note alert\". In CSS, you select a class with a dot, like .card. Also remember, id has higher CSS specificity than class. Got it? Easy!",
+        "ssml": "<speak>Let's compare <prosody rate=\"92%\">id</prosody> and <prosody rate=\"92%\">class</prosody> in HTML and CSS!<break time=\"300ms\"/>Think of id like your Roll Number—unique to one element on the page, selected in CSS with a <prosody rate=\"92%\">hash #</prosody>.<break time=\"300ms\"/>Think of class like a Club Badge—reusable across many elements, selected in CSS with a <prosody rate=\"92%\">dot .</prosody>, and you can list multiple space-separated classes in one attribute.<break time=\"300ms\"/>Also, id has higher CSS specificity than class. Got it? Easy!</speak>",
+        "audio_file": "/audio/html-ch3-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`id` को अपने college के Roll Number जैसा समझो—पूरे page पर सिर्फ एक ही element के लिए 100% अनूठा, जिसे CSS में hash `#main-title` से चुनते हैं। `class` को Club Badge जैसा समझो—कई elements एक ही class बांट सकते हैं (और एक element पर कई classes भी लग सकती हैं!), जिसे CSS में dot `.card` से चुनते हैं।",
+        "missing_basics": [
+          {
+            "term": "एक Element पर कई Classes",
+            "explanation": "दो अलग class attributes लिखने के बजाय एक ही के अंदर space देकर नाम लिखो, जैसे class=\"btn btn-primary\"!"
+          }
+        ],
+        "real_life_example": "Websites 50 एक जैसे product cards के लिए `.card` इस्तेमाल करती हैं, और एक अनूठे हिस्से के लिए `#checkout-btn` या `#contact`।",
+        "funny_example": "5 elements को एक ही `id` देना 5 छात्रों को एक ही Aadhaar नंबर देने जैसा है—HTML उलझ जाता है, `#jumps` टूट जाते हैं, और बांटने के लिए सिर्फ `.class` बनी है!",
+        "exam_answer": "तुलना:\n- id: हर page पर अनूठा होना चाहिए; एक element पर 1; CSS में # से चुना जाता है (जैसे #main-title); उच्च CSS specificity (1,0,0); #fragment jump target का काम भी करता है।\n- class: कई elements पर दोबारा इस्तेमाल हो सकती है; एक element में space से अलग कई classes हो सकती हैं; CSS में . से चुना जाता है (जैसे .card); मध्यम specificity (0,1,0)।\n\nCSS उदाहरण:\n#main-title { color: navy; }\n.card { padding: 16px; border: 1px solid #ccc; }",
+        "key_points": [
+          "id एक element के लिए अनूठा होता है और CSS में # से चुना जाता है।",
+          "class कई elements पर दोबारा इस्तेमाल होती है और CSS में . से चुनी जाती है।",
+          "एक element में कई classes हो सकती हैं (class=\"note alert\")।",
+          "id की CSS specificity class से ज़्यादा होती है।"
+        ],
+        "game_explanations": {
+          "g1": "#hero उस element को चुनता है जिसकी id=\"hero\" है।",
+          "g2": "गलत! Page पर id अनूठी होनी चाहिए; साझा styles के लिए class इस्तेमाल करें।",
+          "g3": "एक ही class attribute के अंदर कई class नामों को space से अलग करें।"
+        },
+        "voice_script": "देखो, id और class का फर्क बहुत साफ है। id को अपने Roll Number जैसा समझो—पूरे page पर सिर्फ एक element के लिए अनूठा, जिसे CSS में hash से चुनते हैं। class को Club Badge जैसा समझो—कई elements एक ही class इस्तेमाल कर सकते हैं, और एक element पर space देकर कई classes भी लगाई जा सकती हैं। CSS में class को dot से चुनते हैं। साथ ही याद रखो, id की specificity class से ज़्यादा होती है। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">id</prosody> और <prosody rate=\"92%\">class</prosody> का फर्क बहुत साफ है।<break time=\"300ms\"/>id को Roll Number जैसा समझो—पूरे page पर एक element के लिए अनूठा, जिसे CSS में <prosody rate=\"92%\">hash #</prosody> से चुनते हैं।<break time=\"300ms\"/>class को Club Badge जैसा समझो—कई elements इसे बांट सकते हैं, और CSS में <prosody rate=\"92%\">dot .</prosody> से चुनते हैं। एक element पर space से कई classes भी लग सकती हैं।<break time=\"300ms\"/>साथ ही, id की specificity class से ज़्यादा होती है। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch3-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`id` ko apne college Roll Number ki tarah samjho—page par ek single element ke liye 100% UNIQUE, CSS mein hash `#main-title` se select hota hai. `class` ko Club Badge ki tarah samjho—bahut saare elements same class share kar sakte hain (aur ek element multiple classes bhi pehen sakta hai!), CSS mein dot `.card` se select hota hai.",
+        "missing_basics": [
+          {
+            "term": "Ek Element Par Multiple Classes",
+            "explanation": "class=\"btn btn-primary\" mein space-separated names likho, DO alag class attributes nahi!"
+          }
+        ],
+        "real_life_example": "Websites 50 product cards ke liye `.card` use karti hain jo styling share karte hain, aur ek unique landmark ke liye `#checkout-btn` ya `#contact`.",
+        "funny_example": "5 elements ko same `id` dena 5 students ko same Aadhaar number dene jaisa hai—HTML confuse ho jata hai, `#jumps` break hote hain, aur sharing ke liye sirf `.class` bani hai!",
+        "exam_answer": "Comparison:\n- id: Har page par unique hona chahiye; 1 per element; # se select hota hai (e.g. #main-title); high CSS specificity (1,0,0); #fragment jump target ki tarah bhi kaam karta hai.\n- class: Bahut elements mein reusable; ek element mein space-separated multiple classes ho sakti hain; . se select hota hai (e.g. .card); moderate specificity (0,1,0).\n\nCSS Example:\n#main-title { color: navy; }\n.card { padding: 16px; border: 1px solid #ccc; }",
+        "key_points": [
+          "id ek element ke liye unique hai aur CSS mein # se select hota hai.",
+          "class bahut elements mein reusable hai aur CSS mein . se select hota hai.",
+          "Ek element multiple classes carry kar sakta hai (class=\"note alert\").",
+          "id ki CSS specificity class se zyada hoti hai."
+        ],
+        "game_explanations": {
+          "g1": "#hero us element ko select karta hai jiska id=\"hero\" hai.",
+          "g2": "False! Page par id unique honi chahiye; shared styles ke liye class use karein.",
+          "g3": "Ek class attribute ke andar multiple class names ko space se separate karein."
+        },
+        "voice_script": "Dekho, id aur class ka difference samajhte hain. id aapke Roll Number jaisa hai—page par ek hi element ke liye unique, aur CSS mein hash se select hota hai. class Club Badge jaisi hai—kai elements same class share kar sakte hain, aur ek element mein space dekar multiple classes bhi laga sakte ho. CSS mein class dot se select hoti hai. Aur haan, id ki specificity class se zyada hoti hai. Samajh aaya? Easy!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">id</prosody> aur <prosody rate=\"92%\">class</prosody> ka difference samajhte hain.<break time=\"300ms\"/>id Roll Number jaisa hai—page par ek hi element ke liye unique, CSS mein <prosody rate=\"92%\">hash #</prosody> se select hota hai.<break time=\"300ms\"/>class Club Badge jaisi hai—kai elements share kar sakte hain, CSS mein <prosody rate=\"92%\">dot .</prosody> se select hoti hai, aur space se multiple classes lag sakti hain.<break time=\"300ms\"/>Aur id ki specificity class se zyada hoti hai. Samajh aaya? Easy!</speak>",
+        "audio_file": "/audio/html-ch3-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch3-q2",
@@ -68,7 +152,9 @@
     "topic": "Inline, Internal & External CSS Comparison",
     "order": 2,
     "marks": null,
-    "prerequisites": ["html-ch1-q2"],
+    "prerequisites": [
+      "html-ch1-q2"
+    ],
     "question": "Explain the three ways of adding CSS to an HTML page (inline, internal and external) with a small example of each. Which one is preferred for a full website, and why?",
     "simple_explanation": "Inline CSS sits right inside an HTML tag's `style=\"...\"` attribute (quick one-off test, messy at scale). Internal CSS sits inside `<style>` in `<head>` (styles one page). External CSS sits in a separate `style.css` file linked via `<link rel=\"stylesheet\" href=\"style.css\">`—ALWAYS best for full websites because one edit updates every page and browsers cache it!",
     "missing_basics": [
@@ -91,7 +177,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which CSS method is preferred for a multi-page website?",
-        "options": ["Inline CSS", "Internal <style>", "External stylesheet with <link>", "All inline"],
+        "options": [
+          "Inline CSS",
+          "Internal <style>",
+          "External stylesheet with <link>",
+          "All inline"
+        ],
         "answer_index": 2,
         "explanation": "External CSS keeps HTML clean, centralizes updates, and is cached by browsers."
       },
@@ -99,7 +190,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "Internal CSS is written inside the _____ tag inside <head>.",
-        "acceptable_answers": ["<style>", "style"],
+        "acceptable_answers": [
+          "<style>",
+          "style"
+        ],
         "hint": "Same word as inline attribute name.",
         "explanation": "<style>...</style> holds internal CSS."
       },
@@ -114,7 +208,87 @@
     "video_file": "",
     "video_title": "3 Ways to Add CSS (And Which Wins!)",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Three code snippets—inline style attribute, internal <style> block, and external style.css linked into 5 HTML pages—with browser cache icon.\nVoiceover: Three ways to add CSS: Inline sits inside a tag with style='...'; Internal lives in a <style> tag in <head>; External lives in a separate style.css file connected with <link>. Which wins for a real website? External! One edit updates all 50 pages, your HTML stays clutter-free, and browsers cache style.css for instant loading!"
+    "video_script": "Visual: Three code snippets—inline style attribute, internal <style> block, and external style.css linked into 5 HTML pages—with browser cache icon.\nVoiceover: Three ways to add CSS: Inline sits inside a tag with style='...'; Internal lives in a <style> tag in <head>; External lives in a separate style.css file connected with <link>. Which wins for a real website? External! One edit updates all 50 pages, your HTML stays clutter-free, and browsers cache style.css for instant loading!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Inline CSS sits right inside an HTML tag's `style=\"...\"` attribute (quick one-off test, messy at scale). Internal CSS sits inside `<style>` in `<head>` (styles one page). External CSS sits in a separate `style.css` file linked via `<link rel=\"stylesheet\" href=\"style.css\">`—ALWAYS best for full websites because one edit updates every page and browsers cache it!",
+        "missing_basics": [
+          {
+            "term": "Browser Caching of External CSS",
+            "explanation": "Once a visitor downloads style.css on page 1, the browser saves it locally so page 2, 3, 4 load much faster!"
+          }
+        ],
+        "real_life_example": "A 20-page college website links one `style.css` file so changing the theme colour takes 1 edit instead of 20.",
+        "funny_example": "Styling a 50-page website with inline CSS is like hand-painting every brick one by one—want to change blue to green? Good luck repainting 500 tags!",
+        "exam_answer": "1. Inline CSS (inside element tag):\n   <p style=\"color: blue;\">Hello</p>\n\n2. Internal CSS (inside <head>):\n   <style> p { color: blue; } </style>\n\n3. External CSS (separate .css file linked in <head>):\n   <link rel=\"stylesheet\" href=\"style.css\">\n   /* in style.css */ p { color: blue; }\n\nPreferred for a full website: External CSS.\nReasons:\n- Single source of truth: change one file to restyle the whole site.\n- Separation of concerns: keeps HTML clean and readable.\n- Performance: browser caches style.css across pages.",
+        "key_points": [
+          "Inline: style=\"...\" on an element (hard to maintain).",
+          "Internal: <style> inside <head> (single-page scope).",
+          "External: <link rel=\"stylesheet\" href=\"style.css\"> (best for multi-page sites).",
+          "External CSS gives site-wide consistency, clean HTML, and browser caching."
+        ],
+        "game_explanations": {
+          "g1": "External CSS keeps HTML clean, centralizes updates, and is cached by browsers.",
+          "g2": "<style>...</style> holds internal CSS.",
+          "g3": "False! External stylesheets are saved as .css files (e.g. style.css)."
+        },
+        "voice_script": "Let's look at the three ways to add CSS to an HTML page! First, inline CSS goes right inside a tag's style attribute—okay for a quick test, hard to maintain. Second, internal CSS sits inside a style tag in the head—good for a single page. Third, external CSS lives in a separate .css file like style.css, connected via a link tag in the head. For a full website, external CSS always wins! Why? One edit updates every page, HTML stays clean, and browsers cache style.css across pages. Got it? Nice!",
+        "ssml": "<speak>Let's look at the three ways to add CSS to an HTML page!<break time=\"300ms\"/>First, <prosody rate=\"92%\">inline CSS</prosody> goes inside a tag's style attribute. Second, <prosody rate=\"92%\">internal CSS</prosody> sits inside a style tag in the head.<break time=\"300ms\"/>Third, <prosody rate=\"92%\">external CSS</prosody> lives in a separate .css file connected with a link tag. For a full website, external CSS always wins—one edit updates all pages, HTML stays clean, and browsers cache the file. Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch3-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Inline CSS सीधे HTML tag के `style=\"...\"` attribute में लगती है (छोटे test के लिए ठीक, बड़े स्तर पर गड़बड़)। Internal CSS `<head>` के अंदर `<style>` में लिखी जाती है (सिर्फ एक page के लिए)। External CSS एक अलग `style.css` file में रहती है जिसे `<link rel=\"stylesheet\" href=\"style.css\">` से जोड़ते हैं—पूरी website के लिए हमेशा यही सबसे बढ़िया है क्योंकि एक बदलाव सभी pages पर लागू होता है और browser इसे cache कर लेता है!",
+        "missing_basics": [
+          {
+            "term": "External CSS की Browser Caching",
+            "explanation": "जब visitor पहले page पर style.css डाउनलोड कर लेता है, तो browser उसे अपने पास save कर लेता है जिससे बाकी pages बहुत तेज़ी से खुलते हैं!"
+          }
+        ],
+        "real_life_example": "20 pages की college website एक ही `style.css` जोड़ती है ताकि theme का रंग बदलने के लिए 20 के बजाय सिर्फ 1 जगह बदलाव करना पड़े।",
+        "funny_example": "50-page की website को inline CSS से सजाना हर ईंट को अलग-अलग हाथ से रंगने जैसा है—नीले को हरा करना हो तो 500 tags बदलते रह जाओगे!",
+        "exam_answer": "1. Inline CSS (element tag के अंदर):\n   <p style=\"color: blue;\">Hello</p>\n\n2. Internal CSS (<head> के अंदर):\n   <style> p { color: blue; } </style>\n\n3. External CSS (अलग .css file जिसे <head> में जोड़ा जाए):\n   <link rel=\"stylesheet\" href=\"style.css\">\n   /* style.css में */ p { color: blue; }\n\nपूरी website के लिए सबसे बेहतर: External CSS।\nकारण:\n- एक मुख्य जगह: एक file बदलकर पूरी site का style बदलें।\n- साफ काम: HTML साफ और पढ़ने में आसान रहता है।\n- तेज़ रफ्तार: Browser सभी pages के लिए style.css को cache कर लेता है।",
+        "key_points": [
+          "Inline: element पर style=\"...\" (संभालना मुश्किल)।",
+          "Internal: <head> के अंदर <style> (एक ही page तक सीमित)।",
+          "External: <link rel=\"stylesheet\" href=\"style.css\"> (कई pages वाली sites के लिए सबसे अच्छा)।",
+          "External CSS पूरी site में एकरूपता, साफ HTML और browser caching देती है।"
+        ],
+        "game_explanations": {
+          "g1": "External CSS HTML को साफ रखती है, बदलाव एक जगह से कराती है और browser इसे cache करता है।",
+          "g2": "<style>...</style> में internal CSS लिखी जाती है।",
+          "g3": "गलत! External stylesheets .css files (जैसे style.css) के रूप में save होती हैं।"
+        },
+        "voice_script": "देखो, HTML page में CSS जोड़ने के तीन तरीके हैं। पहला inline CSS, जो सीधे tag के अंदर style attribute में लिखी जाती है। दूसरा internal CSS, जो head के अंदर style tag में होती है और एक page के लिए काम आती है। तीसरा external CSS, जिसमें एक अलग .css file बनाकर link tag से जोड़ा जाता है। पूरी website के लिए हमेशा external CSS ही सबसे अच्छी है, क्योंकि एक बदलाव सारे pages को बदल देता है, HTML साफ रहता है, और browser file को cache कर लेता है। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, HTML page में CSS जोड़ने के तीन तरीके हैं।<break time=\"300ms\"/>पहला <prosody rate=\"92%\">inline CSS</prosody>, जो tag के अंदर style attribute में होती है। दूसरा <prosody rate=\"92%\">internal CSS</prosody>, जो head के अंदर style tag में होती है।<break time=\"300ms\"/>तीसरा <prosody rate=\"92%\">external CSS</prosody>, जिसमें अलग .css file को link tag से जोड़ते हैं। पूरी website के लिए यही सबसे बढ़िया है—एक बदलाव सारे pages पर लागू, साफ HTML, और browser caching। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch3-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Inline CSS seedha HTML tag ke `style=\"...\"` attribute mein hoti hai (quick test ke liye theek, scale par messy). Internal CSS `<head>` ke andar `<style>` mein hoti hai (ek page style karti hai). External CSS ek alag `style.css` file mein hoti hai jo `<link rel=\"stylesheet\" href=\"style.css\">` se link hoti hai—full websites ke liye HAMESHA best kyunki ek edit har page update karta hai aur browsers ise cache karte hain!",
+        "missing_basics": [
+          {
+            "term": "External CSS ki Browser Caching",
+            "explanation": "Ek baar visitor page 1 par style.css download kar le, toh browser use locally save kar leta hai jisse page 2, 3, 4 fast load hote hain!"
+          }
+        ],
+        "real_life_example": "20-page ki college website ek hi `style.css` link karti hai taaki theme color change karne mein 20 nahi sirf 1 edit lage.",
+        "funny_example": "50-page ki website ko inline CSS se style karna har eent ko haath se paint karne jaisa hai—blue se green karna ho toh 500 tags repaint karte raho!",
+        "exam_answer": "1. Inline CSS (element tag ke andar):\n   <p style=\"color: blue;\">Hello</p>\n\n2. Internal CSS (<head> ke andar):\n   <style> p { color: blue; } </style>\n\n3. External CSS (separate .css file jo <head> mein linked ho):\n   <link rel=\"stylesheet\" href=\"style.css\">\n   /* style.css mein */ p { color: blue; }\n\nFull website ke liye preferred: External CSS.\nReasons:\n- Single source of truth: ek file change karke poori site restyle karein.\n- Separation of concerns: HTML clean aur readable rehta hai.\n- Performance: browser pages ke across style.css cache karta hai.",
+        "key_points": [
+          "Inline: element par style=\"...\" (maintain karna mushkil).",
+          "Internal: <head> ke andar <style> (single-page scope).",
+          "External: <link rel=\"stylesheet\" href=\"style.css\"> (multi-page sites ke liye best).",
+          "External CSS site-wide consistency, clean HTML, aur browser caching deti hai."
+        ],
+        "game_explanations": {
+          "g1": "External CSS HTML clean rakhti hai, updates centralize karti hai, aur browsers ise cache karte hain.",
+          "g2": "<style>...</style> internal CSS hold karta hai.",
+          "g3": "False! External stylesheets .css files (e.g. style.css) ke roop mein save hoti hain."
+        },
+        "voice_script": "Dekho, HTML page mein CSS add karne ke teen tareeke hain. Pehla inline CSS, jo tag ke style attribute mein hoti hai. Dusra internal CSS, jo head ke andar style tag mein hoti hai, ek page ke liye. Teesri external CSS, jo ek alag .css file mein hoti hai aur link tag se judti hai. Full website ke liye external CSS best hai kyunki ek edit saare pages update karta hai, HTML clean rehta hai, aur browser file cache kar leta hai. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, HTML page mein CSS add karne ke teen tareeke hain.<break time=\"300ms\"/>Pehla <prosody rate=\"92%\">inline CSS</prosody>, tag ke style attribute mein. Dusra <prosody rate=\"92%\">internal CSS</prosody>, head ke style tag mein.<break time=\"300ms\"/>Teesri <prosody rate=\"92%\">external CSS</prosody>, ek alag .css file jo link tag se judti hai. Full website ke liye external best hai—ek edit saare pages update, clean HTML, aur browser caching. Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch3-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch3-q3",
@@ -124,7 +298,9 @@
     "topic": "CSS Color Formats (Named, Hex, RGB/RGBA, HSL)",
     "order": 3,
     "marks": null,
-    "prerequisites": ["html-ch3-q2"],
+    "prerequisites": [
+      "html-ch3-q2"
+    ],
     "question": "Explain four ways of writing a color value in CSS (named, hexadecimal, rgb()/rgba() and hsl()), and write the color 'pure red at 50% transparency' in a suitable format.",
     "simple_explanation": "CSS speaks 4 color languages: plain names (`red`), 6-digit hex codes (`#ff0000` for red-green-blue), `rgb(255, 0, 0)` (0–255 channels, plus `rgba(..., 0.5)` for alpha transparency!), and `hsl(0, 100%, 50%)` (Hue angle, Saturation, Lightness). Pure red at 50% transparency is `rgba(255, 0, 0, 0.5)`!",
     "missing_basics": [
@@ -146,7 +322,11 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In rgba(255, 0, 0, _____), fill the alpha value for 50% transparency.",
-        "acceptable_answers": ["0.5", ".5", "50%"],
+        "acceptable_answers": [
+          "0.5",
+          ".5",
+          "50%"
+        ],
         "hint": "Halfway between 0 and 1.",
         "explanation": "Alpha 0.5 means 50% opacity / 50% transparency."
       },
@@ -154,7 +334,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "Which hex code represents pure red (#RRGGBB)?",
-        "options": ["#00ff00", "#0000ff", "#ff0000", "#ffffff"],
+        "options": [
+          "#00ff00",
+          "#0000ff",
+          "#ff0000",
+          "#ffffff"
+        ],
         "answer_index": 2,
         "explanation": "ff in the first two digits maxes out Red while Green and Blue are 00."
       },
@@ -169,7 +354,84 @@
     "video_file": "",
     "video_title": "4 CSS Color Languages & Half-See-Through Red",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Color swatches flip across 'red', '#ff0000', 'rgb(255, 0, 0)', 'hsl(0, 100%, 50%)', then fade to 50% see-through with rgba(255, 0, 0, 0.5).\nVoiceover: Four ways to write color in CSS: plain names like 'red', hex like #ff0000—max red, zero green, zero blue—RGB like rgb(255, 0, 0), and HSL color-wheel angles! Need pure red at 50% transparency? Just add an 'a' for alpha from 0 to 1: rgba(255, 0, 0, 0.5)!"
+    "video_script": "Visual: Color swatches flip across 'red', '#ff0000', 'rgb(255, 0, 0)', 'hsl(0, 100%, 50%)', then fade to 50% see-through with rgba(255, 0, 0, 0.5).\nVoiceover: Four ways to write color in CSS: plain names like 'red', hex like #ff0000—max red, zero green, zero blue—RGB like rgb(255, 0, 0), and HSL color-wheel angles! Need pure red at 50% transparency? Just add an 'a' for alpha from 0 to 1: rgba(255, 0, 0, 0.5)!",
+    "languages": {
+      "en": {
+        "simple_explanation": "CSS speaks 4 color languages: plain names (`red`), 6-digit hex codes (`#ff0000` for red-green-blue), `rgb(255, 0, 0)` (0–255 channels, plus `rgba(..., 0.5)` for alpha transparency!), and `hsl(0, 100%, 50%)` (Hue angle, Saturation, Lightness). Pure red at 50% transparency is `rgba(255, 0, 0, 0.5)`!",
+        "missing_basics": [
+          {
+            "term": "Alpha Channel (0 to 1)",
+            "explanation": "In rgba() and hsla(), the 4th number is alpha: 0 = completely invisible, 0.5 = 50% see-through, 1 = solid opaque."
+          }
+        ],
+        "real_life_example": "Modal overlays and dark glass cards use `rgba(0, 0, 0, 0.5)` to dim the background while keeping content behind partly visible.",
+        "funny_example": "Reading `#ff0000` is just 3 pairs: `ff` = max Red (255), `00` = zero Green, `00` = zero Blue! Add `80` at the end (`#ff000080`) or use `rgba(255, 0, 0, 0.5)` for half-ghost red!",
+        "exam_answer": "Four CSS Color Formats:\n1. Named colors: color: red;\n2. Hexadecimal (#RRGGBB or #RGB): #ff0000 (or #f00)\n3. RGB / RGBA (0-255 + alpha 0-1): rgb(255, 0, 0) / rgba(255, 0, 0, 0.5)\n4. HSL / HSLA (Hue 0-360, Saturation%, Lightness%): hsl(0, 100%, 50%)\n\nPure red at 50% transparency:\n.overlay { background-color: rgba(255, 0, 0, 0.5); }\n(Equivalently: hsla(0, 100%, 50%, 0.5) or #ff000080.)",
+        "key_points": [
+          "Named (red), Hex (#ff0000), RGB/RGBA (0-255), HSL (Hue-Sat-Light).",
+          "Alpha goes from 0 (transparent) to 1 (opaque).",
+          "Pure red at 50% transparency: rgba(255, 0, 0, 0.5)."
+        ],
+        "game_explanations": {
+          "g1": "Alpha 0.5 means 50% opacity / 50% transparency.",
+          "g2": "ff in the first two digits maxes out Red while Green and Blue are 00.",
+          "g3": "True! Hue is 0-360 degrees (0=red, 120=green, 240=blue)."
+        },
+        "voice_script": "Let's look at the four ways to write colors in CSS! First, named colors like red. Second, hexadecimal like #ff0000, where ff is max red, 00 is zero green, and 00 is zero blue. Third, rgb(255, 0, 0), or rgba with a fourth alpha value from 0 to 1 for transparency. Fourth, hsl(0, 100%, 50%) using hue angle on the color wheel, saturation, and lightness. So how do you write pure red at 50% transparency? Simple: rgba(255, 0, 0, 0.5)! Got it? Awesome!",
+        "ssml": "<speak>Let's look at the four ways to write colors in CSS!<break time=\"300ms\"/>First, <prosody rate=\"92%\">named colors</prosody> like red. Second, <prosody rate=\"92%\">hexadecimal</prosody> like #ff0000—max red, zero green, zero blue.<break time=\"300ms\"/>Third, <prosody rate=\"92%\">rgb and rgba</prosody>, where the fourth number is alpha from 0 to 1. Fourth, <prosody rate=\"92%\">hsl</prosody> with hue angle, saturation, and lightness.<break time=\"300ms\"/>Pure red at 50% transparency is <prosody rate=\"92%\">rgba(255, 0, 0, 0.5)</prosody>. Got it? Awesome!</speak>",
+        "audio_file": "/audio/html-ch3-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "CSS में रंग लिखने की 4 भाषाएं हैं: सीधे नाम (`red`), 6-अंकों वाले hex codes (`#ff0000` लाल-हरे-नीले के लिए), `rgb(255, 0, 0)` (0 से 255 तक, और पारदर्शिता के लिए `rgba(..., 0.5)`!), और `hsl(0, 100%, 50%)` (Hue कोण, Saturation, Lightness)। 50% पारदर्शी शुद्ध लाल रंग `rgba(255, 0, 0, 0.5)` है!",
+        "missing_basics": [
+          {
+            "term": "Alpha Channel (0 से 1)",
+            "explanation": "rgba() और hsla() में चौथा नंबर alpha होता है: 0 = बिल्कुल अदृश्य, 0.5 = 50% पारदर्शी, 1 = पूरा ठोस।"
+          }
+        ],
+        "real_life_example": "Modal overlays और dark glass cards में पीछे का content हल्का दिखाने के लिए `rgba(0, 0, 0, 0.5)` इस्तेमाल होता है।",
+        "funny_example": "`#ff0000` पढ़ना बस 3 जोड़े हैं: `ff` = पूरा लाल (255), `00` = शून्य हरा, `00` = शून्य नीला! आधे पारदर्शी लाल के लिए `rgba(255, 0, 0, 0.5)` लगा दो!",
+        "exam_answer": "चार CSS Color Formats:\n1. Named colors: color: red;\n2. Hexadecimal (#RRGGBB या #RGB): #ff0000 (या #f00)\n3. RGB / RGBA (0-255 + alpha 0-1): rgb(255, 0, 0) / rgba(255, 0, 0, 0.5)\n4. HSL / HSLA (Hue 0-360, Saturation%, Lightness%): hsl(0, 100%, 50%)\n\n50% पारदर्शिता पर शुद्ध लाल:\n.overlay { background-color: rgba(255, 0, 0, 0.5); }\n(इसी तरह: hsla(0, 100%, 50%, 0.5) या #ff000080।)",
+        "key_points": [
+          "Named (red), Hex (#ff0000), RGB/RGBA (0-255), HSL (Hue-Sat-Light)।",
+          "Alpha 0 (पारदर्शी) से 1 (ठोस) तक जाता है।",
+          "50% पारदर्शी शुद्ध लाल: rgba(255, 0, 0, 0.5)।"
+        ],
+        "game_explanations": {
+          "g1": "Alpha 0.5 का मतलब 50% opacity / 50% पारदर्शिता है।",
+          "g2": "पहले दो अंकों में ff लाल को अधिकतम करता है जबकि हरा और नीला 00 हैं।",
+          "g3": "सही! Hue color wheel पर 0 से 360 डिग्री का कोण होता है (0=लाल, 120=हरा, 240=नीला)।"
+        },
+        "voice_script": "देखो, CSS में रंग लिखने के चार तरीके हैं। पहला, सीधे नाम जैसे red। दूसरा, hexadecimal जैसे #ff0000, जिसमें ff मतलब पूरा लाल और बाकी दोनों शून्य। तीसरा, rgb और पारदर्शिता के लिए rgba, जिसमें चौथा नंबर 0 से 1 के बीच का alpha होता है। चौथा, hsl यानी रंग का कोण, saturation और रोशनी। तो 50% पारदर्शी शुद्ध लाल रंग कैसे लिखेंगे? बिल्कुल आसान: rgba(255, 0, 0, 0.5)! समझ आया? शाबाश!",
+        "ssml": "<speak>देखो, CSS में रंग लिखने के चार तरीके हैं।<break time=\"300ms\"/>पहला, <prosody rate=\"92%\">named colors</prosody> जैसे red। दूसरा, <prosody rate=\"92%\">hexadecimal</prosody> जैसे #ff0000।<break time=\"300ms\"/>तीसरा, <prosody rate=\"92%\">rgb और rgba</prosody>, जिसमें चौथा नंबर 0 से 1 तक alpha होता है। चौथा, <prosody rate=\"92%\">hsl</prosody> यानी hue कोण, saturation और lightness।<break time=\"300ms\"/>50% पारदर्शी शुद्ध लाल है <prosody rate=\"92%\">rgba(255, 0, 0, 0.5)</prosody>। समझ आया? शाबाश!</speak>",
+        "audio_file": "/audio/html-ch3-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "CSS 4 color languages bolta hai: plain names (`red`), 6-digit hex codes (`#ff0000` red-green-blue ke liye), `rgb(255, 0, 0)` (0–255 channels, plus alpha transparency ke liye `rgba(..., 0.5)`!), aur `hsl(0, 100%, 50%)` (Hue angle, Saturation, Lightness). Pure red 50% transparency par `rgba(255, 0, 0, 0.5)` hota hai!",
+        "missing_basics": [
+          {
+            "term": "Alpha Channel (0 se 1)",
+            "explanation": "rgba() aur hsla() mein 4th number alpha hota hai: 0 = bilkul invisible, 0.5 = 50% see-through, 1 = solid opaque."
+          }
+        ],
+        "real_life_example": "Modal overlays aur dark glass cards background dim karne ke liye `rgba(0, 0, 0, 0.5)` use karte hain.",
+        "funny_example": "`#ff0000` padhna bas 3 pairs hain: `ff` = max Red (255), `00` = zero Green, `00` = zero Blue! Half-ghost red ke liye `rgba(255, 0, 0, 0.5)` use karo!",
+        "exam_answer": "Four CSS Color Formats:\n1. Named colors: color: red;\n2. Hexadecimal (#RRGGBB ya #RGB): #ff0000 (ya #f00)\n3. RGB / RGBA (0-255 + alpha 0-1): rgb(255, 0, 0) / rgba(255, 0, 0, 0.5)\n4. HSL / HSLA (Hue 0-360, Saturation%, Lightness%): hsl(0, 100%, 50%)\n\nPure red 50% transparency par:\n.overlay { background-color: rgba(255, 0, 0, 0.5); }\n(Ya: hsla(0, 100%, 50%, 0.5) ya #ff000080.)",
+        "key_points": [
+          "Named (red), Hex (#ff0000), RGB/RGBA (0-255), HSL (Hue-Sat-Light).",
+          "Alpha 0 (transparent) se 1 (opaque) tak jata hai.",
+          "Pure red 50% transparency par: rgba(255, 0, 0, 0.5)."
+        ],
+        "game_explanations": {
+          "g1": "Alpha 0.5 ka matlab 50% opacity / 50% transparency hai.",
+          "g2": "Pehle do digits mein ff Red ko max karta hai jabki Green aur Blue 00 hain.",
+          "g3": "True! Hue color wheel par 0-360 degrees hai (0=red, 120=green, 240=blue)."
+        },
+        "voice_script": "Dekho, CSS mein color likhne ke char tareeke hain. Pehla, named colors jaise red. Dusra, hexadecimal jaise #ff0000, jahan ff max red hai aur green-blue zero. Teesra, rgb aur transparency ke liye rgba, jisme chautha number alpha 0 se 1 tak hota hai. Chautha, hsl yaani hue angle, saturation aur lightness. Toh pure red 50% transparency par kaise likhenge? Simple: rgba(255, 0, 0, 0.5)! Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, CSS mein color likhne ke char tareeke hain.<break time=\"300ms\"/>Pehla, <prosody rate=\"92%\">named colors</prosody> jaise red. Dusra, <prosody rate=\"92%\">hexadecimal</prosody> jaise #ff0000.<break time=\"300ms\"/>Teesra, <prosody rate=\"92%\">rgb aur rgba</prosody>, jisme chautha number alpha 0 se 1 hota hai. Chautha, <prosody rate=\"92%\">hsl</prosody> hue, saturation aur lightness ke liye.<break time=\"300ms\"/>Pure red 50% transparency par <prosody rate=\"92%\">rgba(255, 0, 0, 0.5)</prosody> hota hai. Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/html-ch3-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch3-q4",
@@ -179,7 +441,9 @@
     "topic": "Child Combinator (>) vs Descendant (Space)",
     "order": 4,
     "marks": null,
-    "prerequisites": ["html-ch3-q1"],
+    "prerequisites": [
+      "html-ch3-q1"
+    ],
     "question": "Which CSS selector selects only those <p> elements that are direct children of a <div>?\na) div p\nb) div > p\nc) div + p\nd) div ~ p",
     "simple_explanation": "`div p` (space) grabs ALL `<p>` descendants anywhere inside a `<div>`—children, grandchildren, great-grandchildren! Adding `>` (`div > p`) puts up a strict border: ONLY direct children one level down!",
     "missing_basics": [
@@ -202,10 +466,22 @@
         "type": "match",
         "prompt": "Match each CSS combinator to what it selects",
         "pairs": [
-          { "left": "div p", "right": "Any nested descendant <p>" },
-          { "left": "div > p", "right": "Direct child <p> only" },
-          { "left": "div + p", "right": "Immediate next sibling <p>" },
-          { "left": "div ~ p", "right": "All following sibling <p>s" }
+          {
+            "left": "div p",
+            "right": "Any nested descendant <p>"
+          },
+          {
+            "left": "div > p",
+            "right": "Direct child <p> only"
+          },
+          {
+            "left": "div + p",
+            "right": "Immediate next sibling <p>"
+          },
+          {
+            "left": "div ~ p",
+            "right": "All following sibling <p>s"
+          }
         ],
         "explanation": "Combinators define family relationships in the HTML tree."
       },
@@ -220,7 +496,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "The symbol for the direct child combinator is _____.",
-        "acceptable_answers": [">"],
+        "acceptable_answers": [
+          ">"
+        ],
         "hint": "Greater-than arrow.",
         "explanation": "parent > child selects direct children."
       }
@@ -228,7 +506,84 @@
     "video_file": "",
     "video_title": "div p vs div > p: Descendant vs Child",
     "video_duration_seconds": 35,
-    "video_script": "Visual: HTML tree shows <div> -> <p> (child) and <div> -> <section> -> <p> (grandchild). Space highlights both; '>' highlights only the direct child.\nVoiceover: Tiny symbol, huge difference! `div p` with a space grabs EVERY <p> inside a <div>—children, grandkids, everyone! Add a greater-than arrow `div > p`, and it strictly grabs ONLY direct children one level deep. Want siblings? Plus `+` grabs the next neighbour, tilde `~` grabs all later siblings!"
+    "video_script": "Visual: HTML tree shows <div> -> <p> (child) and <div> -> <section> -> <p> (grandchild). Space highlights both; '>' highlights only the direct child.\nVoiceover: Tiny symbol, huge difference! `div p` with a space grabs EVERY <p> inside a <div>—children, grandkids, everyone! Add a greater-than arrow `div > p`, and it strictly grabs ONLY direct children one level deep. Want siblings? Plus `+` grabs the next neighbour, tilde `~` grabs all later siblings!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`div p` (space) grabs ALL `<p>` descendants anywhere inside a `<div>`—children, grandchildren, great-grandchildren! Adding `>` (`div > p`) puts up a strict border: ONLY direct children one level down!",
+        "missing_basics": [
+          {
+            "term": "The 4 CSS Combinators",
+            "explanation": "' ' = any descendant; '>' = direct child; '+' = immediately next sibling; '~' = all following siblings."
+          }
+        ],
+        "real_life_example": "Multi-level dropdown menus use `ul.menu > li` so sub-menus nested deeper don't accidentally inherit top-bar button padding.",
+        "funny_example": "`div p` invites the whole family tree (kids, grandkids, great-grandkids); `div > p` checks IDs at the door—ONLY direct children allowed!",
+        "exam_answer": "Correct Option: b) div > p\n\nCombinators Comparison:\n- div p: Descendant combinator (any <p> nested at any depth inside <div>).\n- div > p: Child combinator (only <p> whose immediate parent is <div>).\n- div + p: Adjacent sibling (<p> immediately after <div>).\n- div ~ p: General sibling (all <p> siblings following <div>).",
+        "key_points": [
+          "div > p targets direct children only.",
+          "div p (space) targets all nested descendants.",
+          "+ targets immediate next sibling; ~ targets all later siblings."
+        ],
+        "game_explanations": {
+          "g1": "Combinators define family relationships in the HTML tree.",
+          "g2": "False! <p>'s direct parent is <section>, not <div>. div p would match it, but div > p does not.",
+          "g3": "parent > child selects direct children."
+        },
+        "voice_script": "Let's clear up CSS combinators! A space, like div p, is the descendant combinator—it selects every p tag at any depth inside a div, even grandchildren. Put a greater-than sign in between, div greater-than p, and that's the child combinator—it selects ONLY p tags whose immediate parent is div. For siblings, plus grabs the immediately next sibling, and tilde grabs all following siblings. Got it? Greater-than means direct child only!",
+        "ssml": "<speak>Let's clear up <prosody rate=\"92%\">CSS combinators</prosody>!<break time=\"300ms\"/>A space, like <prosody rate=\"92%\">div p</prosody>, selects every p tag at any depth inside a div. Put a greater-than sign, <prosody rate=\"92%\">div &gt; p</prosody>, and it selects ONLY direct children one level down.<break time=\"300ms\"/>For siblings, <prosody rate=\"92%\">plus +</prosody> grabs the immediate next sibling, and <prosody rate=\"92%\">tilde ~</prosody> grabs all following siblings. Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch3-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`div p` (space) एक `<div>` के अंदर कहीं भी बैठे सभी `<p>` को पकड़ लेता है—बच्चे, पोते, परपोते सब! बीच में `>` (`div > p`) लगाने से सख्त पहरा लग जाता है: सिर्फ एक स्तर नीचे वाले सीधे बच्चे!",
+        "missing_basics": [
+          {
+            "term": "4 CSS Combinators",
+            "explanation": "' ' = कोई भी descendant; '>' = सीधा child; '+' = ठीक अगला sibling; '~' = आगे के सभी siblings।"
+          }
+        ],
+        "real_life_example": "Multi-level dropdown menus में `ul.menu > li` लगता है ताकि अंदर के sub-menus पर ऊपर वाले button की padding न लग जाए।",
+        "funny_example": "`div p` पूरे खानदान को न्योता देता है; `div > p` दरवाज़े पर ID जांचता है—सिर्फ सीधे बच्चे अंदर आ सकते हैं!",
+        "exam_answer": "सही विकल्प: b) div > p\n\nCombinators की तुलना:\n- div p: Descendant combinator (<div> के अंदर किसी भी गहराई पर मौजूद कोई भी <p>)।\n- div > p: Child combinator (सिर्फ वही <p> जिसका सीधा parent <div> हो)।\n- div + p: Adjacent sibling (<div> के ठीक बाद आने वाला <p>)।\n- div ~ p: General sibling (<div> के बाद आने वाले सभी <p> siblings)।",
+        "key_points": [
+          "div > p सिर्फ सीधे children को चुनता है।",
+          "div p (space) अंदर के सभी descendants को चुनता है।",
+          "+ ठीक अगले sibling को; ~ आगे के सभी siblings को चुनता है।"
+        ],
+        "game_explanations": {
+          "g1": "Combinators HTML tree में पारिवारिक रिश्ते तय करते हैं।",
+          "g2": "गलत! <p> का सीधा parent <section> है, <div> नहीं। div p इसे चुनेगा, लेकिन div > p नहीं।",
+          "g3": "parent > child सीधे children को चुनता है।"
+        },
+        "voice_script": "देखो, CSS combinators का फर्क बहुत आसान है। अगर बीच में सिर्फ space हो, जैसे div p, तो यह div के अंदर किसी भी गहराई पर बैठे सभी p tags को पकड़ लेगा। लेकिन अगर बीच में greater-than यानी > लगा दें, तो यह सिर्फ उन्हीं p tags को चुनेगा जो सीधे div के बच्चे हैं। और भाई-बहनों यानी siblings के लिए: + ठीक अगले sibling को, और ~ आगे के सभी siblings को चुनता है। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">CSS combinators</prosody> का फर्क बहुत आसान है।<break time=\"300ms\"/>अगर बीच में सिर्फ space हो, जैसे <prosody rate=\"92%\">div p</prosody>, तो यह div के अंदर हर गहराई के p tags को चुनता है। लेकिन <prosody rate=\"92%\">div &gt; p</prosody> सिर्फ सीधे बच्चों को चुनता है।<break time=\"300ms\"/>Siblings के लिए <prosody rate=\"92%\">+</prosody> ठीक अगले को और <prosody rate=\"92%\">~</prosody> आगे के सभी siblings को चुनता है। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch3-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`div p` (space) ek `<div>` ke andar kahin bhi baithe SAARE `<p>` descendants ko grab karta hai—children, grandchildren sab! `>` (`div > p`) lagane se strict border lag jata hai: SIRF direct children ek level niche!",
+        "missing_basics": [
+          {
+            "term": "4 CSS Combinators",
+            "explanation": "' ' = koi bhi descendant; '>' = direct child; '+' = immediately next sibling; '~' = all following siblings."
+          }
+        ],
+        "real_life_example": "Multi-level dropdown menus `ul.menu > li` use karte hain taaki deeper sub-menus par top-bar button padding na lage.",
+        "funny_example": "`div p` poore family tree ko invite karta hai; `div > p` door par IDs check karta hai—SIRF direct children allowed!",
+        "exam_answer": "Correct Option: b) div > p\n\nCombinators Comparison:\n- div p: Descendant combinator (<div> ke andar kisi bhi depth par koi bhi <p>).\n- div > p: Child combinator (sirf woh <p> jiska immediate parent <div> hai).\n- div + p: Adjacent sibling (<div> ke turant baad aane wala <p>).\n- div ~ p: General sibling (<div> ke baad aane wale sabhi <p> siblings).",
+        "key_points": [
+          "div > p sirf direct children ko target karta hai.",
+          "div p (space) sabhi nested descendants ko target karta hai.",
+          "+ immediate next sibling ko; ~ sabhi later siblings ko target karta hai."
+        ],
+        "game_explanations": {
+          "g1": "Combinators HTML tree mein family relationships define karte hain.",
+          "g2": "False! <p> ka direct parent <section> hai, <div> nahi. div p match karega, par div > p nahi.",
+          "g3": "parent > child direct children select karta hai."
+        },
+        "voice_script": "Dekho, CSS combinators clear karte hain. Agar space ho, jaise div p, toh woh div ke andar kisi bhi depth par sabhi p tags ko select karta hai. Agar greater-than lagao, div > p, toh woh SIRF direct children ko select karta hai ek level niche. Siblings ke liye plus (+) turant agle sibling ko aur tilde (~) aage ke sabhi siblings ko pakadta hai. Samajh aaya? Easy!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">CSS combinators</prosody> clear karte hain.<break time=\"300ms\"/>Space jaise <prosody rate=\"92%\">div p</prosody> sabhi nested p tags select karta hai. Lekin <prosody rate=\"92%\">div &gt; p</prosody> SIRF direct children select karta hai.<break time=\"300ms\"/>Siblings ke liye <prosody rate=\"92%\">plus +</prosody> next sibling aur <prosody rate=\"92%\">tilde ~</prosody> sabhi later siblings pakadta hai. Samajh aaya? Easy!</speak>",
+        "audio_file": "/audio/html-ch3-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch3-q5",
@@ -238,7 +593,9 @@
     "topic": "Simple Selectors, Pseudo-Classes (:), Pseudo-Elements (::) & Combinators",
     "order": 5,
     "marks": null,
-    "prerequisites": ["html-ch3-q4"],
+    "prerequisites": [
+      "html-ch3-q4"
+    ],
     "question": "Explain simple selectors, pseudo-classes, pseudo-elements and combinators in CSS, with one example of each.",
     "simple_explanation": "Simple selectors target tags directly (`p`, `.card`, `#title`, `*`). Pseudo-classes (`:` single colon) target an element's STATE or position (`:hover`, `:focus`, `:first-child`). Pseudo-elements (`::` double colon) style a VIRTUAL PART of an element (`::first-letter`, `::before`, `::after`). Combinators link selectors by relationship (` `, `>`, `+`, `~`).",
     "missing_basics": [
@@ -262,10 +619,22 @@
         "type": "match",
         "prompt": "Match each CSS feature to its category",
         "pairs": [
-          { "left": ":hover", "right": "Pseudo-class" },
-          { "left": "::before", "right": "Pseudo-element" },
-          { "left": "div > p", "right": "Combinator" },
-          { "left": ".card", "right": "Simple class selector" }
+          {
+            "left": ":hover",
+            "right": "Pseudo-class"
+          },
+          {
+            "left": "::before",
+            "right": "Pseudo-element"
+          },
+          {
+            "left": "div > p",
+            "right": "Combinator"
+          },
+          {
+            "left": ".card",
+            "right": "Simple class selector"
+          }
         ],
         "explanation": "Single colon = pseudo-class; double colon = pseudo-element."
       },
@@ -280,7 +649,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "The universal selector that matches every element on the page is _____.",
-        "acceptable_answers": ["*"],
+        "acceptable_answers": [
+          "*"
+        ],
         "hint": "Asterisk symbol.",
         "explanation": "* is the universal selector."
       }
@@ -288,7 +659,87 @@
     "video_file": "",
     "video_title": "Pseudo-Classes (:) vs Pseudo-Elements (::)",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Button glows on :hover (single colon state), paragraph enlarges ::first-letter and prepends ::before badge (double colon parts).\nVoiceover: Four selector families in CSS! Simple selectors pick tags, classes, or ids. Combinators connect parents and siblings. Now watch the colons: ONE colon is a pseudo-class—a state or position, like :hover or :first-child. TWO colons is a pseudo-element—styling a slice of an element, like ::first-letter or ::before!"
+    "video_script": "Visual: Button glows on :hover (single colon state), paragraph enlarges ::first-letter and prepends ::before badge (double colon parts).\nVoiceover: Four selector families in CSS! Simple selectors pick tags, classes, or ids. Combinators connect parents and siblings. Now watch the colons: ONE colon is a pseudo-class—a state or position, like :hover or :first-child. TWO colons is a pseudo-element—styling a slice of an element, like ::first-letter or ::before!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Simple selectors target tags directly (`p`, `.card`, `#title`, `*`). Pseudo-classes (`:` single colon) target an element's STATE or position (`:hover`, `:focus`, `:first-child`). Pseudo-elements (`::` double colon) style a VIRTUAL PART of an element (`::first-letter`, `::before`, `::after`). Combinators link selectors by relationship (` `, `>`, `+`, `~`).",
+        "missing_basics": [
+          {
+            "term": "Single Colon (:) vs Double Colon (::)",
+            "explanation": "Single colon : = pseudo-class (state/position like :hover). Double colon :: = pseudo-element (sub-part like ::before)."
+          }
+        ],
+        "real_life_example": "Hover states on buttons (`button:hover`), focus rings on inputs (`input:focus`), and decorative badges (`::before`) rely on pseudo-classes and pseudo-elements.",
+        "funny_example": "`:hover` changes the whole button when the mouse visits (a state); `::first-letter` zooms in and paints ONLY the giant drop-cap first letter of a paragraph (a part)!",
+        "exam_answer": "1. Simple Selectors: Match elements by tag/class/id/universal.\n   Examples: p { }, .card { }, #title { }, * { }\n\n2. Pseudo-Classes (:): Match special states or tree positions.\n   Examples: a:hover { color: red; }, input:focus { }, li:nth-child(2) { }\n\n3. Pseudo-Elements (::): Style a specific sub-part or insert virtual content.\n   Examples: p::first-letter { font-size: 2rem; }, .done::before { content: \"Done: \"; }\n\n4. Combinators: Match based on tree relationships.\n   - Descendant (div p), Child (div > p), Adjacent sibling (h2 + p), General sibling (h2 ~ p).",
+        "key_points": [
+          "Simple: type (p), class (.card), id (#title), universal (*).",
+          "Pseudo-class (:): state or position (:hover, :focus, :first-child).",
+          "Pseudo-element (::): virtual part (::first-letter, ::before, ::after).",
+          "Combinators: ' ', '>', '+', '~'."
+        ],
+        "game_explanations": {
+          "g1": "Single colon = pseudo-class; double colon = pseudo-element.",
+          "g2": "True! Without content: \"...\", ::before and ::after won't render.",
+          "g3": "* is the universal selector."
+        },
+        "voice_script": "Let's see the four selector families in CSS! First, simple selectors match by tag like p, class like .card, id like #title, or the universal star *. Second, combinators link elements by tree relationships using space, greater-than, plus, or tilde. Third, single-colon pseudo-classes target a state or position, like :hover or :focus. Fourth, double-colon pseudo-elements style a virtual sub-part or insert content, like ::first-letter or ::before with the content property. Got it? Single colon equals state, double colon equals part!",
+        "ssml": "<speak>Let's see the four selector families in CSS!<break time=\"300ms\"/>First, <prosody rate=\"92%\">simple selectors</prosody> match by tag, class, id, or universal star *. Second, <prosody rate=\"92%\">combinators</prosody> link elements by relationships.<break time=\"300ms\"/>Third, single-colon <prosody rate=\"92%\">pseudo-classes</prosody> target a state or position like :hover. Fourth, double-colon <prosody rate=\"92%\">pseudo-elements</prosody> style a sub-part like ::first-letter or ::before. Got it? Great!</speak>",
+        "audio_file": "/audio/html-ch3-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Simple selectors सीधे tags को चुनते हैं (`p`, `.card`, `#title`, `*`)। Pseudo-classes (`:` एक colon) किसी element की स्थिति या जगह को चुनते हैं (`:hover`, `:focus`, `:first-child`)। Pseudo-elements (`::` दो colons) element के किसी हिस्से को सजाते हैं (`::first-letter`, `::before`, `::after`)। Combinators रिश्तों के आधार पर जोड़ते हैं (` `, `>`, `+`, `~`)।",
+        "missing_basics": [
+          {
+            "term": "एक Colon (:) बनाम दो Colons (::)",
+            "explanation": "एक colon : = pseudo-class (अवस्था/स्थान जैसे :hover)। दो colons :: = pseudo-element (अंदर का हिस्सा जैसे ::before)।"
+          }
+        ],
+        "real_life_example": "Buttons पर hover प्रभाव (`button:hover`), inputs पर focus ring (`input:focus`) और सजावटी badges (`::before`) इन्हीं से बनते हैं।",
+        "funny_example": "`:hover` mouse आने पर पूरे button को बदलता है (एक अवस्था); `::first-letter` सिर्फ paragraph के पहले अक्षर को बड़ा और रंगीन कर देता है (एक हिस्सा)!",
+        "exam_answer": "1. Simple Selectors: Tag/class/id/universal से elements चुनते हैं।\n   उदाहरण: p { }, .card { }, #title { }, * { }\n\n2. Pseudo-Classes (:): खास अवस्था या क्रम को चुनते हैं।\n   उदाहरण: a:hover { color: red; }, input:focus { }, li:nth-child(2) { }\n\n3. Pseudo-Elements (::): किसी खास उप-भाग को सजाते हैं या virtual content जोड़ते हैं।\n   उदाहरण: p::first-letter { font-size: 2rem; }, .done::before { content: \"Done: \"; }\n\n4. Combinators: पेड़ों जैसे रिश्तों से जोड़ते हैं।\n   - Descendant (div p), Child (div > p), Adjacent sibling (h2 + p), General sibling (h2 ~ p)।",
+        "key_points": [
+          "Simple: type (p), class (.card), id (#title), universal (*)।",
+          "Pseudo-class (:): अवस्था या स्थान (:hover, :focus, :first-child)।",
+          "Pseudo-element (::): आभासी हिस्सा (::first-letter, ::before, ::after)।",
+          "Combinators: ' ', '>', '+', '~'।"
+        ],
+        "game_explanations": {
+          "g1": "एक colon = pseudo-class; दो colons = pseudo-element।",
+          "g2": "सही! content: \"...\" के बिना ::before और ::after नहीं दिखते।",
+          "g3": "* universal selector है।"
+        },
+        "voice_script": "देखो, CSS के चार तरह के selectors समझते हैं। पहला simple selectors, जैसे tag, class, id और सबको चुनने वाला star *। दूसरा combinators, जो parent और sibling के रिश्ते से जोड़ते हैं। तीसरा एक colon वाले pseudo-classes, जो किसी अवस्था या जगह को पकड़ते हैं जैसे :hover या :focus। चौथा दो colon वाले pseudo-elements, जो किसी हिस्से को सजाते हैं जैसे ::first-letter या ::before (जिसके लिए content property ज़रूरी है)। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, CSS के चार तरह के selectors समझते हैं।<break time=\"300ms\"/>पहला <prosody rate=\"92%\">simple selectors</prosody>, जैसे tag, class, id और *। दूसरा <prosody rate=\"92%\">combinators</prosody>, जो रिश्तों से जोड़ते हैं।<break time=\"300ms\"/>तीसरा एक colon वाले <prosody rate=\"92%\">pseudo-classes</prosody> जैसे :hover। चौथा दो colon वाले <prosody rate=\"92%\">pseudo-elements</prosody> जैसे ::first-letter या ::before। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch3-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Simple selectors tags ko directly target karte hain (`p`, `.card`, `#title`, `*`). Pseudo-classes (`:` single colon) element ki STATE ya position target karte hain (`:hover`, `:focus`, `:first-child`). Pseudo-elements (`::` double colon) element ke ek VIRTUAL PART ko style karte hain (`::first-letter`, `::before`, `::after`). Combinators relationships se link karte hain (` `, `>`, `+`, `~`).",
+        "missing_basics": [
+          {
+            "term": "Single Colon (:) vs Double Colon (::)",
+            "explanation": "Single colon : = pseudo-class (state/position jaise :hover). Double colon :: = pseudo-element (sub-part jaise ::before)."
+          }
+        ],
+        "real_life_example": "Buttons par hover states (`button:hover`), inputs par focus rings (`input:focus`), aur decorative badges (`::before`) pseudo-classes aur pseudo-elements par rely karte hain.",
+        "funny_example": "`:hover` mouse aane par poora button change karta hai (ek state); `::first-letter` zoom in karke SIRF paragraph ka first letter paint karta hai (ek part)!",
+        "exam_answer": "1. Simple Selectors: tag/class/id/universal se elements match karte hain.\n   Examples: p { }, .card { }, #title { }, * { }\n\n2. Pseudo-Classes (:): special states ya tree positions match karte hain.\n   Examples: a:hover { color: red; }, input:focus { }, li:nth-child(2) { }\n\n3. Pseudo-Elements (::): specific sub-part style karte hain ya virtual content insert karte hain.\n   Examples: p::first-letter { font-size: 2rem; }, .done::before { content: \"Done: \"; }\n\n4. Combinators: tree relationships par match karte hain.\n   - Descendant (div p), Child (div > p), Adjacent sibling (h2 + p), General sibling (h2 ~ p).",
+        "key_points": [
+          "Simple: type (p), class (.card), id (#title), universal (*).",
+          "Pseudo-class (:): state ya position (:hover, :focus, :first-child).",
+          "Pseudo-element (::): virtual part (::first-letter, ::before, ::after).",
+          "Combinators: ' ', '>', '+', '~'."
+        ],
+        "game_explanations": {
+          "g1": "Single colon = pseudo-class; double colon = pseudo-element.",
+          "g2": "True! Bina content: \"...\" ke ::before aur ::after render nahi honge.",
+          "g3": "* universal selector hai."
+        },
+        "voice_script": "Dekho, CSS mein char selector families hain. Pehli, simple selectors jaise tag, class, id aur universal star *. Dusri, combinators jo parent-child ya sibling relation dikhate hain. Teesri, single colon pseudo-classes jo state ya position pakadte hain jaise :hover ya :focus. Chauthi, double colon pseudo-elements jo ek hisse ko style karte hain jaise ::first-letter ya ::before (jisme content property zaroori hai). Samajh aaya? Simple!",
+        "ssml": "<speak>Dekho, CSS mein char selector families hain.<break time=\"300ms\"/>Pehli, <prosody rate=\"92%\">simple selectors</prosody> jaise tag, class, id aur *. Dusri, <prosody rate=\"92%\">combinators</prosody> relationships ke liye.<break time=\"300ms\"/>Teesri, single colon <prosody rate=\"92%\">pseudo-classes</prosody> jaise :hover. Chauthi, double colon <prosody rate=\"92%\">pseudo-elements</prosody> jaise ::first-letter ya ::before. Samajh aaya? Simple!</speak>",
+        "audio_file": "/audio/html-ch3-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch3-q6",
@@ -298,7 +749,9 @@
     "topic": "Styling a To-Do List with :nth-child, :hover, ::before & ::after",
     "order": 6,
     "marks": null,
-    "prerequisites": ["html-ch3-q5"],
+    "prerequisites": [
+      "html-ch3-q5"
+    ],
     "question": "Given <ul class=\"tasks\"> with 4 <li> items (2nd has class=\"done\"), write CSS using ONLY pseudo-classes and pseudo-elements (no new HTML classes) to:\n(a) give every second task a light grey background;\n(b) make the first task bold and remove the bottom border from the last task;\n(c) highlight a task in yellow when the mouse is over it;\n(d) show 'Done: ' before the completed task and ' (new)' after the last task.",
     "simple_explanation": "No touching the HTML! Use `:nth-child(2n)` (or `:nth-child(even)`) for zebra-striping every 2nd `<li>`, `:first-child` and `:last-child` for first/last tweaks, `:hover` for mouse highlight, and `.done::before` + `li:last-child::after` with `content: \"...\"` to inject labels!",
     "missing_basics": [
@@ -321,7 +774,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To style every second <li> (2nd, 4th, 6th...), use li:nth-child(_____).",
-        "acceptable_answers": ["2n", "even"],
+        "acceptable_answers": [
+          "2n",
+          "even"
+        ],
         "hint": "2n or even.",
         "explanation": ":nth-child(2n) or :nth-child(even) selects every second child."
       },
@@ -329,7 +785,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "Which property MUST be included inside .tasks .done::before to display \"Done: \"?",
-        "options": ["text: \"Done: \"", "value: \"Done: \"", "content: \"Done: \"", "label: \"Done: \""],
+        "options": [
+          "text: \"Done: \"",
+          "value: \"Done: \"",
+          "content: \"Done: \"",
+          "label: \"Done: \""
+        ],
         "answer_index": 2,
         "explanation": "::before and ::after require the content property."
       },
@@ -344,7 +805,87 @@
     "video_file": "",
     "video_title": "To-Do List Makeover With Pseudo-Selectors",
     "video_duration_seconds": 45,
-    "video_script": "Visual: 4-item task list turns bold on item 1, grey on items 2 & 4, yellow on hover, and adds 'Done: ' + ' (new)' without editing HTML.\nVoiceover: Watch CSS transform a plain task list with zero HTML edits! Every second row grey? .tasks li:nth-child(2n). First bold, last borderless? :first-child and :last-child. Hover yellow? :hover. Add 'Done: ' in front of .done? .tasks .done::before with content: 'Done: '! Add ' (new)' after the final task? li:last-child::after! Clean and magic!"
+    "video_script": "Visual: 4-item task list turns bold on item 1, grey on items 2 & 4, yellow on hover, and adds 'Done: ' + ' (new)' without editing HTML.\nVoiceover: Watch CSS transform a plain task list with zero HTML edits! Every second row grey? .tasks li:nth-child(2n). First bold, last borderless? :first-child and :last-child. Hover yellow? :hover. Add 'Done: ' in front of .done? .tasks .done::before with content: 'Done: '! Add ' (new)' after the final task? li:last-child::after! Clean and magic!",
+    "languages": {
+      "en": {
+        "simple_explanation": "No touching the HTML! Use `:nth-child(2n)` (or `:nth-child(even)`) for zebra-striping every 2nd `<li>`, `:first-child` and `:last-child` for first/last tweaks, `:hover` for mouse highlight, and `.done::before` + `li:last-child::after` with `content: \"...\"` to inject labels!",
+        "missing_basics": [
+          {
+            "term": "Don't Forget content in ::before / ::after",
+            "explanation": "::before and ::after insert virtual text inside the element (at its start or end) ONLY when you set content: \"...\"."
+          }
+        ],
+        "real_life_example": "Zebra-striped tables (`tr:nth-child(even)`), removing trailing dividers (`li:last-child`), and 'NEW' badges (`::after`) work with zero extra HTML.",
+        "funny_example": "Pseudo-elements `::before` and `::after` let CSS photobomb your HTML with extra labels like 'Done: ' without writing a single letter in the HTML file!",
+        "exam_answer": "/* (a) Every 2nd task light grey */\n.tasks li:nth-child(2n) { background-color: #eeeeee; }\n\n/* (b) First bold, last without bottom border */\n.tasks li:first-child { font-weight: bold; }\n.tasks li:last-child { border-bottom: none; }\n\n/* (c) Yellow highlight on hover */\n.tasks li:hover { background-color: yellow; }\n\n/* (d) Virtual labels via ::before and ::after */\n.tasks .done::before { content: \"Done: \"; }\n.tasks li:last-child::after { content: \" (new)\"; }",
+        "key_points": [
+          ":nth-child(2n) or :nth-child(even) styles every second item.",
+          ":first-child and :last-child target endpoints cleanly.",
+          ":hover activates on mouseover.",
+          "::before and ::after inject text using content: \"...\"."
+        ],
+        "game_explanations": {
+          "g1": ":nth-child(2n) or :nth-child(even) selects every second child.",
+          "g2": "::before and ::after require the content property.",
+          "g3": "True! :last-child finds the last <li>, and ::after inserts text at its end."
+        },
+        "voice_script": "Let's style a to-do list using ONLY CSS pseudo-classes and pseudo-elements—without adding a single HTML class! For every second task, use .tasks li:nth-child(2n) or even. To make the first task bold and remove the bottom border from the last task, use :first-child and :last-child. For yellow on mouseover, use :hover. Finally, to inject 'Done: ' before .done and ' (new)' after the last item, use ::before and ::after—and never forget the content property! Got it? Clean and smart!",
+        "ssml": "<speak>Let's style a to-do list using ONLY CSS pseudo-classes and pseudo-elements!<break time=\"300ms\"/>For every second task, use <prosody rate=\"92%\">:nth-child(2n)</prosody>. For first and last tweaks, use <prosody rate=\"92%\">:first-child</prosody> and <prosody rate=\"92%\">:last-child</prosody>.<break time=\"300ms\"/>For yellow on mouseover, use <prosody rate=\"92%\">:hover</prosody>. And to inject virtual labels, use <prosody rate=\"92%\">::before</prosody> and <prosody rate=\"92%\">::after</prosody> with the <prosody rate=\"92%\">content</prosody> property. Got it? Clean and smart!</speak>",
+        "audio_file": "/audio/html-ch3-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "HTML को बिल्कुल मत छुओ! हर दूसरी `<li>` को हल्का भूरा करने के लिए `:nth-child(2n)` (या `:nth-child(even)`), पहले और आखिरी item के लिए `:first-child` व `:last-child`, mouse लाने पर पीला करने के लिए `:hover`, और शब्दों को जोड़ने के लिए `.done::before` + `li:last-child::after` में `content: \"...\"` लगाओ!",
+        "missing_basics": [
+          {
+            "term": "::before / ::after में content न भूलें",
+            "explanation": "::before और ::after किसी element के अंदर (शुरू या आखिर में) आभासी text तभी डालते हैं जब आप content: \"...\" लिखें।"
+          }
+        ],
+        "real_life_example": "Zebra-striped tables (`tr:nth-child(even)`), आखिरी divider हटाना (`li:last-child`), और \"NEW\" badges (`::after`) बिना अतिरिक्त HTML के काम करते हैं।",
+        "funny_example": "Pseudo-elements `::before` और `::after` CSS को बिना HTML file में एक भी अक्षर जोड़े \"Done: \" जैसे label चिपकाने देते हैं!",
+        "exam_answer": "/* (a) हर दूसरा task हल्का grey */\n.tasks li:nth-child(2n) { background-color: #eeeeee; }\n\n/* (b) पहला bold, आखिरी बिना bottom border के */\n.tasks li:first-child { font-weight: bold; }\n.tasks li:last-child { border-bottom: none; }\n\n/* (c) Hover पर पीला highlight */\n.tasks li:hover { background-color: yellow; }\n\n/* (d) ::before और ::after से virtual labels */\n.tasks .done::before { content: \"Done: \"; }\n.tasks li:last-child::after { content: \" (new)\"; }",
+        "key_points": [
+          ":nth-child(2n) या :nth-child(even) हर दूसरे item को style करता है।",
+          ":first-child और :last-child सिरों को साफ तरीके से पकड़ते हैं।",
+          ":hover mouse ले जाने पर चालू होता है।",
+          "::before और ::after content: \"...\" से text जोड़ते हैं।"
+        ],
+        "game_explanations": {
+          "g1": ":nth-child(2n) या :nth-child(even) हर दूसरे child को चुनता है।",
+          "g2": "::before और ::after के लिए content property ज़रूरी है।",
+          "g3": "सही! :last-child आखिरी <li> को ढूंढता है, और ::after उसके आखिर में text जोड़ता है।"
+        },
+        "voice_script": "देखो, बिना HTML बदले सिर्फ CSS से to-do list कैसे सजाते हैं। हर दूसरे काम को हल्का grey करने के लिए :nth-child(2n) या even लगाओ। पहले को bold और आखिरी का नीचे वाला border हटाने के लिए :first-child और :last-child इस्तेमाल करो। Mouse लाने पर पीला करने के लिए :hover लगाओ। और आखिर में \"Done: \" या \" (new)\" जोड़ने के लिए ::before और ::after लगाओ—बस content property लिखना मत भूलना। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, बिना HTML बदले सिर्फ CSS से to-do list कैसे सजाते हैं।<break time=\"300ms\"/>हर दूसरे काम के लिए <prosody rate=\"92%\">:nth-child(2n)</prosody> लगाओ। पहले और आखिरी के लिए <prosody rate=\"92%\">:first-child</prosody> और <prosody rate=\"92%\">:last-child</prosody> इस्तेमाल करो।<break time=\"300ms\"/>Mouse पर पीला करने के लिए <prosody rate=\"92%\">:hover</prosody>, और नए शब्द जोड़ने के लिए <prosody rate=\"92%\">::before</prosody> व <prosody rate=\"92%\">::after</prosody> के साथ <prosody rate=\"92%\">content</prosody> property लगाओ। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch3-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "HTML ko touch hi mat karo! Har 2nd `<li>` ko zebra-stripe karne ke liye `:nth-child(2n)` (ya `:nth-child(even)`), first/last tweaks ke liye `:first-child` aur `:last-child`, mouse highlight ke liye `:hover`, aur labels inject karne ke liye `.done::before` + `li:last-child::after` mein `content: \"...\"` use karo!",
+        "missing_basics": [
+          {
+            "term": "::before / ::after mein content Mat Bhulo",
+            "explanation": "::before aur ::after element ke andar (start ya end par) virtual text TABHI insert karte hain jab aap content: \"...\" set karo."
+          }
+        ],
+        "real_life_example": "Zebra-striped tables (`tr:nth-child(even)`), trailing dividers hatana (`li:last-child`), aur \"NEW\" badges (`::after`) bina extra HTML ke kaam karte hain.",
+        "funny_example": "Pseudo-elements `::before` aur `::after` CSS ko HTML file mein ek letter likhe bina \"Done: \" jaise extra labels photobomb karne dete hain!",
+        "exam_answer": "/* (a) Har 2nd task light grey */\n.tasks li:nth-child(2n) { background-color: #eeeeee; }\n\n/* (b) First bold, last bina bottom border ke */\n.tasks li:first-child { font-weight: bold; }\n.tasks li:last-child { border-bottom: none; }\n\n/* (c) Hover par yellow highlight */\n.tasks li:hover { background-color: yellow; }\n\n/* (d) ::before aur ::after se virtual labels */\n.tasks .done::before { content: \"Done: \"; }\n.tasks li:last-child::after { content: \" (new)\"; }",
+        "key_points": [
+          ":nth-child(2n) ya :nth-child(even) har second item style karta hai.",
+          ":first-child aur :last-child endpoints ko cleanly target karte hain.",
+          ":hover mouseover par activate hota hai.",
+          "::before aur ::after content: \"...\" se text inject karte hain."
+        ],
+        "game_explanations": {
+          "g1": ":nth-child(2n) ya :nth-child(even) har second child select karta hai.",
+          "g2": "::before aur ::after ko content property chahiye hoti hai.",
+          "g3": "True! :last-child last <li> dhundhta hai, aur ::after uske end mein text insert karta hai."
+        },
+        "voice_script": "Dekho, bina HTML edit kiye sirf CSS se to-do list kaise style karte hain. Har second row grey karne ke liye :nth-child(2n) ya even lagao. First ko bold aur last ka bottom border hatane ke liye :first-child aur :last-child use karo. Mouseover par yellow ke liye :hover. Aur \"Done: \" ya \" (new)\" add karne ke liye ::before aur ::after ke saath content property zaroor lagana! Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, bina HTML edit kiye sirf CSS se to-do list kaise style karte hain.<break time=\"300ms\"/>Har second row ke liye <prosody rate=\"92%\">:nth-child(2n)</prosody> lagao. First aur last ke liye <prosody rate=\"92%\">:first-child</prosody> aur <prosody rate=\"92%\">:last-child</prosody> use karo.<break time=\"300ms\"/>Hover ke liye <prosody rate=\"92%\">:hover</prosody>, aur text inject karne ke liye <prosody rate=\"92%\">::before</prosody> aur <prosody rate=\"92%\">::after</prosody> ke saath <prosody rate=\"92%\">content</prosody> zaroor lagana! Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch3-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch3-q7",
@@ -354,7 +895,9 @@
     "topic": "Highest Specificity Selector (ID vs Class vs Type)",
     "order": 7,
     "marks": null,
-    "prerequisites": ["html-ch3-q1"],
+    "prerequisites": [
+      "html-ch3-q1"
+    ],
     "question": "Which type of selector has the highest specificity?\na) Class selector\nb) Id selector\nc) Type selector\nd) Universal selector",
     "simple_explanation": "CSS specificity is scored as a 3-digit tuple `(IDs, Classes, Types)`. An ID selector scores `(1, 0, 0)`—which beats ANY number of class selectors `(0, 10, 0)` or element tags `(0, 0, 50)`, just like 100 beats 99!",
     "missing_basics": [
@@ -376,7 +919,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which selector wins if both target the same <p id=\"msg\" class=\"a b c\">?",
-        "options": ["p.a.b.c", "#msg", "div p.a.b", "*"],
+        "options": [
+          "p.a.b.c",
+          "#msg",
+          "div p.a.b",
+          "*"
+        ],
         "answer_index": 1,
         "explanation": "#msg has 1 ID -> (1, 0, 0), beating p.a.b.c -> (0, 3, 1)."
       },
@@ -391,7 +939,12 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "The specificity tuple (IDs, Classes, Types) for .note.alert is _____.",
-        "acceptable_answers": ["(0, 2, 0)", "(0,2,0)", "0,2,0", "0, 2, 0"],
+        "acceptable_answers": [
+          "(0, 2, 0)",
+          "(0,2,0)",
+          "0,2,0",
+          "0, 2, 0"
+        ],
         "hint": "0 IDs, 2 classes, 0 type tags.",
         "explanation": "Two classes give (0, 2, 0)."
       }
@@ -399,7 +952,84 @@
     "video_file": "",
     "video_title": "CSS Specificity Scoreboard (ID > Class > Tag)",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Scoreboard with 3 columns (ID, Class, Tag). #msg scores (1, 0, 0) and beats .a.b.c (0, 3, 0) and p (0, 0, 1).\nVoiceover: Think of CSS specificity like a 3-column scoreboard: IDs, Classes, Tags! Universal star scores (0, 0, 0). A tag like `p` scores (0, 0, 1). A class `.note` scores (0, 1, 0). And an ID `#msg` scores (1, 0, 0)! Even ten classes stacked together lose to ONE ID!"
+    "video_script": "Visual: Scoreboard with 3 columns (ID, Class, Tag). #msg scores (1, 0, 0) and beats .a.b.c (0, 3, 0) and p (0, 0, 1).\nVoiceover: Think of CSS specificity like a 3-column scoreboard: IDs, Classes, Tags! Universal star scores (0, 0, 0). A tag like `p` scores (0, 0, 1). A class `.note` scores (0, 1, 0). And an ID `#msg` scores (1, 0, 0)! Even ten classes stacked together lose to ONE ID!",
+    "languages": {
+      "en": {
+        "simple_explanation": "CSS specificity is scored as a 3-digit tuple `(IDs, Classes, Types)`. An ID selector scores `(1, 0, 0)`—which beats ANY number of class selectors `(0, 10, 0)` or element tags `(0, 0, 50)`, just like 100 beats 99!",
+        "missing_basics": [
+          {
+            "term": "Specificity Tuple (a, b, c)",
+            "explanation": "a = count of #ids, b = count of .classes/[attrs]/:pseudo-classes, c = count of tag names/::pseudo-elements. Universal (*) adds (0, 0, 0)."
+          }
+        ],
+        "real_life_example": "That's why big CSS frameworks prefer `.classes` over `#ids`—once you style with `#id`, normal `.classes` can't override it easily!",
+        "funny_example": "Specificity is NOT base-10 carry math: even 20 stacked classes `(0, 20, 0)` STILL lose to ONE single `#id` `(1, 0, 0)`!",
+        "exam_answer": "Correct Option: b) Id selector\n\nSpecificity Hierarchy (lowest to highest):\n1. Universal selector (*) & combinators: (0, 0, 0)\n2. Type / pseudo-element (p, ::before): (0, 0, 1)\n3. Class / attribute / pseudo-class (.card, :hover): (0, 1, 0)\n4. ID selector (#msg): (1, 0, 0)\n(And inline style=\"...\" beats all external/internal selectors.)",
+        "key_points": [
+          "Specificity order: ID (1,0,0) > Class (0,1,0) > Type (0,0,1) > Universal (0,0,0).",
+          "Even 1 ID beats any number of classes.",
+          "Universal selector * and combinators (>, +, ~) add 0 specificity."
+        ],
+        "game_explanations": {
+          "g1": "#msg has 1 ID -> (1, 0, 0), beating p.a.b.c -> (0, 3, 1).",
+          "g2": "False! Combinators (space, >, +, ~) add 0 specificity.",
+          "g3": "Two classes give (0, 2, 0)."
+        },
+        "voice_script": "Let's see how CSS scores selector specificity! Picture a three-column scoreboard: IDs, Classes, and Types. The universal star * and combinators like greater-than or plus add zero, so (0, 0, 0). A type tag like p scores (0, 0, 1). A class, attribute, or pseudo-class scores (0, 1, 0). And an ID selector scores (1, 0, 0)! Even twenty classes stacked together still lose to one single ID. Got it? ID beats class, class beats type!",
+        "ssml": "<speak>Let's see how CSS scores <prosody rate=\"92%\">selector specificity</prosody>!<break time=\"300ms\"/>Picture a three-column scoreboard: IDs, Classes, and Types. Universal star * and combinators add <prosody rate=\"92%\">(0, 0, 0)</prosody>.<break time=\"300ms\"/>A type tag scores <prosody rate=\"92%\">(0, 0, 1)</prosody>, a class scores <prosody rate=\"92%\">(0, 1, 0)</prosody>, and an ID selector scores <prosody rate=\"92%\">(1, 0, 0)</prosody>!<break time=\"300ms\"/>Even twenty classes still lose to one ID. Got it? ID beats class, class beats type!</speak>",
+        "audio_file": "/audio/html-ch3-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "CSS specificity को 3-अंकों के स्कोर `(IDs, Classes, Types)` की तरह गिना जाता है। एक ID selector का स्कोर `(1, 0, 0)` होता है—जो कितनी भी classes `(0, 10, 0)` या tags `(0, 0, 50)` को हरा देता है, बिल्कुल वैसे जैसे 100 हमेशा 99 से बड़ा होता है!",
+        "missing_basics": [
+          {
+            "term": "Specificity Tuple (a, b, c)",
+            "explanation": "a = #ids की गिनती, b = .classes/[attrs]/:pseudo-classes की गिनती, c = tag नामों/::pseudo-elements की गिनती। Universal (*) (0, 0, 0) जोड़ता है।"
+          }
+        ],
+        "real_life_example": "इसीलिए बड़े CSS frameworks `#ids` के बजाय `.classes` पसंद करते हैं—एक बार `#id` से style कर दिया, तो आम `.classes` उसे आसानी से बदल नहीं पातीं!",
+        "funny_example": "Specificity में हासिल (carry) नहीं जुड़ता: 20 classes एक साथ मिलकर `(0, 20, 0)` बना लें, तब भी वे एक अकेले `#id` `(1, 0, 0)` से हार जाती हैं!",
+        "exam_answer": "सही विकल्प: b) Id selector\n\nSpecificity क्रम (कम से ज़्यादा):\n1. Universal selector (*) और combinators: (0, 0, 0)\n2. Type / pseudo-element (p, ::before): (0, 0, 1)\n3. Class / attribute / pseudo-class (.card, :hover): (0, 1, 0)\n4. ID selector (#msg): (1, 0, 0)\n(और inline style=\"...\" सभी बाहरी/भीतरी selectors से ऊपर होता है।)",
+        "key_points": [
+          "Specificity क्रम: ID (1,0,0) > Class (0,1,0) > Type (0,0,1) > Universal (0,0,0)।",
+          "एक अकेली ID भी कितनी भी classes को हरा देती है।",
+          "Universal selector * और combinators (>, +, ~) 0 specificity जोड़ते हैं।"
+        ],
+        "game_explanations": {
+          "g1": "#msg में 1 ID है -> (1, 0, 0), जो p.a.b.c -> (0, 3, 1) को हरा देता है।",
+          "g2": "गलत! Combinators (space, >, +, ~) 0 specificity जोड़ते हैं।",
+          "g3": "दो classes से (0, 2, 0) बनता है।"
+        },
+        "voice_script": "देखो, CSS में specificity का स्कोर कैसे गिना जाता है। तीन खानों का एक स्कोरबोर्ड सोचो: IDs, Classes और Types। Universal star * और combinators का स्कोर शून्य है, यानी (0, 0, 0)। एक tag जैसे p का स्कोर है (0, 0, 1)। एक class का स्कोर है (0, 1, 0)। और एक ID का स्कोर है (1, 0, 0)! यानी 20 classes भी मिलकर एक अकेली ID को नहीं हरा सकतीं। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, CSS में <prosody rate=\"92%\">specificity</prosody> का स्कोर कैसे गिना जाता है।<break time=\"300ms\"/>तीन खानों का स्कोरबोर्ड सोचो: IDs, Classes और Types। Universal star * और combinators का स्कोर <prosody rate=\"92%\">(0, 0, 0)</prosody> है।<break time=\"300ms\"/>एक tag का स्कोर <prosody rate=\"92%\">(0, 0, 1)</prosody>, एक class का <prosody rate=\"92%\">(0, 1, 0)</prosody>, और एक ID का <prosody rate=\"92%\">(1, 0, 0)</prosody> होता है!<break time=\"300ms\"/>20 classes भी एक अकेली ID को नहीं हरा सकतीं। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch3-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "CSS specificity ek 3-digit tuple `(IDs, Classes, Types)` ki tarah score hoti hai. Ek ID selector ka score `(1, 0, 0)` hota hai—jo KITNI bhi class selectors `(0, 10, 0)` ya element tags `(0, 0, 50)` ko hara deta hai, bilkul waise jaise 100 beats 99!",
+        "missing_basics": [
+          {
+            "term": "Specificity Tuple (a, b, c)",
+            "explanation": "a = #ids ka count, b = .classes/[attrs]/:pseudo-classes ka count, c = tag names/::pseudo-elements ka count. Universal (*) (0, 0, 0) add karta hai."
+          }
+        ],
+        "real_life_example": "Isi liye bade CSS frameworks `#ids` ke bajay `.classes` prefer karte hain—ek baar `#id` se style kar diya toh normal `.classes` use easily override nahi kar patin!",
+        "funny_example": "Specificity base-10 carry math NAHI hai: 20 stacked classes `(0, 20, 0)` BHI ek single `#id` `(1, 0, 0)` se haar jati hain!",
+        "exam_answer": "Correct Option: b) Id selector\n\nSpecificity Hierarchy (lowest to highest):\n1. Universal selector (*) & combinators: (0, 0, 0)\n2. Type / pseudo-element (p, ::before): (0, 0, 1)\n3. Class / attribute / pseudo-class (.card, :hover): (0, 1, 0)\n4. ID selector (#msg): (1, 0, 0)\n(Aur inline style=\"...\" sabhi external/internal selectors ko beat karta hai.)",
+        "key_points": [
+          "Specificity order: ID (1,0,0) > Class (0,1,0) > Type (0,0,1) > Universal (0,0,0).",
+          "1 ID bhi kitni bhi classes ko beat kar deti hai.",
+          "Universal selector * aur combinators (>, +, ~) 0 specificity add karte hain."
+        ],
+        "game_explanations": {
+          "g1": "#msg ke paas 1 ID hai -> (1, 0, 0), jo p.a.b.c -> (0, 3, 1) ko beat karta hai.",
+          "g2": "False! Combinators (space, >, +, ~) 0 specificity add karte hain.",
+          "g3": "Do classes (0, 2, 0) deti hain."
+        },
+        "voice_script": "Dekho, CSS specificity ka scoreboard samajhte hain. Teen columns socho: IDs, Classes, Types. Universal star * aur combinators zero add karte hain, yaani (0, 0, 0). Ek tag jaise p deta hai (0, 0, 1). Ek class deti hai (0, 1, 0). Aur ek ID deta hai (1, 0, 0)! 20 classes bhi ek akeli ID se haar jati hain. Samajh aaya? ID > Class > Type!",
+        "ssml": "<speak>Dekho, CSS <prosody rate=\"92%\">specificity</prosody> ka scoreboard samajhte hain.<break time=\"300ms\"/>Teen columns: IDs, Classes, Types. Universal star * aur combinators <prosody rate=\"92%\">(0, 0, 0)</prosody> dete hain.<break time=\"300ms\"/>Tag <prosody rate=\"92%\">(0, 0, 1)</prosody>, class <prosody rate=\"92%\">(0, 1, 0)</prosody>, aur ID <prosody rate=\"92%\">(1, 0, 0)</prosody> deta hai! 20 classes bhi ek ID se haar jati hain. Samajh aaya? Easy!</speak>",
+        "audio_file": "/audio/html-ch3-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch3-q8",
@@ -409,7 +1039,9 @@
     "topic": "Resolving Conflicting CSS Rules (Cascade & !important)",
     "order": 8,
     "marks": null,
-    "prerequisites": ["html-ch3-q7"],
+    "prerequisites": [
+      "html-ch3-q7"
+    ],
     "question": "Explain how the browser resolves conflicting CSS rules using specificity, the cascade and !important, with an example.",
     "simple_explanation": "When 5 CSS rules fight over the same element's color, the browser judges in 3 strict rounds: Round 1 (`!important`)—any rule marked `!important` wins instantly over normal rules. Round 2 (Specificity)—inline style > ID > class > tag. Round 3 (Source Order / Cascade)—if there's STILL a tie, whichever rule appears LAST in the CSS wins!",
     "missing_basics": [
@@ -432,7 +1064,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Two rules have the EXACT same specificity (.btn { color: red; } followed later by .btn { color: blue; }). Which wins?",
-        "options": ["red (first)", "blue (last in source order)", "They mix to purple", "Browser error"],
+        "options": [
+          "red (first)",
+          "blue (last in source order)",
+          "They mix to purple",
+          "Browser error"
+        ],
         "answer_index": 1,
         "explanation": "On a specificity tie, the later rule in source order wins (cascade)."
       },
@@ -447,7 +1084,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "The 3 steps of the cascade are: 1. Importance (!important), 2. Specificity, 3. _____ order.",
-        "acceptable_answers": ["source", "last"],
+        "acceptable_answers": [
+          "source",
+          "last"
+        ],
         "hint": "Where the rule sits in the file.",
         "explanation": "Source order breaks ties when importance and specificity match."
       }
@@ -455,7 +1095,87 @@
     "video_file": "",
     "video_title": "3 Rounds of the CSS Cascade",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Tournament bracket with 3 rounds: Round 1 '!important', Round 2 'Specificity', Round 3 'Last in file wins'.\nVoiceover: Five CSS rules fight over one heading—who wins? Follow the 3-round Cascade! Round 1: Importance—any rule with !important beats normal rules. Round 2: Specificity—inline beats ID, ID beats class, class beats tag. Round 3: Tiebreaker—if specificity is tied, whichever rule came LAST in your CSS wins!"
+    "video_script": "Visual: Tournament bracket with 3 rounds: Round 1 '!important', Round 2 'Specificity', Round 3 'Last in file wins'.\nVoiceover: Five CSS rules fight over one heading—who wins? Follow the 3-round Cascade! Round 1: Importance—any rule with !important beats normal rules. Round 2: Specificity—inline beats ID, ID beats class, class beats tag. Round 3: Tiebreaker—if specificity is tied, whichever rule came LAST in your CSS wins!",
+    "languages": {
+      "en": {
+        "simple_explanation": "When 5 CSS rules fight over the same element's color, the browser judges in 3 strict rounds: Round 1 (`!important`)—any rule marked `!important` wins instantly over normal rules. Round 2 (Specificity)—inline style > ID > class > tag. Round 3 (Source Order / Cascade)—if there's STILL a tie, whichever rule appears LAST in the CSS wins!",
+        "missing_basics": [
+          {
+            "term": "Why Avoid Overusing !important",
+            "explanation": "Once you put !important on a rule, the only way to override it later is ANOTHER !important—creating messy specificity wars."
+          }
+        ],
+        "real_life_example": "In CSS files, putting mobile-first base rules first and `@media (min-width: 768px)` overrides AFTER them relies on Round 3 (source order)!",
+        "funny_example": "`!important` is the CSS nuclear button—even a lowly `h1 { color: purple !important; }` overpowers a mighty `#main` ID! Use it only for emergencies!",
+        "exam_answer": "How browsers resolve conflicting CSS declarations (Cascade Order):\n1. Importance: !important declarations override normal declarations (if two rules both have !important, specificity/order decides between them).\n2. Specificity: Inline style > ID (1,0,0) > Class/Attribute/Pseudo-class (0,1,0) > Type/Pseudo-element (0,0,1).\n3. Source Order: If specificity ties, the rule declared LATER in the stylesheet wins.\n\nExample (<h1 id=\"main\" class=\"title\">Hello</h1>):\n- h1 { color: black; }        /* (0,0,1) */\n- .title { color: blue; }     /* (0,1,0) */\n- #main { color: red; }       /* (1,0,0) -> wins normally -> red */\n- h1 { color: purple !important; } /* overrides #main -> purple */",
+        "key_points": [
+          "Step 1: !important beats normal declarations.",
+          "Step 2: Higher specificity wins (inline > ID > class > type).",
+          "Step 3: If tied on specificity, the last rule in source order wins.",
+          "Avoid overusing !important so stylesheets stay maintainable."
+        ],
+        "game_explanations": {
+          "g1": "On a specificity tie, the later rule in source order wins (cascade).",
+          "g2": "False! !important beats normal inline styles too (unless the inline style also has !important).",
+          "g3": "Source order breaks ties when importance and specificity match."
+        },
+        "voice_script": "Let's see how the browser picks a winner when CSS rules conflict! It checks in three strict rounds. Round 1 is Importance: any rule with !important beats all normal rules—even an ID or inline style! Still, avoid overusing !important so you don't start specificity wars. Round 2 is Specificity: inline beats ID, ID beats class, and class beats type. Round 3 is Source Order: if two rules tie on importance and specificity, whichever rule appears LAST in the stylesheet wins! Got it? Importance, Specificity, Source Order!",
+        "ssml": "<speak>Let's see how the browser resolves conflicting CSS rules in <prosody rate=\"92%\">three strict rounds</prosody>!<break time=\"300ms\"/>Round 1 is <prosody rate=\"92%\">Importance</prosody>: !important beats all normal rules—use it sparingly!<break time=\"300ms\"/>Round 2 is <prosody rate=\"92%\">Specificity</prosody>: inline beats ID, ID beats class, class beats type.<break time=\"300ms\"/>Round 3 is <prosody rate=\"92%\">Source Order</prosody>: on a tie, the rule written LAST wins. Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch3-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "जब 5 CSS नियम एक ही element के रंग पर लड़ते हैं, तो browser 3 सख्त राउंड में फैसला करता है: राउंड 1 (`!important`)—`!important` वाला नियम सामान्य नियमों को तुरंत हरा देता है। राउंड 2 (Specificity)—inline style > ID > class > tag। राउंड 3 (Source Order / Cascade)—अगर फिर भी बराबरी रहे, तो CSS में सबसे आखिर में लिखा नियम जीतता है!",
+        "missing_basics": [
+          {
+            "term": "!important ज़्यादा इस्तेमाल करने से क्यों बचें",
+            "explanation": "एक बार !important लगाने पर उसे बदलने के लिए बाद में एक और !important लगाना पड़ता है—जिससे stylesheet संभालना मुश्किल हो जाता है।"
+          }
+        ],
+        "real_life_example": "CSS files में पहले mobile के सामान्य नियम और उनके बाद `@media (min-width: 768px)` रखना राउंड 3 (source order) पर ही चलता है!",
+        "funny_example": "`!important` CSS का ब्रह्मास्त्र है—एक छोटा-सा `h1 { color: purple !important; }` भी ताकतवर `#main` ID को हरा देता है! इसे सिर्फ मजबूरी में इस्तेमाल करो!",
+        "exam_answer": "Browsers आपस में टकराने वाले CSS नियमों को कैसे सुलझाते हैं (Cascade Order):\n1. Importance: !important नियम सामान्य नियमों को हरा देते हैं (अगर दोनों में !important हो, तो specificity/order तय करता है)।\n2. Specificity: Inline style > ID (1,0,0) > Class/Attribute/Pseudo-class (0,1,0) > Type/Pseudo-element (0,0,1)।\n3. Source Order: अगर specificity बराबर हो, तो stylesheet में बाद में लिखा गया नियम जीतता है।\n\nउदाहरण (<h1 id=\"main\" class=\"title\">Hello</h1>):\n- h1 { color: black; }        /* (0,0,1) */\n- .title { color: blue; }     /* (0,1,0) */\n- #main { color: red; }       /* (1,0,0) -> सामान्यतः जीतता है -> red */\n- h1 { color: purple !important; } /* #main को हराकर -> purple */",
+        "key_points": [
+          "चरण 1: !important सामान्य नियमों को हराता है।",
+          "चरण 2: ज़्यादा specificity जीतती है (inline > ID > class > type)।",
+          "चरण 3: Specificity बराबर होने पर source order में आखिरी नियम जीतता है।",
+          "Stylesheet को आसान रखने के लिए !important का ज़रूरत से ज़्यादा इस्तेमाल न करें।"
+        ],
+        "game_explanations": {
+          "g1": "Specificity बराबर होने पर source order में बाद में आने वाला नियम जीतता है।",
+          "g2": "गलत! !important सामान्य inline styles को भी हरा देता है (जब तक inline style में भी !important न हो)।",
+          "g3": "जब importance और specificity बराबर हों, तब source order फैसला करता है।"
+        },
+        "voice_script": "देखो, जब कई CSS नियम आपस में टकराते हैं, तो browser तीन राउंड में विजेता चुनता है। पहला राउंड है Importance: जिस नियम में !important लगा हो, वह सामान्य नियमों को हरा देता है, लेकिन इसे बार-बार लगाने से बचना चाहिए। दूसरा राउंड है Specificity: inline सबसे आगे, फिर ID, फिर class, और फिर tag। तीसरा राउंड है Source Order: अगर सब बराबर हो, तो CSS file में जो नियम सबसे बाद में लिखा हो, वही जीतता है। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, जब कई CSS नियम आपस में टकराते हैं, तो browser <prosody rate=\"92%\">तीन राउंड</prosody> में विजेता चुनता है।<break time=\"300ms\"/>पहला राउंड <prosody rate=\"92%\">Importance</prosody>: !important सामान्य नियमों को हरा देता है।<break time=\"300ms\"/>दूसरा राउंड <prosody rate=\"92%\">Specificity</prosody>: inline से ID, ID से class, और class से tag।<break time=\"300ms\"/>तीसरा राउंड <prosody rate=\"92%\">Source Order</prosody>: बराबरी पर सबसे आखिरी नियम जीतता है। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch3-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Jab 5 CSS rules ek hi element ke color par fight karte hain, toh browser 3 strict rounds mein judge karta hai: Round 1 (`!important`)—`!important` wala rule normal rules ko turant hara deta hai. Round 2 (Specificity)—inline style > ID > class > tag. Round 3 (Source Order / Cascade)—agar phir bhi tie ho, toh CSS mein jo rule LAST mein aaye woh jeetta hai!",
+        "missing_basics": [
+          {
+            "term": "!important Overuse Kyun Avoid Karein",
+            "explanation": "Ek baar !important laga diya toh baad mein override karne ke liye EK AUR !important lagana padta hai—jisse messy specificity wars shuru hoti hain."
+          }
+        ],
+        "real_life_example": "CSS files mein mobile-first base rules pehle aur `@media (min-width: 768px)` overrides BAAD mein rakhna Round 3 (source order) par rely karta hai!",
+        "funny_example": "`!important` CSS ka nuclear button hai—ek chota `h1 { color: purple !important; }` bhi mighty `#main` ID ko overpower kar deta hai! Sirf emergency mein use karo!",
+        "exam_answer": "Browsers conflicting CSS declarations kaise resolve karte hain (Cascade Order):\n1. Importance: !important declarations normal declarations ko override karte hain.\n2. Specificity: Inline style > ID (1,0,0) > Class/Attribute/Pseudo-class (0,1,0) > Type/Pseudo-element (0,0,1).\n3. Source Order: Agar specificity tie ho, toh stylesheet mein LATER declared rule jeetta hai.\n\nExample (<h1 id=\"main\" class=\"title\">Hello</h1>):\n- h1 { color: black; }        /* (0,0,1) */\n- .title { color: blue; }     /* (0,1,0) */\n- #main { color: red; }       /* (1,0,0) -> normally wins -> red */\n- h1 { color: purple !important; } /* #main ko override karke -> purple */",
+        "key_points": [
+          "Step 1: !important normal declarations ko beat karta hai.",
+          "Step 2: Higher specificity jeetti hai (inline > ID > class > type).",
+          "Step 3: Specificity tie hone par source order mein last rule jeetta hai.",
+          "Stylesheets maintainable rakhne ke liye !important overuse na karein."
+        ],
+        "game_explanations": {
+          "g1": "Specificity tie par source order mein later rule jeetta hai (cascade).",
+          "g2": "False! !important normal inline styles ko bhi beat karta hai.",
+          "g3": "Importance aur specificity match hone par source order tie break karta hai."
+        },
+        "voice_script": "Dekho, jab CSS rules conflict karte hain toh browser teen rounds mein winner decide karta hai. Round 1 Importance: !important sabhi normal rules ko hara deta hai, par ise overuse mat karna. Round 2 Specificity: inline > ID > class > type. Round 3 Source Order: agar tie ho jaye toh jo rule stylesheet mein LAST mein likha ho woh jeetta hai! Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, jab CSS rules conflict karte hain toh browser <prosody rate=\"92%\">teen rounds</prosody> mein winner decide karta hai.<break time=\"300ms\"/>Round 1 <prosody rate=\"92%\">Importance</prosody>: !important normal rules ko hara deta hai.<break time=\"300ms\"/>Round 2 <prosody rate=\"92%\">Specificity</prosody>: inline, phir ID, phir class, phir type.<break time=\"300ms\"/>Round 3 <prosody rate=\"92%\">Source Order</prosody>: tie hone par LAST rule jeetta hai. Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch3-q8/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch3-q9",
@@ -465,7 +1185,9 @@
     "topic": "Worked Specificity Challenge (#msg.note.alert & !important)",
     "order": 9,
     "marks": null,
-    "prerequisites": ["html-ch3-q8"],
+    "prerequisites": [
+      "html-ch3-q8"
+    ],
     "question": "Given <p id=\"msg\" class=\"note alert\">Fee payment is due.</p> and CSS:\np { color: black; }\n.note { color: blue; }\n.note.alert { color: orange; }\n#msg { color: green; }\np.note { color: purple !important; }\n.alert { color: teal; }\n(a) Write the specificity of each selector.\n(b) What colour is the paragraph? Explain.\n(c) What colour would it be if !important were removed?\n(d) If !important is removed and .note.alert and #msg are deleted, which wins between .note and .alert?",
     "simple_explanation": "Score every selector cleanly: `p`=(0,0,1), `.note`=(0,1,0), `.note.alert`=(0,2,0), `#msg`=(1,0,0), `p.note`=(0,1,1), `.alert`=(0,1,0). With `!important`, `p.note` wins -> **purple**! Remove `!important`, and `#msg` (1,0,0) dominates -> **green**! Delete `#msg` and `.note.alert` too, and `.note` vs `.alert` tie at (0,1,0), so the LAST one (`.alert`) wins -> **teal**!",
     "missing_basics": [
@@ -488,7 +1210,12 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "What is the specificity tuple of p.note? _____",
-        "acceptable_answers": ["(0, 1, 1)", "(0,1,1)", "0,1,1", "0, 1, 1"],
+        "acceptable_answers": [
+          "(0, 1, 1)",
+          "(0,1,1)",
+          "0,1,1",
+          "0, 1, 1"
+        ],
         "hint": "0 IDs, 1 class (.note), 1 type (p).",
         "explanation": "p.note has 1 class and 1 type: (0, 1, 1)."
       },
@@ -496,7 +1223,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "When !important is removed from p.note, which colour wins?",
-        "options": ["Purple", "Orange (.note.alert)", "Green (#msg)", "Teal (.alert)"],
+        "options": [
+          "Purple",
+          "Orange (.note.alert)",
+          "Green (#msg)",
+          "Teal (.alert)"
+        ],
         "answer_index": 2,
         "explanation": "#msg has (1, 0, 0), which beats all class/type selectors."
       },
@@ -511,7 +1243,87 @@
     "video_file": "",
     "video_title": "Solving Specificity Battles Step by Step",
     "video_duration_seconds": 50,
-    "video_script": "Visual: 6 CSS rules get scored (0,0,1) up to (1,0,0); !important crowns purple, removing !important crowns green #msg, tie between .note and .alert crowns teal.\nVoiceover: Let's solve a classic CSS cascade puzzle! Score every selector: p is (0,0,1), .note is (0,1,0), .note.alert is (0,2,0), #msg is (1,0,0), p.note is (0,1,1), .alert is (0,1,0). Right now, purple wins because of !important. Remove !important and green #msg wins with (1,0,0). Tie between .note and .alert? HTML class order doesn't matter—.alert comes LATER in CSS, so teal wins!"
+    "video_script": "Visual: 6 CSS rules get scored (0,0,1) up to (1,0,0); !important crowns purple, removing !important crowns green #msg, tie between .note and .alert crowns teal.\nVoiceover: Let's solve a classic CSS cascade puzzle! Score every selector: p is (0,0,1), .note is (0,1,0), .note.alert is (0,2,0), #msg is (1,0,0), p.note is (0,1,1), .alert is (0,1,0). Right now, purple wins because of !important. Remove !important and green #msg wins with (1,0,0). Tie between .note and .alert? HTML class order doesn't matter—.alert comes LATER in CSS, so teal wins!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Score every selector cleanly: `p`=(0,0,1), `.note`=(0,1,0), `.note.alert`=(0,2,0), `#msg`=(1,0,0), `p.note`=(0,1,1), `.alert`=(0,1,0). With `!important`, `p.note` wins -> **purple**! Remove `!important`, and `#msg` (1,0,0) dominates -> **green**! Delete `#msg` and `.note.alert` too, and `.note` vs `.alert` tie at (0,1,0), so the LAST one (`.alert`) wins -> **teal**!",
+        "missing_basics": [
+          {
+            "term": "Compound Selector Scoring",
+            "explanation": "In p.note (no space), count BOTH p (0,0,1) AND .note (0,1,0) -> (0, 1, 1). In .note.alert, count 2 classes -> (0, 2, 0)."
+          }
+        ],
+        "real_life_example": "Inspecting why a CSS style isn't applying in Chrome DevTools Styles pane works by reading specificity scores from top to bottom exactly like this.",
+        "funny_example": "Notice in part (d): in HTML it says `class=\"note alert\"`, NOT `alert note`—HTML attribute order means NOTHING! Only the order inside the CSS file decides the tie!",
+        "exam_answer": "(a) Specificities (ID, Class, Type):\n- p          -> (0, 0, 1)\n- .note      -> (0, 1, 0)\n- .note.alert-> (0, 2, 0)\n- #msg       -> (1, 0, 0)\n- p.note     -> (0, 1, 1)\n- .alert     -> (0, 1, 0)\n\n(b) Colour: Purple.\n    p.note has !important, which overrides all normal rules including #msg.\n\n(c) Without !important: Green.\n    #msg has highest specificity (1, 0, 0), beating .note.alert (0, 2, 0) and p.note (0, 1, 1).\n\n(d) With !important removed and .note.alert & #msg deleted: Teal.\n    Both .note and .alert have specificity (0, 1, 0) (and p.note has (0,1,1)? Wait: if p.note without !important remains it's (0,1,1); between .note and .alert specifically, both are (0,1,0), and .alert appears LATER in the CSS file so teal wins!).",
+        "key_points": [
+          "Score compound selectors by summing components: p.note = (0,1,1), .note.alert = (0,2,0).",
+          "!important makes p.note win (purple).",
+          "Without !important, #msg (1,0,0) wins (green).",
+          "On a tie between .note and .alert (0,1,0), later CSS source order (.alert -> teal) wins."
+        ],
+        "game_explanations": {
+          "g1": "p.note has 1 class and 1 type: (0, 1, 1).",
+          "g2": "#msg has (1, 0, 0), which beats all class/type selectors.",
+          "g3": "False! HTML class order never matters; CSS file source order decides ties."
+        },
+        "voice_script": "Let's solve this classic CSS specificity puzzle step by step! First, score each selector: p is (0, 0, 1), .note is (0, 1, 0), .note.alert has two classes so (0, 2, 0), #msg is (1, 0, 0), p.note combines one class and one type so (0, 1, 1), and .alert is (0, 1, 0). Right now, purple wins because p.note has !important. Remove !important, and #msg wins with (1, 0, 0), turning it green. Now if #msg and .note.alert are deleted too, between .note and .alert both tie at (0, 1, 0)—and remember, HTML class order doesn't matter! Since .alert comes later in the CSS file, teal wins! Got it? Great job!",
+        "ssml": "<speak>Let's solve this classic CSS specificity puzzle step by step!<break time=\"300ms\"/>Score each selector: p is (0, 0, 1), .note is (0, 1, 0), <prosody rate=\"92%\">.note.alert is (0, 2, 0)</prosody>, <prosody rate=\"92%\">#msg is (1, 0, 0)</prosody>, and <prosody rate=\"92%\">p.note is (0, 1, 1)</prosody>.<break time=\"300ms\"/>With !important, <prosody rate=\"92%\">purple</prosody> wins. Remove !important, and #msg wins with <prosody rate=\"92%\">green</prosody>.<break time=\"300ms\"/>Between .note and .alert, both tie at (0, 1, 0)—HTML class order never matters, so .alert later in CSS wins with <prosody rate=\"92%\">teal</prosody>! Got it? Great job!</speak>",
+        "audio_file": "/audio/html-ch3-q9/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "हर selector का स्कोर साफ-साफ लिखो: `p`=(0,0,1), `.note`=(0,1,0), `.note.alert`=(0,2,0), `#msg`=(1,0,0), `p.note`=(0,1,1), `.alert`=(0,1,0)। `!important` होने पर `p.note` जीतता है -> **purple**! `!important` हटाओ तो `#msg` (1,0,0) जीतता है -> **green**! `#msg` और `.note.alert` भी हटा दें, तो `.note` और `.alert` दोनों (0,1,0) पर बराबर हैं, इसलिए बाद में आने वाला (`.alert`) जीतता है -> **teal**!",
+        "missing_basics": [
+          {
+            "term": "Compound Selector का स्कोर जोड़ना",
+            "explanation": "p.note (बिना space) में p (0,0,1) और .note (0,1,0) दोनों को जोड़कर (0, 1, 1) बनता है। .note.alert में 2 classes से (0, 2, 0) बनता है।"
+          }
+        ],
+        "real_life_example": "Chrome DevTools के Styles pane में यह समझना कि कौन-सा CSS नियम क्यों लागू नहीं हो रहा, बिल्कुल इसी तरह ऊपर से नीचे specificity पढ़कर होता है।",
+        "funny_example": "भाग (d) में ध्यान दो: HTML में `class=\"note alert\"` लिखा है, `alert note` नहीं—HTML के क्रम से कोई फर्क नहीं पड़ता! बराबरी का फैसला सिर्फ CSS file में लिखे क्रम से होता है!",
+        "exam_answer": "(a) Specificities (ID, Class, Type):\n- p          -> (0, 0, 1)\n- .note      -> (0, 1, 0)\n- .note.alert-> (0, 2, 0)\n- #msg       -> (1, 0, 0)\n- p.note     -> (0, 1, 1)\n- .alert     -> (0, 1, 0)\n\n(b) रंग: Purple।\n    p.note में !important है, जो #msg समेत सभी सामान्य नियमों को हरा देता है।\n\n(c) !important के बिना: Green।\n    #msg की specificity सबसे ज़्यादा (1, 0, 0) है, जो .note.alert (0, 2, 0) और p.note (0, 1, 1) से बड़ी है।\n\n(d) !important हटाने और .note.alert व #msg को मिटाने पर: Teal।\n    .note और .alert दोनों की specificity (0, 1, 0) है, और .alert CSS file में बाद में आता है इसलिए teal जीतता है!",
+        "key_points": [
+          "Compound selectors में हिस्से जोड़ें: p.note = (0,1,1), .note.alert = (0,2,0)।",
+          "!important से p.note (purple) जीतता है।",
+          "!important के बिना #msg (1,0,0) जीतता है (green)।",
+          ".note और .alert (0,1,0) की बराबरी पर CSS में बाद वाला (.alert -> teal) जीतता है।"
+        ],
+        "game_explanations": {
+          "g1": "p.note में 1 class और 1 type है: (0, 1, 1)।",
+          "g2": "#msg के पास (1, 0, 0) है, जो सभी class/type selectors को हरा देता है।",
+          "g3": "गलत! HTML में class के क्रम से कभी फर्क नहीं पड़ता; CSS file का क्रम बराबरी का फैसला करता है।"
+        },
+        "voice_script": "देखो, इस specificity वाले सवाल को एक-एक कदम से हल करते हैं। सबका स्कोर लिखो: p का (0, 0, 1), .note का (0, 1, 0), .note.alert में दो classes हैं तो (0, 2, 0), #msg का (1, 0, 0), और p.note में एक class व एक type जुड़कर (0, 1, 1)। अभी !important की वजह से p.note का purple जीतेगा। !important हटाते ही #msg (1, 0, 0) के साथ green जीत जाएगा। और अगर .note व .alert में बराबरी हो, तो HTML के क्रम से फर्क नहीं पड़ता—CSS में .alert बाद में है, इसलिए teal जीतेगा। समझ आया? शाबाश!",
+        "ssml": "<speak>देखो, इस specificity वाले सवाल को एक-एक कदम से हल करते हैं।<break time=\"300ms\"/>स्कोर लिखो: p (0, 0, 1), .note (0, 1, 0), <prosody rate=\"92%\">.note.alert (0, 2, 0)</prosody>, <prosody rate=\"92%\">#msg (1, 0, 0)</prosody>, और <prosody rate=\"92%\">p.note (0, 1, 1)</prosody>।<break time=\"300ms\"/>!important से <prosody rate=\"92%\">purple</prosody> जीतेगा। !important हटाने पर #msg का <prosody rate=\"92%\">green</prosody> जीतेगा।<break time=\"300ms\"/>.note और .alert की बराबरी पर CSS में .alert बाद में है, इसलिए <prosody rate=\"92%\">teal</prosody> जीतेगा। समझ आया? शाबाश!</speak>",
+        "audio_file": "/audio/html-ch3-q9/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Har selector ko cleanly score karo: `p`=(0,0,1), `.note`=(0,1,0), `.note.alert`=(0,2,0), `#msg`=(1,0,0), `p.note`=(0,1,1), `.alert`=(0,1,0). `!important` ke saath `p.note` jeetta hai -> **purple**! `!important` hatao toh `#msg` (1,0,0) dominate karta hai -> **green**! `#msg` aur `.note.alert` bhi delete karo toh `.note` vs `.alert` (0,1,0) par tie hote hain, isliye LAST wala (`.alert`) jeetta hai -> **teal**!",
+        "missing_basics": [
+          {
+            "term": "Compound Selector Scoring",
+            "explanation": "p.note (bina space) mein DONO p (0,0,1) AUR .note (0,1,0) count karo -> (0, 1, 1). .note.alert mein 2 classes count karo -> (0, 2, 0)."
+          }
+        ],
+        "real_life_example": "Chrome DevTools Styles pane mein yeh dekhna ki koi CSS style kyun apply nahi ho rahi, bilkul aise hi top-to-bottom specificity padh kar hota hai.",
+        "funny_example": "Part (d) mein notice karo: HTML mein `class=\"note alert\"` likha hai, `alert note` NAHI—HTML attribute order ka koi matlab NAHI! Sirf CSS file ka order tie decide karta hai!",
+        "exam_answer": "(a) Specificities (ID, Class, Type):\n- p          -> (0, 0, 1)\n- .note      -> (0, 1, 0)\n- .note.alert-> (0, 2, 0)\n- #msg       -> (1, 0, 0)\n- p.note     -> (0, 1, 1)\n- .alert     -> (0, 1, 0)\n\n(b) Colour: Purple.\n    p.note ke paas !important hai, jo #msg samet sabhi normal rules ko override karta hai.\n\n(c) !important ke bina: Green.\n    #msg ki highest specificity (1, 0, 0) hai, jo .note.alert (0, 2, 0) aur p.note (0, 1, 1) ko beat karti hai.\n\n(d) !important hatane aur .note.alert & #msg delete karne par: Teal.\n    .note aur .alert dono ki specificity (0, 1, 0) hai, aur .alert CSS file mein LATER aata hai toh teal jeetta hai!",
+        "key_points": [
+          "Compound selectors ke components sum karo: p.note = (0,1,1), .note.alert = (0,2,0).",
+          "!important p.note ko jeetata hai (purple).",
+          "!important ke bina #msg (1,0,0) jeetta hai (green).",
+          ".note aur .alert (0,1,0) ke tie par later CSS source order (.alert -> teal) jeetta hai."
+        ],
+        "game_explanations": {
+          "g1": "p.note mein 1 class aur 1 type hai: (0, 1, 1).",
+          "g2": "#msg ke paas (1, 0, 0) hai, jo sabhi class/type selectors ko beat karta hai.",
+          "g3": "False! HTML class order kabhi matter nahi karta; CSS file source order ties decide karta hai."
+        },
+        "voice_script": "Dekho, is specificity challenge ko step by step solve karte hain. Har selector score karo: p hai (0, 0, 1), .note hai (0, 1, 0), .note.alert hai (0, 2, 0), #msg hai (1, 0, 0), p.note hai (0, 1, 1), aur .alert hai (0, 1, 0). Abhi !important ki wajah se purple jeetega. !important hatao toh #msg (1, 0, 0) se green jeetega. Aur .note vs .alert ke tie par HTML class order matter nahi karta—CSS mein .alert baad mein hai, toh teal jeetega! Samajh aaya? Bahut acche!",
+        "ssml": "<speak>Dekho, is specificity challenge ko step by step solve karte hain.<break time=\"300ms\"/>Scores: p (0, 0, 1), .note (0, 1, 0), <prosody rate=\"92%\">.note.alert (0, 2, 0)</prosody>, <prosody rate=\"92%\">#msg (1, 0, 0)</prosody>, <prosody rate=\"92%\">p.note (0, 1, 1)</prosody>.<break time=\"300ms\"/>!important se <prosody rate=\"92%\">purple</prosody> jeetega. !important hatane par #msg se <prosody rate=\"92%\">green</prosody> jeetega.<break time=\"300ms\"/>.note aur .alert ke tie par CSS mein .alert baad mein hai, toh <prosody rate=\"92%\">teal</prosody> jeetega! Samajh aaya? Bahut acche!</speak>",
+        "audio_file": "/audio/html-ch3-q9/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch3-q10",
@@ -521,7 +1333,9 @@
     "topic": "rem (Root em) vs em Units",
     "order": 10,
     "marks": null,
-    "prerequisites": ["html-ch3-q2"],
+    "prerequisites": [
+      "html-ch3-q2"
+    ],
     "question": "The <html> element has font-size: 16px. A paragraph inside a <div> whose font-size is 20px is given font-size: 2rem. What is the paragraph's font size?\na) 32px\nb) 40px\nc) 20px\nd) 2px",
     "simple_explanation": "The 'r' in `rem` stands for **ROOT** (`<html>`)! It completely ignores the parent `<div>`'s 20px and multiplies the root `<html>` font-size (16px) by 2: `2 x 16px = 32px`! (Only `2em` would care about the parent's 20px and give 40px.)",
     "missing_basics": [
@@ -543,7 +1357,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "If <html> has font-size: 16px and parent <div> has 20px, then font-size: 2em on a child <p> gives _____px.",
-        "acceptable_answers": ["40", "40px"],
+        "acceptable_answers": [
+          "40",
+          "40px"
+        ],
         "hint": "em on font-size multiplies the parent's 20px.",
         "explanation": "2 x 20px = 40px."
       },
@@ -558,7 +1375,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "If <html> font-size is 10px, what is 1.6rem?",
-        "options": ["16px", "25.6px", "10px", "32px"],
+        "options": [
+          "16px",
+          "25.6px",
+          "10px",
+          "32px"
+        ],
         "answer_index": 0,
         "explanation": "1.6 x 10px = 16px."
       }
@@ -566,7 +1388,84 @@
     "video_file": "",
     "video_title": "rem vs em in 35 Seconds",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Tree shows <html> 16px -> <div> 20px -> <p>. Arrow for 2rem jumps straight up to <html> (2 x 16 = 32px); arrow for 2em stops at <div> (2 x 20 = 40px).\nVoiceover: What's the difference between em and rem? One letter: 'r' for ROOT! If <html> is 16px and a parent <div> is 20px, setting 2rem on <p> skips the parent and goes straight to the root: 2 times 16 equals 32px! Only 2em would look at the parent 20px to give 40px. Use rem to keep sizes predictable!"
+    "video_script": "Visual: Tree shows <html> 16px -> <div> 20px -> <p>. Arrow for 2rem jumps straight up to <html> (2 x 16 = 32px); arrow for 2em stops at <div> (2 x 20 = 40px).\nVoiceover: What's the difference between em and rem? One letter: 'r' for ROOT! If <html> is 16px and a parent <div> is 20px, setting 2rem on <p> skips the parent and goes straight to the root: 2 times 16 equals 32px! Only 2em would look at the parent 20px to give 40px. Use rem to keep sizes predictable!",
+    "languages": {
+      "en": {
+        "simple_explanation": "The 'r' in `rem` stands for **ROOT** (`<html>`)! It completely ignores the parent `<div>`'s 20px and multiplies the root `<html>` font-size (16px) by 2: `2 x 16px = 32px`! (Only `2em` would care about the parent's 20px and give 40px.)",
+        "missing_basics": [
+          {
+            "term": "rem vs em",
+            "explanation": "rem always reads <html> root font-size (predictable everywhere). For font-size, em reads the parent's font-size (so nesting 1.5em inside 1.5em compounds!)."
+          }
+        ],
+        "real_life_example": "Modern design systems (like Tailwind CSS) use `rem` for spacing and typography so user browser font-size accessibility settings scale the entire app smoothly.",
+        "funny_example": "Nested `em` is like compound interest—put a `2em` span inside a `2em` div and your text balloons to 4x! `rem` checks ONLY grandma `<html>` at the root, zero surprises!",
+        "exam_answer": "Correct Option: a) 32px\n\nWorking:\n- Root <html> font-size = 16px.\n- 1rem = 16px => 2rem = 2 x 16px = 32px.\n- Note: 40px (Option b) would be the result if 2em (relative to parent <div> 20px) were used instead of 2rem.",
+        "key_points": [
+          "rem = Root em -> always relative to <html> font-size (16px).",
+          "2rem = 2 x 16px = 32px (ignores parent div's 20px).",
+          "2em on font-size uses parent's 20px -> 40px."
+        ],
+        "game_explanations": {
+          "g1": "2 x 20px = 40px.",
+          "g2": "False! rem ALWAYS refers only to the root <html> element.",
+          "g3": "1.6 x 10px = 16px."
+        },
+        "voice_script": "Let's clear up rem versus em in 20 seconds! The 'r' in rem stands for Root—meaning the root html element! So if html has font-size 16px, and a parent div has 20px, setting 2rem on a paragraph inside completely ignores the parent div. It multiplies the root 16px by 2, giving 32px! Only 2em on font-size would look at the parent's 20px and give 40px. Got it? Root equals rem!",
+        "ssml": "<speak>Let's clear up <prosody rate=\"92%\">rem versus em</prosody>!<break time=\"300ms\"/>The r in <prosody rate=\"92%\">rem</prosody> stands for Root—the html element. So if html is 16px and the parent div is 20px, 2rem ignores the parent and gives <prosody rate=\"92%\">2 times 16 = 32px</prosody>.<break time=\"300ms\"/>Only <prosody rate=\"92%\">2em</prosody> on font-size would multiply the parent's 20px to give 40px. Got it? Root equals rem!</speak>",
+        "audio_file": "/audio/html-ch3-q10/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`rem` में \"r\" का मतलब **ROOT** (`<html>`) है! यह अपने parent `<div>` के 20px को पूरी तरह अनदेखा करता है और root `<html>` के font-size (16px) को 2 से गुणा करता है: `2 x 16px = 32px`! (सिर्फ `2em` ही parent के 20px को देखकर 40px देता।)",
+        "missing_basics": [
+          {
+            "term": "rem vs em",
+            "explanation": "rem हमेशा <html> root font-size पढ़ता है (हर जगह एक जैसा)। font-size के लिए em parent का font-size पढ़ता है (जिससे अंदर-अंदर लगाने पर साइज बढ़ता जाता है!)।"
+          }
+        ],
+        "real_life_example": "आधुनिक design systems spacing और अक्षरों के लिए `rem` इस्तेमाल करते हैं ताकि browser की font-size setting बदलने पर पूरा app सही से बड़ा-छोटा हो सके।",
+        "funny_example": "Nested `em` चक्रवृद्धि ब्याज जैसा है—`2em` div के अंदर `2em` span डालो तो अक्षर 4 गुना फूल जाते हैं! `rem` सिर्फ जड़ यानी `<html>` को देखता है, कोई झटका नहीं!",
+        "exam_answer": "सही विकल्प: a) 32px\n\nगणना:\n- Root <html> font-size = 16px।\n- 1rem = 16px => 2rem = 2 x 16px = 32px।\n- ध्यान दें: 40px (विकल्प b) तब आता जब 2rem के बजाय 2em (parent <div> के 20px के हिसाब से) लिखा होता।",
+        "key_points": [
+          "rem = Root em -> हमेशा <html> font-size (16px) के हिसाब से।",
+          "2rem = 2 x 16px = 32px (parent div के 20px को अनदेखा करता है)।",
+          "font-size पर 2em parent के 20px का उपयोग करता है -> 40px।"
+        ],
+        "game_explanations": {
+          "g1": "2 x 20px = 40px।",
+          "g2": "गलत! rem हमेशा सिर्फ root <html> element को ही देखता है।",
+          "g3": "1.6 x 10px = 16px।"
+        },
+        "voice_script": "देखो, rem और em का फर्क सिर्फ एक अक्षर में छिपा है। rem में r का मतलब Root यानी सबसे ऊपर वाला html element है। इसलिए अगर html 16px है और parent div 20px है, तो अंदर वाले paragraph पर 2rem लगाने से parent को छोड़कर सीधे root देखा जाएगा—मतलब 2 गुना 16 बराबर 32px। अगर 2em लिखा होता, तब parent के 20px से 40px बनता। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">rem और em</prosody> का फर्क सिर्फ एक अक्षर में छिपा है।<break time=\"300ms\"/><prosody rate=\"92%\">rem</prosody> में r का मतलब Root यानी html element है। 2rem parent के 20px को छोड़कर root 16px से <prosody rate=\"92%\">32px</prosody> देता है।<break time=\"300ms\"/>अगर <prosody rate=\"92%\">2em</prosody> होता, तब parent के 20px से 40px बनता। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch3-q10/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`rem` mein \"r\" ka matlab **ROOT** (`<html>`) hai! Yeh parent `<div>` ke 20px ko completely ignore karta hai aur root `<html>` font-size (16px) ko 2 se multiply karta hai: `2 x 16px = 32px`! (Sirf `2em` parent ke 20px ko dekhta aur 40px deta.)",
+        "missing_basics": [
+          {
+            "term": "rem vs em",
+            "explanation": "rem hamesha <html> root font-size read karta hai (har jagah predictable). font-size ke liye em parent ka font-size read karta hai (toh nesting mein compound hota hai!)."
+          }
+        ],
+        "real_life_example": "Modern design systems spacing aur typography ke liye `rem` use karte hain taaki user ki browser font-size settings se poora app smoothly scale ho.",
+        "funny_example": "Nested `em` compound interest jaisa hai—`2em` div ke andar `2em` span dalo toh text 4x balloon ho jata hai! `rem` SIRF root `<html>` check karta hai, zero surprises!",
+        "exam_answer": "Correct Option: a) 32px\n\nWorking:\n- Root <html> font-size = 16px.\n- 1rem = 16px => 2rem = 2 x 16px = 32px.\n- Note: 40px (Option b) tab aata agar 2rem ke bajay 2em (parent <div> 20px ke relative) use hota.",
+        "key_points": [
+          "rem = Root em -> hamesha <html> font-size (16px) ke relative.",
+          "2rem = 2 x 16px = 32px (parent div ke 20px ko ignore karta hai).",
+          "font-size par 2em parent ka 20px use karta hai -> 40px."
+        ],
+        "game_explanations": {
+          "g1": "2 x 20px = 40px.",
+          "g2": "False! rem HAMESHA sirf root <html> element ko refer karta hai.",
+          "g3": "1.6 x 10px = 16px."
+        },
+        "voice_script": "Dekho, rem aur em mein bas ek letter ka farq hai: r matlab ROOT! Agar html 16px hai aur parent div 20px hai, toh paragraph par 2rem lagane se parent ignore ho jata hai aur root 16px ka double yaani 32px milta hai. Sirf 2em parent ke 20px ko dekh kar 40px deta. Samajh aaya? Easy!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">rem aur em</prosody> mein bas ek letter ka farq hai: r matlab ROOT!<break time=\"300ms\"/><prosody rate=\"92%\">2rem</prosody> parent ke 20px ko ignore karke root 16px se <prosody rate=\"92%\">32px</prosody> deta hai.<break time=\"300ms\"/>Sirf <prosody rate=\"92%\">2em</prosody> parent ke 20px ko dekh kar 40px deta. Samajh aaya? Easy!</speak>",
+        "audio_file": "/audio/html-ch3-q10/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch3-q11",
@@ -576,7 +1475,9 @@
     "topic": "Absolute vs Relative Units & Computed CSS Values",
     "order": 11,
     "marks": null,
-    "prerequisites": ["html-ch3-q10"],
+    "prerequisites": [
+      "html-ch3-q10"
+    ],
     "question": "Differentiate between absolute and relative units in CSS. Then compute each property:\nhtml { font-size: 16px; }\n.box { width: 800px; font-size: 20px; }\n.box p { font-size: 1.5em; padding: 2em; margin-bottom: 2rem; width: 50%; }\n.banner { height: 10vh; } /* viewport 1366px x 768px */",
     "simple_explanation": "Watch the subtle `em` trap! On `font-size`, `1.5em` multiplies the PARENT's font size: `1.5 x 20px = 30px`. Now `p`'s OWN font-size is `30px`! So `padding: 2em` on `p` multiplies `p`'s OWN font-size (`2 x 30px = 60px`), NOT 20px! Meanwhile `2rem` uses root (`2 x 16 = 32px`), `width: 50%` uses parent width (`400px`), and `10vh` uses viewport height (`76.8px`)!",
     "missing_basics": [
@@ -599,7 +1500,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In the snippet, .box p has font-size: 1.5em (=30px) and padding: 2em. What is the computed padding in px? _____px",
-        "acceptable_answers": ["60", "60px"],
+        "acceptable_answers": [
+          "60",
+          "60px"
+        ],
         "hint": "Padding em uses p's OWN font-size (30px), not 20px!",
         "explanation": "2 x 30px = 60px."
       },
@@ -607,7 +1511,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "On a 1366 x 768 screen, what is height: 10vh?",
-        "options": ["136.6px", "76.8px", "10px", "768px"],
+        "options": [
+          "136.6px",
+          "76.8px",
+          "10px",
+          "768px"
+        ],
         "answer_index": 1,
         "explanation": "vh is 1% of viewport height (768px), so 10vh = 76.8px."
       },
@@ -622,7 +1531,87 @@
     "video_file": "",
     "video_title": "The Hidden em Padding Trap (30px -> 60px!)",
     "video_duration_seconds": 50,
-    "video_script": "Visual: .box 20px -> p font-size 1.5em computes to 30px, then p padding 2em points to p's OWN 30px -> 60px; 2rem -> 32px; 50% -> 400px; 10vh -> 76.8px.\nVoiceover: Watch out for the sneakier em rule! Root is 16px, .box is 800px wide with 20px text. Inside it, p sets font-size: 1.5em—multiply parent 20px by 1.5 to get 30px. Next line: padding: 2em! Careful: padding em uses p's OWN new font-size, 30px, giving 60px—not 40! Margin 2rem uses root 16px -> 32px. Width 50% uses parent 800px -> 400px. And 10vh on 768px height is 76.8px!"
+    "video_script": "Visual: .box 20px -> p font-size 1.5em computes to 30px, then p padding 2em points to p's OWN 30px -> 60px; 2rem -> 32px; 50% -> 400px; 10vh -> 76.8px.\nVoiceover: Watch out for the sneakier em rule! Root is 16px, .box is 800px wide with 20px text. Inside it, p sets font-size: 1.5em—multiply parent 20px by 1.5 to get 30px. Next line: padding: 2em! Careful: padding em uses p's OWN new font-size, 30px, giving 60px—not 40! Margin 2rem uses root 16px -> 32px. Width 50% uses parent 800px -> 400px. And 10vh on 768px height is 76.8px!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Watch the subtle `em` trap! On `font-size`, `1.5em` multiplies the PARENT's font size: `1.5 x 20px = 30px`. Now `p`'s OWN font-size is `30px`! So `padding: 2em` on `p` multiplies `p`'s OWN font-size (`2 x 30px = 60px`), NOT 20px! Meanwhile `2rem` uses root (`2 x 16 = 32px`), `width: 50%` uses parent width (`400px`), and `10vh` uses viewport height (`76.8px`)!",
+        "missing_basics": [
+          {
+            "term": "em on font-size vs Other Properties",
+            "explanation": "On font-size, em multiplies the parent's font-size. On padding/margin/width, em multiplies the element's OWN computed font-size!"
+          }
+        ],
+        "real_life_example": "Using `100vh` for full-screen hero banners and `%` / `rem` for responsive cards adapts cleanly across laptops and phones.",
+        "funny_example": "That `padding: 2em` trap gets almost everyone on exams: `p` changed its own font-size to 30px first, so `2em` padding uses 30px -> 60px, NOT 40px!",
+        "exam_answer": "Absolute vs Relative Units:\n- Absolute (px, pt, cm): Fixed size, independent of parent or screen.\n- Relative (%, em, rem, vw, vh): Scale relative to parent, root <html>, element font-size, or viewport.\n\nComputed Values:\n1. .box p font-size (1.5em): 1.5 x parent (.box 20px) = 30px.\n2. .box p padding (2em): 2 x p's OWN font-size (30px) = 60px.\n3. .box p margin-bottom (2rem): 2 x root (<html> 16px) = 32px.\n4. .box p width (50%): 50% x parent (.box 800px) = 400px.\n5. .banner height (10vh): 10% x viewport height (768px) = 76.8px.",
+        "key_points": [
+          "p font-size: 1.5 x 20px (parent) = 30px.",
+          "p padding: 2 x 30px (element's OWN computed font-size) = 60px!",
+          "p margin-bottom: 2 x 16px (root) = 32px.",
+          "p width: 50% of 800px = 400px; 10vh of 768px = 76.8px."
+        ],
+        "game_explanations": {
+          "g1": "2 x 30px = 60px.",
+          "g2": "vh is 1% of viewport height (768px), so 10vh = 76.8px.",
+          "g3": "True! Only on font-size does em look at the parent; on padding/margin it looks at the element's own font-size."
+        },
+        "voice_script": "Let's walk through a classic CSS units problem—and watch out for the em trap! Absolute units like px stay fixed, while relative units like %, em, rem, and vh scale. Here, html is 16px and .box is 800px wide with 20px font-size. Inside it, .box p has font-size: 1.5em, which multiplies the parent's 20px to get 30px. Now watch padding: 2em! On padding, em uses p's OWN computed font-size of 30px, so 2 times 30 equals 60px—not 40! Next, margin-bottom: 2rem uses root 16px, giving 32px. Width 50% is half of parent's 800px, giving 400px. And 10vh on a 768px tall viewport is 76.8px. Got it? You nailed the trickiest CSS unit question!",
+        "ssml": "<speak>Let's walk through a classic CSS units problem—and watch out for the <prosody rate=\"92%\">em trap</prosody>!<break time=\"300ms\"/>.box p has font-size 1.5em, so 1.5 times parent 20px equals <prosody rate=\"92%\">30px</prosody>. Next, padding: 2em uses p's OWN font-size of 30px, giving <prosody rate=\"92%\">60px</prosody>—not 40!<break time=\"300ms\"/>Margin-bottom 2rem uses root 16px for <prosody rate=\"92%\">32px</prosody>, width 50% of 800px is <prosody rate=\"92%\">400px</prosody>, and 10vh of 768px is <prosody rate=\"92%\">76.8px</prosody>. Got it? Great job!</speak>",
+        "audio_file": "/audio/html-ch3-q11/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`em` के एक छिपे जाल से बचो! `font-size` पर `1.5em` parent के font size को गुणा करता है: `1.5 x 20px = 30px`। अब `p` का खुद का font-size `30px` है! इसलिए `p` पर `padding: 2em` लगाने पर वह `p` के अपने font-size (`2 x 30px = 60px`) को गुणा करता है, 20px को नहीं! वहीं `2rem` root को देखता है (`2 x 16 = 32px`), `width: 50%` parent की चौड़ाई (`400px`) को, और `10vh` viewport ऊंचाई (`76.8px`) को!",
+        "missing_basics": [
+          {
+            "term": "font-size बनाम बाकी Properties पर em",
+            "explanation": "font-size पर em parent के font-size को गुणा करता है। padding, margin या width पर em उसी element के अपने font-size को गुणा करता है!"
+          }
+        ],
+        "real_life_example": "पूरी screen वाले hero banners के लिए `100vh` और responsive cards के लिए `%` व `rem` इस्तेमाल करने से page laptop और phone दोनों पर सुंदर दिखता है।",
+        "funny_example": "Exams में यह `padding: 2em` वाला सवाल ज़्यादातर लोगों को फंसा देता है: `p` ने पहले अपना font-size 30px किया, इसलिए `2em` padding 30px से 60px बनेगी, 40px नहीं!",
+        "exam_answer": "Absolute बनाम Relative Units:\n- Absolute (px, pt, cm): तय साइज, parent या screen से आज़ाद।\n- Relative (%, em, rem, vw, vh): parent, root <html>, element के font-size या viewport के हिसाब से बदलती हैं।\n\nगणना किए गए मान:\n1. .box p font-size (1.5em): 1.5 x parent (.box 20px) = 30px।\n2. .box p padding (2em): 2 x p का अपना font-size (30px) = 60px।\n3. .box p margin-bottom (2rem): 2 x root (<html> 16px) = 32px।\n4. .box p width (50%): 50% x parent (.box 800px) = 400px।\n5. .banner height (10vh): 10% x viewport height (768px) = 76.8px।",
+        "key_points": [
+          "p font-size: 1.5 x 20px (parent) = 30px।",
+          "p padding: 2 x 30px (element का अपना font-size) = 60px!",
+          "p margin-bottom: 2 x 16px (root) = 32px।",
+          "p width: 800px का 50% = 400px; 768px का 10vh = 76.8px।"
+        ],
+        "game_explanations": {
+          "g1": "2 x 30px = 60px।",
+          "g2": "vh viewport height (768px) का 1% होता है, इसलिए 10vh = 76.8px।",
+          "g3": "सही! सिर्फ font-size पर em parent को देखता है; padding/margin पर वह element के अपने font-size को देखता है।"
+        },
+        "voice_script": "देखो, CSS units का एक बहुत चालाक सवाल हल करते हैं। Absolute units जैसे px फिक्स रहते हैं, जबकि %, em, rem और vh बदलते हैं। यहाँ html 16px है और .box 800px चौड़ा व 20px font-size वाला है। इसके अंदर p का font-size 1.5em है, यानी parent के 20px का 1.5 गुना, जो हुआ 30px। अब ध्यान दो: padding: 2em! Padding पर em खुद p के अपने नए font-size यानी 30px से गुणा होता है, तो 2 गुना 30 बराबर 60px आएगा, 40 नहीं! 2rem root 16px से 32px देगा, width 50% 800px से 400px, और 10vh 768px ऊंचाई से 76.8px। समझ आया? शाबाश!",
+        "ssml": "<speak>देखो, CSS units का एक बहुत चालाक सवाल हल करते हैं।<break time=\"300ms\"/>p का font-size 1.5em है, यानी parent 20px से <prosody rate=\"92%\">30px</prosody>। अब padding: 2em खुद p के 30px से गुणा होकर <prosody rate=\"92%\">60px</prosody> बनेगा—40 नहीं!<break time=\"300ms\"/>2rem root 16px से <prosody rate=\"92%\">32px</prosody>, width 50% 800px से <prosody rate=\"92%\">400px</prosody>, और 10vh 768px से <prosody rate=\"92%\">76.8px</prosody> देगा। समझ आया? शाबाश!</speak>",
+        "audio_file": "/audio/html-ch3-q11/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Subtle `em` trap dekho! `font-size` par `1.5em` PARENT ke font size ko multiply karta hai: `1.5 x 20px = 30px`. Ab `p` ka APNA font-size `30px` hai! Isliye `p` par `padding: 2em` `p` ke APNE font-size (`2 x 30px = 60px`) ko multiply karta hai, 20px ko NAHI! Wahin `2rem` root use karta hai (`2 x 16 = 32px`), `width: 50%` parent width (`400px`), aur `10vh` viewport height (`76.8px`)!",
+        "missing_basics": [
+          {
+            "term": "font-size vs Other Properties par em",
+            "explanation": "font-size par em parent ka font-size multiply karta hai. padding/margin/width par em element ka APNA computed font-size multiply karta hai!"
+          }
+        ],
+        "real_life_example": "Full-screen hero banners ke liye `100vh` aur responsive cards ke liye `%` / `rem` use karne se laptops aur phones par layout cleanly adapt hota hai.",
+        "funny_example": "Woh `padding: 2em` trap exams mein sabko fasa deta hai: `p` ne pehle apna font-size 30px kiya, isliye `2em` padding 30px se 60px banegi, 40px NAHI!",
+        "exam_answer": "Absolute vs Relative Units:\n- Absolute (px, pt, cm): Fixed size, parent ya screen se independent.\n- Relative (%, em, rem, vw, vh): parent, root <html>, element font-size, ya viewport ke relative scale karte hain.\n\nComputed Values:\n1. .box p font-size (1.5em): 1.5 x parent (.box 20px) = 30px.\n2. .box p padding (2em): 2 x p ka APNA font-size (30px) = 60px.\n3. .box p margin-bottom (2rem): 2 x root (<html> 16px) = 32px.\n4. .box p width (50%): 50% x parent (.box 800px) = 400px.\n5. .banner height (10vh): 10% x viewport height (768px) = 76.8px.",
+        "key_points": [
+          "p font-size: 1.5 x 20px (parent) = 30px.",
+          "p padding: 2 x 30px (element ka APNA computed font-size) = 60px!",
+          "p margin-bottom: 2 x 16px (root) = 32px.",
+          "p width: 800px ka 50% = 400px; 768px ka 10vh = 76.8px."
+        ],
+        "game_explanations": {
+          "g1": "2 x 30px = 60px.",
+          "g2": "vh viewport height (768px) ka 1% hai, toh 10vh = 76.8px.",
+          "g3": "True! Sirf font-size par em parent ko dekhta hai; padding/margin par element ke apne font-size ko dekhta hai."
+        },
+        "voice_script": "Dekho, CSS units ka yeh classic numerical solve karte hain—aur em trap se bachna! Absolute units jaise px fixed hote hain, relative units scale karte hain. Yahan html 16px hai, .box 800px wide aur 20px font-size par hai. .box p ka font-size 1.5em parent ke 20px se 30px banata hai. Ab dhyan do: padding: 2em p ke APNE 30px font-size se multiply hoga, toh 60px aayega—40 nahi! Margin 2rem root 16px se 32px dega, width 50% 800px se 400px, aur 10vh 768px se 76.8px. Samajh aaya? Bahut badhiya!",
+        "ssml": "<speak>Dekho, CSS units ka yeh classic numerical solve karte hain—aur <prosody rate=\"92%\">em trap</prosody> se bachna!<break time=\"300ms\"/>p ka font-size 1.5em parent 20px se <prosody rate=\"92%\">30px</prosody> banata hai. Padding 2em p ke APNE 30px se multiply hokar <prosody rate=\"92%\">60px</prosody> dega—40 nahi!<break time=\"300ms\"/>2rem root se <prosody rate=\"92%\">32px</prosody>, width 50% se <prosody rate=\"92%\">400px</prosody>, aur 10vh se <prosody rate=\"92%\">76.8px</prosody> milega. Samajh aaya? Bahut badhiya!</speak>",
+        "audio_file": "/audio/html-ch3-q11/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch3-q12",
@@ -632,7 +1621,9 @@
     "topic": "9 Essential CSS Font & Text Properties",
     "order": 12,
     "marks": null,
-    "prerequisites": ["html-ch3-q10"],
+    "prerequisites": [
+      "html-ch3-q10"
+    ],
     "question": "Explain the main CSS font and text properties: font-family, font-size, font-weight, font-style, line-height, text-align, text-decoration, text-transform and letter-spacing. Write CSS that styles an article's headings and paragraphs using them.",
     "simple_explanation": "CSS splits typography into two groups: `font-*` controls the shape/thickness of the letters (`font-family` with fallback fonts, `font-size`, `font-weight` bold/400-700, `font-style` italic), while `text-*` and spacing control how words sit on the page (`line-height: 1.6` unitless for comfy reading, `text-align`, `text-decoration: none` to remove link underlines, `text-transform: uppercase`, `letter-spacing`)!",
     "missing_basics": [
@@ -656,10 +1647,22 @@
         "type": "match",
         "prompt": "Match each CSS text property to what it does",
         "pairs": [
-          { "left": "text-decoration: none", "right": "Removes link underline" },
-          { "left": "text-transform: uppercase", "right": "Converts letters to ALL CAPS" },
-          { "left": "line-height: 1.6", "right": "Space between lines of text" },
-          { "left": "letter-spacing: 2px", "right": "Gap between characters" }
+          {
+            "left": "text-decoration: none",
+            "right": "Removes link underline"
+          },
+          {
+            "left": "text-transform: uppercase",
+            "right": "Converts letters to ALL CAPS"
+          },
+          {
+            "left": "line-height: 1.6",
+            "right": "Space between lines of text"
+          },
+          {
+            "left": "letter-spacing: 2px",
+            "right": "Gap between characters"
+          }
         ],
         "explanation": "Each property controls a distinct part of typography."
       },
@@ -674,7 +1677,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "To make a heading bold using CSS numeric weight, set font-weight: _____.",
-        "acceptable_answers": ["700", "bold"],
+        "acceptable_answers": [
+          "700",
+          "bold"
+        ],
         "hint": "400 is normal; bold is...",
         "explanation": "700 (or bold) sets bold text."
       }
@@ -682,6 +1688,86 @@
     "video_file": "",
     "video_title": "9 CSS Font & Text Properties Made Simple",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Unstyled article transforms live as font-family, size, weight, style, unitless line-height 1.6, text-transform, letter-spacing, and text-decoration: none apply.\nVoiceover: Nine CSS properties make any article look crisp! Pick fonts with a fallback: Georgia, serif. Size with font-size, bold with font-weight 700, slant with font-style italic. Give lines breathing room using unitless line-height: 1.6! Align with text-align, strip link underlines with text-decoration: none, shout labels with text-transform: uppercase, and space characters with letter-spacing!"
+    "video_script": "Visual: Unstyled article transforms live as font-family, size, weight, style, unitless line-height 1.6, text-transform, letter-spacing, and text-decoration: none apply.\nVoiceover: Nine CSS properties make any article look crisp! Pick fonts with a fallback: Georgia, serif. Size with font-size, bold with font-weight 700, slant with font-style italic. Give lines breathing room using unitless line-height: 1.6! Align with text-align, strip link underlines with text-decoration: none, shout labels with text-transform: uppercase, and space characters with letter-spacing!",
+    "languages": {
+      "en": {
+        "simple_explanation": "CSS splits typography into two groups: `font-*` controls the shape/thickness of the letters (`font-family` with fallback fonts, `font-size`, `font-weight` bold/400-700, `font-style` italic), while `text-*` and spacing control how words sit on the page (`line-height: 1.6` unitless for comfy reading, `text-align`, `text-decoration: none` to remove link underlines, `text-transform: uppercase`, `letter-spacing`)!",
+        "missing_basics": [
+          {
+            "term": "Unitless line-height (e.g. 1.6)",
+            "explanation": "Writing line-height: 1.6 (no px!) scales automatically with each element's font-size."
+          }
+        ],
+        "real_life_example": "Every clean blog or news article sets `line-height: 1.6` on paragraphs, `text-decoration: none` on nav links, and `text-transform: uppercase; letter-spacing: 1px` on small category labels.",
+        "funny_example": "Setting `line-height: 1.0` squeezes lines of text so tightly they look like commuters on a Monday local train—use `1.5` to `1.7` so paragraphs can breathe!",
+        "exam_answer": "Key Properties:\n- font-family: Font stack with generic fallback (e.g. Georgia, serif).\n- font-size: Text size (e.g. 1rem, 2rem).\n- font-weight: Boldness (normal/400, bold/700).\n- font-style: normal, italic.\n- line-height: Vertical spacing between lines (unitless e.g. 1.6).\n- text-align: left, center, right, justify.\n- text-decoration: none, underline, line-through.\n- text-transform: uppercase, lowercase, capitalize.\n- letter-spacing: Space between characters (e.g. 1.5px).\n\nArticle CSS Example:\narticle h2 {\n  font-family: Georgia, serif;\n  font-size: 1.8rem;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 1px;\n  text-align: center;\n}\narticle p {\n  font-family: system-ui, sans-serif;\n  font-size: 1rem;\n  line-height: 1.6;\n  font-style: normal;\n}\narticle a { text-decoration: none; }",
+        "key_points": [
+          "Always end font-family with a generic fallback (sans-serif, serif, monospace).",
+          "Use unitless line-height (e.g. 1.6) for readable paragraphs.",
+          "text-decoration: none removes link underlines; text-transform changes capitalization.",
+          "letter-spacing adjusts gaps between characters."
+        ],
+        "game_explanations": {
+          "g1": "Each property controls a distinct part of typography.",
+          "g2": "False! font-style: italic slants text; font-weight controls boldness (e.g. 400, 700, bold).",
+          "g3": "700 (or bold) sets bold text."
+        },
+        "voice_script": "Let's master the 9 essential CSS font and text properties! First, the font group: font-family sets your font stack ending with a generic fallback like serif or sans-serif, font-size sets size, font-weight sets boldness like 400 or 700, and font-style handles italic. Next, spacing and text layout: use a unitless line-height like 1.6 so lines breathe cleanly, text-align to align left or center, text-decoration: none to remove link underlines, text-transform for uppercase or capitalize, and letter-spacing for gaps between characters. Got it? You're ready to style any article cleanly!",
+        "ssml": "<speak>Let's master the 9 essential CSS <prosody rate=\"92%\">font and text properties</prosody>!<break time=\"300ms\"/>The font group: <prosody rate=\"92%\">font-family</prosody> with a fallback, <prosody rate=\"92%\">font-size</prosody>, <prosody rate=\"92%\">font-weight</prosody> like 400 or 700, and <prosody rate=\"92%\">font-style</prosody> for italic.<break time=\"300ms\"/>For layout and spacing: unitless <prosody rate=\"92%\">line-height: 1.6</prosody>, <prosody rate=\"92%\">text-align</prosody>, <prosody rate=\"92%\">text-decoration: none</prosody>, <prosody rate=\"92%\">text-transform</prosody>, and <prosody rate=\"92%\">letter-spacing</prosody>. Got it? Great job!</speak>",
+        "audio_file": "/audio/html-ch3-q12/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "CSS अक्षरों की सजावट को दो हिस्सों में बांटता है: `font-*` अक्षरों का रूप और मोटाई संभालता है (`font-family` fallback के साथ, `font-size`, `font-weight` bold/400-700, `font-style` italic), जबकि `text-*` और spacing शब्दों की जगह संभालते हैं (आसान पढ़ाई के लिए बिना इकाई वाली `line-height: 1.6`, `text-align`, link की लाइन हटाने के लिए `text-decoration: none`, `text-transform: uppercase`, `letter-spacing`)!",
+        "missing_basics": [
+          {
+            "term": "बिना इकाई वाली line-height (जैसे 1.6)",
+            "explanation": "line-height: 1.6 (बिना px के!) लिखने से यह हर element के font-size के हिसाब से अपने आप ढल जाती है।"
+          }
+        ],
+        "real_life_example": "हर साफ blog या news article में paragraphs पर `line-height: 1.6`, nav links पर `text-decoration: none`, और छोटे category labels पर `text-transform: uppercase; letter-spacing: 1px` लगता है।",
+        "funny_example": "`line-height: 1.0` रखने से लाइनें सोमवार की लोकल ट्रेन के यात्रियों की तरह चिपक जाती हैं—`1.5` से `1.7` रखो ताकि अक्षर आराम से सांस ले सकें!",
+        "exam_answer": "मुख्य Properties:\n- font-family: Generic fallback के साथ font सूची (जैसे Georgia, serif)।\n- font-size: अक्षरों का साइज (जैसे 1rem, 2rem)।\n- font-weight: मोटाई (normal/400, bold/700)।\n- font-style: normal, italic।\n- line-height: लाइनों के बीच की दूरी (बिना इकाई जैसे 1.6)।\n- text-align: left, center, right, justify।\n- text-decoration: none, underline, line-through।\n- text-transform: uppercase, lowercase, capitalize।\n- letter-spacing: अक्षरों के बीच की दूरी (जैसे 1.5px)।\n\nArticle CSS उदाहरण:\narticle h2 {\n  font-family: Georgia, serif;\n  font-size: 1.8rem;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 1px;\n  text-align: center;\n}\narticle p {\n  font-family: system-ui, sans-serif;\n  font-size: 1rem;\n  line-height: 1.6;\n  font-style: normal;\n}\narticle a { text-decoration: none; }",
+        "key_points": [
+          "font-family के अंत में हमेशा generic fallback (sans-serif, serif, monospace) दें।",
+          "पढ़ने में आसान paragraphs के लिए बिना इकाई वाली line-height (जैसे 1.6) इस्तेमाल करें।",
+          "text-decoration: none link की underline हटाता है; text-transform बड़े/छोटे अक्षर बदलता है।",
+          "letter-spacing अक्षरों के बीच की दूरी तय करता है।"
+        ],
+        "game_explanations": {
+          "g1": "हर property typography के एक अलग हिस्से को नियंत्रित करती है।",
+          "g2": "गलत! font-style: italic अक्षरों को तिरछा करता है; font-weight मोटाई (जैसे 400, 700, bold) संभालता है।",
+          "g3": "700 (या bold) अक्षरों को मोटा करता है।"
+        },
+        "voice_script": "देखो, CSS की 9 ज़रूरी font और text properties समझते हैं। पहले font वाला हिस्सा: font-family के आखिर में हमेशा serif या sans-serif जैसा fallback दो, font-size से साइज, font-weight से 400 या 700 जैसी मोटाई, और font-style से italic। अब text और spacing: लाइनों के बीच आराम के लिए बिना px वाली line-height: 1.6 लगाओ, text-align से दिशा, link की लाइन हटाने के लिए text-decoration: none, बड़े अक्षरों के लिए text-transform, और अक्षरों के बीच की जगह के लिए letter-spacing। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, CSS की 9 ज़रूरी <prosody rate=\"92%\">font और text properties</prosody> समझते हैं।<break time=\"300ms\"/>पहले <prosody rate=\"92%\">font-family</prosody> fallback के साथ, <prosody rate=\"92%\">font-size</prosody>, <prosody rate=\"92%\">font-weight</prosody> और <prosody rate=\"92%\">font-style</prosody>।<break time=\"300ms\"/>फिर बिना इकाई वाली <prosody rate=\"92%\">line-height: 1.6</prosody>, <prosody rate=\"92%\">text-align</prosody>, <prosody rate=\"92%\">text-decoration: none</prosody>, <prosody rate=\"92%\">text-transform</prosody>, और <prosody rate=\"92%\">letter-spacing</prosody>। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch3-q12/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "CSS typography ko do groups mein baantta hai: `font-*` letters ki shape/thickness control karta hai (`font-family` fallback fonts ke saath, `font-size`, `font-weight` bold/400-700, `font-style` italic), jabki `text-*` aur spacing control karte hain ki words page par kaise baithte hain (`line-height: 1.6` unitless comfy reading ke liye, `text-align`, link underlines hatane ke liye `text-decoration: none`, `text-transform: uppercase`, `letter-spacing`)!",
+        "missing_basics": [
+          {
+            "term": "Unitless line-height (e.g. 1.6)",
+            "explanation": "line-height: 1.6 (bina px ke!) likhne se har element ke font-size ke saath automatically scale hota hai."
+          }
+        ],
+        "real_life_example": "Har clean blog ya news article paragraphs par `line-height: 1.6`, nav links par `text-decoration: none`, aur small category labels par `text-transform: uppercase; letter-spacing: 1px` set karta hai.",
+        "funny_example": "`line-height: 1.0` set karne se lines Monday local train ke commuters ki tarah chipak jati hain—`1.5` se `1.7` use karo taaki paragraphs saans le sakein!",
+        "exam_answer": "Key Properties:\n- font-family: Generic fallback ke saath font stack (e.g. Georgia, serif).\n- font-size: Text size (e.g. 1rem, 2rem).\n- font-weight: Boldness (normal/400, bold/700).\n- font-style: normal, italic.\n- line-height: Lines ke beech vertical spacing (unitless e.g. 1.6).\n- text-align: left, center, right, justify.\n- text-decoration: none, underline, line-through.\n- text-transform: uppercase, lowercase, capitalize.\n- letter-spacing: Characters ke beech space (e.g. 1.5px).\n\nArticle CSS Example:\narticle h2 {\n  font-family: Georgia, serif;\n  font-size: 1.8rem;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 1px;\n  text-align: center;\n}\narticle p {\n  font-family: system-ui, sans-serif;\n  font-size: 1rem;\n  line-height: 1.6;\n  font-style: normal;\n}\narticle a { text-decoration: none; }",
+        "key_points": [
+          "font-family ko hamesha generic fallback (sans-serif, serif, monospace) se end karein.",
+          "Readable paragraphs ke liye unitless line-height (e.g. 1.6) use karein.",
+          "text-decoration: none link underlines hatata hai; text-transform capitalization change karta hai.",
+          "letter-spacing characters ke beech gaps adjust karta hai."
+        ],
+        "game_explanations": {
+          "g1": "Har property typography ke ek distinct part ko control karti hai.",
+          "g2": "False! font-style: italic text ko slant karta hai; font-weight boldness (400, 700, bold) control karta hai.",
+          "g3": "700 (ya bold) bold text set karta hai."
+        },
+        "voice_script": "Dekho, 9 essential CSS font aur text properties samajhte hain. Font group: font-family mein generic fallback zaroor do jaise serif ya sans-serif, font-size se size, font-weight se 400 ya 700 boldness, aur font-style se italic. Text aur spacing group: unitless line-height: 1.6 se lines khuli rehti hain, text-align se alignment, text-decoration: none se link underline hatate hain, text-transform se uppercase, aur letter-spacing se characters ke beech gap. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, 9 essential CSS <prosody rate=\"92%\">font aur text properties</prosody> samajhte hain.<break time=\"300ms\"/>Font group: <prosody rate=\"92%\">font-family</prosody> fallback ke saath, <prosody rate=\"92%\">font-size</prosody>, <prosody rate=\"92%\">font-weight</prosody> aur <prosody rate=\"92%\">font-style</prosody>.<break time=\"300ms\"/>Text group: unitless <prosody rate=\"92%\">line-height: 1.6</prosody>, <prosody rate=\"92%\">text-align</prosody>, <prosody rate=\"92%\">text-decoration: none</prosody>, <prosody rate=\"92%\">text-transform</prosody>, aur <prosody rate=\"92%\">letter-spacing</prosody>. Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch3-q12/hinglish.mp3"
+      }
+    }
   }
 ]

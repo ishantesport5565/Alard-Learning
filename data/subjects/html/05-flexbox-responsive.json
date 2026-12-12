@@ -7,7 +7,9 @@
     "topic": "justify-content (Main Axis) vs align-items (Cross Axis)",
     "order": 1,
     "marks": null,
-    "prerequisites": ["html-ch4-q13"],
+    "prerequisites": [
+      "html-ch4-q13"
+    ],
     "question": "Which Flexbox property aligns flex items along the main axis?\na) align-items\nb) justify-content\nc) flex-wrap\nd) align-self",
     "simple_explanation": "In Flexbox, ALWAYS ask two questions: 'Which way is the main axis?' (default `row` = horizontal) and 'Which property controls it?' `justify-content` ALWAYS moves items along the **main axis**; `align-items` (and `align-self`) ALWAYS move items along the **cross axis**!",
     "missing_basics": [
@@ -29,7 +31,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which property lets ONE single flex child override the container's align-items on the cross axis?",
-        "options": ["justify-self", "align-self", "flex-order", "cross-align"],
+        "options": [
+          "justify-self",
+          "align-self",
+          "flex-order",
+          "cross-align"
+        ],
         "answer_index": 1,
         "explanation": "align-self overrides align-items for a single child."
       },
@@ -44,7 +51,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "To spread flex items so the first touches left, the last touches right, and gaps between are equal, set justify-content: _____.",
-        "acceptable_answers": ["space-between"],
+        "acceptable_answers": [
+          "space-between"
+        ],
         "hint": "Space between items only.",
         "explanation": "space-between pushes outer items to the edges with equal gaps between."
       }
@@ -52,7 +61,84 @@
     "video_file": "",
     "video_title": "Main Axis vs Cross Axis (justify vs align)",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Flex row arrow points right (Main -> justify-content) and down (Cross -> align-items); switching to column rotates both arrows 90°.\nVoiceover: Never guess between justify-content and align-items! `justify-content` ALWAYS controls the MAIN axis—horizontal in a row, vertical in a column. `align-items` ALWAYS controls the CROSS axis—perpendicular to the main axis. Remember: Justify = main road, Align = across!"
+    "video_script": "Visual: Flex row arrow points right (Main -> justify-content) and down (Cross -> align-items); switching to column rotates both arrows 90°.\nVoiceover: Never guess between justify-content and align-items! `justify-content` ALWAYS controls the MAIN axis—horizontal in a row, vertical in a column. `align-items` ALWAYS controls the CROSS axis—perpendicular to the main axis. Remember: Justify = main road, Align = across!",
+    "languages": {
+      "en": {
+        "simple_explanation": "In Flexbox, `justify-content` always aligns items along the main axis (horizontal by default in `row`), while `align-items` (and `align-self`) always align items along the perpendicular cross axis.",
+        "missing_basics": [
+          {
+            "term": "Main Axis vs Cross Axis",
+            "explanation": "With flex-direction: row (default), main axis is horizontal and cross axis is vertical. Flip to column, and the axes swap!"
+          }
+        ],
+        "real_life_example": "Centring a button row horizontally uses `justify-content: center`; centring items vertically in a navbar uses `align-items: center`.",
+        "funny_example": "Remember: **J**ustify-content = **J**ourney along the main road; **A**lign-items = **A**cross the road (cross axis)!",
+        "exam_answer": "Correct Option: b) justify-content\n\nFlexbox Alignment Summary:\n- justify-content: Aligns items along the MAIN axis (flex-start, center, flex-end, space-between, space-around, space-evenly).\n- align-items: Aligns items along the CROSS axis.\n- align-self: Overrides align-items on one individual flex child (cross axis).\n- flex-wrap: Controls wrapping onto multiple lines.",
+        "key_points": [
+          "justify-content aligns along the MAIN axis.",
+          "align-items and align-self align along the CROSS axis.",
+          "Default flex-direction is row (main = horizontal, cross = vertical)."
+        ],
+        "game_explanations": {
+          "g1": "align-self overrides align-items for a single child.",
+          "g2": "False! justify-content follows the MAIN axis—when flex-direction is column, the main axis is vertical!",
+          "g3": "space-between pushes outer items to the edges with equal gaps between."
+        },
+        "voice_script": "Let's see how Flexbox alignment works! Always ask which way the main axis goes—by default in row, it's horizontal. Justify-content always moves items along that main axis, while align-items and align-self move items along the cross axis. Switch to column, and those axes swap! Got it? Great start!",
+        "ssml": "<speak>Let's see how Flexbox alignment works! <break time=\"300ms\"/> Always ask which way the main axis goes—by default in <prosody rate=\"92%\">row</prosody>, it's horizontal. <prosody rate=\"92%\">justify-content</prosody> always moves items along the main axis, while <prosody rate=\"92%\">align-items</prosody> and <prosody rate=\"92%\">align-self</prosody> move items along the cross axis. <break time=\"300ms\"/> Got it? Great start!</speak>",
+        "audio_file": "/audio/html-ch5-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Flexbox में `justify-content` हमेशा main axis (जो डिफ़ॉल्ट `row` में हॉरिजॉन्टल होती है) के साथ आइटम को अलाइन करता है, जबकि `align-items` (और `align-self`) हमेशा उसके लंबवत cross axis के साथ आइटम को अलाइन करते हैं।",
+        "missing_basics": [
+          {
+            "term": "Main Axis बनाम Cross Axis",
+            "explanation": "flex-direction: row (डिफ़ॉल्ट) में main axis हॉरिजॉन्टल और cross axis वर्टिकल होती है। column करने पर दोनों अक्ष आपस में बदल जाते हैं!"
+          }
+        ],
+        "real_life_example": "बटन की पंक्ति को बीच में लाने के लिए `justify-content: center` और नैवबार के आइटम को वर्टिकल सेंटर करने के लिए `align-items: center` इस्तेमाल होता है।",
+        "funny_example": "याद रखें: **J**ustify-content = मुख्य सड़क (main axis) के साथ चलना; **A**lign-items = सड़क के आर-पार (cross axis)!",
+        "exam_answer": "सही विकल्प: b) justify-content\n\nFlexbox अलाइनमेंट सारांश:\n- justify-content: MAIN axis के साथ आइटम को अलाइन करता है (flex-start, center, flex-end, space-between, space-around, space-evenly)।\n- align-items: CROSS axis के साथ अलाइन करता है।\n- align-self: किसी एक फ्लेक्स चाइल्ड के लिए align-items को ओवरराइड करता है (cross axis)।\n- flex-wrap: एक से ज्यादा लाइनों में रैपिंग को कंट्रोल करता है।",
+        "key_points": [
+          "justify-content MAIN axis के साथ अलाइन करता है।",
+          "align-items और align-self CROSS axis के साथ अलाइन करते हैं।",
+          "डिफ़ॉल्ट flex-direction row होता है (main = हॉरिजॉन्टल, cross = वर्टिकल)।"
+        ],
+        "game_explanations": {
+          "g1": "align-self किसी एक चाइल्ड के लिए align-items को ओवरराइड करता है।",
+          "g2": "गलत! justify-content MAIN axis को फॉलो करता है—जब flex-direction column हो, तो main axis वर्टिकल होती है!",
+          "g3": "space-between बाहरी आइटम को किनारों से सटाता है और बीच में बराबर गैप रखता है।"
+        },
+        "voice_script": "देखो, Flexbox में दो अक्ष होते हैं—main axis और cross axis। डिफ़ॉल्ट row में main axis बाएं से दाएं होती है। justify-content हमेशा main axis पर काम करता है, और align-items व align-self cross axis पर! अगर flex-direction को column कर दो, तो दोनों अक्ष घूम जाते हैं। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, Flexbox में दो अक्ष होते हैं—<prosody rate=\"92%\">main axis</prosody> और <prosody rate=\"92%\">cross axis</prosody>। <break time=\"300ms\"/> डिफ़ॉल्ट <prosody rate=\"92%\">row</prosody> में main axis बाएं से दाएं होती है। <prosody rate=\"92%\">justify-content</prosody> हमेशा main axis पर काम करता है, और <prosody rate=\"92%\">align-items</prosody> cross axis पर। <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch5-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Flexbox mein `justify-content` hamesha main axis (default `row` mein horizontal) ke along items align karta hai, jabki `align-items` (aur `align-self`) hamesha perpendicular cross axis ke along align karte hain.",
+        "missing_basics": [
+          {
+            "term": "Main Axis vs Cross Axis",
+            "explanation": "flex-direction: row (default) ke saath main axis horizontal aur cross axis vertical hoti hai. column karne par axes swap ho jaate hain!"
+          }
+        ],
+        "real_life_example": "Button row ko horizontally center karne mein `justify-content: center` aur navbar items ko vertically center karne mein `align-items: center` use hota hai.",
+        "funny_example": "Yaad rakho: **J**ustify-content = **J**ourney main road ke along; **A**lign-items = **A**cross the road (cross axis)!",
+        "exam_answer": "Correct Option: b) justify-content\n\nFlexbox Alignment Summary:\n- justify-content: MAIN axis ke along align karta hai (flex-start, center, flex-end, space-between, space-around, space-evenly).\n- align-items: CROSS axis ke along align karta hai.\n- align-self: Ek individual flex child par align-items override karta hai (cross axis).\n- flex-wrap: Multiple lines par wrapping control karta hai.",
+        "key_points": [
+          "justify-content MAIN axis ke along align karta hai.",
+          "align-items aur align-self CROSS axis ke along align karte hain.",
+          "Default flex-direction row hota hai (main = horizontal, cross = vertical)."
+        ],
+        "game_explanations": {
+          "g1": "align-self ek single child ke liye align-items override karta hai.",
+          "g2": "False! justify-content MAIN axis follow karta hai—jab flex-direction column ho, toh main axis vertical hoti hai!",
+          "g3": "space-between outer items ko edges par push karta hai aur beech mein equal gaps rakhta hai."
+        },
+        "voice_script": "Dekho, Flexbox mein align karne ke liye do axes hote hain! Default row mein main axis horizontal hoti hai. justify-content hamesha main axis par kaam karta hai, aur align-items ya align-self cross axis par. Column karne par ye dono axes swap ho jaate hain! Samajh aaya? Bahut acche!",
+        "ssml": "<speak>Dekho, Flexbox mein align karne ke liye do axes hote hain! <break time=\"300ms\"/> Default <prosody rate=\"92%\">row</prosody> mein main axis horizontal hoti hai. <prosody rate=\"92%\">justify-content</prosody> hamesha main axis par kaam karta hai, aur <prosody rate=\"92%\">align-items</prosody> cross axis par. <break time=\"300ms\"/> Samajh aaya? Bahut acche!</speak>",
+        "audio_file": "/audio/html-ch5-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch5-q2",
@@ -62,7 +148,9 @@
     "topic": "Default flex-wrap: nowrap & Flex Shrinking",
     "order": 2,
     "marks": null,
-    "prerequisites": ["html-ch5-q1"],
+    "prerequisites": [
+      "html-ch5-q1"
+    ],
     "question": "Six cards, each 250px wide, are placed in a 900px-wide flex container without setting any wrapping property. What is the default value of flex-wrap, and what happens to the cards?\na) wrap - the cards move onto two lines\nb) nowrap - all cards stay on one line and shrink to fit\nc) wrap-reverse - the cards wrap upwards\nd) auto - the browser decides",
     "simple_explanation": "By default, Flexbox sets `flex-wrap: nowrap` AND gives every item `flex-shrink: 1`! So all 6 cards (6 x 250 = 1500px!) refuse to wrap to line 2—instead they squeeze into 900px, shrinking down to ~150px each on a single line! Add `flex-wrap: wrap` whenever you want cards to wrap cleanly!",
     "missing_basics": [
@@ -84,7 +172,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "When six 250px cards shrink equally into a 900px nowrap flex row, each card becomes _____px wide.",
-        "acceptable_answers": ["150", "150px"],
+        "acceptable_answers": [
+          "150",
+          "150px"
+        ],
         "hint": "900 / 6.",
         "explanation": "900px divided equally across 6 cards = 150px each."
       },
@@ -99,7 +190,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "Which declaration lets overflowing flex cards move cleanly onto a second row?",
-        "options": ["flex-flow: nowrap", "flex-wrap: wrap", "flex-shrink: 1", "display: block"],
+        "options": [
+          "flex-flow: nowrap",
+          "flex-wrap: wrap",
+          "flex-shrink: 1",
+          "display: block"
+        ],
         "answer_index": 1,
         "explanation": "flex-wrap: wrap enables multi-line wrapping."
       }
@@ -107,7 +203,84 @@
     "video_file": "",
     "video_title": "Why 6 Cards Cram Onto 1 Row (nowrap)",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Six 250px cards inside 900px container squish to 150px each under default nowrap, then snap into two neat rows under flex-wrap: wrap.\nVoiceover: Drop six 250px cards into a 900px flex box and... wait, why didn't they wrap?! Because Flexbox defaults to flex-wrap: nowrap and flex-shrink: 1! All 6 cards squeeze down to 150px each on ONE row! Want neat rows? Always add flex-wrap: wrap!"
+    "video_script": "Visual: Six 250px cards inside 900px container squish to 150px each under default nowrap, then snap into two neat rows under flex-wrap: wrap.\nVoiceover: Drop six 250px cards into a 900px flex box and... wait, why didn't they wrap?! Because Flexbox defaults to flex-wrap: nowrap and flex-shrink: 1! All 6 cards squeeze down to 150px each on ONE row! Want neat rows? Always add flex-wrap: wrap!",
+    "languages": {
+      "en": {
+        "simple_explanation": "By default, Flexbox sets `flex-wrap: nowrap` and gives every item `flex-shrink: 1`. So six 250px cards (1500px total) stay on one line inside a 900px container and shrink down to 150px each. Add `flex-wrap: wrap` when you want cards to move onto new lines.",
+        "missing_basics": [
+          {
+            "term": "Default Flex Item Settings",
+            "explanation": "Every flex child starts with flex-grow: 0, flex-shrink: 1, flex-basis: auto—so items shrink automatically to stay on 1 row unless flex-wrap: wrap is set."
+          }
+        ],
+        "real_life_example": "Card grids built with Flexbox MUST include `flex-wrap: wrap` or all cards squish into skinny unreadable strips on mobile.",
+        "funny_example": "Default Flexbox is like 6 friends cramming onto a 3-person sofa (`nowrap` + `flex-shrink: 1`)—nobody gets up to sit on row 2 until you explicitly say `flex-wrap: wrap`!",
+        "exam_answer": "Correct Option: b) nowrap - all cards stay on one line and shrink to fit\n\nExplanation:\n- Default flex-wrap is nowrap, and default flex-shrink on items is 1.\n- 6 x 250px = 1500px > 900px container, so Flexbox keeps all 6 cards on one row and shrinks each card to 900 / 6 = 150px.\n- Setting flex-wrap: wrap allows cards to wrap onto multiple lines.",
+        "key_points": [
+          "Default flex-wrap is nowrap (single line).",
+          "Default flex-shrink is 1, so items shrink to fit the container (900 / 6 = 150px).",
+          "Add flex-wrap: wrap for multi-row card layouts."
+        ],
+        "game_explanations": {
+          "g1": "900px divided equally across 6 cards = 150px each.",
+          "g2": "False! flex-wrap defaults to nowrap.",
+          "g3": "flex-wrap: wrap enables multi-line wrapping."
+        },
+        "voice_script": "Let's see why six 250px cards cram onto one row inside a 900px flex container! Flexbox defaults to flex-wrap: nowrap and flex-shrink: 1. Instead of wrapping to row two, all six cards squeeze into 900px—shrinking to 150px each. Whenever you want cards to wrap onto new lines, just add flex-wrap: wrap. Got it? Nice!",
+        "ssml": "<speak>Let's see why six 250px cards cram onto one row inside a 900px flex container! <break time=\"300ms\"/> Flexbox defaults to <prosody rate=\"92%\">flex-wrap: nowrap</prosody> and <prosody rate=\"92%\">flex-shrink: 1</prosody>. <break time=\"300ms\"/> All six cards squeeze into 900px, shrinking to 150px each. Add <prosody rate=\"92%\">flex-wrap: wrap</prosody> to let them wrap onto new lines. <break time=\"300ms\"/> Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch5-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "डिफ़ॉल्ट रूप से Flexbox में `flex-wrap: nowrap` और हर आइटम पर `flex-shrink: 1` होता है। इसलिए 250px के 6 कार्ड (कुल 1500px) 900px कंटेनर में दूसरी लाइन पर जाने के बजाय एक ही लाइन में सिकुड़कर 150px के हो जाते हैं। कार्ड्स को अगली लाइन में भेजने के लिए `flex-wrap: wrap` लगाएं।",
+        "missing_basics": [
+          {
+            "term": "डिफ़ॉल्ट Flex Item सेटिंग्स",
+            "explanation": "हर flex चाइल्ड flex-grow: 0, flex-shrink: 1, flex-basis: auto से शुरू होता है—इसलिए जब तक flex-wrap: wrap न हो, आइटम 1 लाइन में रहने के लिए सिकुड़ते हैं।"
+          }
+        ],
+        "real_life_example": "Flexbox से बने कार्ड ग्रिड में `flex-wrap: wrap` लगाना ज़रूरी है, वरना मोबाइल पर सभी कार्ड पतली पट्टियों में पिचक जाते हैं।",
+        "funny_example": "डिफ़ॉल्ट Flexbox ऐसा है जैसे 3 लोगों के सोफे पर 6 दोस्त ठुंसकर बैठ जाएं (`nowrap` + `flex-shrink: 1`)—कोई दूसरी कतार में नहीं बैठता जब तक आप `flex-wrap: wrap` न बोलें!",
+        "exam_answer": "सही विकल्प: b) nowrap - all cards stay on one line and shrink to fit\n\nव्याख्या:\n- डिफ़ॉल्ट flex-wrap nowrap है और आइटम्स पर डिफ़ॉल्ट flex-shrink 1 होता है।\n- 6 x 250px = 1500px > 900px कंटेनर, इसलिए Flexbox सभी 6 कार्ड को एक ही रो में रखता है और हर कार्ड को 900 / 6 = 150px तक सिकोड़ देता है।\n- flex-wrap: wrap लगाने से कार्ड कई लाइनों में रैप हो सकते हैं।",
+        "key_points": [
+          "डिफ़ॉल्ट flex-wrap nowrap (एक ही लाइन) होता है।",
+          "डिफ़ॉल्ट flex-shrink 1 होता है, इसलिए आइटम कंटेनर में फिट होने के लिए सिकुड़ते हैं (900 / 6 = 150px)।",
+          "मल्टी-रो कार्ड लेआउट के लिए flex-wrap: wrap जोड़ें।"
+        ],
+        "game_explanations": {
+          "g1": "900px को 6 कार्ड्स में बराबर बांटने पर हर कार्ड 150px का होता है।",
+          "g2": "गलत! flex-wrap डिफ़ॉल्ट रूप से nowrap होता है।",
+          "g3": "flex-wrap: wrap मल्टी-लाइन रैपिंग चालू करता है।"
+        },
+        "voice_script": "देखो, 900px के कंटेनर में 250px के 6 कार्ड नीचे की लाइन में क्यों नहीं गए? क्योंकि Flexbox में डिफ़ॉल्ट flex-wrap: nowrap और flex-shrink: 1 होता है! इसलिए 6 कार्ड एक ही लाइन में सिकुड़कर 150-150px के हो जाते हैं। अगर साफ-सुथरी कई लाइनें चाहिए, तो बस flex-wrap: wrap जोड़ दो। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, 900px के कंटेनर में 250px के 6 कार्ड नीचे की लाइन में क्यों नहीं गए? <break time=\"300ms\"/> क्योंकि Flexbox में डिफ़ॉल्ट <prosody rate=\"92%\">flex-wrap: nowrap</prosody> और <prosody rate=\"92%\">flex-shrink: 1</prosody> होता है! <break time=\"300ms\"/> इसलिए सभी 6 कार्ड 150px में सिकुड़ जाते हैं। कई लाइनें चाहिए तो <prosody rate=\"92%\">flex-wrap: wrap</prosody> जोड़ दो। <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch5-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Default Flexbox mein `flex-wrap: nowrap` aur har item par `flex-shrink: 1` hota hai. Isliye 6 cards (250px each = 1500px) 900px container mein line 2 par jaane ke bajay ek hi line mein shrink ho kar 150px ke ho jaate hain. Clean wrapping ke liye `flex-wrap: wrap` lagayein.",
+        "missing_basics": [
+          {
+            "term": "Default Flex Item Settings",
+            "explanation": "Har flex child flex-grow: 0, flex-shrink: 1, flex-basis: auto se start hota hai—isliye jab tak flex-wrap: wrap na ho, items 1 row mein rehne ke liye shrink hote hain."
+          }
+        ],
+        "real_life_example": "Flexbox se bane card grids mein `flex-wrap: wrap` zaroor hona chahiye warna mobile par saare cards patli strips mein squish ho jaate hain.",
+        "funny_example": "Default Flexbox aisa hai jaise 6 dost 3-person sofa par adjust ho jaayein (`nowrap` + `flex-shrink: 1`)—koi row 2 par nahi baithta jab tak aap `flex-wrap: wrap` na bol do!",
+        "exam_answer": "Correct Option: b) nowrap - all cards stay on one line and shrink to fit\n\nExplanation:\n- Default flex-wrap nowrap hai, aur items par default flex-shrink 1 hota hai.\n- 6 x 250px = 1500px > 900px container, isliye Flexbox sabhi 6 cards ko ek row mein rakhta hai aur har card ko 900 / 6 = 150px par shrink kar deta hai.\n- flex-wrap: wrap set karne se cards multiple lines par wrap ho sakte hain.",
+        "key_points": [
+          "Default flex-wrap nowrap (single line) hota hai.",
+          "Default flex-shrink 1 hai, isliye items container mein fit hone ke liye shrink hote hain (900 / 6 = 150px).",
+          "Multi-row card layouts ke liye flex-wrap: wrap add karein."
+        ],
+        "game_explanations": {
+          "g1": "900px ko 6 cards mein barabar divide karne par har card 150px ka banta hai.",
+          "g2": "False! flex-wrap default nowrap hota hai.",
+          "g3": "flex-wrap: wrap multi-line wrapping enable karta hai."
+        },
+        "voice_script": "Dekho, 900px ke container mein 250px ke 6 cards wrap kyun nahi hue? Kyunki Flexbox default flex-wrap: nowrap aur flex-shrink: 1 rakhta hai! Saare 6 cards ek hi row mein squeeze ho kar 150px ke ho jaate hain. Neat rows chahiye toh bas flex-wrap: wrap add kar do! Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, 900px ke container mein 250px ke 6 cards wrap kyun nahi hue? <break time=\"300ms\"/> Kyunki Flexbox default <prosody rate=\"92%\">flex-wrap: nowrap</prosody> aur <prosody rate=\"92%\">flex-shrink: 1</prosody> rakhta hai! <break time=\"300ms\"/> Saare 6 cards 150px par squeeze ho jaate hain. Neat rows chahiye toh <prosody rate=\"92%\">flex-wrap: wrap</prosody> add kar do! <break time=\"300ms\"/> Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch5-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch5-q3",
@@ -117,7 +290,10 @@
     "topic": "flex-direction, justify-content, align-items & flex-wrap",
     "order": 3,
     "marks": null,
-    "prerequisites": ["html-ch5-q1", "html-ch5-q2"],
+    "prerequisites": [
+      "html-ch5-q1",
+      "html-ch5-q2"
+    ],
     "question": "Explain the main axis and cross axis in Flexbox, and how flex-direction, justify-content, align-items and flex-wrap arrange flex items.",
     "simple_explanation": "Set `display: flex` on a parent container and four properties control everything: `flex-direction` picks the road direction (`row`, `row-reverse`, `column`, `column-reverse`), `justify-content` spaces items along that main road, `align-items` aligns them across the perpendicular cross road, and `flex-wrap` decides whether extra items squish (`nowrap`) or wrap onto new lines (`wrap`)!",
     "missing_basics": [
@@ -140,10 +316,22 @@
         "type": "match",
         "prompt": "Match each flex container property to what it controls",
         "pairs": [
-          { "left": "flex-direction", "right": "Direction of the main axis" },
-          { "left": "justify-content", "right": "Spacing along the main axis" },
-          { "left": "align-items", "right": "Alignment along the cross axis" },
-          { "left": "flex-wrap", "right": "Single line vs multi-line wrapping" }
+          {
+            "left": "flex-direction",
+            "right": "Direction of the main axis"
+          },
+          {
+            "left": "justify-content",
+            "right": "Spacing along the main axis"
+          },
+          {
+            "left": "align-items",
+            "right": "Alignment along the cross axis"
+          },
+          {
+            "left": "flex-wrap",
+            "right": "Single line vs multi-line wrapping"
+          }
         ],
         "explanation": "The 4 core Flexbox container properties."
       },
@@ -151,7 +339,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "By default, align-items uses the value _____ (making items fill the container's cross height when no height is set).",
-        "acceptable_answers": ["stretch"],
+        "acceptable_answers": [
+          "stretch"
+        ],
         "hint": "Pulls items to full height.",
         "explanation": "align-items defaults to stretch."
       },
@@ -166,7 +356,84 @@
     "video_file": "",
     "video_title": "The 4 Core Flexbox Container Properties",
     "video_duration_seconds": 40,
-    "video_script": "Visual: .toolbar flex box animates flex-direction (row/column), justify-content (space-between), align-items (center), and flex-wrap (wrap).\nVoiceover: Four container properties unlock 90% of Flexbox! Turn it on with display: flex. Pick direction with flex-direction: row or column. Space items along that main axis using justify-content. Align them across the perpendicular cross axis using align-items. And wrap onto new lines with flex-wrap: wrap!"
+    "video_script": "Visual: .toolbar flex box animates flex-direction (row/column), justify-content (space-between), align-items (center), and flex-wrap (wrap).\nVoiceover: Four container properties unlock 90% of Flexbox! Turn it on with display: flex. Pick direction with flex-direction: row or column. Space items along that main axis using justify-content. Align them across the perpendicular cross axis using align-items. And wrap onto new lines with flex-wrap: wrap!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Put `display: flex` on a parent container and four properties arrange its children: `flex-direction` sets the main axis (`row`, `row-reverse`, `column`, `column-reverse`), `justify-content` aligns along the main axis, `align-items` aligns along the perpendicular cross axis, and `flex-wrap` controls single-line vs multi-line wrapping.",
+        "missing_basics": [
+          {
+            "term": "gap Works in Both Flexbox and Grid",
+            "explanation": "Instead of messy margins on every item, gap: 12px puts clean spacing ONLY between flex items."
+          }
+        ],
+        "real_life_example": "Toolbars, navbars, tag pills, and card rows all combine `display: flex`, `justify-content`, `align-items`, `flex-wrap`, and `gap`.",
+        "funny_example": "Changing `flex-direction` from `row` to `column` is like rotating your street grid 90 degrees—suddenly `justify-content` moves things up-and-down while `align-items` moves them left-and-right!",
+        "exam_answer": "Axes in Flexbox:\n- Main axis: Direction items flow (set by flex-direction).\n- Cross axis: Perpendicular to the main axis.\n\nFour Container Properties:\n1. flex-direction: row (default L->R), row-reverse, column (top->bottom), column-reverse.\n2. justify-content (main axis): flex-start, center, flex-end, space-between, space-around, space-evenly.\n3. align-items (cross axis): stretch (default), flex-start, center, flex-end, baseline.\n4. flex-wrap: nowrap (default), wrap, wrap-reverse.\n\nExample Toolbar:\n.toolbar {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}",
+        "key_points": [
+          "flex-direction sets the main axis (row vs column) and cross axis.",
+          "justify-content aligns along the main axis; align-items along the cross axis.",
+          "flex-wrap: wrap lets items break onto multiple lines instead of shrinking."
+        ],
+        "game_explanations": {
+          "g1": "The 4 core Flexbox container properties.",
+          "g2": "align-items defaults to stretch.",
+          "g3": "True! Flex properties like justify-content apply to the flex container."
+        },
+        "voice_script": "Let's see the four core Flexbox container properties! First, turn Flexbox on with display: flex on the parent. Pick the main axis direction with flex-direction: row or column. Space items along that main axis using justify-content, align them across the cross axis using align-items, and allow multi-line wrapping with flex-wrap: wrap. Got it? You're cruising!",
+        "ssml": "<speak>Let's see the four core Flexbox container properties! <break time=\"300ms\"/> Turn Flexbox on with <prosody rate=\"92%\">display: flex</prosody> on the parent. Pick direction with <prosody rate=\"92%\">flex-direction</prosody>, space along the main axis with <prosody rate=\"92%\">justify-content</prosody>, align across the cross axis with <prosody rate=\"92%\">align-items</prosody>, and wrap with <prosody rate=\"92%\">flex-wrap: wrap</prosody>. <break time=\"300ms\"/> Got it? You're cruising!</speak>",
+        "audio_file": "/audio/html-ch5-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "पैरेंट कंटेनर पर `display: flex` लगाने के बाद चार प्रॉपर्टीज़ सब कुछ संभालती हैं: `flex-direction` मुख्य दिशा तय करती है (`row`, `row-reverse`, `column`, `column-reverse`), `justify-content` main axis पर जगह बांटता है, `align-items` cross axis पर अलाइन करता है, और `flex-wrap` तय करता है कि आइटम एक लाइन में रहें या नई लाइन पर जाएं।",
+        "missing_basics": [
+          {
+            "term": "gap Flexbox और Grid दोनों में काम करता है",
+            "explanation": "हर आइटम पर अलग margin लगाने के बजाय gap: 12px सिर्फ आइटम्स के बीच साफ दूरी बनाता है।"
+          }
+        ],
+        "real_life_example": "टूलबार, नैवबार, टैग पिल्स और कार्ड रो सभी में `display: flex`, `justify-content`, `align-items`, `flex-wrap`, और `gap` का इस्तेमाल होता है।",
+        "funny_example": "`flex-direction` को `row` से `column` बदलना सड़क के नक्शे को 90 डिग्री घुमाने जैसा है—अचानक `justify-content` ऊपर-नीचे और `align-items` दाएं-बाएं काम करने लगता है!",
+        "exam_answer": "Flexbox में अक्ष:\n- Main axis: आइटम्स के बहने की दिशा (flex-direction से तय होती है)।\n- Cross axis: Main axis के लंबवत दिशा।\n\nचार कंटेनर प्रॉपर्टीज़:\n1. flex-direction: row (डिफ़ॉल्ट L->R), row-reverse, column (top->bottom), column-reverse।\n2. justify-content (main axis): flex-start, center, flex-end, space-between, space-around, space-evenly।\n3. align-items (cross axis): stretch (डिफ़ॉल्ट), flex-start, center, flex-end, baseline।\n4. flex-wrap: nowrap (डिफ़ॉल्ट), wrap, wrap-reverse।\n\nउदाहरण टूलबार:\n.toolbar {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}",
+        "key_points": [
+          "flex-direction main axis (row बनाम column) और cross axis तय करता है।",
+          "justify-content main axis पर और align-items cross axis पर अलाइन करता है।",
+          "flex-wrap: wrap आइटम्स को सिकुड़ने के बजाय नई लाइनों में टूटने देता है।"
+        ],
+        "game_explanations": {
+          "g1": "Flexbox की 4 मुख्य कंटेनर प्रॉपर्टीज़।",
+          "g2": "align-items की डिफ़ॉल्ट वैल्यू stretch होती है।",
+          "g3": "सही! justify-content जैसी फ्लेक्स प्रॉपर्टीज़ फ्लेक्स कंटेनर पर लगती हैं।"
+        },
+        "voice_script": "देखो, Flexbox कंटेनर की चार मुख्य प्रॉपर्टीज़ सारा काम कर देती हैं! पैरेंट पर display: flex लगाओ। flex-direction से दिशा चुनो—row या column। main axis पर जगह बांटने के लिए justify-content, cross axis पर अलाइन करने के लिए align-items, और नई लाइन पर भेजने के लिए flex-wrap: wrap। साथ में gap से बढ़िया स्पेस भी मिल जाता है। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, Flexbox कंटेनर की चार मुख्य प्रॉपर्टीज़ सारा काम कर देती हैं! <break time=\"300ms\"/> पैरेंट पर <prosody rate=\"92%\">display: flex</prosody> लगाओ। <prosody rate=\"92%\">flex-direction</prosody> से दिशा चुनो, <prosody rate=\"92%\">justify-content</prosody> से main axis पर सजाओ, <prosody rate=\"92%\">align-items</prosody> से cross axis पर, और <prosody rate=\"92%\">flex-wrap: wrap</prosody> से नई लाइन पर भेजो। <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch5-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Parent container par `display: flex` lagane ke baad 4 properties sab control karti hain: `flex-direction` main axis set karta hai (`row`, `row-reverse`, `column`, `column-reverse`), `justify-content` main axis par items space karta hai, `align-items` cross axis par align karta hai, aur `flex-wrap` wrapping control karta hai.",
+        "missing_basics": [
+          {
+            "term": "gap Flexbox aur Grid Dono mein Kaam Karta Hai",
+            "explanation": "Har item par messy margins lagane ke bajay gap: 12px SIRF flex items ke beech clean spacing deta hai."
+          }
+        ],
+        "real_life_example": "Toolbars, navbars, tag pills, aur card rows sab `display: flex`, `justify-content`, `align-items`, `flex-wrap`, aur `gap` combine karte hain.",
+        "funny_example": "`flex-direction` ko `row` se `column` change karna street grid ko 90 degrees rotate karne jaisa hai—achanak `justify-content` up-down aur `align-items` left-right move karne lagta hai!",
+        "exam_answer": "Axes in Flexbox:\n- Main axis: Items ke flow ki direction (flex-direction se set hoti hai).\n- Cross axis: Main axis ke perpendicular.\n\nFour Container Properties:\n1. flex-direction: row (default L->R), row-reverse, column (top->bottom), column-reverse.\n2. justify-content (main axis): flex-start, center, flex-end, space-between, space-around, space-evenly.\n3. align-items (cross axis): stretch (default), flex-start, center, flex-end, baseline.\n4. flex-wrap: nowrap (default), wrap, wrap-reverse.\n\nExample Toolbar:\n.toolbar {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}",
+        "key_points": [
+          "flex-direction main axis (row vs column) aur cross axis set karta hai.",
+          "justify-content main axis ke along aur align-items cross axis ke along align karta hai.",
+          "flex-wrap: wrap items ko shrink hone ke bajay multiple lines par wrap hone deta hai."
+        ],
+        "game_explanations": {
+          "g1": "4 core Flexbox container properties.",
+          "g2": "align-items default stretch par hota hai.",
+          "g3": "True! justify-content jaise flex properties flex container par apply hote hain."
+        },
+        "voice_script": "Dekho, 4 container properties se 90% Flexbox cover ho jaata hai! Parent par display: flex lagao. flex-direction se row ya column chuno. Main axis par justify-content, cross axis par align-items, aur multi-line ke liye flex-wrap: wrap use karo. Saath mein gap lagane se clean spacing bhi mil jaati hai. Samajh aaya? Ekdum sahi!",
+        "ssml": "<speak>Dekho, 4 container properties se 90% Flexbox cover ho jaata hai! <break time=\"300ms\"/> Parent par <prosody rate=\"92%\">display: flex</prosody> lagao. <prosody rate=\"92%\">flex-direction</prosody> se direction chuno, main axis par <prosody rate=\"92%\">justify-content</prosody>, cross axis par <prosody rate=\"92%\">align-items</prosody>, aur multi-line ke liye <prosody rate=\"92%\">flex-wrap: wrap</prosody>. <break time=\"300ms\"/> Samajh aaya? Ekdum sahi!</speak>",
+        "audio_file": "/audio/html-ch5-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch5-q4",
@@ -176,7 +443,9 @@
     "topic": "Tracing column vs row Axis Swap (A, B, C Boxes)",
     "order": 4,
     "marks": null,
-    "prerequisites": ["html-ch5-q3"],
+    "prerequisites": [
+      "html-ch5-q3"
+    ],
     "question": "A 400px-tall, 600px-wide .panel holds three 100px x 50px boxes A, B, C with: display: flex; flex-direction: column; justify-content: center; align-items: flex-end;\n(a) Which direction is main axis and which is cross axis?\n(b) Where do A, B, C appear?\n(c) If only flex-direction changes to row, where do they appear now and why?\n(d) In row layout, what does flex-wrap: wrap change if width is only 250px?",
     "simple_explanation": "Trace the axes carefully! With `column`, main axis is VERTICAL, so `justify-content: center` puts A-B-C in the vertical middle (125px space top & bottom), and `align-items: flex-end` pushes them to the RIGHT edge! Flip ONLY `flex-direction` to `row` and the axes swap: now `justify-content: center` centres them HORIZONTALLY (150px left & right), and `align-items: flex-end` drops them to the BOTTOM edge!",
     "missing_basics": [
@@ -211,7 +480,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "When flex-direction switches to row (keeping justify-content: center, align-items: flex-end), where do they sit?",
-        "options": ["Middle-right", "Bottom-center", "Top-right", "Bottom-left"],
+        "options": [
+          "Middle-right",
+          "Bottom-center",
+          "Top-right",
+          "Bottom-left"
+        ],
         "answer_index": 1,
         "explanation": "Horizontal center + vertical bottom = bottom-center."
       },
@@ -219,7 +493,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "In a 250px-wide row with flex-wrap: wrap, three 100px boxes place _____ boxes on row 1.",
-        "acceptable_answers": ["2", "two"],
+        "acceptable_answers": [
+          "2",
+          "two"
+        ],
         "hint": "2 x 100 = 200 <= 250, while 3 x 100 = 300 > 250.",
         "explanation": "A and B fit (200px); C wraps to row 2."
       }
@@ -227,7 +504,84 @@
     "video_file": "",
     "video_title": "Row vs Column Teleport Trick (A, B, C Boxes)",
     "video_duration_seconds": 50,
-    "video_script": "Visual: 600x400 box shows A, B, C stacked at Middle-Right under column, then sliding to Bottom-Center when switched to row, then wrapping C to row 2 at 250px width.\nVoiceover: Watch how swapping column to row teleports boxes! With column, main axis is vertical—so justify-content: center puts A, B, C vertically centered, and align-items: flex-end pushes them to the right edge. Now change ONLY flex-direction to row! The axes rotate: justify-content centers horizontally, and align-items pushes them to the bottom! And at 250px wide with flex-wrap: wrap, A and B stay on row 1 while C wraps down!"
+    "video_script": "Visual: 600x400 box shows A, B, C stacked at Middle-Right under column, then sliding to Bottom-Center when switched to row, then wrapping C to row 2 at 250px width.\nVoiceover: Watch how swapping column to row teleports boxes! With column, main axis is vertical—so justify-content: center puts A, B, C vertically centered, and align-items: flex-end pushes them to the right edge. Now change ONLY flex-direction to row! The axes rotate: justify-content centers horizontally, and align-items pushes them to the bottom! And at 250px wide with flex-wrap: wrap, A and B stay on row 1 while C wraps down!",
+    "languages": {
+      "en": {
+        "simple_explanation": "With `column`, the main axis is vertical, so `justify-content: center` centers A, B, C vertically (125px top and bottom gap) and `align-items: flex-end` pushes them to the right edge. Switching to `row` swaps the axes: `justify-content: center` centers them horizontally (150px left and right gap) and `align-items: flex-end` moves them to the bottom edge. At 250px wide with `flex-wrap: wrap`, A and B stay on row 1 and C wraps to row 2.",
+        "missing_basics": [
+          {
+            "term": "Exact Pixel Gap Check",
+            "explanation": "Vertical stack of three 50px boxes = 150px in 400px -> (400-150)/2 = 125px top & bottom. Horizontal row of three 100px boxes = 300px in 600px -> (600-300)/2 = 150px left & right."
+          }
+        ],
+        "real_life_example": "Switching a card toolbar from mobile `column` to desktop `row` flips which axis `justify-content` and `align-items` control!",
+        "funny_example": "Same `justify-content: center; align-items: flex-end;` rules—flip `column` to `row`, and the boxes teleport from Middle-Right to Bottom-Center!",
+        "exam_answer": "(a) In column layout:\n    - Main axis: Vertical (top to bottom).\n    - Cross axis: Horizontal (left to right).\n\n(b) Position in column layout (400px tall x 600px wide):\n    - A, B, C stack vertically (total height 3 x 50 = 150px), centred vertically (125px top and bottom gap), and pushed to the RIGHT edge (align-items: flex-end).\n\n(c) Changed to flex-direction: row:\n    - Main axis becomes horizontal; cross axis becomes vertical.\n    - A, B, C sit side by side (total width 3 x 100 = 300px), centred horizontally (150px left and right gap), and pushed to the BOTTOM edge.\n\n(d) In row layout at 250px wide:\n    - With default nowrap, all 3 shrink to ~83.3px wide on 1 row.\n    - With flex-wrap: wrap, A and B (200px) stay on row 1 and C (100px) wraps to row 2.",
+        "key_points": [
+          "column: main = vertical (center -> middle height), cross = horizontal (flex-end -> right edge).",
+          "row: main = horizontal (center -> middle width), cross = vertical (flex-end -> bottom edge).",
+          "At 250px wide with flex-wrap: wrap, A & B fit on row 1 (200px) and C wraps to row 2."
+        ],
+        "game_explanations": {
+          "g1": "justify-content: center centres vertically (middle); align-items: flex-end pushes to cross end (right).",
+          "g2": "Horizontal center + vertical bottom = bottom-center.",
+          "g3": "A and B fit (200px); C wraps to row 2."
+        },
+        "voice_script": "Let's trace how swapping column to row moves the A, B, C boxes! In column, the main axis is vertical, so justify-content: center puts them in the vertical middle, and align-items: flex-end pushes them to the right edge. Flip only flex-direction to row, and the axes rotate: now justify-content centers them horizontally, and align-items drops them to the bottom edge. And at 250px wide with flex-wrap: wrap, A and B fit on row 1 while C wraps to row 2. Got it? Nice!",
+        "ssml": "<speak>Let's trace how swapping column to row moves the A, B, C boxes! <break time=\"300ms\"/> In <prosody rate=\"92%\">column</prosody>, main is vertical, so <prosody rate=\"92%\">justify-content: center</prosody> centers vertically and <prosody rate=\"92%\">align-items: flex-end</prosody> pushes to the right edge. <break time=\"300ms\"/> Flip to <prosody rate=\"92%\">row</prosody>, and they move to bottom-center. At 250px wide with <prosody rate=\"92%\">flex-wrap: wrap</prosody>, A and B stay on row 1 and C wraps. <break time=\"300ms\"/> Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch5-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`column` में main axis वर्टिकल होती है, इसलिए `justify-content: center` A, B, C को ऊपर-नीचे के बीच में रखता है (ऊपर-नीचे 125px गैप) और `align-items: flex-end` उन्हें दाएं किनारे पर भेजता है। `row` करने पर अक्ष बदल जाते हैं: `justify-content: center` उन्हें बाएं-दाएं बीच में (150px गैप) और `align-items: flex-end` उन्हें नीचे के किनारे पर ले जाता है। 250px चौड़ाई और `flex-wrap: wrap` के साथ A और B पहली लाइन में रहते हैं और C दूसरी लाइन में आ जाता है।",
+        "missing_basics": [
+          {
+            "term": "सटीक पिक्सल गैप की जांच",
+            "explanation": "तीन 50px बॉक्स का वर्टिकल स्टैक = 400px में 150px -> (400-150)/2 = 125px ऊपर और नीचे। तीन 100px बॉक्स की हॉरिजॉन्टल रो = 600px में 300px -> (600-300)/2 = 150px बाएं और दाएं।"
+          }
+        ],
+        "real_life_example": "मोबाइल `column` से डेस्कटॉप `row` पर स्विच करने से यह बदल जाता है कि `justify-content` और `align-items` किस अक्ष को कंट्रोल करते हैं!",
+        "funny_example": "वही `justify-content: center; align-items: flex-end;` नियम—बस `column` से `row` बदलो, और बॉक्स मिडिल-राइट से बॉटम-सेंटर पर टेलीपोर्ट हो जाते हैं!",
+        "exam_answer": "(a) column लेआउट में:\n    - Main axis: वर्टिकल (ऊपर से नीचे)।\n    - Cross axis: हॉरिजॉन्टल (बाएं से दाएं)।\n\n(b) column लेआउट में स्थिति (400px ऊंचा x 600px चौड़ा):\n    - A, B, C वर्टिकली स्टैक होते हैं (कुल ऊंचाई 3 x 50 = 150px), वर्टिकली सेंटर (125px ऊपर व नीचे गैप), और दाएं (RIGHT) किनारे पर (align-items: flex-end)।\n\n(c) flex-direction: row करने पर:\n    - Main axis हॉरिजॉन्टल हो जाती है; cross axis वर्टिकल।\n    - A, B, C अगल-बगल बैठते हैं (कुल चौड़ाई 3 x 100 = 300px), हॉरिजॉन्टली सेंटर (150px बाएं व दाएं गैप), और नीचे (BOTTOM) किनारे पर।\n\n(d) 250px चौड़ाई पर row लेआउट में:\n    - डिफ़ॉल्ट nowrap से तीनों 1 रो में ~83.3px तक सिकुड़ते हैं।\n    - flex-wrap: wrap से A और B (200px) रो 1 पर रहते हैं और C (100px) रो 2 पर रैप हो जाता है।",
+        "key_points": [
+          "column: main = वर्टिकल (center -> बीच की ऊंचाई), cross = हॉरिजॉन्टल (flex-end -> दायां किनारा)।",
+          "row: main = हॉरिजॉन्टल (center -> बीच की चौड़ाई), cross = वर्टिकल (flex-end -> निचला किनारा)।",
+          "250px चौड़ाई और flex-wrap: wrap के साथ A व B रो 1 (200px) पर रहते हैं और C रो 2 पर जाता है।"
+        ],
+        "game_explanations": {
+          "g1": "justify-content: center वर्टिकली सेंटर करता है (middle); align-items: flex-end cross end (right) पर भेजता है।",
+          "g2": "हॉरिजॉन्टल सेंटर + वर्टिकल बॉटम = bottom-center।",
+          "g3": "A और B फिट होते हैं (200px); C रो 2 पर रैप हो जाता है।"
+        },
+        "voice_script": "देखो, column से row बदलते ही बॉक्स कैसे घूम जाते हैं! column में main axis वर्टिकल है, तो justify-content: center उन्हें ऊपर-नीचे के बीच में रखता है और align-items: flex-end दाएं किनारे पर। अब सिर्फ flex-direction को row कर दो: अक्ष घूम गए, तो अब वे नीचे-बीच में आ जाते हैं! और 250px चौड़ाई में flex-wrap: wrap लगाने पर A और B पहली लाइन में, और C दूसरी लाइन में चला जाएगा। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">column</prosody> से <prosody rate=\"92%\">row</prosody> बदलते ही बॉक्स कैसे घूम जाते हैं! <break time=\"300ms\"/> column में वे बीच-दाएं होते हैं, और row करते ही नीचे-बीच में आ जाते हैं। <break time=\"300ms\"/> 250px चौड़ाई में <prosody rate=\"92%\">flex-wrap: wrap</prosody> लगाने पर A और B पहली लाइन में और C दूसरी लाइन में जाता है। <break time=\"300ms\"/> समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch5-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`column` mein main axis vertical hoti hai, toh `justify-content: center` A, B, C ko vertical middle mein rakhta hai (125px top/bottom gap) aur `align-items: flex-end` unhe right edge par push karta hai. `row` karne par axes swap ho jaate hain: `justify-content: center` horizontally center karta hai (150px left/right gap) aur `align-items: flex-end` bottom edge par le aata hai. 250px width mein `flex-wrap: wrap` ke saath A aur B row 1 par aur C row 2 par wrap hota hai.",
+        "missing_basics": [
+          {
+            "term": "Exact Pixel Gap Check",
+            "explanation": "Teen 50px boxes ka vertical stack = 400px mein 150px -> (400-150)/2 = 125px top & bottom. Teen 100px boxes ki horizontal row = 600px mein 300px -> (600-300)/2 = 150px left & right."
+          }
+        ],
+        "real_life_example": "Card toolbar ko mobile `column` se desktop `row` par switch karne se flip hota hai ki `justify-content` aur `align-items` kis axis ko control karte hain!",
+        "funny_example": "Same `justify-content: center; align-items: flex-end;` rules—bas `column` ko `row` flip karo, aur boxes Middle-Right se Bottom-Center teleport ho jaate hain!",
+        "exam_answer": "(a) column layout mein:\n    - Main axis: Vertical (top to bottom).\n    - Cross axis: Horizontal (left to right).\n\n(b) column layout mein position (400px tall x 600px wide):\n    - A, B, C vertically stack hote hain (total height 3 x 50 = 150px), vertically centered (125px top aur bottom gap), aur RIGHT edge par pushed (align-items: flex-end).\n\n(c) flex-direction: row par change:\n    - Main axis horizontal aur cross axis vertical ban jaati hai.\n    - A, B, C side by side baithte hain (total width 3 x 100 = 300px), horizontally centered (150px left aur right gap), aur BOTTOM edge par pushed.\n\n(d) 250px wide row layout mein:\n    - Default nowrap se teeno 1 row par ~83.3px wide shrink hote hain.\n    - flex-wrap: wrap ke saath A aur B (200px) row 1 par rehte hain aur C (100px) row 2 par wrap hota hai.",
+        "key_points": [
+          "column: main = vertical (center -> middle height), cross = horizontal (flex-end -> right edge).",
+          "row: main = horizontal (center -> middle width), cross = vertical (flex-end -> bottom edge).",
+          "250px wide mein flex-wrap: wrap ke saath A & B row 1 (200px) par aur C row 2 par wrap hota hai."
+        ],
+        "game_explanations": {
+          "g1": "justify-content: center vertically center karta hai (middle); align-items: flex-end cross end (right) par push karta hai.",
+          "g2": "Horizontal center + vertical bottom = bottom-center.",
+          "g3": "A aur B fit hote hain (200px); C row 2 par wrap hota hai."
+        },
+        "voice_script": "Dekho, column se row swap karne par boxes kaise teleport hote hain! Column mein main axis vertical hai, toh justify-content: center unhe middle height par rakhta hai aur align-items: flex-end right edge par. Jaise hi flex-direction: row karte ho, axes rotate ho jaate hain aur boxes bottom-center par aa jaate hain! Aur 250px width mein flex-wrap: wrap ke saath A, B row 1 par aur C row 2 par jaata hai. Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">column</prosody> se <prosody rate=\"92%\">row</prosody> swap karne par boxes kaise teleport hote hain! <break time=\"300ms\"/> Column mein boxes middle-right par hote hain, aur row karte hi bottom-center par aa jaate hain. <break time=\"300ms\"/> 250px width mein <prosody rate=\"92%\">flex-wrap: wrap</prosody> ke saath A aur B row 1 par aur C row 2 par jaata hai. <break time=\"300ms\"/> Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/html-ch5-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch5-q5",
@@ -237,7 +591,9 @@
     "topic": "Flex Navbar: space-between, align-self & Responsive order",
     "order": 5,
     "marks": null,
-    "prerequisites": ["html-ch5-q3"],
+    "prerequisites": [
+      "html-ch5-q3"
+    ],
     "question": "A header.bar has logo, nav.menu, and button.login. Using Flexbox:\n(a) put all three in one row with logo far left, Login far right, menu in between;\n(b) centre vertically in the 70px header, except logo sticking to the top;\n(c) below 600px, stack vertically with Login appearing first without changing HTML.",
     "simple_explanation": "Three super handy Flexbox tools! (a) `justify-content: space-between` pins logo to the left and Login to the right with menu centred between. (b) `align-items: center` centres all three vertically, then `.logo { align-self: flex-start; }` overrides ONLY the logo to stick at the top! (c) Under `@media (max-width: 599px)`, switch to `flex-direction: column` and give `.login { order: -1; }` (since default `order` is `0`, `-1` moves Login first without touching HTML!)",
     "missing_basics": [
@@ -259,7 +615,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "Since default flex item order is 0, setting order: _____ on .login moves it before logo and menu.",
-        "acceptable_answers": ["-1"],
+        "acceptable_answers": [
+          "-1"
+        ],
         "hint": "Any negative integer smaller than 0.",
         "explanation": "order: -1 places .login before items with default order 0."
       },
@@ -267,7 +625,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "Which property pins ONLY the logo to the top while keeping menu and login vertically centred?",
-        "options": ["align-items: flex-start", "align-self: flex-start", "justify-self: start", "vertical-align: top"],
+        "options": [
+          "align-items: flex-start",
+          "align-self: flex-start",
+          "justify-self: start",
+          "vertical-align: top"
+        ],
         "answer_index": 1,
         "explanation": "align-self overrides container align-items on a single child."
       },
@@ -282,7 +645,84 @@
     "video_file": "",
     "video_title": "Navbar Tricks: space-between, align-self & order",
     "video_duration_seconds": 45,
-    "video_script": "Visual: 70px header aligns logo/menu/login with space-between; logo pops to top via align-self: flex-start; below 600px it stacks vertically with Login jumping to #1 via order: -1.\nVoiceover: Build a smart responsive header! Put logo left, Login right, menu in the middle with justify-content: space-between and align-items: center. Want ONLY the logo pinned to the top? Add align-self: flex-start on .logo! On narrow phones under 600px, switch to flex-direction: column and give .login `order: -1`—since default order is 0, -1 cuts straight to the front without touching HTML!"
+    "video_script": "Visual: 70px header aligns logo/menu/login with space-between; logo pops to top via align-self: flex-start; below 600px it stacks vertically with Login jumping to #1 via order: -1.\nVoiceover: Build a smart responsive header! Put logo left, Login right, menu in the middle with justify-content: space-between and align-items: center. Want ONLY the logo pinned to the top? Add align-self: flex-start on .logo! On narrow phones under 600px, switch to flex-direction: column and give .login `order: -1`—since default order is 0, -1 cuts straight to the front without touching HTML!",
+    "languages": {
+      "en": {
+        "simple_explanation": "For the header: `justify-content: space-between` puts logo on the left, Login on the right, and menu in between; `align-items: center` centers them vertically while `.logo { align-self: flex-start; }` pins only the logo to the top; and below 600px, `flex-direction: column` with `.login { order: -1; }` puts Login first without changing HTML.",
+        "missing_basics": [
+          {
+            "term": "Flex order Property (Default 0)",
+            "explanation": "Every flex item defaults to order: 0. Setting order: -1 moves an item before all 0 items visually without changing HTML order."
+          }
+        ],
+        "real_life_example": "Responsive headers use `space-between`, `align-items: center`, `align-self`, and mobile `flex-direction: column` with `order`.",
+        "funny_example": "Default `order` is 0 for every kid in line—hand Login a `-1` VIP pass (`order: -1`) and it cuts right to the front on small screens!",
+        "exam_answer": ".bar {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  height: 70px;\n  padding: 0 16px;\n}\n.logo {\n  align-self: flex-start;\n  height: 40px;\n}\n@media (max-width: 599px) {\n  .bar {\n    flex-direction: column;\n    height: auto;\n    gap: 12px;\n  }\n  .login {\n    order: -1;\n  }\n}",
+        "key_points": [
+          "justify-content: space-between spreads logo (left), menu (middle), login (right).",
+          "align-self: flex-start overrides align-items: center for the logo only.",
+          "order: -1 moves Login to the top on <600px screens without editing HTML."
+        ],
+        "game_explanations": {
+          "g1": "order: -1 places .login before items with default order 0.",
+          "g2": "align-self overrides container align-items on a single child.",
+          "g3": "False! space-between puts first and last items flush against the edges."
+        },
+        "voice_script": "Let's build a responsive header with three neat Flexbox tricks! Use justify-content: space-between and align-items: center to spread logo, menu, and login across one row. To pin only the logo to the top, add align-self: flex-start on .logo. Then below 600px, switch to flex-direction: column and give .login order: -1—since default order is 0, -1 moves Login to the very top without touching HTML! Got it? Awesome!",
+        "ssml": "<speak>Let's build a responsive header with three neat Flexbox tricks! <break time=\"300ms\"/> Use <prosody rate=\"92%\">justify-content: space-between</prosody> and <prosody rate=\"92%\">align-items: center</prosody> for the row. Pin only the logo to the top with <prosody rate=\"92%\">align-self: flex-start</prosody>. <break time=\"300ms\"/> Below 600px, switch to <prosody rate=\"92%\">flex-direction: column</prosody> and give Login <prosody rate=\"92%\">order: -1</prosody> so it moves first without editing HTML! <break time=\"300ms\"/> Got it? Awesome!</speak>",
+        "audio_file": "/audio/html-ch5-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "हेडर के लिए: `justify-content: space-between` लोगो को बाएं, लॉगिन को दाएं और मेन्यू को बीच में रखता है; `align-items: center` सबको वर्टिकली सेंटर करता है जबकि `.logo { align-self: flex-start; }` सिर्फ लोगो को ऊपर चिपकाता है; और 600px से कम पर `flex-direction: column` के साथ `.login { order: -1; }` बिना HTML बदले लॉगिन को सबसे ऊपर ले आता है।",
+        "missing_basics": [
+          {
+            "term": "Flex order प्रॉपर्टी (डिफ़ॉल्ट 0)",
+            "explanation": "हर flex आइटम का डिफ़ॉल्ट order: 0 होता है। order: -1 लगाने से आइटम बिना HTML बदले बाकी 0 वाले आइटम्स से पहले दिखने लगता है।"
+          }
+        ],
+        "real_life_example": "रिस्पॉन्सिव हेडर में `space-between`, `align-items: center`, `align-self`, और मोबाइल पर `flex-direction: column` के साथ `order` का इस्तेमाल होता है।",
+        "funny_example": "लाइन में खड़े हर बच्चे का डिफ़ॉल्ट `order` 0 है—लॉगिन को `-1` का VIP पास (`order: -1`) दे दो, और छोटी स्क्रीन पर वह सीधे सबसे आगे आ जाएगा!",
+        "exam_answer": ".bar {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  height: 70px;\n  padding: 0 16px;\n}\n.logo {\n  align-self: flex-start;\n  height: 40px;\n}\n@media (max-width: 599px) {\n  .bar {\n    flex-direction: column;\n    height: auto;\n    gap: 12px;\n  }\n  .login {\n    order: -1;\n  }\n}",
+        "key_points": [
+          "justify-content: space-between लोगो (बाएं), मेन्यू (बीच), लॉगिन (दाएं) को फैलाता है।",
+          "align-self: flex-start सिर्फ लोगो के लिए align-items: center को ओवरराइड करता है।",
+          "order: -1 <600px स्क्रीन पर बिना HTML बदले लॉगिन को सबसे ऊपर ले आता है।"
+        ],
+        "game_explanations": {
+          "g1": "order: -1 .login को डिफ़ॉल्ट order 0 वाले आइटम्स से पहले रखता है।",
+          "g2": "align-self किसी एक चाइल्ड पर कंटेनर के align-items को ओवरराइड करता है।",
+          "g3": "गलत! space-between पहले और आखिरी आइटम को किनारों से सटा देता है।"
+        },
+        "voice_script": "देखो, Flexbox की तीन कमाल की ट्रिक्स से एक स्मार्ट हेडर बनाते हैं! लोगो बाएं, लॉगिन दाएं और मेन्यू बीच में रखने के लिए justify-content: space-between और align-items: center लगाओ। सिर्फ लोगो को ऊपर चिपकाने के लिए .logo पर align-self: flex-start दे दो। और 600px से कम स्क्रीन पर flex-direction: column करके .login को order: -1 दे दो—डिफ़ॉल्ट order 0 होता है, इसलिए -1 सीधे सबसे ऊपर आ जाएगा! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, Flexbox की तीन कमाल की ट्रिक्स से एक स्मार्ट हेडर बनाते हैं! <break time=\"300ms\"/> रो के लिए <prosody rate=\"92%\">justify-content: space-between</prosody> और <prosody rate=\"92%\">align-items: center</prosody> लगाओ। सिर्फ लोगो को ऊपर रखने के लिए <prosody rate=\"92%\">align-self: flex-start</prosody> दे दो। <break time=\"300ms\"/> 600px से कम पर <prosody rate=\"92%\">flex-direction: column</prosody> और लॉगिन पर <prosody rate=\"92%\">order: -1</prosody> लगाओ। <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch5-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Header ke liye: `justify-content: space-between` logo ko left, Login ko right, aur menu ko beech mein rakhta hai; `align-items: center` sabko vertically center karta hai jabki `.logo { align-self: flex-start; }` sirf logo ko top par pin karta hai; aur 600px se neeche `flex-direction: column` ke saath `.login { order: -1; }` bina HTML badle Login ko first laata hai.",
+        "missing_basics": [
+          {
+            "term": "Flex order Property (Default 0)",
+            "explanation": "Har flex item default order: 0 par hota hai. order: -1 lagane se item bina HTML order badle sabhi 0 items se pehle dikhta hai."
+          }
+        ],
+        "real_life_example": "Responsive headers `space-between`, `align-items: center`, `align-self`, aur mobile par `flex-direction: column` ke saath `order` use karte hain.",
+        "funny_example": "Default `order` har item ke liye 0 hai—Login ko `-1` VIP pass (`order: -1`) de do aur small screens par wo seedha sabse aage aa jayega!",
+        "exam_answer": ".bar {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  height: 70px;\n  padding: 0 16px;\n}\n.logo {\n  align-self: flex-start;\n  height: 40px;\n}\n@media (max-width: 599px) {\n  .bar {\n    flex-direction: column;\n    height: auto;\n    gap: 12px;\n  }\n  .login {\n    order: -1;\n  }\n}",
+        "key_points": [
+          "justify-content: space-between logo (left), menu (middle), login (right) ko spread karta hai.",
+          "align-self: flex-start sirf logo ke liye align-items: center override karta hai.",
+          "order: -1 <600px screens par bina HTML edit kiye Login ko top par move karta hai."
+        ],
+        "game_explanations": {
+          "g1": "order: -1 .login ko default order 0 wale items se pehle place karta hai.",
+          "g2": "align-self ek single child par container ke align-items ko override karta hai.",
+          "g3": "False! space-between first aur last items ko edges ke flush rakhta hai."
+        },
+        "voice_script": "Dekho, teen Flexbox tricks se responsive header banate hain! Logo left, Login right, aur menu beech mein rakhne ke liye justify-content: space-between aur align-items: center lagao. Sirf logo ko top par chipkane ke liye .logo par align-self: flex-start add karo. Aur 600px se neeche flex-direction: column karke .login ko order: -1 de do—bina HTML chhue Login sabse upar aa jayega! Samajh aaya? Ekdum badhiya!",
+        "ssml": "<speak>Dekho, teen Flexbox tricks se responsive header banate hain! <break time=\"300ms\"/> Row ke liye <prosody rate=\"92%\">justify-content: space-between</prosody> aur <prosody rate=\"92%\">align-items: center</prosody> lagao. Sirf logo ko top par rakhne ke liye <prosody rate=\"92%\">align-self: flex-start</prosody> add karo. <break time=\"300ms\"/> 600px se neeche <prosody rate=\"92%\">flex-direction: column</prosody> aur Login par <prosody rate=\"92%\">order: -1</prosody> de do! <break time=\"300ms\"/> Samajh aaya? Ekdum badhiya!</speak>",
+        "audio_file": "/audio/html-ch5-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch5-q6",
@@ -292,7 +732,9 @@
     "topic": "flex-grow, flex-shrink & flex-basis Math",
     "order": 6,
     "marks": null,
-    "prerequisites": ["html-ch5-q2"],
+    "prerequisites": [
+      "html-ch5-q2"
+    ],
     "question": "Explain flex-grow, flex-shrink and flex-basis, and show with an example how they control the size of flex items.",
     "simple_explanation": "Think of `flex-basis` as an item's starting width BEFORE leftovers are shared. If the container has EXTRA space, `flex-grow` splits that leftover space by ratio (e.g., 1 : 1 : 2 shares 200px extra as +50, +50, +100!). If the container is TOO SMALL, `flex-shrink` decides who squishes (`0` = refuse to shrink!). And `flex: 1` is shorthand for `1 1 0%` (equal widths ignoring content length!).",
     "missing_basics": [
@@ -315,7 +757,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "Three items have flex-basis: 200px inside an 800px row, with flex-grow values 1, 1, 2. The third item's final width is _____px.",
-        "acceptable_answers": ["300", "300px"],
+        "acceptable_answers": [
+          "300",
+          "300px"
+        ],
         "hint": "200px basis + 2/4 of 200px extra.",
         "explanation": "Extra = 200px split into 4 parts (50px each). Item 3 gets 200 + 2(50) = 300px!"
       },
@@ -330,7 +775,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "What does the shorthand flex: 1 expand to?",
-        "options": ["1 0 auto", "1 1 0%", "0 1 auto", "1 1 100%"],
+        "options": [
+          "1 0 auto",
+          "1 1 0%",
+          "0 1 auto",
+          "1 1 100%"
+        ],
         "answer_index": 1,
         "explanation": "flex: 1 sets flex-grow: 1, flex-shrink: 1, flex-basis: 0%."
       }
@@ -338,7 +788,87 @@
     "video_file": "",
     "video_title": "flex-grow, shrink & basis Math in 50s",
     "video_duration_seconds": 50,
-    "video_script": "Visual: Three 200px bars sit in an 800px box leaving 200px empty; grow 1:1:2 splits that 200px as +50, +50, +100 -> 250, 250, 300px.\nVoiceover: Big Flexbox myth: flex-grow: 2 does NOT double an item's total width—it only doubles its share of the EXTRA space! Three 200px items in an 800px box use 600px, leaving 200px extra. With grow 1, 1, and 2—4 parts total, 50px per part—items become 250, 250, and 300px! Need an item never to squish? Set flex-shrink: 0!"
+    "video_script": "Visual: Three 200px bars sit in an 800px box leaving 200px empty; grow 1:1:2 splits that 200px as +50, +50, +100 -> 250, 250, 300px.\nVoiceover: Big Flexbox myth: flex-grow: 2 does NOT double an item's total width—it only doubles its share of the EXTRA space! Three 200px items in an 800px box use 600px, leaving 200px extra. With grow 1, 1, and 2—4 parts total, 50px per part—items become 250, 250, and 300px! Need an item never to squish? Set flex-shrink: 0!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`flex-basis` is an item's starting size before extra space or overflow is shared. `flex-grow` splits positive leftover space by ratio (e.g., 1:1:2 splits 200px extra into +50, +50, +100). `flex-shrink` controls who shrinks when overflowing (`0` refuses to shrink). And `flex: 1` expands to `1 1 0%`.",
+        "missing_basics": [
+          {
+            "term": "Why flex: 1 Uses flex-basis: 0%",
+            "explanation": "flex: 1 expands to flex-grow: 1; flex-shrink: 1; flex-basis: 0% — dividing total space into equal columns regardless of text length."
+          }
+        ],
+        "real_life_example": "A 3-column dashboard where the main panel grows twice as fast as side panels uses `flex: 1`, `flex: 2`, `flex: 1`.",
+        "funny_example": "Notice the classic exam trap: `flex-grow: 2` does NOT make an item twice as wide TOTAL—it only gives it TWICE as much of the EXTRA leftover space!",
+        "exam_answer": "Three Flex Item Sizing Properties:\n- flex-basis: Starting size along main axis before grow/shrink (auto or e.g. 200px, 0%).\n- flex-grow: Share of POSITIVE leftover space (default 0 = don't grow).\n- flex-shrink: Share of NEGATIVE overflow shrinkage (default 1; 0 = never shrink).\n- Shorthand: flex: <grow> <shrink> <basis> (flex: 1 == 1 1 0%).\n\nWorked Example (3 items with flex-basis: 200px):\n1. Growing in 800px container (grow 1, 1, 2):\n   - Initial sum = 600px -> Extra space = 200px (split 1+1+2 = 4 parts = 50px/part).\n   - Final widths: 250px, 250px, 300px.\n2. Shrinking in 500px container (3rd has flex-shrink: 0; others 1):\n   - Overflow = 100px -> only items 1 & 2 shrink (-50px each).\n   - Final widths: 150px, 150px, 200px.",
+        "key_points": [
+          "flex-basis = initial size before extra space or overflow is distributed.",
+          "flex-grow splits EXTRA space (not total width) by ratio.",
+          "flex-shrink: 0 prevents an item from shrinking below flex-basis.",
+          "flex: 1 means 1 1 0% (equal-width flexible items)."
+        ],
+        "game_explanations": {
+          "g1": "Extra = 200px split into 4 parts (50px each). Item 3 gets 200 + 2(50) = 300px!",
+          "g2": "False unless flex-basis is 0! Grow splits only the leftover space above flex-basis.",
+          "g3": "flex: 1 sets flex-grow: 1, flex-shrink: 1, flex-basis: 0%."
+        },
+        "voice_script": "Let's clear up a big Flexbox myth! Flex-grow: 2 does not double an item's total width—it doubles its share of the extra leftover space after flex-basis. Suppose three 200px items sit in an 800px row: that leaves 200px extra. With grow 1, 1, and 2, that 200px splits into 50, 50, and 100, giving 250, 250, and 300px. And if you never want an item to shrink, set flex-shrink: 0. Got it? Great job!",
+        "ssml": "<speak>Let's clear up a big Flexbox myth! <break time=\"300ms\"/> <prosody rate=\"92%\">flex-grow: 2</prosody> does not double total width—it doubles the share of extra leftover space after <prosody rate=\"92%\">flex-basis</prosody>. <break time=\"300ms\"/> Three 200px items in an 800px row leave 200px extra, which splits 1:1:2 into 250, 250, and 300px. Use <prosody rate=\"92%\">flex-shrink: 0</prosody> to stop shrinking. <break time=\"300ms\"/> Got it? Great job!</speak>",
+        "audio_file": "/audio/html-ch5-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`flex-basis` किसी आइटम का शुरुआती साइज है, इससे पहले कि बची हुई जगह या ओवरफ्लो बांटा जाए। कंटेनर में जगह बचने पर `flex-grow` उस अतिरिक्त जगह को अनुपात में बांटता है (जैसे 1:1:2 में 200px अतिरिक्त जगह +50, +50, +100 बंटती है)। जगह कम पड़ने पर `flex-shrink` तय करता है कि कौन सिकुड़ेगा (`0` मतलब बिल्कुल नहीं सिकुड़ेगा)। और `flex: 1` का मतलब `1 1 0%` होता है।",
+        "missing_basics": [
+          {
+            "term": "flex: 1 में flex-basis: 0% क्यों होता है",
+            "explanation": "flex: 1 का पूरा रूप flex-grow: 1; flex-shrink: 1; flex-basis: 0% है—जो टेक्स्ट की लंबाई देखे बिना कुल जगह को बराबर कॉलम में बांटता है।"
+          }
+        ],
+        "real_life_example": "3-कॉलम डैशबोर्ड जहां मुख्य पैनल साइड पैनल से दोगुनी तेजी से बढ़े, वहां `flex: 1`, `flex: 2`, `flex: 1` इस्तेमाल होता है।",
+        "funny_example": "परीक्षा का क्लासिक जाल: `flex-grow: 2` आइटम को कुल मिलाकर दोगुना चौड़ा नहीं बनाता—यह सिर्फ बची हुई अतिरिक्त जगह में से दोगुना हिस्सा देता है!",
+        "exam_answer": "तीन Flex Item साइज़िंग प्रॉपर्टीज़:\n- flex-basis: grow/shrink से पहले main axis पर शुरुआती साइज (auto या जैसे 200px, 0%)।\n- flex-grow: बची हुई अतिरिक्त जगह का हिस्सा (डिफ़ॉल्ट 0 = मत बढ़ो)।\n- flex-shrink: ओवरफ्लो होने पर सिकुड़ने का हिस्सा (डिफ़ॉल्ट 1; 0 = कभी मत सिकुड़ो)।\n- शॉर्टहैंड: flex: <grow> <shrink> <basis> (flex: 1 == 1 1 0%)।\n\nउदाहरण (flex-basis: 200px वाले 3 आइटम):\n1. 800px कंटेनर में बढ़ना (grow 1, 1, 2):\n   - शुरुआती योग = 600px -> अतिरिक्त जगह = 200px (1+1+2 = 4 भाग = 50px प्रति भाग)।\n   - अंतिम चौड़ाई: 250px, 250px, 300px।\n2. 500px कंटेनर में सिकुड़ना (तीसरे पर flex-shrink: 0; बाकी 1):\n   - ओवरफ्लो = 100px -> सिर्फ आइटम 1 व 2 सिकुड़ते हैं (-50px प्रत्येक)।\n   - अंतिम चौड़ाई: 150px, 150px, 200px।",
+        "key_points": [
+          "flex-basis = अतिरिक्त जगह या ओवरफ्लो बंटने से पहले का शुरुआती साइज।",
+          "flex-grow कुल चौड़ाई नहीं, बल्कि अतिरिक्त जगह को अनुपात में बांटता है।",
+          "flex-shrink: 0 आइटम को flex-basis से छोटा होने से रोकता है।",
+          "flex: 1 का अर्थ 1 1 0% (बराबर चौड़ाई वाले लचीले आइटम) है।"
+        ],
+        "game_explanations": {
+          "g1": "अतिरिक्त जगह = 200px को 4 भागों (50px प्रत्येक) में बांटा गया। तीसरे आइटम को 200 + 2(50) = 300px मिलता है!",
+          "g2": "गलत, जब तक flex-basis 0 न हो! Grow सिर्फ flex-basis के ऊपर बची जगह को बांटता है।",
+          "g3": "flex: 1 का पूरा रूप flex-grow: 1, flex-shrink: 1, flex-basis: 0% होता है।"
+        },
+        "voice_script": "देखो, Flexbox की एक बड़ी गलतफहमी दूर करते हैं! flex-grow: 2 किसी आइटम की कुल चौड़ाई दोगुनी नहीं करता—यह सिर्फ flex-basis के बाद बची हुई अतिरिक्त जगह में से दोगुना हिस्सा देता है। मान लो 800px में तीन 200px आइटम हैं, तो 200px जगह बची। grow 1, 1, 2 रखने पर वह 50, 50, 100 बंटकर 250, 250 और 300px हो जाते हैं! और सिकुड़ने से रोकने के लिए flex-shrink: 0 लगाओ। समझ आया? शाबाश!",
+        "ssml": "<speak>देखो, Flexbox की एक बड़ी गलतफहमी दूर करते हैं! <break time=\"300ms\"/> <prosody rate=\"92%\">flex-grow: 2</prosody> कुल चौड़ाई दोगुनी नहीं करता, बल्कि <prosody rate=\"92%\">flex-basis</prosody> के बाद बची हुई जगह का दोगुना हिस्सा देता है। <break time=\"300ms\"/> 800px में तीन 200px आइटम 1:1:2 में बढ़कर 250, 250 और 300px बनते हैं। सिकुड़न रोकने के लिए <prosody rate=\"92%\">flex-shrink: 0</prosody> लगाओ। <break time=\"300ms\"/> समझ आया? शाबाश!</speak>",
+        "audio_file": "/audio/html-ch5-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`flex-basis` item ka starting size hota hai extra space ya overflow share hone se pehle. Extra space hone par `flex-grow` bachi hui space ratio mein baant-ta hai (jaise 1:1:2 mein 200px extra +50, +50, +100 split hoti hai). Container chhota ho toh `flex-shrink` decide karta hai kaun squish hoga (`0` = shrink mat ho). Aur `flex: 1` ka matlab `1 1 0%` hota hai.",
+        "missing_basics": [
+          {
+            "term": "flex: 1 mein flex-basis: 0% Kyun Hota Hai",
+            "explanation": "flex: 1 expand hota hai flex-grow: 1; flex-shrink: 1; flex-basis: 0% mein — jo text length dekhe bina total space ko equal columns mein divide karta hai."
+          }
+        ],
+        "real_life_example": "3-column dashboard jahan main panel side panels se twice fast grow kare, wahan `flex: 1`, `flex: 2`, `flex: 1` use hota hai.",
+        "funny_example": "Classic exam trap dhyan rakho: `flex-grow: 2` item ko TOTAL twice wide nahi banata—ye sirf EXTRA leftover space ka twice share deta hai!",
+        "exam_answer": "Three Flex Item Sizing Properties:\n- flex-basis: Grow/shrink se pehle main axis par starting size (auto ya e.g. 200px, 0%).\n- flex-grow: POSITIVE leftover space ka share (default 0 = grow mat karo).\n- flex-shrink: NEGATIVE overflow shrinkage ka share (default 1; 0 = kabhi shrink mat ho).\n- Shorthand: flex: <grow> <shrink> <basis> (flex: 1 == 1 1 0%).\n\nWorked Example (flex-basis: 200px wale 3 items):\n1. 800px container mein grow (1, 1, 2):\n   - Initial sum = 600px -> Extra space = 200px (1+1+2 = 4 parts = 50px/part).\n   - Final widths: 250px, 250px, 300px.\n2. 500px container mein shrink (3rd par flex-shrink: 0; baaki 1):\n   - Overflow = 100px -> sirf items 1 & 2 shrink (-50px each).\n   - Final widths: 150px, 150px, 200px.",
+        "key_points": [
+          "flex-basis = extra space ya overflow distribute hone se pehle ka initial size.",
+          "flex-grow EXTRA space (total width nahi) ko ratio mein split karta hai.",
+          "flex-shrink: 0 item ko flex-basis se neeche shrink hone se rokta hai.",
+          "flex: 1 ka matlab 1 1 0% (equal-width flexible items) hota hai."
+        ],
+        "game_explanations": {
+          "g1": "Extra = 200px ko 4 parts (50px each) mein split kiya. Item 3 ko 200 + 2(50) = 300px milta hai!",
+          "g2": "False jab tak flex-basis 0 na ho! Grow sirf flex-basis ke upar ki leftover space split karta hai.",
+          "g3": "flex: 1 set karta hai flex-grow: 1, flex-shrink: 1, flex-basis: 0%."
+        },
+        "voice_script": "Dekho, Flexbox ka ek bada myth clear karte hain! flex-grow: 2 item ki total width double nahi karta—wo sirf flex-basis ke baad bachi hui EXTRA space ka double share deta hai. Jaise 800px mein teen 200px items hon toh 200px extra bacha. Grow 1, 1, 2 se wo 50, 50, 100 milega, yaani 250, 250 aur 300px! Aur shrink rokne ke liye flex-shrink: 0 lagao. Samajh aaya? Zabardast!",
+        "ssml": "<speak>Dekho, Flexbox ka ek bada myth clear karte hain! <break time=\"300ms\"/> <prosody rate=\"92%\">flex-grow: 2</prosody> total width double nahi karta—wo sirf <prosody rate=\"92%\">flex-basis</prosody> ke baad bachi EXTRA space ka double share deta hai. <break time=\"300ms\"/> 800px mein teen 200px items grow 1:1:2 se 250, 250 aur 300px bante hain. Shrink rokne ke liye <prosody rate=\"92%\">flex-shrink: 0</prosody> lagao. <break time=\"300ms\"/> Samajh aaya? Zabardast!</speak>",
+        "audio_file": "/audio/html-ch5-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch5-q7",
@@ -348,7 +878,9 @@
     "topic": "max-width vs min-width in @media Queries",
     "order": 7,
     "marks": null,
-    "prerequisites": ["html-ch1-q2"],
+    "prerequisites": [
+      "html-ch1-q2"
+    ],
     "question": "Which media query applies its styles only on screens that are 600px wide or narrower?\na) @media (min-width: 600px)\nb) @media (max-width: 600px)\nc) @media (orientation: portrait)\nd) @media (min-height: 600px)",
     "simple_explanation": "Read `max-width: 600px` as 'width is AT MOST 600px' (0px up to 600px — narrow screens/phones!). Read `min-width: 600px` as 'width is AT LEAST 600px' (600px and wider — tablets/desktops!).",
     "missing_basics": [
@@ -370,7 +902,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To apply styles ONLY on screens 768px wide or WIDER, write @media (_____: 768px).",
-        "acceptable_answers": ["min-width"],
+        "acceptable_answers": [
+          "min-width"
+        ],
         "hint": "Minimum width 768px.",
         "explanation": "min-width: 768px matches >= 768px."
       },
@@ -385,7 +919,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "Which media query detects when a phone is taller than it is wide?",
-        "options": ["orientation: landscape", "orientation: portrait", "max-height: 100%", "min-width: 0"],
+        "options": [
+          "orientation: landscape",
+          "orientation: portrait",
+          "max-height: 100%",
+          "min-width: 0"
+        ],
         "answer_index": 1,
         "explanation": "portrait means viewport height >= width."
       }
@@ -393,7 +932,84 @@
     "video_file": "",
     "video_title": "max-width vs min-width in @media Queries",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Slider drags viewport width bar across 600px: 0-600px glows green for max-width: 600px; 600px+ glows cyan for min-width: 600px.\nVoiceover: Never flip min-width and max-width in media queries! `max-width: 600px` means 600px is the MAXIMUM—so it matches screens 600px or NARROWER. `min-width: 600px` means 600px is the MINIMUM—matching screens 600px or WIDER!"
+    "video_script": "Visual: Slider drags viewport width bar across 600px: 0-600px glows green for max-width: 600px; 600px+ glows cyan for min-width: 600px.\nVoiceover: Never flip min-width and max-width in media queries! `max-width: 600px` means 600px is the MAXIMUM—so it matches screens 600px or NARROWER. `min-width: 600px` means 600px is the MINIMUM—matching screens 600px or WIDER!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`@media (max-width: 600px)` means width is at most 600px (0px up to 600px, i.e., 600px or narrower). `@media (min-width: 600px)` means width is at least 600px (600px and wider). Both boundaries are inclusive.",
+        "missing_basics": [
+          {
+            "term": "Inclusive Boundaries",
+            "explanation": "Both min-width: 600px and max-width: 600px INCLUDE exactly 600px!"
+          }
+        ],
+        "real_life_example": "Desktop-first CSS uses `@media (max-width: ...)` to shrink layouts for phones; mobile-first CSS uses `@media (min-width: ...)` to expand for tablets/laptops.",
+        "funny_example": "`max-width: 600px` means '600px is the MAXIMUM allowed width'—so anyone 600px or smaller gets in!",
+        "exam_answer": "Correct Option: b) @media (max-width: 600px)\n\nExplanation:\n- max-width: 600px matches viewport widths <= 600px (600px or narrower).\n- min-width: 600px matches viewport widths >= 600px (600px or wider).\n- orientation: portrait checks height >= width.",
+        "key_points": [
+          "max-width: 600px targets screens <= 600px wide.",
+          "min-width: 600px targets screens >= 600px wide.",
+          "600px itself satisfies BOTH (boundaries are inclusive)."
+        ],
+        "game_explanations": {
+          "g1": "min-width: 768px matches >= 768px.",
+          "g2": "True! max-width is inclusive (<= 600px).",
+          "g3": "portrait means viewport height >= width."
+        },
+        "voice_script": "Let's see how to never mix up min-width and max-width in media queries! Read max-width: 600px literally: 600px is the maximum width allowed, so it matches screens 600px wide or narrower. Read min-width: 600px as 600px is the minimum, so it matches 600px or wider. And both include 600px itself. Got it? Keep going!",
+        "ssml": "<speak>Let's see how to never mix up <prosody rate=\"92%\">min-width</prosody> and <prosody rate=\"92%\">max-width</prosody> in media queries! <break time=\"300ms\"/> <prosody rate=\"92%\">max-width: 600px</prosody> means 600px is the maximum, so it matches screens 600px or narrower. <prosody rate=\"92%\">min-width: 600px</prosody> matches 600px or wider. <break time=\"300ms\"/> Both include 600px itself. <break time=\"300ms\"/> Got it? Keep going!</speak>",
+        "audio_file": "/audio/html-ch5-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`@media (max-width: 600px)` का मतलब है कि स्क्रीन की चौड़ाई ज्यादा से ज्यादा 600px हो (यानी 600px या उससे कम)। `@media (min-width: 600px)` का मतलब है कम से कम 600px (600px या उससे चौड़ी स्क्रीन)। ठीक 600px की स्क्रीन दोनों में शामिल होती है।",
+        "missing_basics": [
+          {
+            "term": "Inclusive Boundaries",
+            "explanation": "min-width: 600px और max-width: 600px दोनों में ठीक 600px की चौड़ाई शामिल होती है!"
+          }
+        ],
+        "real_life_example": "डेस्कटॉप-फर्स्ट CSS फोन के लिए लेआउट छोटा करने हेतु `@media (max-width: ...)` इस्तेमाल करती है; मोबाइल-फर्स्ट CSS टैबलेट/लैपटॉप के लिए `@media (min-width: ...)`।",
+        "funny_example": "`max-width: 600px` का मतलब है 'अधिकतम चौड़ाई 600px'—इसलिए 600px या उससे छोटा हर कोई अंदर आ सकता है!",
+        "exam_answer": "सही विकल्प: b) @media (max-width: 600px)\n\nव्याख्या:\n- max-width: 600px <= 600px चौड़ाई (600px या कम) वाली स्क्रीन पर लागू होता है।\n- min-width: 600px >= 600px चौड़ाई (600px या ज्यादा) पर लागू होता है।\n- orientation: portrait जांचता है कि height >= width है या नहीं।",
+        "key_points": [
+          "max-width: 600px <= 600px चौड़ी स्क्रीन को टारगेट करता है।",
+          "min-width: 600px >= 600px चौड़ी स्क्रीन को टारगेट करता है।",
+          "ठीक 600px दोनों शर्तों को पूरा करता है (सीमाएं inclusive हैं)।"
+        ],
+        "game_explanations": {
+          "g1": "min-width: 768px >= 768px स्क्रीन पर मैच करता है।",
+          "g2": "सही! max-width inclusive होता है (<= 600px)।",
+          "g3": "portrait का मतलब है व्यूपोर्ट की height >= width।"
+        },
+        "voice_script": "देखो, मीडिया क्वेरी में min-width और max-width में कभी कन्फ्यूज मत होना! max-width: 600px का सीधा मतलब है कि अधिकतम चौड़ाई 600px—यानी 600px या उससे पतली स्क्रीन। और min-width: 600px का मतलब है कम से कम 600px—यानी 600px या उससे चौड़ी स्क्रीन। याद रखना, ठीक 600px दोनों में आता है। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, मीडिया क्वेरी में <prosody rate=\"92%\">min-width</prosody> और <prosody rate=\"92%\">max-width</prosody> में कभी कन्फ्यूज मत होना! <break time=\"300ms\"/> <prosody rate=\"92%\">max-width: 600px</prosody> का मतलब है 600px या उससे पतली स्क्रीन। <prosody rate=\"92%\">min-width: 600px</prosody> का मतलब है 600px या उससे चौड़ी स्क्रीन। <break time=\"300ms\"/> ठीक 600px दोनों में शामिल होता है। <break time=\"300ms\"/> समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch5-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`@media (max-width: 600px)` ka matlab hai width zyada se zyada 600px ho (600px ya usse kam). `@media (min-width: 600px)` ka matlab hai kam se kam 600px (600px ya usse wide). Exact 600px dono mein included hota hai.",
+        "missing_basics": [
+          {
+            "term": "Inclusive Boundaries",
+            "explanation": "min-width: 600px aur max-width: 600px dono exact 600px ko INCLUDE karte hain!"
+          }
+        ],
+        "real_life_example": "Desktop-first CSS phones ke liye shrink karne ko `@media (max-width: ...)` use karti hai; mobile-first CSS tablets/laptops ke liye `@media (min-width: ...)`.",
+        "funny_example": "`max-width: 600px` ka matlab hai '600px MAXIMUM allowed width hai'—isliye 600px ya usse chhota har koi andar aa sakta hai!",
+        "exam_answer": "Correct Option: b) @media (max-width: 600px)\n\nExplanation:\n- max-width: 600px <= 600px viewport widths (600px ya narrower) ko match karta hai.\n- min-width: 600px >= 600px viewport widths (600px ya wider) ko match karta hai.\n- orientation: portrait check karta hai ki height >= width hai.",
+        "key_points": [
+          "max-width: 600px <= 600px wide screens ko target karta hai.",
+          "min-width: 600px >= 600px wide screens ko target karta hai.",
+          "600px khud DONO ko satisfy karta hai (boundaries inclusive hain)."
+        ],
+        "game_explanations": {
+          "g1": "min-width: 768px >= 768px ko match karta hai.",
+          "g2": "True! max-width inclusive hai (<= 600px).",
+          "g3": "portrait ka matlab viewport height >= width hota hai."
+        },
+        "voice_script": "Dekho, media queries mein min-width aur max-width kabhi ulta mat karna! max-width: 600px matlab 600px maximum hai—toh 600px ya usse patli screens match hongi. min-width: 600px matlab 600px minimum hai—toh 600px ya usse badi screens match hongi. Aur 600px dono mein aata hai! Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, media queries mein <prosody rate=\"92%\">min-width</prosody> aur <prosody rate=\"92%\">max-width</prosody> kabhi ulta mat karna! <break time=\"300ms\"/> <prosody rate=\"92%\">max-width: 600px</prosody> 600px ya usse patli screens ko match karta hai. <prosody rate=\"92%\">min-width: 600px</prosody> 600px ya usse badi screens ko. <break time=\"300ms\"/> Aur 600px dono mein included hai! <break time=\"300ms\"/> Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/html-ch5-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch5-q8",
@@ -403,7 +1019,9 @@
     "topic": "Media Types, Features, Logical Operators & Breakpoints",
     "order": 8,
     "marks": null,
-    "prerequisites": ["html-ch5-q7"],
+    "prerequisites": [
+      "html-ch5-q7"
+    ],
     "question": "Explain media queries with media types, media features and logical operators, and how breakpoints make a page responsive.",
     "simple_explanation": "A media query is an `if`-statement in CSS! It checks a **media type** (`all`, `screen`, `print`), tests **media features** in parentheses like `(min-width: 768px)` or `(orientation: landscape)`, and combines them with **logical operators** (`and`, comma `,` for OR, `not`, `only`). Breakpoints (like 576px, 768px, 992px) are the screen widths where your layout adapts smoothly!",
     "missing_basics": [
@@ -426,7 +1044,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which symbol acts as logical OR between two conditions inside a @media rule?",
-        "options": ["||", "or", ", (comma)", "+"],
+        "options": [
+          "||",
+          "or",
+          ", (comma)",
+          "+"
+        ],
         "answer_index": 2,
         "explanation": "A comma-separated list in @media acts as logical OR."
       },
@@ -441,7 +1064,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "To combine screen type with a width check, use the _____ keyword: @media screen _____ (min-width: 768px).",
-        "acceptable_answers": ["and"],
+        "acceptable_answers": [
+          "and"
+        ],
         "hint": "Logical conjunction keyword.",
         "explanation": "and requires both screen and min-width: 768px."
       }
@@ -449,7 +1074,87 @@
     "video_file": "",
     "video_title": "Anatomy of a CSS Media Query",
     "video_duration_seconds": 40,
-    "video_script": "Visual: @media screen and (min-width: 768px) splits into Type (screen), Operator (and), Feature (min-width: 768px), plus comma OR and @media print preview.\nVoiceover: Think of a CSS media query as an if-statement! Pick a media type—screen or print. Test a feature in parentheses like (min-width: 768px) or (orientation: landscape). Combine conditions with `and`, use a comma `,` for OR, or `not` to negate. Pick clean breakpoints like 576px, 768px, 992px so your page adapts seamlessly!"
+    "video_script": "Visual: @media screen and (min-width: 768px) splits into Type (screen), Operator (and), Feature (min-width: 768px), plus comma OR and @media print preview.\nVoiceover: Think of a CSS media query as an if-statement! Pick a media type—screen or print. Test a feature in parentheses like (min-width: 768px) or (orientation: landscape). Combine conditions with `and`, use a comma `,` for OR, or `not` to negate. Pick clean breakpoints like 576px, 768px, 992px so your page adapts seamlessly!",
+    "languages": {
+      "en": {
+        "simple_explanation": "A media query is a CSS condition: it checks a media type (`all`, `screen`, `print`), tests media features in parentheses like `(min-width: 768px)` or `(orientation: landscape)`, and combines them with logical operators (`and`, comma `,` for OR, `not`, `only`). Breakpoints like 576px, 768px, and 992px are the widths where your layout adapts.",
+        "missing_basics": [
+          {
+            "term": "Space Required Around 'and'",
+            "explanation": "In @media screen and (min-width: 768px), always leave spaces around 'and'—writing and(min-width...) breaks the rule!"
+          }
+        ],
+        "real_life_example": "Print stylesheets (`@media print`) hide navbars and dark backgrounds so students don't waste ink printing notes.",
+        "funny_example": "In CSS media queries, OR isn't written `or`—it's just a plain comma `,` (`screen and (max-width: 479px), print`)!",
+        "exam_answer": "Syntax: @media [not|only] <media-type> and (<media-feature>) { ... }\n\n1. Media Types: all (default), screen (displays), print (printing/PDF).\n2. Media Features: min-width, max-width, min-height, orientation (portrait/landscape).\n3. Logical Operators:\n   - and: Both conditions must hold.\n   - , (comma): Logical OR (either condition triggers).\n   - not: Negates the whole media query (requires a media type).\n   - only: Hides modern queries from very old browsers.\n4. Breakpoints:\n   Viewport widths (e.g. 576px, 768px, 992px) where columns, font sizes, or nav layouts step up cleanly.",
+        "key_points": [
+          "Media types: all, screen, print.",
+          "Media features: min-width, max-width, orientation.",
+          "Operators: and (AND), comma ',' (OR), not (NOT), only.",
+          "Breakpoints trigger layout adjustments across phone, tablet, and desktop widths."
+        ],
+        "game_explanations": {
+          "g1": "A comma-separated list in @media acts as logical OR.",
+          "g2": "True! @media print targets print preview and paper output.",
+          "g3": "and requires both screen and min-width: 768px."
+        },
+        "voice_script": "Let's see how a CSS media query is built! Think of it like an if-statement. First comes the media type—like screen, print, or all. Then you test a feature in parentheses, such as (min-width: 768px) or (orientation: landscape). Combine checks with 'and' (with spaces around it!), use a comma for OR, or 'not' to negate. Clean breakpoints like 576px, 768px, and 992px let your layout adapt smoothly. Got it? Nice!",
+        "ssml": "<speak>Let's see how a CSS media query is built! <break time=\"300ms\"/> First comes the media type—like <prosody rate=\"92%\">screen</prosody>, <prosody rate=\"92%\">print</prosody>, or <prosody rate=\"92%\">all</prosody>. Then test a feature in parentheses, such as <prosody rate=\"92%\">(min-width: 768px)</prosody>. <break time=\"300ms\"/> Combine checks with <prosody rate=\"92%\">and</prosody>, use a comma for OR, or <prosody rate=\"92%\">not</prosody> to negate. Breakpoints like 576px, 768px, and 992px adapt your layout smoothly. <break time=\"300ms\"/> Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch5-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "मीडिया क्वेरी CSS में एक `if` शर्त जैसी है: यह मीडिया टाइप (`all`, `screen`, `print`) जांचती है, कोष्ठक में मीडिया फीचर जैसे `(min-width: 768px)` या `(orientation: landscape)` देखती है, और इन्हें लॉजिकल ऑपरेटर (`and`, OR के लिए कॉमा `,`, `not`, `only`) से जोड़ती है। 576px, 768px, 992px जैसे ब्रेकपॉइंट्स पर लेआउट खुद को ढालता है।",
+        "missing_basics": [
+          {
+            "term": "'and' के दोनों तरफ स्पेस ज़रूरी है",
+            "explanation": "@media screen and (min-width: 768px) में 'and' के चारों तरफ स्पेस छोड़ें—and(min-width...) लिखने से नियम टूट जाता है!"
+          }
+        ],
+        "real_life_example": "प्रिंट स्टाइलशीट (`@media print`) नैवबार और डार्क बैकग्राउंड छुपा देती है ताकि नोट्स प्रिंट करते समय स्याही बर्बाद न हो।",
+        "funny_example": "CSS मीडिया क्वेरी में OR को `or` नहीं लिखते—बस एक सीधा कॉमा `,` लगा देते हैं (`screen and (max-width: 479px), print`)!",
+        "exam_answer": "सिंटैक्स: @media [not|only] <media-type> and (<media-feature>) { ... }\n\n1. Media Types: all (डिफ़ॉल्ट), screen (डिस्प्ले), print (प्रिंटिंग/PDF)।\n2. Media Features: min-width, max-width, min-height, orientation (portrait/landscape)।\n3. Logical Operators:\n   - and: दोनों शर्तें सही होनी चाहिए।\n   - , (कॉमा): लॉजिकल OR (दोनों में से कोई एक शर्त)।\n   - not: पूरी क्वेरी को नकारता है (मीडिया टाइप ज़रूरी)।\n   - only: बहुत पुराने ब्राउज़र से आधुनिक क्वेरी छुपाता है।\n4. Breakpoints:\n   वे स्क्रीन चौड़ाइयां (जैसे 576px, 768px, 992px) जहां कॉलम या नेविगेशन लेआउट बदलते हैं।",
+        "key_points": [
+          "Media types: all, screen, print।",
+          "Media features: min-width, max-width, orientation।",
+          "Operators: and (AND), कॉमा ',' (OR), not (NOT), only।",
+          "Breakpoints फोन, टैबलेट और डेस्कटॉप चौड़ाई पर लेआउट एडजस्ट करते हैं।"
+        ],
+        "game_explanations": {
+          "g1": "@media में कॉमा से अलग की गई सूची लॉजिकल OR का काम करती है।",
+          "g2": "सही! @media print प्रिंट प्रीव्यू और पेपर आउटपुट पर लागू होता है।",
+          "g3": "and के लिए screen और min-width: 768px दोनों शर्तें पूरी होना ज़रूरी है।"
+        },
+        "voice_script": "देखो, मीडिया क्वेरी को CSS का if-statement समझो! इसमें पहले मीडिया टाइप आता है—जैसे screen, print, या all। फिर कोष्ठक में मीडिया फीचर जैसे (min-width: 768px) या (orientation: landscape)। शर्तों को जोड़ने के लिए and लगाओ (दोनों तरफ स्पेस रखना!), OR के लिए कॉमा लगाओ, और उल्टा करने के लिए not। 576px, 768px, 992px जैसे ब्रेकपॉइंट्स पेज को हर स्क्रीन पर फिट रखते हैं। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, मीडिया क्वेरी को CSS का if-statement समझो! <break time=\"300ms\"/> पहले मीडिया टाइप आता है—जैसे <prosody rate=\"92%\">screen</prosody>, <prosody rate=\"92%\">print</prosody>, या <prosody rate=\"92%\">all</prosody>। फिर फीचर जैसे <prosody rate=\"92%\">(min-width: 768px)</prosody>। <break time=\"300ms\"/> शर्तें जोड़ने के लिए <prosody rate=\"92%\">and</prosody> और OR के लिए कॉमा लगाओ। <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch5-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Media query CSS mein ek `if`-statement jaisi hai: ye media type (`all`, `screen`, `print`) check karti hai, parentheses mein media features jaise `(min-width: 768px)` ya `(orientation: landscape)` test karti hai, aur logical operators (`and`, OR ke liye comma `,`, `not`, `only`) se combine karti hai. Breakpoints (jaise 576px, 768px, 992px) par layout adapt hota hai.",
+        "missing_basics": [
+          {
+            "term": "'and' ke Around Space Zaroori Hai",
+            "explanation": "@media screen and (min-width: 768px) mein 'and' ke around spaces rakho—and(min-width...) likhne se rule break ho jaata hai!"
+          }
+        ],
+        "real_life_example": "Print stylesheets (`@media print`) navbars aur dark backgrounds hide karti hain taaki notes print karte waqt ink waste na ho.",
+        "funny_example": "CSS media queries mein OR ko `or` nahi likhte—sirf ek plain comma `,` lagate hain (`screen and (max-width: 479px), print`)!",
+        "exam_answer": "Syntax: @media [not|only] <media-type> and (<media-feature>) { ... }\n\n1. Media Types: all (default), screen (displays), print (printing/PDF).\n2. Media Features: min-width, max-width, min-height, orientation (portrait/landscape).\n3. Logical Operators:\n   - and: Dono conditions true honi chahiye.\n   - , (comma): Logical OR (koi bhi condition trigger kare).\n   - not: Poori media query negate karta hai (media type zaroori).\n   - only: Bahut purane browsers se modern queries chhupata hai.\n4. Breakpoints:\n   Viewport widths (e.g. 576px, 768px, 992px) jahan columns, font sizes, ya nav layouts step up hote hain.",
+        "key_points": [
+          "Media types: all, screen, print.",
+          "Media features: min-width, max-width, orientation.",
+          "Operators: and (AND), comma ',' (OR), not (NOT), only.",
+          "Breakpoints phone, tablet, aur desktop widths par layout adjustments trigger karte hain."
+        ],
+        "game_explanations": {
+          "g1": "@media mein comma-separated list logical OR ka kaam karti hai.",
+          "g2": "True! @media print print preview aur paper output ko target karta hai.",
+          "g3": "and ke liye screen aur min-width: 768px dono zaroori hain."
+        },
+        "voice_script": "Dekho, CSS media query ko ek if-statement samjho! Pehle media type aata hai—screen, print, ya all. Phir parentheses mein feature check hota hai jaise (min-width: 768px) ya (orientation: landscape). Combine karne ke liye 'and' (space ke saath!), OR ke liye comma, aur negate karne ke liye 'not' use karo. Breakpoints jaise 576px, 768px, 992px par page smoothly adapt hota hai. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, CSS media query ko ek if-statement samjho! <break time=\"300ms\"/> Pehle media type aata hai—<prosody rate=\"92%\">screen</prosody>, <prosody rate=\"92%\">print</prosody>, ya <prosody rate=\"92%\">all</prosody>. Phir feature jaise <prosody rate=\"92%\">(min-width: 768px)</prosody>. <break time=\"300ms\"/> Combine karne ke liye <prosody rate=\"92%\">and</prosody> aur OR ke liye comma use karo. <break time=\"300ms\"/> Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch5-q8/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch5-q9",
@@ -459,7 +1164,10 @@
     "topic": "5 Media Query Recipes & Why Viewport Meta Tag Matters",
     "order": 9,
     "marks": null,
-    "prerequisites": ["html-ch1-q2", "html-ch5-q8"],
+    "prerequisites": [
+      "html-ch1-q2",
+      "html-ch5-q8"
+    ],
     "question": "Write one media query for each requirement:\n(a) hide nav and .ads when printed;\n(b) 18px font-size only on screens between 600px and 900px inclusive;\n(c) two-column layout only on screens >= 768px AND landscape;\n(d) reduce padding when screen < 480px OR when printed;\n(e) show .swipe-hint on everything except printers.\nAlso explain why a responsive page needs the viewport meta tag.",
     "simple_explanation": "Five real-world media queries in one shot! Notice the tiny details: `(b)` chains `screen and (min-width: 600px) and (max-width: 900px)`. `(d)` uses comma `,` for OR and `479px` for strictly '< 480px'. `(e)` uses `not print`! And NEVER forget `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">`—without it, phones lie and pretend they are 980px wide, so your mobile queries NEVER even fire!",
     "missing_basics": [
@@ -495,7 +1203,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "To target everything EXCEPT printers, write @media _____ print { ... }.",
-        "acceptable_answers": ["not"],
+        "acceptable_answers": [
+          "not"
+        ],
         "hint": "Negation operator.",
         "explanation": "@media not print excludes print media."
       },
@@ -510,7 +1220,87 @@
     "video_file": "",
     "video_title": "5 Media Queries + Why Viewport Meta Is Mandatory",
     "video_duration_seconds": 50,
-    "video_script": "Visual: 5 media query cards snap into place, then a phone screen shrinks from broken 980px zoom to crisp 390px layout when <meta name='viewport'> drops into <head>.\nVoiceover: Five rapid-fire media queries! Hide nav on print: @media print. Range 600 to 900: chain `and` between min-width and max-width. Landscape tablet: combine min-width: 768px and orientation: landscape. Under 480px OR print: separate with a comma! Everything except printers: @media not print. And NEVER forget the viewport meta tag—without it, phones fake a 980px screen and ignore your mobile styles!"
+    "video_script": "Visual: 5 media query cards snap into place, then a phone screen shrinks from broken 980px zoom to crisp 390px layout when <meta name='viewport'> drops into <head>.\nVoiceover: Five rapid-fire media queries! Hide nav on print: @media print. Range 600 to 900: chain `and` between min-width and max-width. Landscape tablet: combine min-width: 768px and orientation: landscape. Under 480px OR print: separate with a comma! Everything except printers: @media not print. And NEVER forget the viewport meta tag—without it, phones fake a 980px screen and ignore your mobile styles!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Five practical queries: `@media print` hides nav and `.ads`; `screen and (min-width: 600px) and (max-width: 900px)` targets 600–900px; `min-width: 768px` plus `orientation: landscape` targets wide landscape screens; a comma `,` joins `max-width: 479px` OR `print`; and `@media not print` excludes printers. Always include `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">` so phones don't pretend to be ~980px wide.",
+        "missing_basics": [
+          {
+            "term": "The 980px Mobile Illusion",
+            "explanation": "Without viewport meta, mobile browsers render desktop layouts in a virtual ~980px window and zoom out—breaking all your mobile media queries!"
+          }
+        ],
+        "real_life_example": "Forgetting the viewport meta tag is the #1 beginner reason why `@media (max-width: 600px)` works in desktop DevTools resize yet fails on an actual phone!",
+        "funny_example": "Testing responsive CSS without `<meta name=\"viewport\">` is like wearing binoculars backwards—your 390px phone puts on a 980px trenchcoat and tricks your CSS!",
+        "exam_answer": "(a) Hide nav & ads on print:\n    @media print { nav, .ads { display: none; } }\n\n(b) 18px font on screens 600px to 900px:\n    @media screen and (min-width: 600px) and (max-width: 900px) { body { font-size: 18px; } }\n\n(c) Two columns >= 768px AND landscape:\n    @media screen and (min-width: 768px) and (orientation: landscape) { .content { display: grid; grid-template-columns: 1fr 1fr; } }\n\n(d) Reduce padding < 480px OR print:\n    @media screen and (max-width: 479px), print { .container { padding: 8px; } }\n\n(e) Show hint on everything except printers:\n    @media not print { .swipe-hint { display: block; } }\n\nWhy viewport meta tag is essential:\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\nWithout it, phones pretend their viewport is ~980px wide and shrink the page tiny, preventing mobile breakpoints from triggering accurately.",
+        "key_points": [
+          "Chain ranges with `and`: (min-width: 600px) and (max-width: 900px).",
+          "Use comma `,` for OR: @media screen and (max-width: 479px), print.",
+          "Use `@media not print` to exclude printers.",
+          "Viewport meta tag forces mobile browsers to report true device-width instead of ~980px."
+        ],
+        "game_explanations": {
+          "g1": "Phones default to a ~980px virtual viewport without the viewport meta tag.",
+          "g2": "@media not print excludes print media.",
+          "g3": "True! Both min-width and max-width bounds are inclusive."
+        },
+        "voice_script": "Let's see five real-world media query recipes! Hide nav and ads on print with @media print. Target 600 to 900px by chaining min-width and max-width with 'and'. Combine min-width: 768px and orientation: landscape for wide tablets. Use a comma for OR—like max-width: 479px, print—and @media not print to skip printers. Above all, never forget the viewport meta tag, or phones fake a 980px screen and ignore mobile styles! Got it? Awesome!",
+        "ssml": "<speak>Let's see five real-world media query recipes! <break time=\"300ms\"/> Use <prosody rate=\"92%\">@media print</prosody> for printing, chain <prosody rate=\"92%\">and</prosody> for ranges like 600px to 900px, use a comma for OR, and <prosody rate=\"92%\">@media not print</prosody> to exclude printers. <break time=\"300ms\"/> Never forget the <prosody rate=\"92%\">viewport</prosody> meta tag, or phones fake a 980px width! <break time=\"300ms\"/> Got it? Awesome!</speak>",
+        "audio_file": "/audio/html-ch5-q9/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "पांच ज़रूरी मीडिया क्वेरी: `@media print` प्रिंट पर nav व `.ads` छुपाता है; `screen and (min-width: 600px) and (max-width: 900px)` 600–900px रेंज के लिए; `min-width: 768px` व `orientation: landscape` लैंडस्केप स्क्रीन के लिए; कॉमा `,` OR के लिए (`max-width: 479px, print`); और `@media not print` प्रिंटर को छोड़कर बाकी सबके लिए। `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">` ज़रूर लगाएं वरना फोन खुद को ~980px मान लेते हैं।",
+        "missing_basics": [
+          {
+            "term": "980px मोबाइल भ्रम",
+            "explanation": "viewport meta टैग के बिना मोबाइल ब्राउज़र डेस्कटॉप लेआउट को लगभग 980px की वर्चुअल विंडो में दिखाते हैं और ज़ूम आउट कर देते हैं—जिससे मोबाइल मीडिया क्वेरी काम नहीं करती!"
+          }
+        ],
+        "real_life_example": "viewport meta टैग भूल जाना ही सबसे आम कारण है कि डेस्कटॉप DevTools में `@media (max-width: 600px)` चलता है पर असली फोन पर फेल हो जाता है!",
+        "funny_example": "`<meta name=\"viewport\">` के बिना रिस्पॉन्सिव CSS टेस्ट करना दूरबीन को उल्टा पहनकर देखने जैसा है—आपका 390px का फोन 980px का कोट पहनकर CSS को धोखा दे देता है!",
+        "exam_answer": "(a) प्रिंट पर nav व ads छुपाना:\n    @media print { nav, .ads { display: none; } }\n\n(b) 600px से 900px स्क्रीन पर 18px फॉन्ट:\n    @media screen and (min-width: 600px) and (max-width: 900px) { body { font-size: 18px; } }\n\n(c) >= 768px और लैंडस्केप पर दो कॉलम:\n    @media screen and (min-width: 768px) and (orientation: landscape) { .content { display: grid; grid-template-columns: 1fr 1fr; } }\n\n(d) < 480px या प्रिंट पर कम पैडिंग:\n    @media screen and (max-width: 479px), print { .container { padding: 8px; } }\n\n(e) प्रिंटर को छोड़कर हर जगह हिंट दिखाना:\n    @media not print { .swipe-hint { display: block; } }\n\nviewport meta टैग क्यों ज़रूरी है:\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\nइसके बिना फोन अपने व्यूपोर्ट को ~980px मानकर पेज को छोटा कर देते हैं, जिससे मोबाइल ब्रेकपॉइंट्स सही से ट्रिगर नहीं होते।",
+        "key_points": [
+          "रेंज के लिए `and` से जोड़ें: (min-width: 600px) and (max-width: 900px)।",
+          "OR के लिए कॉमा `,` लगाएं: @media screen and (max-width: 479px), print।",
+          "प्रिंटर को हटाने के लिए `@media not print` लिखें।",
+          "Viewport meta टैग मोबाइल ब्राउज़र को ~980px के बजाय असली device-width रिपोर्ट करने के लिए बाध्य करता है।"
+        ],
+        "game_explanations": {
+          "g1": "viewport meta टैग के बिना फोन डिफ़ॉल्ट रूप से ~980px वर्चुअल व्यूपोर्ट लेते हैं।",
+          "g2": "@media not print प्रिंट मीडिया को बाहर रखता है।",
+          "g3": "सही! min-width और max-width दोनों सीमाएं inclusive होती हैं।"
+        },
+        "voice_script": "देखो, पांच काम की मीडिया क्वेरी एक साथ! प्रिंट पर छुपाने के लिए @media print। 600 से 900 की रेंज के लिए min-width और max-width को and से जोड़ो। 480px से कम या प्रिंट के लिए बीच में कॉमा लगाओ। और प्रिंटर को छोड़कर बाकी सबके लिए @media not print। सबसे ज़रूरी: head में viewport meta टैग कभी मत भूलना, वरना फोन खुद को 980px चौड़ा समझ लेता है! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, पांच काम की मीडिया क्वेरी एक साथ! <break time=\"300ms\"/> प्रिंट के लिए <prosody rate=\"92%\">@media print</prosody>, रेंज के लिए <prosody rate=\"92%\">and</prosody>, OR के लिए कॉमा, और प्रिंटर छोड़ने के लिए <prosody rate=\"92%\">@media not print</prosody>। <break time=\"300ms\"/> <prosody rate=\"92%\">viewport</prosody> meta टैग कभी मत भूलना, वरना फोन खुद को 980px मान लेता है! <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch5-q9/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Paanch practical media queries: `@media print` print par nav aur `.ads` hide karta hai; `screen and (min-width: 600px) and (max-width: 900px)` 600–900px range ke liye; `min-width: 768px` aur `orientation: landscape` wide landscape ke liye; comma `,` OR ke liye (`max-width: 479px, print`); aur `@media not print` printers ko chhod kar sabke liye. `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">` zaroor lagayein warna phones khud ko ~980px maante hain.",
+        "missing_basics": [
+          {
+            "term": "980px Mobile Illusion",
+            "explanation": "Viewport meta ke bina mobile browsers desktop layouts ko ~980px virtual window mein render karke zoom out kar dete hain—jisse mobile media queries break ho jaati hain!"
+          }
+        ],
+        "real_life_example": "Viewport meta tag bhoolna #1 beginner reason hai ki `@media (max-width: 600px)` desktop DevTools mein chalta hai par real phone par fail ho jaata hai!",
+        "funny_example": "`<meta name=\"viewport\">` ke bina responsive CSS test karna binoculars ulta pehenne jaisa hai—aapka 390px phone 980px ka trenchcoat pehen kar CSS ko trick kar deta hai!",
+        "exam_answer": "(a) Hide nav & ads on print:\n    @media print { nav, .ads { display: none; } }\n\n(b) 18px font on screens 600px to 900px:\n    @media screen and (min-width: 600px) and (max-width: 900px) { body { font-size: 18px; } }\n\n(c) Two columns >= 768px AND landscape:\n    @media screen and (min-width: 768px) and (orientation: landscape) { .content { display: grid; grid-template-columns: 1fr 1fr; } }\n\n(d) Reduce padding < 480px OR print:\n    @media screen and (max-width: 479px), print { .container { padding: 8px; } }\n\n(e) Show hint on everything except printers:\n    @media not print { .swipe-hint { display: block; } }\n\nViewport meta tag kyun essential hai:\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\nIske bina phones pretend karte hain ki unka viewport ~980px wide hai aur page ko tiny shrink kar dete hain, jisse mobile breakpoints trigger nahi hote.",
+        "key_points": [
+          "Ranges ko `and` se chain karein: (min-width: 600px) and (max-width: 900px).",
+          "OR ke liye comma `,` use karein: @media screen and (max-width: 479px), print.",
+          "Printers ko exclude karne ke liye `@media not print` use karein.",
+          "Viewport meta tag mobile browsers ko ~980px ke bajay true device-width report karne ko force karta hai."
+        ],
+        "game_explanations": {
+          "g1": "Viewport meta tag ke bina phones ~980px virtual viewport par default karte hain.",
+          "g2": "@media not print print media ko exclude karta hai.",
+          "g3": "True! min-width aur max-width dono bounds inclusive hote hain."
+        },
+        "voice_script": "Dekho, paanch rapid-fire media queries! Print par hide karne ke liye @media print. 600 se 900 range ke liye min-width aur max-width ko 'and' se jodo. 480px se kam OR print ke liye comma lagao. Printers chhod kar sabke liye @media not print. Aur head mein viewport meta tag kabhi mat bhoolna—warna phone khud ko 980px fake karega! Samajh aaya? Ekdum sahi!",
+        "ssml": "<speak>Dekho, paanch rapid-fire media queries! <break time=\"300ms\"/> Print ke liye <prosody rate=\"92%\">@media print</prosody>, range ke liye <prosody rate=\"92%\">and</prosody>, OR ke liye comma, aur printers chhodne ke liye <prosody rate=\"92%\">@media not print</prosody>. <break time=\"300ms\"/> Head mein <prosody rate=\"92%\">viewport</prosody> meta tag kabhi mat bhoolna, warna phone 980px fake karega! <break time=\"300ms\"/> Samajh aaya? Ekdum sahi!</speak>",
+        "audio_file": "/audio/html-ch5-q9/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch5-q10",
@@ -520,7 +1310,10 @@
     "topic": "Rewriting Desktop-First CSS to Mobile-First Flexbox",
     "order": 10,
     "marks": null,
-    "prerequisites": ["html-ch5-q2", "html-ch5-q9"],
+    "prerequisites": [
+      "html-ch5-q2",
+      "html-ch5-q9"
+    ],
     "question": "Rewrite a desktop-first .features layout to mobile-first so it shows 1 feature per row on phones, 2 per row from 768px, and 3 per row from 1024px, with images never overflowing. List the steps, what goes in <head>, and why mobile-first is preferred.",
     "simple_explanation": "Desktop-first starts wide and uses `max-width` to undo styles on phones. **Mobile-first** flips that! Write the simple 1-column phone layout FIRST with zero media queries (`flex-wrap: wrap; gap: 16px; .feature { flex: 0 0 100%; }`), then progressively enhance using `min-width`: at `768px` -> 2 per row (`calc(50% - 8px)`), at `1024px` -> 3 per row (`calc(33.333% - 11px)`). Don't forget viewport meta and `img { max-width: 100%; height: auto; }`!",
     "missing_basics": [
@@ -543,7 +1336,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which media query pattern does mobile-first CSS use to add columns on larger screens?",
-        "options": ["@media (max-width: ...)", "@media (min-width: ...)", "@media (max-height: ...)", "@media print"],
+        "options": [
+          "@media (max-width: ...)",
+          "@media (min-width: ...)",
+          "@media (max-height: ...)",
+          "@media print"
+        ],
         "answer_index": 1,
         "explanation": "Mobile-first starts at phone width and adds enhancements via min-width."
       },
@@ -551,7 +1349,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "With gap: 16px and 2 cards per row, we subtract half the gap from 50%: calc(50% - _____px).",
-        "acceptable_answers": ["8", "8px"],
+        "acceptable_answers": [
+          "8",
+          "8px"
+        ],
         "hint": "Half of 16px.",
         "explanation": "Two cards share one 16px gap, so each subtracts 8px."
       },
@@ -566,6 +1367,86 @@
     "video_file": "",
     "video_title": "Mobile-First Refactoring With min-width & calc()",
     "video_duration_seconds": 50,
-    "video_script": "Visual: Layout smoothly expands from 1 column (phone) -> 2 columns at 768px -> 3 columns at 1024px, showing calc(50% - 8px) accounting for the 16px gap.\nVoiceover: How do you convert desktop-first CSS to mobile-first? Flip the order! Step 1: put the viewport meta tag in <head>. Step 2: write the phone 1-column layout as your base—flex-wrap: wrap, gap: 16px, .feature at 100%, and images at max-width: 100%. Step 3: scale UP using min-width: 768px for 2 columns and 1024px for 3 columns, subtracting gap with calc()! Simpler base CSS, faster on phones!"
+    "video_script": "Visual: Layout smoothly expands from 1 column (phone) -> 2 columns at 768px -> 3 columns at 1024px, showing calc(50% - 8px) accounting for the 16px gap.\nVoiceover: How do you convert desktop-first CSS to mobile-first? Flip the order! Step 1: put the viewport meta tag in <head>. Step 2: write the phone 1-column layout as your base—flex-wrap: wrap, gap: 16px, .feature at 100%, and images at max-width: 100%. Step 3: scale UP using min-width: 768px for 2 columns and 1024px for 3 columns, subtracting gap with calc()! Simpler base CSS, faster on phones!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Mobile-first CSS writes the 1-column phone layout as the base (`flex-wrap: wrap; gap: 16px; .feature { flex: 0 0 100%; }`) with `img { max-width: 100%; height: auto; }` and the viewport meta tag in `<head>`. Then it scales up with `@media (min-width: 768px)` for 2 per row (`calc(50% - 8px)`) and `@media (min-width: 1024px)` for 3 per row (`calc(33.333% - 11px)`).",
+        "missing_basics": [
+          {
+            "term": "Why Subtract Gap in calc(50% - 8px)?",
+            "explanation": "With gap: 16px between 2 cards, 50% + 50% + 16px > 100%, which would wrap card 2 onto row 2! Subtracting half the gap (8px) makes both fit on 1 row cleanly."
+          }
+        ],
+        "real_life_example": "Over 60% of web traffic is mobile—mobile-first CSS ensures phones run the simplest, lightest base CSS without extra overrides.",
+        "funny_example": "Desktop-first packs a 3-column mansion and tries cramming it into a tent with overrides; mobile-first builds a solid 1-column tent first, then adds rooms as screen space grows!",
+        "exam_answer": "In HTML <head>:\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\nMobile-First CSS:\n* { box-sizing: border-box; }\n.features {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n.feature {\n  flex: 0 0 100%; /* 1 per row on phones */\n}\n.feature img {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}\n@media (min-width: 768px) {\n  .feature { flex: 0 0 calc(50% - 8px); } /* 2 per row */\n}\n@media (min-width: 1024px) {\n  .feature { flex: 0 0 calc(33.333% - 11px); } /* 3 per row */\n}\n\nWhy mobile-first is preferred:\n1. Majority of users browse on phones -> fast, simple base CSS with zero override bloat.\n2. Forces clean content prioritization.\n3. Progressive enhancement (adding columns via min-width) is cleaner than stripping desktop layouts down.",
+        "key_points": [
+          "Include <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> in <head>.",
+          "Base styles = phone (1 column, flex-wrap: wrap); scale up with @media (min-width: ...).",
+          "Account for gap with calc(50% - 8px) and calc(33.333% - 11px).",
+          "Prevent image overflow with max-width: 100%; height: auto;."
+        ],
+        "game_explanations": {
+          "g1": "Mobile-first starts at phone width and adds enhancements via min-width.",
+          "g2": "Two cards share one 16px gap, so each subtracts 8px.",
+          "g3": "False! That's desktop-first. Mobile-first writes the 1-column phone layout as the base rule."
+        },
+        "voice_script": "Let's see how to rewrite desktop-first CSS into mobile-first! Put the viewport meta tag in head, then write the 1-column phone layout as your base: flex-wrap: wrap, gap: 16px, .feature at 100%, and images at max-width: 100%. Next, scale up using min-width: 768px for 2 columns and 1024px for 3 columns, subtracting the gap with calc(). Mobile-first keeps base CSS light and fast for phones. Got it? You finished Chapter 5!",
+        "ssml": "<speak>Let's see how to rewrite desktop-first CSS into mobile-first! <break time=\"300ms\"/> Put the <prosody rate=\"92%\">viewport</prosody> meta tag in head, and write the 1-column phone layout as your base. <break time=\"300ms\"/> Then scale up using <prosody rate=\"92%\">min-width: 768px</prosody> and <prosody rate=\"92%\">1024px</prosody>, subtracting the gap with <prosody rate=\"92%\">calc()</prosody>. <break time=\"300ms\"/> Got it? You finished Chapter 5!</speak>",
+        "audio_file": "/audio/html-ch5-q10/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "मोबाइल-फर्स्ट CSS में सबसे पहले 1-कॉलम फोन लेआउट बेस के रूप में लिखा जाता है (`flex-wrap: wrap; gap: 16px; .feature { flex: 0 0 100%; }`), साथ में `img { max-width: 100%; height: auto; }` और `<head>` में viewport meta टैग। फिर `@media (min-width: 768px)` पर 2 कॉलम (`calc(50% - 8px)`) और `@media (min-width: 1024px)` पर 3 कॉलम (`calc(33.333% - 11px)`) जोड़े जाते हैं।",
+        "missing_basics": [
+          {
+            "term": "calc(50% - 8px) में गैप क्यों घटाते हैं?",
+            "explanation": "2 कार्ड के बीच gap: 16px होने से 50% + 50% + 16px > 100% हो जाता है, जिससे दूसरा कार्ड अगली लाइन में चला जाएगा! आधा गैप (8px) घटाने से दोनों 1 लाइन में साफ फिट होते हैं।"
+          }
+        ],
+        "real_life_example": "60% से ज्यादा वेब ट्रैफिक मोबाइल से आता है—मोबाइल-फर्स्ट CSS सुनिश्चित करती है कि फोन पर सबसे हल्की और सरल बेस CSS चले।",
+        "funny_example": "डेस्कटॉप-फर्स्ट पहले 3-मंज़िला महल बनाता है फिर उसे तंबू में ठुंसने की कोशिश करता है; मोबाइल-फर्स्ट पहले मजबूत 1-कॉलम तंबू बनाता है और जगह बढ़ने पर कमरे जोड़ता है!",
+        "exam_answer": "HTML <head> में:\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\nमोबाइल-फर्स्ट CSS:\n* { box-sizing: border-box; }\n.features {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n.feature {\n  flex: 0 0 100%; /* फोन पर 1 प्रति रो */\n}\n.feature img {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}\n@media (min-width: 768px) {\n  .feature { flex: 0 0 calc(50% - 8px); } /* 2 प्रति रो */\n}\n@media (min-width: 1024px) {\n  .feature { flex: 0 0 calc(33.333% - 11px); } /* 3 प्रति रो */\n}\n\nमोबाइल-फर्स्ट क्यों बेहतर है:\n1. ज्यादातर यूज़र फोन पर ब्राउज़ करते हैं -> बिना ओवरराइड के तेज़ और सरल बेस CSS।\n2. सामग्री की प्राथमिकता साफ तय होती है।\n3. प्रोग्रेसिव एनहांसमेंट (min-width से कॉलम जोड़ना) बड़े लेआउट को तोड़कर छोटा करने से ज्यादा साफ है।",
+        "key_points": [
+          "<head> में <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> शामिल करें।",
+          "बेस स्टाइल = फोन (1 कॉलम, flex-wrap: wrap); @media (min-width: ...) से बढ़ाएं।",
+          "calc(50% - 8px) और calc(33.333% - 11px) से gap को एडजस्ट करें।",
+          "max-width: 100%; height: auto; से इमेज ओवरफ्लो रोकें।"
+        ],
+        "game_explanations": {
+          "g1": "मोबाइल-फर्स्ट फोन चौड़ाई से शुरू होता है और min-width से विस्तार करता है।",
+          "g2": "दो कार्ड्स के बीच एक 16px गैप है, इसलिए प्रत्येक में से 8px घटाते हैं।",
+          "g3": "गलत! यह डेस्कटॉप-फर्स्ट है। मोबाइल-फर्स्ट में 1-कॉलम फोन लेआउट बेस नियम होता है।"
+        },
+        "voice_script": "देखो, डेस्कटॉप-फर्स्ट CSS को मोबाइल-फर्स्ट में कैसे बदलें! सबसे पहले head में viewport meta टैग लगाओ, और बेस स्टाइल में फोन के लिए 1-कॉलम लेआउट लिखो—flex-wrap: wrap, gap: 16px, .feature 100% और इमेज पर max-width: 100%। फिर min-width: 768px पर 2 कॉलम और 1024px पर 3 कॉलम बढ़ाओ, और calc() से गैप घटाना मत भूलना। इससे फोन पर कोड तेज़ और हल्का रहता है। समझ आया? चैप्टर 5 पूरा हुआ, शाबाश!",
+        "ssml": "<speak>देखो, डेस्कटॉप-फर्स्ट CSS को मोबाइल-फर्स्ट में कैसे बदलें! <break time=\"300ms\"/> सबसे पहले <prosody rate=\"92%\">viewport</prosody> meta टैग लगाओ और बेस में 1-कॉलम फोन लेआउट लिखो। <break time=\"300ms\"/> फिर <prosody rate=\"92%\">min-width: 768px</prosody> और <prosody rate=\"92%\">1024px</prosody> से कॉलम बढ़ाओ, और <prosody rate=\"92%\">calc()</prosody> से गैप घटाओ। <break time=\"300ms\"/> समझ आया? चैप्टर 5 पूरा हुआ, शाबाश!</speak>",
+        "audio_file": "/audio/html-ch5-q10/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Mobile-first CSS mein base rule 1-column phone layout hota hai (`flex-wrap: wrap; gap: 16px; .feature { flex: 0 0 100%; }`) with `img { max-width: 100%; height: auto; }` aur `<head>` mein viewport meta tag. Phir `@media (min-width: 768px)` par 2 per row (`calc(50% - 8px)`) aur `@media (min-width: 1024px)` par 3 per row (`calc(33.333% - 11px)`) scale up karte hain.",
+        "missing_basics": [
+          {
+            "term": "calc(50% - 8px) mein Gap Kyun Subtract Karte Hain?",
+            "explanation": "2 cards ke beech gap: 16px hone se 50% + 50% + 16px > 100% ho jaata hai, jo card 2 ko row 2 par bhej dega! Half gap (8px) subtract karne se dono 1 row par cleanly fit hote hain."
+          }
+        ],
+        "real_life_example": "60% se zyada web traffic mobile hai—mobile-first CSS ensure karti hai ki phones bina extra overrides ke simplest, lightest base CSS run karein.",
+        "funny_example": "Desktop-first 3-column mansion pack karke tent mein fit karne ki koshish karta hai; mobile-first pehle solid 1-column tent banata hai, phir screen badhne par rooms add karta hai!",
+        "exam_answer": "HTML <head> mein:\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\nMobile-First CSS:\n* { box-sizing: border-box; }\n.features {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n.feature {\n  flex: 0 0 100%; /* phones par 1 per row */\n}\n.feature img {\n  max-width: 100%;\n  height: auto;\n  display: block;\n}\n@media (min-width: 768px) {\n  .feature { flex: 0 0 calc(50% - 8px); } /* 2 per row */\n}\n@media (min-width: 1024px) {\n  .feature { flex: 0 0 calc(33.333% - 11px); } /* 3 per row */\n}\n\nMobile-first kyun preferred hai:\n1. Majority users phones par browse karte hain -> fast, simple base CSS with zero override bloat.\n2. Clean content prioritization force karta hai.\n3. Progressive enhancement (min-width se columns add karna) desktop layouts strip down karne se zyada clean hai.",
+        "key_points": [
+          "<head> mein <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> include karein.",
+          "Base styles = phone (1 column, flex-wrap: wrap); @media (min-width: ...) se scale up karein.",
+          "calc(50% - 8px) aur calc(33.333% - 11px) se gap account karein.",
+          "max-width: 100%; height: auto; se image overflow prevent karein."
+        ],
+        "game_explanations": {
+          "g1": "Mobile-first phone width se start hota hai aur min-width se enhancements add karta hai.",
+          "g2": "Do cards ek 16px gap share karte hain, isliye har ek 8px subtract karta hai.",
+          "g3": "False! Wo desktop-first hai. Mobile-first 1-column phone layout ko base rule likhta hai."
+        },
+        "voice_script": "Dekho, desktop-first CSS ko mobile-first mein kaise badalte hain! Head mein viewport meta tag lagao, aur base mein 1-column phone layout likho: flex-wrap: wrap, gap: 16px, .feature 100%, aur images max-width: 100%. Phir min-width: 768px par 2 columns aur 1024px par 3 columns scale up karo, calc() se gap minus karke. Simple base CSS aur phones par super fast! Samajh aaya? Chapter 5 complete, shabash!",
+        "ssml": "<speak>Dekho, desktop-first CSS ko mobile-first mein kaise badalte hain! <break time=\"300ms\"/> Head mein <prosody rate=\"92%\">viewport</prosody> meta tag lagao aur base mein 1-column phone layout likho. <break time=\"300ms\"/> Phir <prosody rate=\"92%\">min-width: 768px</prosody> aur <prosody rate=\"92%\">1024px</prosody> se scale up karo, aur <prosody rate=\"92%\">calc()</prosody> se gap minus karo. <break time=\"300ms\"/> Samajh aaya? Chapter 5 complete, shabash!</speak>",
+        "audio_file": "/audio/html-ch5-q10/hinglish.mp3"
+      }
+    }
   }
 ]

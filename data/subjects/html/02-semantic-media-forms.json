@@ -7,7 +7,9 @@
     "topic": "Identifying Semantic Elements (<article> vs <div>)",
     "order": 1,
     "marks": null,
-    "prerequisites": ["html-ch1-q2"],
+    "prerequisites": [
+      "html-ch1-q2"
+    ],
     "question": "Which of the following elements is semantic, that is, its name tells you what kind of content it holds?\na) <div>\nb) <span>\nc) <article>\nd) <br>",
     "simple_explanation": "A 'semantic' tag describes its MEANING just by its name! Looking at <div> or <span> tells you zero about what's inside. Looking at <article> immediately tells browsers, screen readers, and humans: 'This is a self-contained story or post!'",
     "missing_basics": [
@@ -29,7 +31,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which pair consists ONLY of non-semantic generic containers?",
-        "options": ["<main> and <nav>", "<div> and <span>", "<article> and <aside>", "<header> and <footer>"],
+        "options": [
+          "<main> and <nav>",
+          "<div> and <span>",
+          "<article> and <aside>",
+          "<header> and <footer>"
+        ],
         "answer_index": 1,
         "explanation": "<div> and <span> carry no semantic meaning on their own."
       },
@@ -44,7 +51,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "A generic inline non-semantic container is _____.",
-        "acceptable_answers": ["<span>", "span"],
+        "acceptable_answers": [
+          "<span>",
+          "span"
+        ],
         "hint": "Paired with <div> (block), this one is inline.",
         "explanation": "<span> is the inline non-semantic wrapper."
       }
@@ -52,7 +62,84 @@
     "video_file": "",
     "video_title": "Semantic Tags: Labeled vs Mystery Boxes",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Plain brown boxes labeled <div> and <span> sit next to color-coded labeled boxes <header>, <nav>, <article>, <footer>.\nVoiceover: What makes an HTML tag 'semantic'? Its name tells you what's inside! <div> and <span> are mystery cardboard boxes—they say nothing about their content. <article>, <nav>, <main>, and <footer> are clearly labeled! Screen readers and search engines love semantic tags because they know right away what each part of your page means."
+    "video_script": "Visual: Plain brown boxes labeled <div> and <span> sit next to color-coded labeled boxes <header>, <nav>, <article>, <footer>.\nVoiceover: What makes an HTML tag 'semantic'? Its name tells you what's inside! <div> and <span> are mystery cardboard boxes—they say nothing about their content. <article>, <nav>, <main>, and <footer> are clearly labeled! Screen readers and search engines love semantic tags because they know right away what each part of your page means.",
+    "languages": {
+      "en": {
+        "simple_explanation": "A 'semantic' tag describes its MEANING just by its name! Looking at <div> or <span> tells you zero about what's inside. Looking at <article> immediately tells browsers, screen readers, and humans: 'This is a self-contained story or post!'",
+        "missing_basics": [
+          {
+            "term": "Semantic vs Non-Semantic Tags",
+            "explanation": "Semantic tags (<header>, <nav>, <main>, <article>, <section>, <aside>, <footer>) carry meaning; <div> and <span> are generic boxes."
+          }
+        ],
+        "real_life_example": "Screen readers let blind users jump straight to <main>, <nav>, or <article> landmarks—something <div> soup cannot offer.",
+        "funny_example": "<div> and <span> are cardboard boxes with no labels; <article> is a clearly labeled 'Blog Post' box so nobody opens the wrong box looking for socks!",
+        "exam_answer": "Correct Option: c) <article>\n\nExplanation:\n- <article> clearly describes independent, self-contained content (like a blog post or news story).\n- <div> (block) and <span> (inline) are non-semantic generic containers.\n- <br> is simply a line break.",
+        "key_points": [
+          "Semantic elements describe the meaning/role of their content.",
+          "<article>, <header>, <nav>, <main>, <section>, <aside>, <footer> are semantic.",
+          "<div> and <span> are non-semantic generic wrappers."
+        ],
+        "game_explanations": {
+          "g1": "<div> and <span> carry no semantic meaning on their own.",
+          "g2": "True! Its name clearly indicates self-contained content.",
+          "g3": "<span> is the inline non-semantic wrapper."
+        },
+        "voice_script": "Let's see what makes an HTML tag semantic! A semantic tag tells you what kind of content is inside just by its name. Look at div and span—they are generic boxes that say nothing about their content, and br is just a line break. On the other hand, article immediately tells browsers, screen readers, and developers that it holds an independent, self-contained post or story. Other semantic tags include header, nav, main, section, aside, and footer. Got it? Semantic equals meaningful name. Nice!",
+        "ssml": "<speak>Let's see what makes an HTML tag <prosody rate=\"92%\">semantic</prosody>!<break time=\"300ms\"/>A semantic tag tells you what kind of content is inside just by its name. Look at <prosody rate=\"92%\">div</prosody> and <prosody rate=\"92%\">span</prosody>—they are generic boxes that say nothing about their content, and br is just a line break.<break time=\"300ms\"/>On the other hand, <prosody rate=\"92%\">article</prosody> immediately tells browsers, screen readers, and developers that it holds an independent, self-contained post or story. Got it? Semantic equals meaningful name. Nice!</speak>",
+        "audio_file": "/audio/html-ch2-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "\"Semantic\" tag वह होता है जिसका नाम ही उसका मतलब बता दे! <div> या <span> देखकर कुछ पता नहीं चलता कि अंदर क्या है। लेकिन <article> देखते ही browser, screen reader और इंसान समझ जाते हैं: \"यह एक पूरी स्वतंत्र कहानी या post है!\"",
+        "missing_basics": [
+          {
+            "term": "Semantic vs Non-Semantic Tags",
+            "explanation": "Semantic tags (<header>, <nav>, <main>, <article>, <section>, <aside>, <footer>) का साफ मतलब होता है; <div> और <span> बस साधारण डिब्बे हैं।"
+          }
+        ],
+        "real_life_example": "Screen readers की मदद से दृष्टिबाधित users सीधे <main>, <nav>, या <article> पर जा सकते हैं—सिर्फ <div> के ढेर से यह मुमकिन नहीं होता।",
+        "funny_example": "<div> और <span> बिना नाम वाले गत्ते के डिब्बे हैं; <article> पर साफ \"Blog Post\" लिखा है ताकि कोई मोज़े ढूंढते हुए गलत डिब्बा न खोले!",
+        "exam_answer": "सही विकल्प: c) <article>\n\nव्याख्या:\n- <article> स्वतंत्र और अपने आप में पूरे content (जैसे blog post या news story) को दिखाता है।\n- <div> (block) और <span> (inline) non-semantic साधारण containers हैं।\n- <br> सिर्फ एक line break है।",
+        "key_points": [
+          "Semantic elements अपने content का मतलब और भूमिका बताते हैं।",
+          "<article>, <header>, <nav>, <main>, <section>, <aside>, <footer> semantic हैं।",
+          "<div> और <span> non-semantic साधारण wrappers हैं।"
+        ],
+        "game_explanations": {
+          "g1": "<div> और <span> का अपने आप में कोई semantic मतलब नहीं होता।",
+          "g2": "सही! इसका नाम साफ तौर पर स्वतंत्र content को दिखाता है।",
+          "g3": "<span> inline non-semantic wrapper है।"
+        },
+        "voice_script": "देखो, semantic tag का मतलब समझते हैं। Semantic का सीधा अर्थ है ऐसा tag जिसका नाम ही बता दे कि उसके अंदर क्या रखा है। जैसे div और span साधारण डिब्बे हैं, उनसे अंदर के content का कोई अंदाज़ा नहीं लगता, और br तो बस line तोड़ता है। लेकिन article नाम सुनते ही browser, screen reader और हम समझ जाते हैं कि यह एक पूरी खबर या post है। ऐसे ही header, nav, main, section, aside और footer भी semantic हैं। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">semantic tag</prosody> का मतलब समझते हैं।<break time=\"300ms\"/>Semantic का सीधा अर्थ है ऐसा tag जिसका नाम ही बता दे कि उसके अंदर क्या रखा है। जैसे <prosody rate=\"92%\">div</prosody> और <prosody rate=\"92%\">span</prosody> साधारण डिब्बे हैं, उनसे अंदर के content का अंदाज़ा नहीं लगता, और br बस line तोड़ता है।<break time=\"300ms\"/>लेकिन <prosody rate=\"92%\">article</prosody> नाम सुनते ही browser और screen reader समझ जाते हैं कि यह एक पूरी खबर या post है। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch2-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Ek \"semantic\" tag apne naam se hi apna MEANING bata deta hai! <div> ya <span> dekh kar zero pata chalta hai ki andar kya hai. Lekin <article> dekhte hi browsers, screen readers aur humans samajh jate hain: \"Yeh ek self-contained story ya post hai!\"",
+        "missing_basics": [
+          {
+            "term": "Semantic vs Non-Semantic Tags",
+            "explanation": "Semantic tags (<header>, <nav>, <main>, <article>, <section>, <aside>, <footer>) meaning carry karte hain; <div> aur <span> generic boxes hain."
+          }
+        ],
+        "real_life_example": "Screen readers blind users ko seedha <main>, <nav>, ya <article> landmarks par jump karne dete hain—jo <div> soup mein possible nahi hota.",
+        "funny_example": "<div> aur <span> bina label wale cardboard boxes hain; <article> ek clearly labeled \"Blog Post\" box hai taaki koi socks dhundhte hue galat box na khole!",
+        "exam_answer": "Correct Option: c) <article>\n\nExplanation:\n- <article> independent, self-contained content (jaise blog post ya news story) ko clearly describe karta hai.\n- <div> (block) aur <span> (inline) non-semantic generic containers hain.\n- <br> sirf ek line break hai.",
+        "key_points": [
+          "Semantic elements apne content ka meaning/role describe karte hain.",
+          "<article>, <header>, <nav>, <main>, <section>, <aside>, <footer> semantic hain.",
+          "<div> aur <span> non-semantic generic wrappers hain."
+        ],
+        "game_explanations": {
+          "g1": "<div> aur <span> khud mein koi semantic meaning carry nahi karte.",
+          "g2": "True! Iska naam clearly self-contained content indicate karta hai.",
+          "g3": "<span> inline non-semantic wrapper hai."
+        },
+        "voice_script": "Dekho, semantic tag kya hota hai yeh samajhte hain. Semantic tag woh hai jo apne naam se hi bata de ki uske andar kya content hai. Jaise div aur span sirf generic boxes hain, unse kuch pata nahi chalta, aur br bas ek line break hai. Lekin article dekhte hi browser, screen reader aur developer samajh jate hain ki yeh ek independent post ya story hai. Aise hi header, nav, main, section, aside aur footer bhi semantic hain. Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">semantic tag</prosody> kya hota hai yeh samajhte hain.<break time=\"300ms\"/>Semantic tag woh hai jo apne naam se hi bata de ki uske andar kya content hai. Jaise <prosody rate=\"92%\">div</prosody> aur <prosody rate=\"92%\">span</prosody> sirf generic boxes hain, aur br bas ek line break hai.<break time=\"300ms\"/>Lekin <prosody rate=\"92%\">article</prosody> dekhte hi browser aur screen reader samajh jate hain ki yeh ek independent post ya story hai. Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/html-ch2-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch2-q2",
@@ -62,7 +149,9 @@
     "topic": "When to Use <aside> for Sidebars & Related Boxes",
     "order": 2,
     "marks": null,
-    "prerequisites": ["html-ch2-q1"],
+    "prerequisites": [
+      "html-ch2-q1"
+    ],
     "question": "A blog page has a box on the right showing 'Related posts' and an advertisement, which are only loosely connected to the main post. Which HTML5 element suits this box?\na) <nav>\nb) <aside>\nc) <section>\nd) <footer>",
     "simple_explanation": "<aside> is built specifically for 'side' content that relates loosely to the main story—like sidebars, related post boxes, author bios, or ads. You could remove the <aside> and the main article still makes total sense!",
     "missing_basics": [
@@ -84,7 +173,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "Use the _____ element for a sidebar containing related links and ads.",
-        "acceptable_answers": ["<aside>", "aside"],
+        "acceptable_answers": [
+          "<aside>",
+          "aside"
+        ],
         "hint": "Think 'content on the side'.",
         "explanation": "<aside> is made for indirect/sidebar content."
       },
@@ -99,7 +191,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "Which tag is best for the copyright line and contact links at the bottom of a page?",
-        "options": ["<aside>", "<footer>", "<header>", "<main>"],
+        "options": [
+          "<aside>",
+          "<footer>",
+          "<header>",
+          "<main>"
+        ],
         "answer_index": 1,
         "explanation": "<footer> holds closing info like copyright and contact links."
       }
@@ -107,7 +204,84 @@
     "video_file": "",
     "video_title": "<aside> Explained in 30 Seconds",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Blog layout highlights main article in the middle and the right-hand 'Related Posts + Ad' column glowing as <aside>.\nVoiceover: Got a sidebar with 'Related posts' or an ad next to your blog post? That's <aside>! Think of <aside> as 'by the way' content—loosely connected to the main story, sitting on the side. Use <nav> for menus, <main> for the core content, and <aside> for supporting sidebars!"
+    "video_script": "Visual: Blog layout highlights main article in the middle and the right-hand 'Related Posts + Ad' column glowing as <aside>.\nVoiceover: Got a sidebar with 'Related posts' or an ad next to your blog post? That's <aside>! Think of <aside> as 'by the way' content—loosely connected to the main story, sitting on the side. Use <nav> for menus, <main> for the core content, and <aside> for supporting sidebars!",
+    "languages": {
+      "en": {
+        "simple_explanation": "<aside> is built specifically for 'side' content that relates loosely to the main story—like sidebars, related post boxes, author bios, or ads. You could remove the <aside> and the main article still makes total sense!",
+        "missing_basics": [
+          {
+            "term": "<aside> vs <nav>",
+            "explanation": "<nav> holds major site navigation menus; <aside> holds tangent/supporting sidebar content."
+          }
+        ],
+        "real_life_example": "News sites put 'Trending Today' or 'Sponsored' sidebars inside <aside>.",
+        "funny_example": "In conversation, saying 'By the way...' is literally an aside—extra info on the side that isn't the main story!",
+        "exam_answer": "Correct Option: b) <aside>\n\nExplanation:\n- <aside> represents content tangentially or indirectly related to the surrounding main content (sidebars, related links, callouts, ads).\n- <nav> is reserved for primary navigation links; <footer> is for bottom credits/copyright.",
+        "key_points": [
+          "<aside> holds sidebars, related posts, callouts, or ads.",
+          "Removing <aside> leaves the main content complete.",
+          "<nav> is for major navigation menus, not general sidebars."
+        ],
+        "game_explanations": {
+          "g1": "<aside> is made for indirect/sidebar content.",
+          "g2": "False! Primary navigation menus belong inside <nav>.",
+          "g3": "<footer> holds closing info like copyright and contact links."
+        },
+        "voice_script": "Let's see when to use the aside tag! Imagine a blog page with a box on the right showing Related posts and an ad. That's loosely connected to the main post—if you removed it, the main article would still make complete sense. That's exactly what aside is for: sidebars, callouts, related links, or ads. Remember, don't mix it up with nav, which is for major navigation menus, or footer, which is for bottom copyright info. Got it? Aside equals supporting side content!",
+        "ssml": "<speak>Let's see when to use the <prosody rate=\"92%\">aside tag</prosody>!<break time=\"300ms\"/>Imagine a blog page with a box on the right showing Related posts and an ad. That's loosely connected to the main post—if you removed it, the main article would still make complete sense.<break time=\"300ms\"/>That's exactly what <prosody rate=\"92%\">aside</prosody> is for: sidebars, callouts, related links, or ads. Remember, use <prosody rate=\"92%\">nav</prosody> for major navigation menus and <prosody rate=\"92%\">footer</prosody> for bottom copyright info. Got it? Aside equals supporting side content!</speak>",
+        "audio_file": "/audio/html-ch2-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "<aside> खास तौर पर उस \"side\" content के लिए बना है जो मुख्य कहानी से हल्का-सा जुड़ा हो—जैसे sidebars, related posts के डिब्बे, author bio, या ads। अगर आप <aside> हटा भी दें, तब भी मुख्य लेख पूरी तरह समझ आता है!",
+        "missing_basics": [
+          {
+            "term": "<aside> vs <nav>",
+            "explanation": "<nav> में website के मुख्य navigation menus आते हैं; <aside> में अलग से दिखने वाला sidebar content आता है।"
+          }
+        ],
+        "real_life_example": "News websites \"Trending Today\" या \"Sponsored\" वाले sidebars को <aside> के अंदर रखती हैं।",
+        "funny_example": "बातचीत में \"वैसे, एक बात और...\" कहना ही असल में aside है—मुख्य कहानी के बगल में थोड़ी अतिरिक्त जानकारी!",
+        "exam_answer": "सही विकल्प: b) <aside>\n\nव्याख्या:\n- <aside> मुख्य content से अप्रत्यक्ष या हल्के रूप से जुड़े content (sidebars, related links, callouts, ads) को दिखाता है।\n- <nav> मुख्य navigation links के लिए है; <footer> नीचे की copyright/संपर्क जानकारी के लिए है।",
+        "key_points": [
+          "<aside> में sidebars, related posts, callouts या ads रखे जाते हैं।",
+          "<aside> हटाने पर भी मुख्य content अधूरा नहीं लगता।",
+          "<nav> मुख्य navigation menus के लिए है, सामान्य sidebars के लिए नहीं।"
+        ],
+        "game_explanations": {
+          "g1": "<aside> अप्रत्यक्ष या sidebar content के लिए बना है।",
+          "g2": "गलत! मुख्य navigation menus <nav> के अंदर होने चाहिए।",
+          "g3": "<footer> नीचे की copyright और contact links जैसी जानकारी रखता है।"
+        },
+        "voice_script": "देखो, aside tag कब लगाते हैं। मान लो एक blog page पर दाईं तरफ एक डिब्बा है जिसमें Related posts और एक ad दिख रहा है। यह मुख्य लेख से बस हल्का-सा जुड़ा है—अगर इसे हटा भी दें, तो मुख्य लेख पूरा रहेगा। ऐसी ही चीज़ों के लिए aside बना है। ध्यान रखना, इसे nav से मत मिलाना क्योंकि nav मुख्य menu के लिए होता है, और footer नीचे copyright के लिए। समझ आया? बढ़िया!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">aside tag</prosody> कब लगाते हैं।<break time=\"300ms\"/>मान लो एक blog page पर दाईं तरफ एक डिब्बा है जिसमें Related posts और एक ad दिख रहा है। यह मुख्य लेख से बस हल्का-सा जुड़ा है—अगर इसे हटा भी दें, तो मुख्य लेख पूरा रहेगा।<break time=\"300ms\"/>ऐसी ही चीज़ों के लिए <prosody rate=\"92%\">aside</prosody> बना है। ध्यान रखना, <prosody rate=\"92%\">nav</prosody> मुख्य menu के लिए होता है, और <prosody rate=\"92%\">footer</prosody> नीचे copyright के लिए। समझ आया? बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch2-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "<aside> specially us \"side\" content ke liye bana hai jo main story se loosely connected ho—jaise sidebars, related post boxes, author bios, ya ads. Agar aap <aside> hata bhi do, tab bhi main article poori tarah samajh aata hai!",
+        "missing_basics": [
+          {
+            "term": "<aside> vs <nav>",
+            "explanation": "<nav> major site navigation menus hold karta hai; <aside> tangent ya supporting sidebar content hold karta hai."
+          }
+        ],
+        "real_life_example": "News sites \"Trending Today\" ya \"Sponsored\" sidebars ko <aside> ke andar rakhti hain.",
+        "funny_example": "Baat karte waqt \"By the way...\" bolna hi literally aside hai—side mein extra info jo main story nahi hai!",
+        "exam_answer": "Correct Option: b) <aside>\n\nExplanation:\n- <aside> aise content ko represent karta hai jo surrounding main content se tangentially ya indirectly related ho (sidebars, related links, callouts, ads).\n- <nav> primary navigation links ke liye hai; <footer> bottom credits/copyright ke liye hai.",
+        "key_points": [
+          "<aside> sidebars, related posts, callouts, ya ads hold karta hai.",
+          "<aside> hatane par bhi main content complete rehta hai.",
+          "<nav> major navigation menus ke liye hai, general sidebars ke liye nahi."
+        ],
+        "game_explanations": {
+          "g1": "<aside> indirect/sidebar content ke liye bana hai.",
+          "g2": "False! Primary navigation menus <nav> ke andar aate hain.",
+          "g3": "<footer> copyright aur contact links jaisi closing info hold karta hai."
+        },
+        "voice_script": "Dekho, aside tag kab use karna hai. Maan lo ek blog page par right side mein ek box hai jisme Related posts aur ek ad hai. Yeh main post se bas loosely connected hai—ise hata do toh bhi main post complete rahegi. Aisi sidebars aur related boxes ke liye aside bana hai. Yaad rakhna, nav major menus ke liye hai aur footer bottom copyright ke liye. Samajh aaya? Simple!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">aside tag</prosody> kab use karna hai.<break time=\"300ms\"/>Maan lo ek blog page par right side mein ek box hai jisme Related posts aur ek ad hai. Yeh main post se bas loosely connected hai—ise hata do toh bhi main post complete rahegi.<break time=\"300ms\"/>Aisi sidebars aur related boxes ke liye <prosody rate=\"92%\">aside</prosody> bana hai. Yaad rakhna, <prosody rate=\"92%\">nav</prosody> major menus ke liye hai aur <prosody rate=\"92%\">footer</prosody> bottom copyright ke liye. Samajh aaya? Simple!</speak>",
+        "audio_file": "/audio/html-ch2-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch2-q3",
@@ -117,7 +291,9 @@
     "topic": "Full Page Landmark Layout (<header> to <footer>)",
     "order": 3,
     "marks": null,
-    "prerequisites": ["html-ch2-q2"],
+    "prerequisites": [
+      "html-ch2-q2"
+    ],
     "question": "Differentiate between semantic and non-semantic elements, and show how <header>, <nav>, <main>, <section>, <article>, <aside> and <footer> are used to structure a web page.",
     "simple_explanation": "Picture a newspaper front page: top banner is <header>, menu bar is <nav>, main reading area is <main> (holding thematic <section>s or standalone <article>s), side column is <aside>, and bottom copyright is <footer>. Only ONE <main> should be visible per page!",
     "missing_basics": [
@@ -141,10 +317,22 @@
         "type": "match",
         "prompt": "Match all 4 page landmarks to their positions",
         "pairs": [
-          { "left": "<header>", "right": "Top logo and title" },
-          { "left": "<nav>", "right": "Menu links" },
-          { "left": "<main>", "right": "Unique central content" },
-          { "left": "<footer>", "right": "Bottom copyright" }
+          {
+            "left": "<header>",
+            "right": "Top logo and title"
+          },
+          {
+            "left": "<nav>",
+            "right": "Menu links"
+          },
+          {
+            "left": "<main>",
+            "right": "Unique central content"
+          },
+          {
+            "left": "<footer>",
+            "right": "Bottom copyright"
+          }
         ],
         "explanation": "Together they form the top-to-bottom HTML5 skeleton."
       },
@@ -159,7 +347,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "A thematic grouping inside <main> with its own heading is a _____.",
-        "acceptable_answers": ["<section>", "section"],
+        "acceptable_answers": [
+          "<section>",
+          "section"
+        ],
         "hint": "Starts with s...",
         "explanation": "<section> groups related content by theme."
       }
@@ -167,7 +358,87 @@
     "video_file": "",
     "video_title": "The 7 HTML5 Semantic Landmarks Tour",
     "video_duration_seconds": 50,
-    "video_script": "Visual: Wireframe builds top-to-bottom: <header>, <nav>, <main> containing <section> + <article>, <aside> beside it, and <footer> at the bottom.\nVoiceover: Here's how the 7 semantic landmarks build a real webpage! At the top: <header> for your logo and title, and <nav> for menu links. In the middle: ONE <main> wrapper holding thematic <section> blocks and standalone <article> stories. On the side: <aside> for related boxes. At the bottom: <footer> for copyright. Clean, accessible, SEO-friendly!"
+    "video_script": "Visual: Wireframe builds top-to-bottom: <header>, <nav>, <main> containing <section> + <article>, <aside> beside it, and <footer> at the bottom.\nVoiceover: Here's how the 7 semantic landmarks build a real webpage! At the top: <header> for your logo and title, and <nav> for menu links. In the middle: ONE <main> wrapper holding thematic <section> blocks and standalone <article> stories. On the side: <aside> for related boxes. At the bottom: <footer> for copyright. Clean, accessible, SEO-friendly!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Picture a newspaper front page: top banner is <header>, menu bar is <nav>, main reading area is <main> (holding thematic <section>s or standalone <article>s), side column is <aside>, and bottom copyright is <footer>. Only ONE <main> should be visible per page!",
+        "missing_basics": [
+          {
+            "term": "One <main> Per Page",
+            "explanation": "<main> wraps the unique central content of the page (never repeat header/nav/footer inside it)."
+          }
+        ],
+        "real_life_example": "Tech blogs, documentation portals, and news portals all share this standard 7-landmark HTML5 blueprint.",
+        "funny_example": "Putting two <main> tags on one page is like hiring two captains for one ship—screen readers don't know where to jump!",
+        "exam_answer": "Semantic vs Non-Semantic:\n- Semantic (<header>, <nav>, <main>, <section>, <article>, <aside>, <footer>): Name conveys role; boosts accessibility, SEO, readability.\n- Non-semantic (<div>, <span>): Generic styling/layout wrappers with no inherent meaning.\n\n7 Landmark Elements:\n- <header>: Site/article banner, logo, title.\n- <nav>: Primary navigation links.\n- <main>: Dominant unique content of the page (one per page).\n- <section>: Thematic grouping of content with a heading.\n- <article>: Independent, self-contained item (post, card, story).\n- <aside>: Tangential sidebar / related links.\n- <footer>: Copyright, author/contact info.",
+        "key_points": [
+          "<header> top banner, <nav> menu links, <main> primary content.",
+          "<section> groups a theme; <article> is self-contained & shareable.",
+          "<aside> sidebars; <footer> bottom copyright/links.",
+          "Semantic tags improve accessibility, SEO, and code clarity."
+        ],
+        "game_explanations": {
+          "g1": "Together they form the top-to-bottom HTML5 skeleton.",
+          "g2": "False! Use one visible <main> per page, and use <section> or <article> inside it.",
+          "g3": "<section> groups related content by theme."
+        },
+        "voice_script": "Let's tour the 7 HTML5 semantic landmarks from top to bottom! At the top, header holds your banner, logo, and title, and nav holds primary menu links. In the middle, use just ONE main tag for the page's unique central content. Inside main, use section for thematic groups with headings, and article for self-contained posts or stories. On the side, aside holds sidebars. At the bottom, footer holds copyright and contact info. Unlike generic div and span, these landmarks boost accessibility, SEO, and readability. Got it? Awesome!",
+        "ssml": "<speak>Let's tour the 7 HTML5 <prosody rate=\"92%\">semantic landmarks</prosody> from top to bottom!<break time=\"300ms\"/>At the top, <prosody rate=\"92%\">header</prosody> holds your banner, logo, and title, and <prosody rate=\"92%\">nav</prosody> holds primary menu links. In the middle, use just ONE <prosody rate=\"92%\">main</prosody> tag for the page's unique central content.<break time=\"300ms\"/>Inside main, use <prosody rate=\"92%\">section</prosody> for thematic groups, and <prosody rate=\"92%\">article</prosody> for self-contained posts. On the side, <prosody rate=\"92%\">aside</prosody> holds sidebars. At the bottom, <prosody rate=\"92%\">footer</prosody> holds copyright and contact info.<break time=\"300ms\"/>Got it? These landmarks boost accessibility, SEO, and readability. Awesome!</speak>",
+        "audio_file": "/audio/html-ch2-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "अखबार के पहले पन्ने की कल्पना करो: ऊपर का बैनर <header>, menu बार <nav>, बीच का मुख्य हिस्सा <main> (जिसमें विषय के हिसाब से <section> या स्वतंत्र <article> होते हैं), साइड का कॉलम <aside>, और नीचे copyright के लिए <footer>। एक page पर सिर्फ एक ही visible <main> होना चाहिए!",
+        "missing_basics": [
+          {
+            "term": "एक Page पर एक <main>",
+            "explanation": "<main> page के मुख्य और अनूठे content को लपेटता है (इसके अंदर header, nav या footer को दोहराना नहीं चाहिए)।"
+          }
+        ],
+        "real_life_example": "Tech blogs, documentation portals और news websites सभी इसी 7-landmark HTML5 ढांचे का इस्तेमाल करते हैं।",
+        "funny_example": "एक page पर दो <main> tags लगाना एक जहाज़ पर दो कप्तान रखने जैसा है—screen readers समझ ही नहीं पाएंगे कि कहाँ जाना है!",
+        "exam_answer": "Semantic बनाम Non-Semantic:\n- Semantic (<header>, <nav>, <main>, <section>, <article>, <aside>, <footer>): नाम ही काम बताता है; accessibility, SEO और पढ़ने की आसानी बढ़ती है।\n- Non-semantic (<div>, <span>): बिना किसी खास मतलब के साधारण styling/layout डिब्बे।\n\n7 Landmark Elements:\n- <header>: Site/article का banner, logo, title।\n- <nav>: मुख्य navigation links।\n- <main>: Page का मुख्य अनूठा content (एक page पर एक)।\n- <section>: Heading के साथ एक विषय से जुड़ा समूह।\n- <article>: स्वतंत्र, अपने आप में पूरा हिस्सा (post, card, story)।\n- <aside>: साइडबार / संबंधित links।\n- <footer>: Copyright, लेखक या संपर्क की जानकारी।",
+        "key_points": [
+          "<header> ऊपर का banner, <nav> menu links, <main> मुख्य content।",
+          "<section> एक विषय को जोड़ता है; <article> स्वतंत्र और share करने लायक होता है।",
+          "<aside> sidebars के लिए; <footer> नीचे copyright/links के लिए।",
+          "Semantic tags accessibility, SEO और code की स्पष्टता बढ़ाते हैं।"
+        ],
+        "game_explanations": {
+          "g1": "ये सब मिलकर ऊपर से नीचे तक HTML5 का ढांचा बनाते हैं।",
+          "g2": "गलत! हर page पर एक visible <main> रखें, और उसके अंदर <section> या <article> इस्तेमाल करें।",
+          "g3": "<section> विषय के आधार पर जुड़े हुए content को समूहित करता है।"
+        },
+        "voice_script": "देखो, ऊपर से नीचे तक 7 semantic landmarks से पूरा webpage कैसे बनता है। सबसे ऊपर banner और logo के लिए header, और menu links के लिए nav। बीच में सिर्फ एक main tag, जिसमें page का मुख्य content रहेगा। main के अंदर किसी विषय के समूह के लिए section, और स्वतंत्र कहानी या post के लिए article। साइड में sidebar के लिए aside, और सबसे नीचे copyright के लिए footer। साधारण div और span की तुलना में ये accessibility, SEO और code की सफाई बढ़ाते हैं। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, ऊपर से नीचे तक 7 <prosody rate=\"92%\">semantic landmarks</prosody> से पूरा webpage कैसे बनता है।<break time=\"300ms\"/>सबसे ऊपर <prosody rate=\"92%\">header</prosody> और <prosody rate=\"92%\">nav</prosody>। बीच में सिर्फ एक <prosody rate=\"92%\">main</prosody> tag, जिसमें page का मुख्य content रहेगा।<break time=\"300ms\"/>main के अंदर विषय के समूह के लिए <prosody rate=\"92%\">section</prosody>, और स्वतंत्र कहानी के लिए <prosody rate=\"92%\">article</prosody>। साइड में <prosody rate=\"92%\">aside</prosody>, और सबसे नीचे <prosody rate=\"92%\">footer</prosody>।<break time=\"300ms\"/>समझ आया? ये accessibility, SEO और code की सफाई बढ़ाते हैं। बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch2-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Ek newspaper ke front page ko imagine karo: top banner <header> hai, menu bar <nav> hai, main reading area <main> hai (jisme thematic <section>s ya standalone <article>s hote hain), side column <aside> hai, aur bottom copyright <footer> hai. Ek page par sirf EK <main> visible hona chahiye!",
+        "missing_basics": [
+          {
+            "term": "Ek Page Par Ek <main>",
+            "explanation": "<main> page ke unique central content ko wrap karta hai (iske andar header/nav/footer repeat nahi karne chahiye)."
+          }
+        ],
+        "real_life_example": "Tech blogs, documentation portals aur news portals sab isi standard 7-landmark HTML5 blueprint ko use karte hain.",
+        "funny_example": "Ek page par do <main> tags lagana ek ship par do captains rakhne jaisa hai—screen readers confuse ho jate hain ki kahan jump karein!",
+        "exam_answer": "Semantic vs Non-Semantic:\n- Semantic (<header>, <nav>, <main>, <section>, <article>, <aside>, <footer>): Naam role batata hai; accessibility, SEO, readability boost hoti hai.\n- Non-semantic (<div>, <span>): Generic styling/layout wrappers bina kisi inherent meaning ke.\n\n7 Landmark Elements:\n- <header>: Site/article banner, logo, title.\n- <nav>: Primary navigation links.\n- <main>: Page ka dominant unique content (one per page).\n- <section>: Heading ke saath thematic grouping.\n- <article>: Independent, self-contained item (post, card, story).\n- <aside>: Tangential sidebar / related links.\n- <footer>: Copyright, author/contact info.",
+        "key_points": [
+          "<header> top banner, <nav> menu links, <main> primary content.",
+          "<section> ek theme group karta hai; <article> self-contained & shareable hai.",
+          "<aside> sidebars; <footer> bottom copyright/links.",
+          "Semantic tags accessibility, SEO, aur code clarity improve karte hain."
+        ],
+        "game_explanations": {
+          "g1": "Yeh sab milkar top-to-bottom HTML5 skeleton banate hain.",
+          "g2": "False! Ek page par ek visible <main> use karein, aur uske andar <section> ya <article> rakhein.",
+          "g3": "<section> related content ko theme ke hisaab se group karta hai."
+        },
+        "voice_script": "Dekho, 7 semantic landmarks top-to-bottom kaise page banate hain. Sabse upar banner aur logo ke liye header, aur menu ke liye nav. Beech mein sirf EK main tag unique central content ke liye. Uske andar thematic group ke liye section, aur standalone post ke liye article. Side mein aside, aur bottom mein copyright ke liye footer. Generic div aur span ke muqable yeh accessibility, SEO aur readability badhate hain. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, 7 <prosody rate=\"92%\">semantic landmarks</prosody> top-to-bottom kaise page banate hain.<break time=\"300ms\"/>Sabse upar <prosody rate=\"92%\">header</prosody> aur <prosody rate=\"92%\">nav</prosody>. Beech mein sirf EK <prosody rate=\"92%\">main</prosody> tag unique central content ke liye.<break time=\"300ms\"/>Uske andar thematic group ke liye <prosody rate=\"92%\">section</prosody>, aur standalone post ke liye <prosody rate=\"92%\">article</prosody>. Side mein <prosody rate=\"92%\">aside</prosody>, aur bottom mein <prosody rate=\"92%\">footer</prosody>.<break time=\"300ms\"/>Samajh aaya? Yeh accessibility, SEO aur readability badhate hain. Mast!</speak>",
+        "audio_file": "/audio/html-ch2-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch2-q4",
@@ -177,7 +448,9 @@
     "topic": "Refactoring <div> Soup into Semantic HTML5",
     "order": 4,
     "marks": null,
-    "prerequisites": ["html-ch2-q3"],
+    "prerequisites": [
+      "html-ch2-q3"
+    ],
     "question": "A news website is built only with <div> boxes (.top, .menu, .content with two .story divs, .related, .bottom).\n(a) Rewrite the page using suitable HTML5 semantic elements, and state which element replaces each <div> and why.\n(b) Explain the difference between <section> and <article> using this page.\n(c) Give two practical benefits of the rewrite, and say when a <div> is still the right choice.",
     "simple_explanation": "Swap each mystery <div> for its matching semantic tag: .top -> <header>, .menu -> <nav>, .content -> <main>, .story -> <article>, .related -> <aside>, .bottom -> <footer>! Remember <article> is a standalone story you could share by itself, while <section> is a chapter/category like 'Top Stories'. Keep <div> ONLY for pure CSS layout hooks like flex/grid wrappers!",
     "missing_basics": [
@@ -201,10 +474,22 @@
         "type": "match",
         "prompt": "Replace each old <div> class with its semantic HTML5 tag",
         "pairs": [
-          { "left": "div.top", "right": "<header>" },
-          { "left": "div.story", "right": "<article>" },
-          { "left": "div.related", "right": "<aside>" },
-          { "left": "div.bottom", "right": "<footer>" }
+          {
+            "left": "div.top",
+            "right": "<header>"
+          },
+          {
+            "left": "div.story",
+            "right": "<article>"
+          },
+          {
+            "left": "div.related",
+            "right": "<aside>"
+          },
+          {
+            "left": "div.bottom",
+            "right": "<footer>"
+          }
         ],
         "explanation": "Semantic tags give instant structure to every part of the news page."
       },
@@ -232,7 +517,87 @@
     "video_file": "",
     "video_title": "Fixing 'Div Soup' in 45 Seconds",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Code full of <div class='top/menu/story'> morphs line-by-line into <header>, <nav>, <main>, <article>, <aside>, <footer>, keeping one <div class='layout'> flex wrapper.\nVoiceover: Tired of 'div soup'? Let's refactor! Top logo becomes <header>. Menu becomes <nav>. Main content becomes <main>. Each standalone news story becomes <article>, while a category group around them is a <section>. Trending sidebar? <aside>. Bottom copyright? <footer>. Why keep <div> at all? Only for pure CSS layout wrappers—like a flex box holding <main> and <aside> side-by-side!"
+    "video_script": "Visual: Code full of <div class='top/menu/story'> morphs line-by-line into <header>, <nav>, <main>, <article>, <aside>, <footer>, keeping one <div class='layout'> flex wrapper.\nVoiceover: Tired of 'div soup'? Let's refactor! Top logo becomes <header>. Menu becomes <nav>. Main content becomes <main>. Each standalone news story becomes <article>, while a category group around them is a <section>. Trending sidebar? <aside>. Bottom copyright? <footer>. Why keep <div> at all? Only for pure CSS layout wrappers—like a flex box holding <main> and <aside> side-by-side!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Swap each mystery <div> for its matching semantic tag: .top -> <header>, .menu -> <nav>, .content -> <main>, .story -> <article>, .related -> <aside>, .bottom -> <footer>! Remember <article> is a standalone story you could share by itself, while <section> is a chapter/category like 'Top Stories'. Keep <div> ONLY for pure CSS layout hooks like flex/grid wrappers!",
+        "missing_basics": [
+          {
+            "term": "<section> vs <article>",
+            "explanation": "Ask: 'Could I syndicate or share this piece by itself on another site?' If yes -> <article>. If it just groups a topic area on this page -> <section>."
+          }
+        ],
+        "real_life_example": "Developers refactor legacy <div> layouts into semantic landmarks to pass WCAG accessibility audits and Lighthouse checks.",
+        "funny_example": "A page made of 100 nested <div>s is literally called 'div soup'—even the developer forgets which </div> closes which box!",
+        "exam_answer": "(a) Replacements:\n- div.top -> <header> (site banner & logo)\n- div.menu -> <nav> (navigation links)\n- div.content -> <main> (primary content)\n- div.story -> <article> (each independent news story)\n- div.related -> <aside> (trending stories sidebar)\n- div.bottom -> <footer> (copyright & contact)\n\n(b) <section> vs <article>:\n- <article>: Self-contained story that makes sense on its own (Story 1, Story 2).\n- <section>: Thematic group of content (e.g. a 'Top Stories' section holding the articles).\n\n(c) Two benefits & when to keep <div>:\n- Benefits: (1) Accessibility—screen readers navigate landmarks; (2) SEO & developer readability.\n- Keep <div> for pure visual/CSS grouping with no semantic role (e.g. a .layout-row flex wrapper around <main> and <aside>).",
+        "key_points": [
+          "Replace .top/.menu/.content/.story/.related/.bottom with <header>/<nav>/<main>/<article>/<aside>/<footer>.",
+          "<article> = self-contained story; <section> = thematic group.",
+          "Benefits: screen reader landmarks, SEO, maintainability.",
+          "Still use <div> for pure CSS layout wrappers."
+        ],
+        "game_explanations": {
+          "g1": "Semantic tags give instant structure to every part of the news page.",
+          "g2": "<div> is ideal for pure visual layout containers like a flex/grid wrapper.",
+          "g3": "True! Each story can stand on its own as an <article>."
+        },
+        "voice_script": "Let's fix some 'div soup' on a news website! Swap div.top for header, div.menu for nav, and div.content for main. Each standalone news story div.story becomes an article, while a category group around them would be a section. Then div.related becomes aside, and div.bottom becomes footer. This gives you better accessibility for screen readers plus cleaner SEO and readability. When is div still the right choice? Only for pure CSS layout wrappers, like a flex or grid box around main and aside! Got it? Nice!",
+        "ssml": "<speak>Let's fix some <prosody rate=\"92%\">div soup</prosody> on a news website!<break time=\"300ms\"/>Swap div.top for <prosody rate=\"92%\">header</prosody>, div.menu for <prosody rate=\"92%\">nav</prosody>, and div.content for <prosody rate=\"92%\">main</prosody>. Each standalone news story becomes an <prosody rate=\"92%\">article</prosody>, while a category group would be a <prosody rate=\"92%\">section</prosody>.<break time=\"300ms\"/>Then div.related becomes <prosody rate=\"92%\">aside</prosody>, and div.bottom becomes <prosody rate=\"92%\">footer</prosody>. When is div still right? Only for pure CSS layout wrappers, like a flex or grid box! Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch2-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "हर अनजान <div> को उसके सही semantic tag से बदल दो: .top -> <header>, .menu -> <nav>, .content -> <main>, .story -> <article>, .related -> <aside>, .bottom -> <footer>! याद रखो <article> एक स्वतंत्र कहानी है जिसे अलग से share किया जा सकता है, जबकि <section> एक विषय का समूह है जैसे \"Top Stories\"। <div> को सिर्फ CSS layout (जैसे flex/grid wrapper) के लिए रखो!",
+        "missing_basics": [
+          {
+            "term": "<section> vs <article>",
+            "explanation": "खुद से पूछो: \"क्या मैं इस हिस्से को अकेले किसी दूसरी site पर share कर सकता हूँ?\" अगर हाँ -> <article>। अगर यह सिर्फ इस page पर एक विषय का समूह है -> <section>।"
+          }
+        ],
+        "real_life_example": "Developers पुराने <div> layouts को semantic landmarks में बदलते हैं ताकि accessibility और Lighthouse checks पास हो सकें।",
+        "funny_example": "100 nested <div> से भरे page को \"div soup\" कहते हैं—खुद developer भी भूल जाता है कि कौन-सा </div> किस डिब्बे को बंद कर रहा है!",
+        "exam_answer": "(a) बदलाव:\n- div.top -> <header> (site banner और logo)\n- div.menu -> <nav> (navigation links)\n- div.content -> <main> (मुख्य content)\n- div.story -> <article> (हर स्वतंत्र खबर)\n- div.related -> <aside> (trending खबरों का sidebar)\n- div.bottom -> <footer> (copyright और संपर्क)\n\n(b) <section> vs <article>:\n- <article>: स्वतंत्र कहानी जो अकेले भी पूरा मतलब दे (Story 1, Story 2)।\n- <section>: विषय पर आधारित समूह (जैसे articles को रखने वाला \"Top Stories\" section)।\n\n(c) दो फायदे और <div> कब रखें:\n- फायदे: (1) Accessibility—screen readers सीधे landmarks पर जाते हैं; (2) SEO और developer के लिए पढ़ने में आसानी।\n- <div> को सिर्फ visual/CSS grouping के लिए रखें जिसका कोई semantic रोल न हो (जैसे <main> और <aside> के बाहर .layout-row flex wrapper)।",
+        "key_points": [
+          ".top/.menu/.content/.story/.related/.bottom को <header>/<nav>/<main>/<article>/<aside>/<footer> से बदलें।",
+          "<article> = स्वतंत्र कहानी; <section> = विषय-आधारित समूह।",
+          "फायदे: screen reader landmarks, SEO, और आसान रखरखाव।",
+          "सिर्फ CSS layout wrappers के लिए <div> इस्तेमाल करें।"
+        ],
+        "game_explanations": {
+          "g1": "Semantic tags news page के हर हिस्से को तुरंत साफ ढांचा देते हैं।",
+          "g2": "<div> शुद्ध visual layout containers जैसे flex/grid wrapper के लिए सबसे सही है।",
+          "g3": "सही! हर खबर <article> के रूप में अपने आप में पूरी खड़ी रह सकती है।"
+        },
+        "voice_script": "देखो, एक news website के पुराने div वाले ढांचे को साफ semantic HTML5 में बदलते हैं। div.top को header बनाओ, div.menu को nav, और div.content को main। हर स्वतंत्र खबर यानी div.story बनेगी article, और अगर इन खबरों का एक समूह बनाना हो तो वह होगा section। फिर div.related बनेगा aside, और div.bottom बनेगा footer। इसके दो बड़े फायदे हैं: screen readers के लिए आसान navigation और बेहतर SEO। और div का इस्तेमाल सिर्फ CSS के flex या grid wrapper के लिए रखो। समझ आया? शाबाश!",
+        "ssml": "<speak>देखो, एक news website के पुराने div वाले ढांचे को साफ semantic HTML5 में बदलते हैं।<break time=\"300ms\"/>div.top को <prosody rate=\"92%\">header</prosody> बनाओ, div.menu को <prosody rate=\"92%\">nav</prosody>, और div.content को <prosody rate=\"92%\">main</prosody>। हर स्वतंत्र खबर बनेगी <prosody rate=\"92%\">article</prosody>, और खबरों का समूह बनेगा <prosody rate=\"92%\">section</prosody>।<break time=\"300ms\"/>फिर div.related बनेगा <prosody rate=\"92%\">aside</prosody>, और div.bottom बनेगा <prosody rate=\"92%\">footer</prosody>। और div को सिर्फ CSS के flex या grid wrapper के लिए रखो। समझ आया? शाबाश!</speak>",
+        "audio_file": "/audio/html-ch2-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Har mystery <div> ko uske matching semantic tag se swap karo: .top -> <header>, .menu -> <nav>, .content -> <main>, .story -> <article>, .related -> <aside>, .bottom -> <footer>! Yaad rakho <article> ek standalone story hai jise aap alag se share kar sakte ho, jabki <section> ek chapter/category hai jaise \"Top Stories\". <div> SIRF pure CSS layout hooks jaise flex/grid wrappers ke liye rakho!",
+        "missing_basics": [
+          {
+            "term": "<section> vs <article>",
+            "explanation": "Pucho: \"Kya main is piece ko kisi dusri site par akela share kar sakta hoon?\" Agar haan -> <article>. Agar yeh sirf is page par ek topic area group karta hai -> <section>."
+          }
+        ],
+        "real_life_example": "Developers legacy <div> layouts ko semantic landmarks mein refactor karte hain taaki accessibility audits aur Lighthouse checks pass hon.",
+        "funny_example": "100 nested <div>s wale page ko literally \"div soup\" kehte hain—developer khud bhool jata hai kaunsa </div> kis box ko close karta hai!",
+        "exam_answer": "(a) Replacements:\n- div.top -> <header> (site banner & logo)\n- div.menu -> <nav> (navigation links)\n- div.content -> <main> (primary content)\n- div.story -> <article> (har independent news story)\n- div.related -> <aside> (trending stories sidebar)\n- div.bottom -> <footer> (copyright & contact)\n\n(b) <section> vs <article>:\n- <article>: Self-contained story jo khud mein sense banaye (Story 1, Story 2).\n- <section>: Thematic group of content (e.g. \"Top Stories\" section jo articles hold kare).\n\n(c) Two benefits & when to keep <div>:\n- Benefits: (1) Accessibility—screen readers landmarks navigate karte hain; (2) SEO & developer readability.\n- Pure visual/CSS grouping ke liye <div> rakho jiska koi semantic role na ho (e.g. <main> aur <aside> ke around .layout-row flex wrapper).",
+        "key_points": [
+          ".top/.menu/.content/.story/.related/.bottom ko <header>/<nav>/<main>/<article>/<aside>/<footer> se replace karein.",
+          "<article> = self-contained story; <section> = thematic group.",
+          "Benefits: screen reader landmarks, SEO, maintainability.",
+          "Pure CSS layout wrappers ke liye abhi bhi <div> use karein."
+        ],
+        "game_explanations": {
+          "g1": "Semantic tags news page ke har part ko instant structure dete hain.",
+          "g2": "<div> pure visual layout containers jaise flex/grid wrapper ke liye ideal hai.",
+          "g3": "True! Har story ek <article> ke roop mein khud par khadi reh sakti hai."
+        },
+        "voice_script": "Dekho, ek news website ke \"div soup\" ko semantic HTML5 mein refactor karte hain. div.top ko header banao, div.menu ko nav, aur div.content ko main. Har standalone news story div.story banegi article, aur agar unhe group karna ho toh section. div.related banega aside, aur div.bottom banega footer. Isse screen reader accessibility aur SEO dono better hote hain. Aur div tabhi use karo jab pure CSS layout wrapper chahiye ho, jaise flex ya grid box! Samajh aaya? Bahut acche!",
+        "ssml": "<speak>Dekho, ek news website ke <prosody rate=\"92%\">div soup</prosody> ko semantic HTML5 mein refactor karte hain.<break time=\"300ms\"/>div.top ko <prosody rate=\"92%\">header</prosody> banao, div.menu ko <prosody rate=\"92%\">nav</prosody>, aur div.content ko <prosody rate=\"92%\">main</prosody>. Har standalone story banegi <prosody rate=\"92%\">article</prosody>, aur group ke liye <prosody rate=\"92%\">section</prosody>.<break time=\"300ms\"/>div.related banega <prosody rate=\"92%\">aside</prosody>, aur div.bottom banega <prosody rate=\"92%\">footer</prosody>. Aur div tabhi use karo jab pure CSS flex ya grid wrapper chahiye ho! Samajh aaya? Bahut acche!</speak>",
+        "audio_file": "/audio/html-ch2-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch2-q5",
@@ -242,7 +607,9 @@
     "topic": "<video> controls Attribute",
     "order": 5,
     "marks": null,
-    "prerequisites": ["html-ch1-q4"],
+    "prerequisites": [
+      "html-ch1-q4"
+    ],
     "question": "Which attribute of the <video> element shows the play, pause and volume buttons?\na) autoplay\nb) controls\nc) loop\nd) poster",
     "simple_explanation": "Adding the boolean word `controls` inside `<video controls>` tells the browser to draw its built-in Play/Pause, timeline, volume, and fullscreen buttons! Leave out `controls` and you just get a silent frozen video with no buttons.",
     "missing_basics": [
@@ -265,10 +632,22 @@
         "type": "match",
         "prompt": "Match each <video> attribute to its behaviour",
         "pairs": [
-          { "left": "controls", "right": "Shows play/pause/volume bar" },
-          { "left": "poster", "right": "Thumbnail image before play" },
-          { "left": "loop", "right": "Replays automatically from start" },
-          { "left": "muted", "right": "Starts with sound off" }
+          {
+            "left": "controls",
+            "right": "Shows play/pause/volume bar"
+          },
+          {
+            "left": "poster",
+            "right": "Thumbnail image before play"
+          },
+          {
+            "left": "loop",
+            "right": "Replays automatically from start"
+          },
+          {
+            "left": "muted",
+            "right": "Starts with sound off"
+          }
         ],
         "explanation": "Each attribute configures a specific part of native HTML5 media playback."
       },
@@ -283,7 +662,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "To show a thumbnail image before a video starts playing, set the _____ attribute.",
-        "acceptable_answers": ["poster"],
+        "acceptable_answers": [
+          "poster"
+        ],
         "hint": "Like a movie poster!",
         "explanation": "poster=\"thumb.jpg\" shows an image before playback."
       }
@@ -291,7 +672,84 @@
     "video_file": "",
     "video_title": "<video> Attributes: controls, poster, loop & muted",
     "video_duration_seconds": 35,
-    "video_script": "Visual: A <video> box flips on `poster` thumbnail, `controls` bar at bottom, `muted` speaker icon, and `loop` repeat arrow.\nVoiceover: Four key <video> attributes in 30 seconds! Need play, pause, and volume buttons? Add `controls`. Want a cover image before the user hits play? Use `poster`. Want it to repeat endlessly? Add `loop`. And if you use `autoplay`, remember browsers demand `muted` too so tabs don't scream unexpectedly!"
+    "video_script": "Visual: A <video> box flips on `poster` thumbnail, `controls` bar at bottom, `muted` speaker icon, and `loop` repeat arrow.\nVoiceover: Four key <video> attributes in 30 seconds! Need play, pause, and volume buttons? Add `controls`. Want a cover image before the user hits play? Use `poster`. Want it to repeat endlessly? Add `loop`. And if you use `autoplay`, remember browsers demand `muted` too so tabs don't scream unexpectedly!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Adding the boolean word `controls` inside `<video controls>` tells the browser to draw its built-in Play/Pause, timeline, volume, and fullscreen buttons! Leave out `controls` and you just get a silent frozen video with no buttons.",
+        "missing_basics": [
+          {
+            "term": "Boolean Attributes in HTML",
+            "explanation": "Attributes like controls, autoplay, muted, loop, required only need their name present—writing `controls` means true."
+          }
+        ],
+        "real_life_example": "Both `<audio controls>` and `<video controls>` rely on this attribute to give users playback control.",
+        "funny_example": "Putting `<video src='clip.mp4'>` without `controls` or `autoplay` is like hanging a TV on the wall with no power button or remote—your user just stares at frame 1!",
+        "exam_answer": "Correct Option: b) controls\n\nAttributes of <video>:\n- controls: Displays built-in play, pause, seek, volume, and fullscreen UI.\n- autoplay: Starts playing automatically (usually requires muted).\n- loop: Restarts when finished.\n- poster: Shows a preview thumbnail image before playback starts.",
+        "key_points": [
+          "controls displays the player's play, pause, volume, and seek bar.",
+          "poster sets the cover image before play.",
+          "autoplay, muted, loop, and controls are boolean attributes."
+        ],
+        "game_explanations": {
+          "g1": "Each attribute configures a specific part of native HTML5 media playback.",
+          "g2": "False! controls is a boolean attribute—simply writing <video controls> enables it.",
+          "g3": "poster=\"thumb.jpg\" shows an image before playback."
+        },
+        "voice_script": "Let's check the key attributes of the video tag! To show play, pause, volume, and seek buttons, add controls. Notice that controls, autoplay, muted, and loop are boolean attributes—just writing the word itself enables it, no need to write equals yes. Also, poster sets a thumbnail image before playback starts, and loop restarts the video when it ends. Got it? Never forget controls if you want users to press play!",
+        "ssml": "<speak>Let's check the key attributes of the <prosody rate=\"92%\">video tag</prosody>!<break time=\"300ms\"/>To show play, pause, volume, and seek buttons, add <prosody rate=\"92%\">controls</prosody>. Notice that controls, autoplay, muted, and loop are <prosody rate=\"92%\">boolean attributes</prosody>—just writing the word enables it.<break time=\"300ms\"/>Also, <prosody rate=\"92%\">poster</prosody> sets a thumbnail image before playback starts, and <prosody rate=\"92%\">loop</prosody> restarts the video when it ends. Got it? Never forget controls!</speak>",
+        "audio_file": "/audio/html-ch2-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "<video controls> में boolean शब्द `controls` जोड़ने से browser को पता चलता है कि उसे अपना Play/Pause, timeline, volume और fullscreen वाला बटन दिखाना है! `controls` न लिखो तो बिना बटन का रुका हुआ video दिखता है।",
+        "missing_basics": [
+          {
+            "term": "HTML में Boolean Attributes",
+            "explanation": "controls, autoplay, muted, loop, required जैसे attributes में बस उनका नाम लिखना काफी है—`controls` लिखने का मतलब ही true है।"
+          }
+        ],
+        "real_life_example": "<audio controls> और <video controls> दोनों इसी attribute से user को playback का नियंत्रण देते हैं।",
+        "funny_example": "`controls` या `autoplay` के बिना `<video src=\"clip.mp4\">` लगाना दीवार पर बिना बटन और बिना रिमोट के TV टांगने जैसा है—user बस पहले frame को घूरता रहेगा!",
+        "exam_answer": "सही विकल्प: b) controls\n\n<video> के Attributes:\n- controls: Built-in play, pause, seek, volume और fullscreen UI दिखाता है।\n- autoplay: अपने आप चलना शुरू करता है (आमतौर पर muted की ज़रूरत होती है)।\n- loop: खत्म होने पर दोबारा शुरू होता है।\n- poster: Video चलने से पहले एक preview thumbnail तस्वीर दिखाता है।",
+        "key_points": [
+          "controls player का play, pause, volume और seek bar दिखाता है।",
+          "poster play होने से पहले cover image सेट करता है।",
+          "autoplay, muted, loop और controls boolean attributes हैं।"
+        ],
+        "game_explanations": {
+          "g1": "हर attribute native HTML5 media playback के एक खास हिस्से को सेट करता है।",
+          "g2": "गलत! controls एक boolean attribute है—बस <video controls> लिखने से ही यह चालू हो जाता है।",
+          "g3": "poster=\"thumb.jpg\" playback से पहले एक तस्वीर दिखाता है।"
+        },
+        "voice_script": "देखो, video tag के चार ज़रूरी attributes समझते हैं। अगर play, pause और volume के बटन दिखाने हों, तो controls लगाओ। याद रखो, controls, autoplay, muted और loop सभी boolean attributes हैं—यानी बस नाम लिख देना काफी है। वहीं poster video चलने से पहले एक cover तस्वीर दिखाता है, और loop खत्म होने पर फिर से शुरू कर देता है। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">video tag</prosody> के चार ज़रूरी attributes समझते हैं।<break time=\"300ms\"/>अगर play, pause और volume के बटन दिखाने हों, तो <prosody rate=\"92%\">controls</prosody> लगाओ। याद रखो, controls, autoplay, muted और loop सभी <prosody rate=\"92%\">boolean attributes</prosody> हैं—बस नाम लिख देना काफी है।<break time=\"300ms\"/>वहीं <prosody rate=\"92%\">poster</prosody> video चलने से पहले एक तस्वीर दिखाता है, और <prosody rate=\"92%\">loop</prosody> खत्म होने पर फिर से शुरू कर देता है। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch2-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "<video controls> mein boolean word `controls` add karne se browser apne built-in Play/Pause, timeline, volume aur fullscreen buttons draw karta hai! `controls` chhod doge toh bina buttons ka silent frozen video milega.",
+        "missing_basics": [
+          {
+            "term": "HTML mein Boolean Attributes",
+            "explanation": "controls, autoplay, muted, loop, required jaise attributes ko sirf unka naam likhna hota hai—`controls` likhna matlab true."
+          }
+        ],
+        "real_life_example": "<audio controls> aur <video controls> dono isi attribute par rely karte hain taaki user ko playback control mile.",
+        "funny_example": "`controls` ya `autoplay` ke bina `<video src=\"clip.mp4\">` lagana deewar par bina power button aur remote ke TV tangne jaisa hai—user bas frame 1 dekhta rahega!",
+        "exam_answer": "Correct Option: b) controls\n\n<video> ke Attributes:\n- controls: Built-in play, pause, seek, volume, aur fullscreen UI dikhata hai.\n- autoplay: Automatically play shuru karta hai (usually muted chahiye hota hai).\n- loop: Khatam hone par restart karta hai.\n- poster: Playback start hone se pehle preview thumbnail image dikhata hai.",
+        "key_points": [
+          "controls player ka play, pause, volume, aur seek bar dikhata hai.",
+          "poster play se pehle cover image set karta hai.",
+          "autoplay, muted, loop, aur controls boolean attributes hain."
+        ],
+        "game_explanations": {
+          "g1": "Har attribute native HTML5 media playback ke ek specific part ko configure karta hai.",
+          "g2": "False! controls ek boolean attribute hai—bas <video controls> likhne se enable ho jata hai.",
+          "g3": "poster=\"thumb.jpg\" playback se pehle ek image dikhata hai."
+        },
+        "voice_script": "Dekho, video tag ke char main attributes samajhte hain. Play, pause aur volume buttons dikhane ke liye controls lagao. Yaad rakhna, controls, autoplay, muted aur loop boolean attributes hain—matlab sirf word likhna kaafi hai, equals yes nahi likhna. Poster playback se pehle thumbnail dikhata hai, aur loop khatam hone par video repeat karta hai. Samajh aaya? Easy!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">video tag</prosody> ke char main attributes samajhte hain.<break time=\"300ms\"/>Play, pause aur volume buttons dikhane ke liye <prosody rate=\"92%\">controls</prosody> lagao. Yaad rakhna, controls, autoplay, muted aur loop <prosody rate=\"92%\">boolean attributes</prosody> hain—sirf word likhna kaafi hai.<break time=\"300ms\"/><prosody rate=\"92%\">poster</prosody> playback se pehle thumbnail dikhata hai, aur <prosody rate=\"92%\">loop</prosody> video repeat karta hai. Samajh aaya? Easy!</speak>",
+        "audio_file": "/audio/html-ch2-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch2-q6",
@@ -301,7 +759,9 @@
     "topic": "Audio/Video Media + HTML5 Enquiry Form",
     "order": 6,
     "marks": null,
-    "prerequisites": ["html-ch2-q5"],
+    "prerequisites": [
+      "html-ch2-q5"
+    ],
     "question": "A music academy wants a single web page with:\n(i) an audio sample that visitors can play themselves and that restarts automatically when it ends;\n(ii) a promotional video that auto-plays without sound and shows a cover image before starting;\n(iii) a short enquiry form using four different HTML5 input types suited to the data.\nWrite the HTML and explain each media attribute and input type.",
     "simple_explanation": "Piece by piece: (i) `<audio src=\"sample-song.mp3\" controls loop>` lets visitors press play and repeats automatically. (ii) `<video src=\"promo.mp4\" width=\"480\" autoplay muted controls poster=\"cover.jpg\">` auto-plays silently with a cover image. (iii) Pick smart HTML5 inputs like `email`, `tel`, `date`, and `number` instead of plain text!",
     "missing_basics": [
@@ -323,7 +783,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which attribute combination lets a promo video start playing automatically in modern browsers?",
-        "options": ["autoplay controls", "autoplay muted", "poster loop", "controls loop"],
+        "options": [
+          "autoplay controls",
+          "autoplay muted",
+          "poster loop",
+          "controls loop"
+        ],
         "answer_index": 1,
         "explanation": "Modern browsers require muted alongside autoplay."
       },
@@ -331,7 +796,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "To repeat an audio sample automatically when it ends, add the _____ attribute.",
-        "acceptable_answers": ["loop"],
+        "acceptable_answers": [
+          "loop"
+        ],
         "hint": "Continuous repeat.",
         "explanation": "loop restarts playback automatically."
       },
@@ -346,7 +813,84 @@
     "video_file": "",
     "video_title": "Music Academy Page: Audio, Video & Smart Inputs",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Page builds <audio controls loop>, <video autoplay muted poster>, and 4 form fields (email, tel, date, number).\nVoiceover: Let's build a music academy page! First, an audio clip visitors can play on repeat: <audio src='sample.mp3' controls loop>. Second, a promo video with cover art that starts silently: <video src='promo.mp4' autoplay muted controls poster='cover.jpg'>. Third, pick smart HTML5 inputs—email, tel, date, and number—so mobile users get the exact keyboard and validation for free!"
+    "video_script": "Visual: Page builds <audio controls loop>, <video autoplay muted poster>, and 4 form fields (email, tel, date, number).\nVoiceover: Let's build a music academy page! First, an audio clip visitors can play on repeat: <audio src='sample.mp3' controls loop>. Second, a promo video with cover art that starts silently: <video src='promo.mp4' autoplay muted controls poster='cover.jpg'>. Third, pick smart HTML5 inputs—email, tel, date, and number—so mobile users get the exact keyboard and validation for free!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Piece by piece: (i) `<audio src=\"sample-song.mp3\" controls loop>` lets visitors press play and repeats automatically. (ii) `<video src=\"promo.mp4\" width=\"480\" autoplay muted controls poster=\"cover.jpg\">` auto-plays silently with a cover image. (iii) Pick smart HTML5 inputs like `email`, `tel`, `date`, and `number` instead of plain text!",
+        "missing_basics": [
+          {
+            "term": "Why autoplay Needs muted",
+            "explanation": "Modern browsers block noisy autoplay videos to protect users—adding muted lets autoplay run smoothly."
+          }
+        ],
+        "real_life_example": "Landing pages use silent looping promo videos (`autoplay muted loop`) paired with enquiry forms (`email`, `tel`, `date`).",
+        "funny_example": "Ever opened a website at 2 AM and a loud video started blasting? That's why browsers banned unmuted autoplay!",
+        "exam_answer": "(i) Audio sample:\n<audio src=\"sample-song.mp3\" controls loop>\n  Your browser does not support HTML5 audio.\n</audio>\n- controls: user plays/pauses; loop: restarts automatically.\n\n(ii) Promotional video:\n<video src=\"promo.mp4\" width=\"480\" autoplay muted controls poster=\"cover.jpg\">\n  Your browser does not support HTML5 video.\n</video>\n- autoplay + muted: silent auto-start allowed by browsers; poster: cover image.\n\n(iii) Enquiry form with 4 HTML5 input types:\n<form action=\"/enquiry\" method=\"post\">\n  <label for=\"em\">Email:</label>\n  <input id=\"em\" type=\"email\" name=\"email\" required>\n  <label for=\"ph\">Phone:</label>\n  <input id=\"ph\" type=\"tel\" name=\"phone\" required>\n  <label for=\"dt\">Demo Date:</label>\n  <input id=\"dt\" type=\"date\" name=\"demo_date\">\n  <label for=\"age\">Age:</label>\n  <input id=\"age\" type=\"number\" name=\"age\" min=\"5\" max=\"80\">\n  <button type=\"submit\">Send Enquiry</button>\n</form>",
+        "key_points": [
+          "<audio controls loop> gives user controls + auto-repeat.",
+          "<video autoplay muted controls poster=\"...\"> enables silent autoplay with cover.",
+          "Match data to HTML5 types: email, tel, date, number."
+        ],
+        "game_explanations": {
+          "g1": "Modern browsers require muted alongside autoplay.",
+          "g2": "loop restarts playback automatically.",
+          "g3": "False! Fallback text only displays in very old browsers that don't support <audio>."
+        },
+        "voice_script": "Let's build this music academy page in three quick parts! Part one: for an audio sample that visitors play themselves and that repeats, use the audio tag with controls and loop. Part two: for a promo video that auto-plays silently with a cover image, use the video tag with autoplay, muted, controls, and poster. Remember, modern browsers require muted for autoplay to work! Part three: for the enquiry form, pick four smart HTML5 input types—email, tel, date, and number with min and max. Got it? Clean and practical!",
+        "ssml": "<speak>Let's build this music academy page in three quick parts!<break time=\"300ms\"/>Part one: for an audio sample that visitors play and that repeats, use the <prosody rate=\"92%\">audio tag</prosody> with <prosody rate=\"92%\">controls</prosody> and <prosody rate=\"92%\">loop</prosody>.<break time=\"300ms\"/>Part two: for a promo video that auto-plays silently with a cover image, use the video tag with <prosody rate=\"92%\">autoplay, muted</prosody>, controls, and <prosody rate=\"92%\">poster</prosody>. Modern browsers require muted for autoplay to work!<break time=\"300ms\"/>Part three: pick four smart HTML5 input types—<prosody rate=\"92%\">email, tel, date, and number</prosody>. Got it? Clean and practical!</speak>",
+        "audio_file": "/audio/html-ch2-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "एक-एक करके देखें: (i) `<audio src=\"sample-song.mp3\" controls loop>` से visitor खुद play कर सकता है और यह अपने आप दोबारा चलता है। (ii) `<video src=\"promo.mp4\" width=\"480\" autoplay muted controls poster=\"cover.jpg\">` cover image के साथ बिना आवाज़ के अपने आप चलता है। (iii) साधारण text के बजाय `email`, `tel`, `date` और `number` जैसे स्मार्ट HTML5 inputs चुनो!",
+        "missing_basics": [
+          {
+            "term": "autoplay को muted की ज़रूरत क्यों",
+            "explanation": "आधुनिक browsers users को अचानक शोर से बचाने के लिए आवाज़ वाले autoplay को रोकते हैं—muted लगाने से autoplay आराम से चलता है।"
+          }
+        ],
+        "real_life_example": "Landing pages में बिना आवाज़ के बार-बार चलने वाले promo videos (`autoplay muted loop`) के साथ `email`, `tel`, `date` वाले enquiry forms होते हैं।",
+        "funny_example": "कभी रात 2 बजे कोई website खोली और अचानक तेज़ आवाज़ में video बज उठा? इसीलिए browsers ने बिना mute वाला autoplay बंद कर दिया!",
+        "exam_answer": "(i) Audio sample:\n<audio src=\"sample-song.mp3\" controls loop>\n  Your browser does not support HTML5 audio.\n</audio>\n- controls: user play/pause कर सकता है; loop: अपने आप दोबारा शुरू होता है।\n\n(ii) Promotional video:\n<video src=\"promo.mp4\" width=\"480\" autoplay muted controls poster=\"cover.jpg\">\n  Your browser does not support HTML5 video.\n</video>\n- autoplay + muted: browsers द्वारा मान्य silent auto-start; poster: cover तस्वीर।\n\n(iii) 4 HTML5 input types वाला Enquiry form:\n<form action=\"/enquiry\" method=\"post\">\n  <label for=\"em\">Email:</label>\n  <input id=\"em\" type=\"email\" name=\"email\" required>\n  <label for=\"ph\">Phone:</label>\n  <input id=\"ph\" type=\"tel\" name=\"phone\" required>\n  <label for=\"dt\">Demo Date:</label>\n  <input id=\"dt\" type=\"date\" name=\"demo_date\">\n  <label for=\"age\">Age:</label>\n  <input id=\"age\" type=\"number\" name=\"age\" min=\"5\" max=\"80\">\n  <button type=\"submit\">Send Enquiry</button>\n</form>",
+        "key_points": [
+          "<audio controls loop> से user controls और auto-repeat मिलता है।",
+          "<video autoplay muted controls poster=\"...\"> से cover के साथ silent autoplay चलता है।",
+          "डेटा के हिसाब से HTML5 types चुनें: email, tel, date, number।"
+        ],
+        "game_explanations": {
+          "g1": "आधुनिक browsers में autoplay के साथ muted लगाना ज़रूरी है।",
+          "g2": "loop playback को अपने आप दोबारा शुरू करता है।",
+          "g3": "गलत! Fallback text सिर्फ बहुत पुराने browsers में दिखता है जो <audio> को support नहीं करते।"
+        },
+        "voice_script": "देखो, इस music academy page को तीन आसान हिस्सों में बनाते हैं। पहला हिस्सा: ऐसे audio के लिए जिसे visitor खुद चलाए और जो बार-बार बजे, audio tag में controls और loop लगाओ। दूसरा हिस्सा: बिना आवाज़ अपने आप चलने वाले promo video के लिए autoplay, muted, controls और cover तस्वीर के लिए poster लगाओ। याद रखना, आधुनिक browsers में autoplay तभी चलता है जब muted साथ हो। तीसरा हिस्सा: enquiry form में सही input types चुनो—email, tel, date और number। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, इस music academy page को तीन आसान हिस्सों में बनाते हैं।<break time=\"300ms\"/>पहला हिस्सा: audio के लिए <prosody rate=\"92%\">audio tag</prosody> में <prosody rate=\"92%\">controls</prosody> और <prosody rate=\"92%\">loop</prosody> लगाओ।<break time=\"300ms\"/>दूसरा हिस्सा: promo video के लिए <prosody rate=\"92%\">autoplay, muted</prosody>, controls और <prosody rate=\"92%\">poster</prosody> लगाओ। आधुनिक browsers में autoplay तभी चलता है जब muted साथ हो।<break time=\"300ms\"/>तीसरा हिस्सा: enquiry form में <prosody rate=\"92%\">email, tel, date और number</prosody> जैसे input types चुनो। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch2-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Piece by piece dekho: (i) `<audio src=\"sample-song.mp3\" controls loop>` visitors ko play karne deta hai aur automatically repeat hota hai. (ii) `<video src=\"promo.mp4\" width=\"480\" autoplay muted controls poster=\"cover.jpg\">` cover image ke saath silently auto-play hota hai. (iii) Plain text ke bajay smart HTML5 inputs jaise `email`, `tel`, `date`, aur `number` choose karo!",
+        "missing_basics": [
+          {
+            "term": "autoplay ko muted Kyun Chahiye",
+            "explanation": "Modern browsers users ko bachane ke liye noisy autoplay videos block karte hain—muted add karne se autoplay smoothly chalta hai."
+          }
+        ],
+        "real_life_example": "Landing pages silent looping promo videos (`autoplay muted loop`) ke saath enquiry forms (`email`, `tel`, `date`) use karti hain.",
+        "funny_example": "Kabhi raat 2 baje koi website kholi aur loud video bajne laga? Isi liye browsers ne unmuted autoplay ban kar diya!",
+        "exam_answer": "(i) Audio sample:\n<audio src=\"sample-song.mp3\" controls loop>\n  Your browser does not support HTML5 audio.\n</audio>\n- controls: user plays/pauses; loop: automatically restart hota hai.\n\n(ii) Promotional video:\n<video src=\"promo.mp4\" width=\"480\" autoplay muted controls poster=\"cover.jpg\">\n  Your browser does not support HTML5 video.\n</video>\n- autoplay + muted: browsers se allowed silent auto-start; poster: cover image.\n\n(iii) 4 HTML5 input types wala Enquiry form:\n<form action=\"/enquiry\" method=\"post\">\n  <label for=\"em\">Email:</label>\n  <input id=\"em\" type=\"email\" name=\"email\" required>\n  <label for=\"ph\">Phone:</label>\n  <input id=\"ph\" type=\"tel\" name=\"phone\" required>\n  <label for=\"dt\">Demo Date:</label>\n  <input id=\"dt\" type=\"date\" name=\"demo_date\">\n  <label for=\"age\">Age:</label>\n  <input id=\"age\" type=\"number\" name=\"age\" min=\"5\" max=\"80\">\n  <button type=\"submit\">Send Enquiry</button>\n</form>",
+        "key_points": [
+          "<audio controls loop> user controls + auto-repeat deta hai.",
+          "<video autoplay muted controls poster=\"...\"> cover ke saath silent autoplay enable karta hai.",
+          "Data ko HTML5 types se match karein: email, tel, date, number."
+        ],
+        "game_explanations": {
+          "g1": "Modern browsers autoplay ke saath muted require karte hain.",
+          "g2": "loop playback ko automatically restart karta hai.",
+          "g3": "False! Fallback text sirf bahut purane browsers mein dikhta hai jo <audio> support nahi karte."
+        },
+        "voice_script": "Dekho, is music academy page ko teen easy steps mein banate hain. Step one: audio sample ke liye audio tag mein controls aur loop lagao. Step two: silently auto-play hone wale promo video ke liye autoplay, muted, controls aur cover ke liye poster lagao. Yaad rakhna, browsers autoplay tabhi allow karte hain jab muted saath ho. Step three: enquiry form mein smart HTML5 inputs choose karo—email, tel, date aur number. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, is music academy page ko teen easy steps mein banate hain.<break time=\"300ms\"/>Step one: audio sample ke liye audio tag mein <prosody rate=\"92%\">controls</prosody> aur <prosody rate=\"92%\">loop</prosody> lagao.<break time=\"300ms\"/>Step two: promo video ke liye <prosody rate=\"92%\">autoplay, muted</prosody>, controls aur <prosody rate=\"92%\">poster</prosody> lagao. Browsers autoplay tabhi allow karte hain jab muted saath ho.<break time=\"300ms\"/>Step three: enquiry form mein <prosody rate=\"92%\">email, tel, date aur number</prosody> choose karo. Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch2-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch2-q7",
@@ -356,7 +900,9 @@
     "topic": "Native Decoders, <source> Format Fallback & Autoplay Policy",
     "order": 7,
     "marks": null,
-    "prerequisites": ["html-ch2-q5"],
+    "prerequisites": [
+      "html-ch2-q5"
+    ],
     "question": "Before HTML5, playing a video needed a plugin such as Flash.\n(a) Explain how HTML5 plays media without plugins.\n(b) Why is <source> used to give the same video in more than one format, and what is fallback text?\n(c) Why do most browsers start an autoplay video only if it is also muted?\n(d) Write a <video> element for a lecture clip with two sources (MP4 and WebM), a thumbnail image, player buttons, continuous repeat, and auto-start.",
     "simple_explanation": "HTML5 built video/audio decoders straight into browsers—no insecure Flash plugins needed! Because different browsers prefer different file formats (MP4 vs WebM), nesting multiple `<source>` tags lets the browser pick the first format it understands. And browsers mute autoplay by default so open tabs don't ambush you with loud audio!",
     "missing_basics": [
@@ -399,7 +945,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Each <source> element uses src and _____ (e.g. \"video/mp4\") so the browser knows the format before downloading.",
-        "acceptable_answers": ["type"],
+        "acceptable_answers": [
+          "type"
+        ],
         "hint": "MIME type attribute.",
         "explanation": "type=\"video/mp4\" tells the browser the codec/container."
       }
@@ -407,7 +955,87 @@
     "video_file": "",
     "video_title": "Why <source> Needs MP4 + WebM (Goodbye Flash!)",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Old Flash puzzle icon fades away; HTML5 <video> tries <source type='video/mp4'>, then <source type='video/webm'>, then fallback text.\nVoiceover: Before HTML5, watching web video meant installing plugins like Flash. Now browsers decode video natively! Still, different browsers prefer different formats, so we nest <source> tags—say MP4 first and WebM second—and the browser plays the first one it understands. Add fallback text at the bottom for ancient browsers, and always pair autoplay with muted!"
+    "video_script": "Visual: Old Flash puzzle icon fades away; HTML5 <video> tries <source type='video/mp4'>, then <source type='video/webm'>, then fallback text.\nVoiceover: Before HTML5, watching web video meant installing plugins like Flash. Now browsers decode video natively! Still, different browsers prefer different formats, so we nest <source> tags—say MP4 first and WebM second—and the browser plays the first one it understands. Add fallback text at the bottom for ancient browsers, and always pair autoplay with muted!",
+    "languages": {
+      "en": {
+        "simple_explanation": "HTML5 built video/audio decoders straight into browsers—no insecure Flash plugins needed! Because different browsers prefer different file formats (MP4 vs WebM), nesting multiple `<source>` tags lets the browser pick the first format it understands. And browsers mute autoplay by default so open tabs don't ambush you with loud audio!",
+        "missing_basics": [
+          {
+            "term": "<source> Inside <video>",
+            "explanation": "When using multiple <source> children, remove src from the <video> tag itself and put src + type on each <source>."
+          }
+        ],
+        "real_life_example": "Providing both MP4 (H.264) and WebM ensures video plays smoothly across Chrome, Firefox, Safari, iOS, and Android.",
+        "funny_example": "Multiple `<source>` tags are like handing a picky guest two menus (MP4 and WebM): 'Pick whichever you can eat!'—and if they support neither, fallback text politely says 'Sorry!'",
+        "exam_answer": "(a) Native HTML5 Playback:\n    Browsers now ship built-in media decoders and expose <audio>/<video> natively, removing third-party plugins like Flash (better security, battery life, mobile support).\n\n(b) <source> & Fallback Text:\n    - Different browsers/devices support different codecs, so multiple <source> tags (e.g. MP4 and WebM) let the browser play the first supported format.\n    - Fallback text inside <video>...</video> displays only if the browser does not support <video> at all.\n\n(c) Why Autoplay Requires muted:\n    Browsers block unmuted autoplay to stop annoying unexpected sound, save mobile data/battery, and prevent disruptive UX.\n\n(d) Lecture <video> HTML:\n<video width=\"640\" controls autoplay muted loop poster=\"lecture-thumb.jpg\">\n  <source src=\"lecture.mp4\" type=\"video/mp4\">\n  <source src=\"lecture.webm\" type=\"video/webm\">\n  Your browser does not support HTML5 video.\n</video>",
+        "key_points": [
+          "HTML5 uses built-in browser decoders instead of plugins like Flash.",
+          "Multiple <source> tags provide format fallback (e.g. MP4 + WebM).",
+          "Autoplay requires muted in modern browsers to prevent intrusive audio.",
+          "Fallback text sits inside <video>...</video> after the <source> tags."
+        ],
+        "game_explanations": {
+          "g1": "The browser scans <source> elements top to bottom and plays the first format it can decode.",
+          "g2": "False! HTML5 browsers decode MP4/WebM natively without plugins.",
+          "g3": "type=\"video/mp4\" tells the browser the codec/container."
+        },
+        "voice_script": "Let's see how HTML5 replaced old plugins like Flash! Modern browsers ship built-in media decoders for audio and video, which means better security, battery life, and mobile support. Since different browsers support different formats, we put multiple source tags inside video—like MP4 first and WebM second—each with src and type. The browser plays the first format it understands, and fallback text at the bottom only appears if the browser doesn't support video at all. And remember: autoplay requires muted so tabs don't blast unexpected sound. Got it? Great!",
+        "ssml": "<speak>Let's see how HTML5 replaced old plugins like Flash!<break time=\"300ms\"/>Modern browsers ship <prosody rate=\"92%\">built-in media decoders</prosody> for audio and video, giving better security, battery life, and mobile support.<break time=\"300ms\"/>Since different browsers prefer different formats, we put multiple <prosody rate=\"92%\">source tags</prosody> inside video—like MP4 and WebM—each with src and <prosody rate=\"92%\">type</prosody>. Fallback text at the bottom only shows if video isn't supported at all.<break time=\"300ms\"/>And always pair <prosody rate=\"92%\">autoplay with muted</prosody> so tabs don't blast unexpected sound. Got it? Great!</speak>",
+        "audio_file": "/audio/html-ch2-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "HTML5 ने video/audio decoders सीधे browsers के अंदर डाल दिए—अब असुरक्षित Flash plugins की ज़रूरत नहीं! चूंकि अलग-अलग browsers अलग file formats (जैसे MP4 या WebM) पसंद करते हैं, इसलिए अंदर कई `<source>` tags देने से browser वह पहला format चुन लेता है जिसे वह समझता है। और browsers बिना mute वाला autoplay रोकते हैं ताकि कोई tab अचानक तेज़ आवाज़ न करे!",
+        "missing_basics": [
+          {
+            "term": "<video> के अंदर <source>",
+            "explanation": "जब एक से ज़्यादा <source> tags इस्तेमाल करें, तो <video> tag से src हटा दें और हर <source> पर src + type लिखें।"
+          }
+        ],
+        "real_life_example": "MP4 और WebM दोनों देने से Chrome, Firefox, Safari, iOS और Android सभी पर video बिना रुके चलता है।",
+        "funny_example": "कई `<source>` tags देना किसी नखरेबाज़ मेहमान को दो menu (MP4 और WebM) देने जैसा है: \"जो पसंद आए खा लो!\"—और अगर कुछ न चले, तो नीचे लिखा fallback text प्यार से माफी मांग लेता है!",
+        "exam_answer": "(a) Native HTML5 Playback:\n    अब browsers में अपने built-in media decoders होते हैं और वे <audio>/<video> को सीधे चलाते हैं, जिससे Flash जैसे बाहरी plugins की ज़रूरत खत्म हो गई (बेहतर security, battery life और mobile support)।\n\n(b) <source> और Fallback Text:\n    - अलग-अलग browsers/devices अलग codecs चलाते हैं, इसलिए कई <source> tags (जैसे MP4 और WebM) देने से browser पहला चलने वाला format चुन लेता है।\n    - <video>...</video> के अंदर का fallback text सिर्फ तब दिखता है जब browser <video> को बिल्कुल support न करे।\n\n(c) Autoplay को muted की ज़रूरत क्यों:\n    Browsers अचानक आने वाली आवाज़ रोकने, mobile data/battery बचाने और खराब अनुभव से बचने के लिए unmuted autoplay ब्लॉक करते हैं।\n\n(d) Lecture <video> HTML:\n<video width=\"640\" controls autoplay muted loop poster=\"lecture-thumb.jpg\">\n  <source src=\"lecture.mp4\" type=\"video/mp4\">\n  <source src=\"lecture.webm\" type=\"video/webm\">\n  Your browser does not support HTML5 video.\n</video>",
+        "key_points": [
+          "HTML5 Flash जैसे plugins के बजाय built-in browser decoders इस्तेमाल करता है।",
+          "कई <source> tags format fallback देते हैं (जैसे MP4 + WebM)।",
+          "अचानक आवाज़ रोकने के लिए आधुनिक browsers में autoplay के साथ muted ज़रूरी है।",
+          "Fallback text <video>...</video> के अंदर <source> tags के बाद रहता है।"
+        ],
+        "game_explanations": {
+          "g1": "Browser ऊपर से नीचे <source> elements को देखता है और पहला समझ में आने वाला format चलाता है।",
+          "g2": "गलत! HTML5 browsers बिना किसी plugin के MP4/WebM सीधे चलाते हैं।",
+          "g3": "type=\"video/mp4\" browser को file का format बताता है।"
+        },
+        "voice_script": "देखो, HTML5 ने Flash जैसे पुराने plugins को कैसे हटाया। अब browsers के अंदर ही built-in media decoders होते हैं, जिससे security, battery और mobile पर चलना बेहतर हुआ है। क्योंकि अलग browsers को अलग formats पसंद आते हैं, हम video के अंदर कई source tags लगाते हैं—जैसे MP4 और WebM—हर एक में src और type के साथ। Browser पहला चलने वाला format चुन लेता है, और नीचे लिखा fallback text तभी दिखता है जब browser video को बिल्कुल न समझे। साथ ही autoplay के लिए muted ज़रूरी है ताकि अचानक शोर न मचे। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, HTML5 ने Flash जैसे पुराने plugins को कैसे हटाया।<break time=\"300ms\"/>अब browsers के अंदर ही <prosody rate=\"92%\">built-in media decoders</prosody> होते हैं, जिससे security, battery और mobile पर चलना बेहतर हुआ है।<break time=\"300ms\"/>हम video के अंदर कई <prosody rate=\"92%\">source tags</prosody> लगाते हैं—जैसे MP4 और WebM—हर एक में src और <prosody rate=\"92%\">type</prosody> के साथ। Fallback text तभी दिखता है जब video बिल्कुल न चले।<break time=\"300ms\"/>साथ ही <prosody rate=\"92%\">autoplay के लिए muted</prosody> ज़रूरी है ताकि अचानक शोर न मचे। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch2-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "HTML5 ne video/audio decoders seedhe browsers ke andar daal diye—ab insecure Flash plugins ki zaroorat nahi! Kyunki alag browsers alag formats (MP4 vs WebM) prefer karte hain, multiple `<source>` tags nest karne se browser pehla samajh aane wala format play karta hai. Aur browsers autoplay ko mute rakhte hain taaki open tabs achanak loud audio na bajayein!",
+        "missing_basics": [
+          {
+            "term": "<video> ke Andar <source>",
+            "explanation": "Jab multiple <source> children use karo, toh <video> tag se src hata do aur har <source> par src + type lagao."
+          }
+        ],
+        "real_life_example": "MP4 aur WebM dono dene se Chrome, Firefox, Safari, iOS, aur Android par video smoothly play hota hai.",
+        "funny_example": "Multiple `<source>` tags kisi picky guest ko do menus (MP4 aur WebM) dene jaisa hai: \"Jo kha sako woh choose karo!\"—aur agar kuch na chale toh fallback text politely \"Sorry!\" bol deta hai!",
+        "exam_answer": "(a) Native HTML5 Playback:\n    Browsers ab built-in media decoders ship karte hain aur <audio>/<video> natively chalate hain, jisse Flash jaise plugins hat gaye (better security, battery life, mobile support).\n\n(b) <source> & Fallback Text:\n    - Alag browsers/devices alag codecs support karte hain, toh multiple <source> tags (e.g. MP4 aur WebM) browser ko pehla supported format play karne dete hain.\n    - <video>...</video> ke andar fallback text tabhi dikhta hai jab browser <video> bilkul support na kare.\n\n(c) Autoplay ko muted Kyun Chahiye:\n    Browsers annoying unexpected sound rokne, mobile data/battery bachane, aur disruptive UX rokne ke liye unmuted autoplay block karte hain.\n\n(d) Lecture <video> HTML:\n<video width=\"640\" controls autoplay muted loop poster=\"lecture-thumb.jpg\">\n  <source src=\"lecture.mp4\" type=\"video/mp4\">\n  <source src=\"lecture.webm\" type=\"video/webm\">\n  Your browser does not support HTML5 video.\n</video>",
+        "key_points": [
+          "HTML5 Flash jaise plugins ke bajay built-in browser decoders use karta hai.",
+          "Multiple <source> tags format fallback (e.g. MP4 + WebM) dete hain.",
+          "Intrusive audio rokne ke liye modern browsers mein autoplay ko muted chahiye.",
+          "Fallback text <video>...</video> ke andar <source> tags ke baad rehta hai."
+        ],
+        "game_explanations": {
+          "g1": "Browser <source> elements ko top to bottom scan karta hai aur pehla decode hone wala format play karta hai.",
+          "g2": "False! HTML5 browsers bina plugins ke MP4/WebM natively decode karte hain.",
+          "g3": "type=\"video/mp4\" browser ko format/codec batata hai."
+        },
+        "voice_script": "Dekho, HTML5 ne Flash jaise plugins ko kaise replace kiya. Ab browsers mein built-in media decoders hote hain, jo better security, battery aur mobile support dete hain. Kyunki alag browsers alag formats support karte hain, hum video ke andar multiple source tags lagate hain—jaise MP4 aur WebM—src aur type ke saath. Browser pehla supported format play karta hai, aur fallback text tabhi dikhta hai jab video bilkul support na ho. Aur autoplay ke saath muted lagana zaroori hai. Samajh aaya? Great!",
+        "ssml": "<speak>Dekho, HTML5 ne Flash jaise plugins ko kaise replace kiya.<break time=\"300ms\"/>Ab browsers mein <prosody rate=\"92%\">built-in media decoders</prosody> hote hain, jo better security, battery aur mobile support dete hain.<break time=\"300ms\"/>Hum video ke andar multiple <prosody rate=\"92%\">source tags</prosody> lagate hain—jaise MP4 aur WebM—src aur <prosody rate=\"92%\">type</prosody> ke saath. Fallback text tabhi dikhta hai jab video bilkul support na ho.<break time=\"300ms\"/>Aur <prosody rate=\"92%\">autoplay ke saath muted</prosody> lagana zaroori hai. Samajh aaya? Great!</speak>",
+        "audio_file": "/audio/html-ch2-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch2-q8",
@@ -417,7 +1045,9 @@
     "topic": "Slider Input type=\"range\"",
     "order": 8,
     "marks": null,
-    "prerequisites": ["html-ch1-q2"],
+    "prerequisites": [
+      "html-ch1-q2"
+    ],
     "question": "A feedback form asks users to rate a course from 1 to 10 by dragging a slider. Which input type should be used?\na) type=\"number\"\nb) type=\"range\"\nc) type=\"slider\"\nd) type=\"scroll\"",
     "simple_explanation": "To get a draggable slider in HTML5, use `type=\"range\"` (with `min=\"1\"` and `max=\"10\"`)! `type=\"number\"` draws a text box with tiny up/down arrows, while `slider` and `scroll` don't exist—unknown types silently fall back to plain text!",
     "missing_basics": [
@@ -439,7 +1069,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To render a slider from 1 to 10, set <input type=\"_____\" min=\"1\" max=\"10\">.",
-        "acceptable_answers": ["range"],
+        "acceptable_answers": [
+          "range"
+        ],
         "hint": "Not slider—think min-to-max range.",
         "explanation": "type=\"range\" renders a slider."
       },
@@ -467,7 +1099,84 @@
     "video_file": "",
     "video_title": "type=\"range\" Slider vs type=\"number\"",
     "video_duration_seconds": 30,
-    "video_script": "Visual: <input type='range'> draws a smooth 1-to-10 slider; <input type='number'> draws a number box; fake type='slider' turns into a plain text box.\nVoiceover: Want a draggable 1-to-10 rating slider? Don't guess type='slider'—HTML ignores fake types and gives you a plain text box! Use type='range' with min='1' and max='10'. And remember: type='number' is for typing digits, while type='range' is for sliding!"
+    "video_script": "Visual: <input type='range'> draws a smooth 1-to-10 slider; <input type='number'> draws a number box; fake type='slider' turns into a plain text box.\nVoiceover: Want a draggable 1-to-10 rating slider? Don't guess type='slider'—HTML ignores fake types and gives you a plain text box! Use type='range' with min='1' and max='10'. And remember: type='number' is for typing digits, while type='range' is for sliding!",
+    "languages": {
+      "en": {
+        "simple_explanation": "To get a draggable slider in HTML5, use `type=\"range\"` (with `min=\"1\"` and `max=\"10\"`)! `type=\"number\"` draws a text box with tiny up/down arrows, while `slider` and `scroll` don't exist—unknown types silently fall back to plain text!",
+        "missing_basics": [
+          {
+            "term": "Unknown Input Type Fallback",
+            "explanation": "If you invent a fake type like type=\"slider\", HTML doesn't crash—it just turns into a plain type=\"text\" box!"
+          }
+        ],
+        "real_life_example": "Volume controls, price-filter sliders, and 1–10 feedback ratings all use <input type=\"range\">.",
+        "funny_example": "Writing type=\"slider\" sounds logical until the browser shrugs and hands you a plain text box!",
+        "exam_answer": "Correct Option: b) type=\"range\"\n\nExplanation:\n- <input type=\"range\" min=\"1\" max=\"10\"> renders a draggable slider control.\n- type=\"number\" renders a numeric input box with spinner arrows.\n- \"slider\" and \"scroll\" are invalid HTML input types and fall back to type=\"text\".",
+        "key_points": [
+          "type=\"range\" creates a draggable slider.",
+          "Pair range with min, max, step, and value.",
+          "Invalid input types fall back to type=\"text\"."
+        ],
+        "game_explanations": {
+          "g1": "type=\"range\" renders a slider.",
+          "g2": "Browsers fall back to plain text input for unrecognized types.",
+          "g3": "False! type=\"number\" draws a numeric box; type=\"range\" draws a slider."
+        },
+        "voice_script": "Let's see how to make a draggable rating slider from 1 to 10! Don't guess type=\"slider\" or type=\"scroll\"—those aren't valid HTML types, so the browser just falls back to a plain text box. Instead, use type=\"range\" paired with min, max, step, and value. And remember, type=\"number\" draws a box for typing numbers with tiny arrows, not a slider. Got it? Range equals slider. Easy!",
+        "ssml": "<speak>Let's see how to make a draggable rating slider from 1 to 10!<break time=\"300ms\"/>Don't guess type=\"slider\" or type=\"scroll\"—invalid types fall back to a plain <prosody rate=\"92%\">type=\"text\"</prosody> box.<break time=\"300ms\"/>Instead, use <prosody rate=\"92%\">type=\"range\"</prosody> paired with min, max, step, and value. And remember, <prosody rate=\"92%\">type=\"number\"</prosody> draws a numeric box, not a slider. Got it? Range equals slider. Easy!</speak>",
+        "audio_file": "/audio/html-ch2-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "HTML5 में खींचने वाला slider बनाने के लिए `type=\"range\"` (और `min=\"1\"`, `max=\"10\"`) इस्तेमाल करें! `type=\"number\"` तो छोटे ऊपर-नीचे तीर वाला डिब्बा बनाता है, जबकि `slider` और `scroll` मौजूद ही नहीं हैं—गलत type लिखने पर browser चुपचाप सादा text box दिखा देता है!",
+        "missing_basics": [
+          {
+            "term": "अनजान Input Type का Fallback",
+            "explanation": "अगर आप type=\"slider\" जैसा कोई नकली type लिख दें, तो HTML crash नहीं होता—वह बस सादा type=\"text\" वाला डिब्बा बन जाता है!"
+          }
+        ],
+        "real_life_example": "Volume control, price-filter sliders और 1 से 10 तक की feedback rating सभी <input type=\"range\"> से बनते हैं।",
+        "funny_example": "type=\"slider\" लिखना सुनने में सही लगता है, लेकिन browser कंधे उचकाकर आपके हाथ में एक सादा text box थमा देता है!",
+        "exam_answer": "सही विकल्प: b) type=\"range\"\n\nव्याख्या:\n- <input type=\"range\" min=\"1\" max=\"10\"> खींचने वाला slider बनाता है।\n- type=\"number\" तीर वाले बटन के साथ संख्या लिखने का डिब्बा बनाता है।\n- \"slider\" और \"scroll\" मान्य HTML input types नहीं हैं और ये type=\"text\" में बदल जाते हैं।",
+        "key_points": [
+          "type=\"range\" एक draggable slider बनाता है।",
+          "range के साथ min, max, step और value लगाएं।",
+          "गलत input types सादे type=\"text\" में बदल जाते हैं।"
+        ],
+        "game_explanations": {
+          "g1": "type=\"range\" एक slider दिखाता है।",
+          "g2": "अनजान types के लिए browsers सादे text input पर वापस आ जाते हैं।",
+          "g3": "गलत! type=\"number\" एक संख्या वाला डिब्बा बनाता है; type=\"range\" slider बनाता है।"
+        },
+        "voice_script": "देखो, 1 से 10 तक का slider कैसे बनाते हैं। कभी type=\"slider\" या type=\"scroll\" मत लिखना, क्योंकि ये HTML में होते ही नहीं—browser इनकी जगह सादा text box दे देगा। असली सही तरीका है type=\"range\", जिसके साथ min, max, step और value लगाते हैं। और हाँ, type=\"number\" सिर्फ अंक टाइप करने का डिब्बा देता है, slider नहीं। समझ आया? बिल्कुल आसान!",
+        "ssml": "<speak>देखो, 1 से 10 तक का slider कैसे बनाते हैं।<break time=\"300ms\"/>कभी type=\"slider\" या type=\"scroll\" मत लिखना—गलत type की जगह browser सादा <prosody rate=\"92%\">type=\"text\"</prosody> दे देता है।<break time=\"300ms\"/>सही तरीका है <prosody rate=\"92%\">type=\"range\"</prosody>, जिसके साथ min, max, step और value लगाते हैं। और <prosody rate=\"92%\">type=\"number\"</prosody> सिर्फ अंक टाइप करने का डिब्बा देता है, slider नहीं। समझ आया? बिल्कुल आसान!</speak>",
+        "audio_file": "/audio/html-ch2-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "HTML5 mein draggable slider paane ke liye `type=\"range\"` (`min=\"1\"` aur `max=\"10\"` ke saath) use karo! `type=\"number\"` chote up/down arrows wala text box draw karta hai, jabki `slider` aur `scroll` exist hi nahi karte—unknown types silently plain text ban jate hain!",
+        "missing_basics": [
+          {
+            "term": "Unknown Input Type Fallback",
+            "explanation": "Agar aap type=\"slider\" jaisa fake type likho, toh HTML crash nahi hota—woh bas ek plain type=\"text\" box ban jata hai!"
+          }
+        ],
+        "real_life_example": "Volume controls, price-filter sliders, aur 1–10 feedback ratings sab <input type=\"range\"> use karte hain.",
+        "funny_example": "type=\"slider\" likhna logical lagta hai jab tak browser aapko ek plain text box na thama de!",
+        "exam_answer": "Correct Option: b) type=\"range\"\n\nExplanation:\n- <input type=\"range\" min=\"1\" max=\"10\"> ek draggable slider control render karta hai.\n- type=\"number\" spinner arrows ke saath numeric input box render karta hai.\n- \"slider\" aur \"scroll\" invalid HTML input types hain aur type=\"text\" par fall back karte hain.",
+        "key_points": [
+          "type=\"range\" draggable slider banata hai.",
+          "range ko min, max, step, aur value ke saath pair karein.",
+          "Invalid input types type=\"text\" par fall back karte hain."
+        ],
+        "game_explanations": {
+          "g1": "type=\"range\" slider render karta hai.",
+          "g2": "Unrecognized types ke liye browsers plain text input par fall back karte hain.",
+          "g3": "False! type=\"number\" numeric box draw karta hai; type=\"range\" slider draw karta hai."
+        },
+        "voice_script": "Dekho, 1 se 10 tak ka draggable slider kaise banate hain. Type=\"slider\" ya type=\"scroll\" guess mat karna—woh valid nahi hain, isliye browser plain text box dikha dega. Sahi option hai type=\"range\", jiske saath min, max, step aur value lagate hain. Aur yaad rakhna, type=\"number\" number box deta hai, slider nahi. Samajh aaya? Simple!",
+        "ssml": "<speak>Dekho, 1 se 10 tak ka draggable slider kaise banate hain.<break time=\"300ms\"/>Type=\"slider\" ya type=\"scroll\" guess mat karna—invalid types plain <prosody rate=\"92%\">type=\"text\"</prosody> box ban jate hain.<break time=\"300ms\"/>Sahi option hai <prosody rate=\"92%\">type=\"range\"</prosody>, jiske saath min, max, step aur value lagate hain. Aur <prosody rate=\"92%\">type=\"number\"</prosody> number box deta hai, slider nahi. Samajh aaya? Simple!</speak>",
+        "audio_file": "/audio/html-ch2-q8/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch2-q9",
@@ -477,7 +1186,9 @@
     "topic": "HTML5 Inputs (email, tel, date, number, range) & Geolocation",
     "order": 9,
     "marks": null,
-    "prerequisites": ["html-ch2-q8"],
+    "prerequisites": [
+      "html-ch2-q8"
+    ],
     "question": "A hostel registration form needs: student's email, mobile number, check-in date, number of nights (1 to 30), and preferred room temperature slider (18 to 28).\n(a) Choose the most suitable HTML5 input type and attributes for each field and write the form.\n(b) Explain two advantages over plain type=\"text\".\n(c) Explain how HTML5 Geolocation finds the nearest hostel and what the user must allow.",
     "simple_explanation": "Match every field to its HTML5 input type: email -> type=\"email\", phone -> type=\"tel\" (with pattern), date -> type=\"date\", nights -> type=\"number\" min=\"1\" max=\"30\", temperature -> type=\"range\" min=\"18\" max=\"28\"! You get free browser validation AND tailored mobile keyboards! Plus, HTML5 Geolocation (navigator.geolocation.getCurrentPosition()) can detect location—ONLY if the user clicks 'Allow' on HTTPS!",
     "missing_basics": [
@@ -500,10 +1211,22 @@
         "type": "match",
         "prompt": "Match each hostel field to its best HTML5 input type",
         "pairs": [
-          { "left": "Check-in date", "right": "type=\"date\"" },
-          { "left": "Nights (1 to 30)", "right": "type=\"number\"" },
-          { "left": "Temperature slider", "right": "type=\"range\"" },
-          { "left": "Mobile number", "right": "type=\"tel\"" }
+          {
+            "left": "Check-in date",
+            "right": "type=\"date\""
+          },
+          {
+            "left": "Nights (1 to 30)",
+            "right": "type=\"number\""
+          },
+          {
+            "left": "Temperature slider",
+            "right": "type=\"range\""
+          },
+          {
+            "left": "Mobile number",
+            "right": "type=\"tel\""
+          }
         ],
         "explanation": "Semantic input types provide native pickers, validation, and mobile keyboards."
       },
@@ -518,7 +1241,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "In JS, current coordinates are requested with navigator._____.getCurrentPosition().",
-        "acceptable_answers": ["geolocation"],
+        "acceptable_answers": [
+          "geolocation"
+        ],
         "hint": "Browser location API.",
         "explanation": "navigator.geolocation.getCurrentPosition() requests coordinates."
       }
@@ -526,7 +1251,84 @@
     "video_file": "",
     "video_title": "Smart HTML5 Form Inputs & Geolocation",
     "video_duration_seconds": 50,
-    "video_script": "Visual: Mobile screen shows smart keyboards popping up for email, tel, calendar for date, slider for range, plus 'Allow Location?' popup.\nVoiceover: Stop using type='text' for everything! Match each input to HTML5 types: email, tel with a 10-digit pattern, date, number with min 1 max 30, and range for a 18-to-28 slider. Why? Two huge wins: automatic browser validation, and smart mobile keyboards! Need the nearest hostel? Call navigator.geolocation.getCurrentPosition()—just remember the user MUST click Allow over HTTPS!"
+    "video_script": "Visual: Mobile screen shows smart keyboards popping up for email, tel, calendar for date, slider for range, plus 'Allow Location?' popup.\nVoiceover: Stop using type='text' for everything! Match each input to HTML5 types: email, tel with a 10-digit pattern, date, number with min 1 max 30, and range for a 18-to-28 slider. Why? Two huge wins: automatic browser validation, and smart mobile keyboards! Need the nearest hostel? Call navigator.geolocation.getCurrentPosition()—just remember the user MUST click Allow over HTTPS!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Match every field to its HTML5 input type: email -> type=\"email\", phone -> type=\"tel\" (with pattern), date -> type=\"date\", nights -> type=\"number\" min=\"1\" max=\"30\", temperature -> type=\"range\" min=\"18\" max=\"28\"! You get free browser validation AND tailored mobile keyboards! Plus, HTML5 Geolocation (navigator.geolocation.getCurrentPosition()) can detect location—ONLY if the user clicks 'Allow' on HTTPS!",
+        "missing_basics": [
+          {
+            "term": "HTML5 Geolocation API",
+            "explanation": "navigator.geolocation.getCurrentPosition() asks the browser for GPS/Wi-Fi coordinates, strictly requiring user permission and a secure HTTPS page."
+          }
+        ],
+        "real_life_example": "Hotel booking apps use date pickers, numeric guest counters, and location permission prompts just like this.",
+        "funny_example": "On a phone, tapping an email box without type=\"email\" forces you to hunt for the '@' symbol; using HTML5 types pops '@' or the number pad right up!",
+        "exam_answer": "(a) Fields & Form:\n<form action=\"/hostel-register\" method=\"post\">\n  <label for=\"em\">Email:</label>\n  <input id=\"em\" type=\"email\" name=\"email\" required>\n  <label for=\"mob\">Mobile:</label>\n  <input id=\"mob\" type=\"tel\" name=\"mobile\" pattern=\"[0-9]{10}\" required>\n  <label for=\"dt\">Check-in Date:</label>\n  <input id=\"dt\" type=\"date\" name=\"checkin\" required>\n  <label for=\"ng\">Nights:</label>\n  <input id=\"ng\" type=\"number\" name=\"nights\" min=\"1\" max=\"30\" value=\"1\">\n  <label for=\"tmp\">Temp (18-28):</label>\n  <input id=\"tmp\" type=\"range\" name=\"temp\" min=\"18\" max=\"28\" step=\"1\" value=\"22\">\n  <button type=\"submit\">Register</button>\n</form>\n\n(b) Two advantages over plain type=\"text\":\n    1. Built-in browser validation (checks email format, min/max bounds) without extra JavaScript.\n    2. Better mobile UX—smartphones show tailored keyboards (@ key for email, number pad for tel, calendar picker for date).\n\n(c) Geolocation:\n    Uses JavaScript navigator.geolocation.getCurrentPosition() to read latitude/longitude and compare against hostel coordinates. Requires explicit user permission ('Allow') and a secure context (HTTPS).",
+        "key_points": [
+          "Use email, tel (with pattern), date, number (min/max), and range (min/max/step).",
+          "Advantages: built-in validation + tailored mobile keyboards/pickers.",
+          "Geolocation uses navigator.geolocation.getCurrentPosition() and requires user consent + HTTPS."
+        ],
+        "game_explanations": {
+          "g1": "Semantic input types provide native pickers, validation, and mobile keyboards.",
+          "g2": "False! Browsers block location access unless the user explicitly clicks Allow (on HTTPS).",
+          "g3": "navigator.geolocation.getCurrentPosition() requests coordinates."
+        },
+        "voice_script": "Let's match smart HTML5 input types to a hostel registration form! Use email for email, tel with a 10-digit pattern for mobile, date for check-in, number with min 1 and max 30 for nights, and range from 18 to 28 for the temperature slider. Why is this way better than plain type=\"text\"? Two big wins: built-in browser validation without extra JavaScript, and tailored mobile keyboards like the @ key or calendar picker! And to find the nearest hostel, HTML5 Geolocation calls navigator.geolocation.getCurrentPosition()—only after the user clicks Allow on a secure HTTPS page. Got it? Awesome!",
+        "ssml": "<speak>Let's match smart HTML5 input types to a hostel registration form!<break time=\"300ms\"/>Use <prosody rate=\"92%\">email</prosody>, <prosody rate=\"92%\">tel</prosody> with a pattern, <prosody rate=\"92%\">date</prosody>, <prosody rate=\"92%\">number</prosody> with min 1 and max 30, and <prosody rate=\"92%\">range</prosody> from 18 to 28.<break time=\"300ms\"/>Two big wins over plain text: built-in browser validation, and tailored mobile keyboards!<break time=\"300ms\"/>And HTML5 Geolocation uses <prosody rate=\"92%\">navigator.geolocation.getCurrentPosition()</prosody>, which requires user permission and HTTPS. Got it? Awesome!</speak>",
+        "audio_file": "/audio/html-ch2-q9/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "हर field को उसके सही HTML5 input type से जोड़ो: email -> type=\"email\", phone -> type=\"tel\" (pattern के साथ), date -> type=\"date\", nights -> type=\"number\" min=\"1\" max=\"30\", temperature -> type=\"range\" min=\"18\" max=\"28\"! इससे बिना JavaScript के browser validation और mobile पर सही keyboard दोनों मुफ्त मिलते हैं! साथ ही, HTML5 Geolocation (navigator.geolocation.getCurrentPosition()) पास का hostel ढूंढ सकता है—सिर्फ तब जब user HTTPS पर \"Allow\" पर click करे!",
+        "missing_basics": [
+          {
+            "term": "HTML5 Geolocation API",
+            "explanation": "navigator.geolocation.getCurrentPosition() browser से GPS या Wi-Fi की लोकेशन मांगता है, जिसके लिए user की अनुमति और सुरक्षित HTTPS page ज़रूरी है।"
+          }
+        ],
+        "real_life_example": "Hotel booking apps बिल्कुल ऐसे ही date pickers, संख्या वाले counters और location की अनुमति मांगने वाले prompts इस्तेमाल करते हैं।",
+        "funny_example": "फोन पर बिना type=\"email\" वाले बॉक्स में \"@\" ढूंढना पड़ता है; सही HTML5 types लगाने से \"@\" या number pad अपने आप सामने आ जाता है!",
+        "exam_answer": "(a) Fields & Form:\n<form action=\"/hostel-register\" method=\"post\">\n  <label for=\"em\">Email:</label>\n  <input id=\"em\" type=\"email\" name=\"email\" required>\n  <label for=\"mob\">Mobile:</label>\n  <input id=\"mob\" type=\"tel\" name=\"mobile\" pattern=\"[0-9]{10}\" required>\n  <label for=\"dt\">Check-in Date:</label>\n  <input id=\"dt\" type=\"date\" name=\"checkin\" required>\n  <label for=\"ng\">Nights:</label>\n  <input id=\"ng\" type=\"number\" name=\"nights\" min=\"1\" max=\"30\" value=\"1\">\n  <label for=\"tmp\">Temp (18-28):</label>\n  <input id=\"tmp\" type=\"range\" name=\"temp\" min=\"18\" max=\"28\" step=\"1\" value=\"22\">\n  <button type=\"submit\">Register</button>\n</form>\n\n(b) सादे type=\"text\" से दो फायदे:\n    1. बिना अतिरिक्त JavaScript के built-in browser validation (email format, min/max की जांच)।\n    2. बेहतर mobile अनुभव—स्मार्टफोन अपने आप सही keyboard दिखाते हैं (email के लिए @, tel के लिए number pad, date के लिए calendar)।\n\n(c) Geolocation:\n    JavaScript में navigator.geolocation.getCurrentPosition() से latitude/longitude लेकर hostel की दूरी पता की जाती है। इसके लिए user की साफ अनुमति (\"Allow\") और सुरक्षित HTTPS ज़रूरी है।",
+        "key_points": [
+          "email, tel (pattern के साथ), date, number (min/max), और range (min/max/step) इस्तेमाल करें।",
+          "फायदे: built-in validation + mobile पर सही keyboards/pickers।",
+          "Geolocation navigator.geolocation.getCurrentPosition() इस्तेमाल करता है और इसके लिए user की अनुमति + HTTPS ज़रूरी है।"
+        ],
+        "game_explanations": {
+          "g1": "Semantic input types अपने आप pickers, validation और mobile keyboards देते हैं।",
+          "g2": "गलत! जब तक user HTTPS पर Allow न करे, browser location नहीं देता।",
+          "g3": "navigator.geolocation.getCurrentPosition() coordinates मांगता है।"
+        },
+        "voice_script": "देखो, hostel registration form के हर हिस्से के लिए सही HTML5 input type चुनते हैं। Email के लिए email, mobile के लिए 10-digit pattern के साथ tel, तारीख के लिए date, रातों की संख्या के लिए min 1 और max 30 वाला number, और तापमान के लिए 18 से 28 वाला range slider। सादे text box के मुकाबले इसके दो बड़े फायदे हैं: अपने आप validation और mobile पर सही keyboard। और पास का hostel ढूंढने के लिए navigator.geolocation.getCurrentPosition() इस्तेमाल होता है, लेकिन सिर्फ तब जब user HTTPS पर Allow करे। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, hostel registration form के हर हिस्से के लिए सही HTML5 input type चुनते हैं।<break time=\"300ms\"/>Email के लिए <prosody rate=\"92%\">email</prosody>, mobile के लिए <prosody rate=\"92%\">tel</prosody>, तारीख के लिए <prosody rate=\"92%\">date</prosody>, रातों के लिए <prosody rate=\"92%\">number</prosody> और तापमान के लिए <prosody rate=\"92%\">range</prosody> slider।<break time=\"300ms\"/>इसके दो बड़े फायदे हैं: अपने आप validation और mobile पर सही keyboard।<break time=\"300ms\"/>और location के लिए <prosody rate=\"92%\">navigator.geolocation.getCurrentPosition()</prosody> तभी काम करता है जब user HTTPS पर Allow करे। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch2-q9/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Har field ko uske HTML5 input type se match karo: email -> type=\"email\", phone -> type=\"tel\" (pattern ke saath), date -> type=\"date\", nights -> type=\"number\" min=\"1\" max=\"30\", temperature -> type=\"range\" min=\"18\" max=\"28\"! Isse free browser validation AUR tailored mobile keyboards milte hain! Saath hi, HTML5 Geolocation (navigator.geolocation.getCurrentPosition()) location detect kar sakta hai—SIRF tab jab user HTTPS par \"Allow\" click kare!",
+        "missing_basics": [
+          {
+            "term": "HTML5 Geolocation API",
+            "explanation": "navigator.geolocation.getCurrentPosition() browser se GPS/Wi-Fi coordinates mangta hai, jiske liye user permission aur secure HTTPS page zaroori hai."
+          }
+        ],
+        "real_life_example": "Hotel booking apps bilkul aise hi date pickers, numeric guest counters, aur location permission prompts use karti hain.",
+        "funny_example": "Phone par bina type=\"email\" wale box mein \"@\" dhundhna padta hai; HTML5 types use karne se \"@\" ya number pad turant pop up ho jata hai!",
+        "exam_answer": "(a) Fields & Form:\n<form action=\"/hostel-register\" method=\"post\">\n  <label for=\"em\">Email:</label>\n  <input id=\"em\" type=\"email\" name=\"email\" required>\n  <label for=\"mob\">Mobile:</label>\n  <input id=\"mob\" type=\"tel\" name=\"mobile\" pattern=\"[0-9]{10}\" required>\n  <label for=\"dt\">Check-in Date:</label>\n  <input id=\"dt\" type=\"date\" name=\"checkin\" required>\n  <label for=\"ng\">Nights:</label>\n  <input id=\"ng\" type=\"number\" name=\"nights\" min=\"1\" max=\"30\" value=\"1\">\n  <label for=\"tmp\">Temp (18-28):</label>\n  <input id=\"tmp\" type=\"range\" name=\"temp\" min=\"18\" max=\"28\" step=\"1\" value=\"22\">\n  <button type=\"submit\">Register</button>\n</form>\n\n(b) Plain type=\"text\" par do advantages:\n    1. Extra JavaScript ke bina built-in browser validation (email format, min/max bounds check karta hai).\n    2. Better mobile UX—smartphones tailored keyboards dikhate hain (email ke liye @, tel ke liye number pad, date ke liye calendar picker).\n\n(c) Geolocation:\n    JavaScript navigator.geolocation.getCurrentPosition() se latitude/longitude read karta hai. Iske liye explicit user permission (\"Allow\") aur secure context (HTTPS) zaroori hai.",
+        "key_points": [
+          "email, tel (pattern ke saath), date, number (min/max), aur range (min/max/step) use karein.",
+          "Advantages: built-in validation + tailored mobile keyboards/pickers.",
+          "Geolocation navigator.geolocation.getCurrentPosition() use karta hai aur user consent + HTTPS mangta hai."
+        ],
+        "game_explanations": {
+          "g1": "Semantic input types native pickers, validation, aur mobile keyboards dete hain.",
+          "g2": "False! Browsers location access block karte hain jab tak user HTTPS par Allow click na kare.",
+          "g3": "navigator.geolocation.getCurrentPosition() coordinates request karta hai."
+        },
+        "voice_script": "Dekho, hostel registration form mein har field ke liye sahi HTML5 input type lagate hain. Email ke liye email, mobile ke liye 10-digit pattern ke saath tel, check-in ke liye date, nights ke liye number min 1 max 30, aur temperature ke liye range 18 se 28. Plain text ke muqable do bade fayde hain: built-in browser validation aur smart mobile keyboards! Aur nearest hostel dhundhne ke liye navigator.geolocation.getCurrentPosition() use hota hai, bas user ko HTTPS par Allow click karna hoga. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, hostel registration form mein har field ke liye sahi HTML5 input type lagate hain.<break time=\"300ms\"/>Email ke liye <prosody rate=\"92%\">email</prosody>, mobile ke liye <prosody rate=\"92%\">tel</prosody>, check-in ke liye <prosody rate=\"92%\">date</prosody>, nights ke liye <prosody rate=\"92%\">number</prosody> aur temperature ke liye <prosody rate=\"92%\">range</prosody>.<break time=\"300ms\"/>Do bade fayde hain: built-in validation aur smart mobile keyboards!<break time=\"300ms\"/>Aur Geolocation mein <prosody rate=\"92%\">navigator.geolocation.getCurrentPosition()</prosody> tabhi chalta hai jab user HTTPS par Allow click kare. Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch2-q9/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch2-q10",
@@ -536,7 +1338,9 @@
     "topic": "Merging Columns with colspan vs rowspan",
     "order": 10,
     "marks": null,
-    "prerequisites": ["html-ch1-q2"],
+    "prerequisites": [
+      "html-ch1-q2"
+    ],
     "question": "Which attribute makes a table cell stretch across two columns?\na) rowspan=\"2\"\nb) colspan=\"2\"\nc) span=\"2\"\nd) cols=\"2\"",
     "simple_explanation": "colspan=\"2\" stretches ONE cell sideways across 2 COLUMNS (left-to-right). rowspan=\"2\" stretches ONE cell downward across 2 ROWS (top-to-bottom). Think 'col' = columns (horizontal), 'row' = rows (vertical)!",
     "missing_basics": [
@@ -558,7 +1362,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To merge a table cell vertically down across 3 rows, write _____=\"3\".",
-        "acceptable_answers": ["rowspan"],
+        "acceptable_answers": [
+          "rowspan"
+        ],
         "hint": "Merging across rows.",
         "explanation": "rowspan=\"3\" spans 3 rows vertically."
       },
@@ -573,7 +1379,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "In a 5-column table row, if one cell has colspan=\"2\", how many total <td>/<th> tags should that row have?",
-        "options": ["5", "4", "3", "6"],
+        "options": [
+          "5",
+          "4",
+          "3",
+          "6"
+        ],
         "answer_index": 1,
         "explanation": "1 + 1 + 1 + 2 = 5 columns, so 4 tags total."
       }
@@ -581,7 +1392,84 @@
     "video_file": "",
     "video_title": "colspan vs rowspan in 30 Seconds",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Table highlights 2 horizontal columns merging via colspan='2', then 2 vertical rows merging via rowspan='2'.\nVoiceover: Need to merge cells in an HTML table? Remember two words: colspan stretches sideways across columns, and rowspan stretches downward across rows! And watch your cell count: if one cell has colspan='2' in a 5-column table, write only 4 cell tags in that row so nothing pokes out!"
+    "video_script": "Visual: Table highlights 2 horizontal columns merging via colspan='2', then 2 vertical rows merging via rowspan='2'.\nVoiceover: Need to merge cells in an HTML table? Remember two words: colspan stretches sideways across columns, and rowspan stretches downward across rows! And watch your cell count: if one cell has colspan='2' in a 5-column table, write only 4 cell tags in that row so nothing pokes out!",
+    "languages": {
+      "en": {
+        "simple_explanation": "colspan=\"2\" stretches ONE cell sideways across 2 COLUMNS (left-to-right). rowspan=\"2\" stretches ONE cell downward across 2 ROWS (top-to-bottom). Think 'col' = columns (horizontal), 'row' = rows (vertical)!",
+        "missing_basics": [
+          {
+            "term": "Column Count Rule with colspan",
+            "explanation": "If a row has a cell with colspan=\"2\", that single <td> counts as 2 columns—so write 1 fewer <td> in that row!"
+          }
+        ],
+        "real_life_example": "Timetable cells like a 2-hour lab session or a full-width 'Lunch' bar use colspan=\"2\".",
+        "funny_example": "If you use colspan=\"2\" and STILL add all 5 <td> cells in a 5-column table, the extra cell sticks out the right side like a crooked tooth!",
+        "exam_answer": "Correct Option: b) colspan=\"2\"\n\nExplanation:\n- colspan=\"n\" merges a <td> or <th> horizontally across n columns.\n- rowspan=\"n\" merges a cell vertically down across n rows.\n- span and cols are not valid merge attributes on <td>/<th>.",
+        "key_points": [
+          "colspan=\"2\" merges horizontally across 2 columns.",
+          "rowspan=\"2\" merges vertically across 2 rows.",
+          "Always adjust remaining <td> count in the row so column totals stay balanced."
+        ],
+        "game_explanations": {
+          "g1": "rowspan=\"3\" spans 3 rows vertically.",
+          "g2": "False! colspan merges horizontally across columns; rowspan merges vertically across rows.",
+          "g3": "1 + 1 + 1 + 2 = 5 columns, so 4 tags total."
+        },
+        "voice_script": "Let's make table cell merging super easy! To stretch one cell sideways across two columns, use colspan=\"2\". To stretch one cell downward across two rows, use rowspan=\"2\". Remember: col means columns (horizontal) and row means rows (vertical). Watch your column math too: if a 5-column row has one cell with colspan=\"2\", that cell counts as 2 columns, so you only write 4 cell tags in that row. Got it? Easy!",
+        "ssml": "<speak>Let's make table cell merging super easy!<break time=\"300ms\"/>To stretch one cell sideways across two columns, use <prosody rate=\"92%\">colspan=\"2\"</prosody>. To stretch one cell downward across two rows, use <prosody rate=\"92%\">rowspan=\"2\"</prosody>.<break time=\"300ms\"/>Watch your column math too: if a 5-column row has one cell with colspan=\"2\", that cell counts as 2 columns, so write only 4 cell tags in that row. Got it? Easy!</speak>",
+        "audio_file": "/audio/html-ch2-q10/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "colspan=\"2\" एक cell को दाईं-बाईं तरफ 2 COLUMNS में फैलाता है। rowspan=\"2\" एक cell को ऊपर से नीचे 2 ROWS में फैलाता है। बस याद रखो: \"col\" = columns (आड़ा), \"row\" = rows (खड़ा)!",
+        "missing_basics": [
+          {
+            "term": "colspan के साथ Column गिनती का नियम",
+            "explanation": "अगर किसी row में एक cell पर colspan=\"2\" लगा है, तो वह अकेला <td> 2 columns के बराबर गिना जाता है—इसलिए उस row में 1 कम <td> लिखो!"
+          }
+        ],
+        "real_life_example": "Timetable में 2 घंटे की Lab या पूरे \"Lunch\" वाले खाने में colspan=\"2\" लगता है।",
+        "funny_example": "अगर 5 column वाली table में colspan=\"2\" लगाने के बाद भी पूरे 5 <td> लिख दिए, तो फालतू cell दाईं तरफ टेढ़े दांत की तरह बाहर निकल आएगा!",
+        "exam_answer": "सही विकल्प: b) colspan=\"2\"\n\nव्याख्या:\n- colspan=\"n\" किसी <td> या <th> को आड़े रूप से n columns में जोड़ता है।\n- rowspan=\"n\" किसी cell को खड़े रूप से नीचे की n rows में जोड़ता है।\n- <td>/<th> पर span और cols मान्य attributes नहीं हैं।",
+        "key_points": [
+          "colspan=\"2\" आड़े रूप से 2 columns को जोड़ता है।",
+          "rowspan=\"2\" खड़े रूप से 2 rows को जोड़ता है।",
+          "Row में बाकी <td> की गिनती हमेशा संतुलित रखें।"
+        ],
+        "game_explanations": {
+          "g1": "rowspan=\"3\" खड़े रूप से 3 rows तक फैलता है।",
+          "g2": "गलत! colspan columns को आड़े जोड़ता है; rowspan rows को खड़े जोड़ता है।",
+          "g3": "1 + 1 + 1 + 2 = 5 columns, इसलिए कुल 4 tags।"
+        },
+        "voice_script": "देखो, HTML table में cells को जोड़ना बहुत आसान है। अगर एक cell को आड़ा दो columns में फैलाना हो, तो colspan=\"2\" लगाओ। और अगर ऊपर से नीचे दो rows में फैलाना हो, तो rowspan=\"2\" लगाओ। बस अपनी गिनती का ध्यान रखना: 5 column वाली row में अगर एक cell पर colspan=\"2\" है, तो वह 2 columns के बराबर है—इसलिए उस row में कुल 4 ही cell tags लिखने हैं। समझ आया? बढ़िया!",
+        "ssml": "<speak>देखो, HTML table में cells को जोड़ना बहुत आसान है।<break time=\"300ms\"/>अगर एक cell को आड़ा दो columns में फैलाना हो, तो <prosody rate=\"92%\">colspan=\"2\"</prosody> लगाओ। और ऊपर से नीचे दो rows में फैलाना हो, तो <prosody rate=\"92%\">rowspan=\"2\"</prosody> लगाओ।<break time=\"300ms\"/>अपनी गिनती का ध्यान रखना: 5 column वाली row में अगर एक cell पर colspan=\"2\" है, तो उस row में कुल 4 ही cell tags लिखने हैं। समझ आया? बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch2-q10/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "colspan=\"2\" EK cell ko sideways 2 COLUMNS par stretch karta hai. rowspan=\"2\" EK cell ko niche 2 ROWS par stretch karta hai. Yaad rakho \"col\" = columns (horizontal), \"row\" = rows (vertical)!",
+        "missing_basics": [
+          {
+            "term": "colspan ke Saath Column Count Rule",
+            "explanation": "Agar ek row mein kisi cell par colspan=\"2\" hai, toh woh akela <td> 2 columns count hota hai—isliye us row mein 1 kam <td> likho!"
+          }
+        ],
+        "real_life_example": "Timetable cells jaise 2-hour lab session ya full-width \"Lunch\" bar colspan=\"2\" use karte hain.",
+        "funny_example": "Agar 5-column table mein colspan=\"2\" lagane ke baad bhi saare 5 <td> cells daal diye, toh extra cell right side mein bahar nikal aayega!",
+        "exam_answer": "Correct Option: b) colspan=\"2\"\n\nExplanation:\n- colspan=\"n\" ek <td> ya <th> ko horizontally n columns mein merge karta hai.\n- rowspan=\"n\" ek cell ko vertically n rows mein merge karta hai.\n- span aur cols <td>/<th> par valid merge attributes nahi hain.",
+        "key_points": [
+          "colspan=\"2\" horizontally 2 columns merge karta hai.",
+          "rowspan=\"2\" vertically 2 rows merge karta hai.",
+          "Row mein baki <td> count hamesha adjust karein taaki column totals balanced rahein."
+        ],
+        "game_explanations": {
+          "g1": "rowspan=\"3\" vertically 3 rows span karta hai.",
+          "g2": "False! colspan horizontally columns merge karta hai; rowspan vertically rows merge karta hai.",
+          "g3": "1 + 1 + 1 + 2 = 5 columns, isliye total 4 tags."
+        },
+        "voice_script": "Dekho, table cell merge karna bahut simple hai. Agar ek cell ko sideways 2 columns mein stretch karna ho, toh colspan=\"2\" lagao. Agar niche 2 rows mein stretch karna ho, toh rowspan=\"2\" lagao. Column math yaad rakhna: 5-column row mein agar ek cell par colspan=\"2\" hai, toh woh 2 columns gina jayega, isliye us row mein sirf 4 cell tags likho. Samajh aaya? Easy!",
+        "ssml": "<speak>Dekho, table cell merge karna bahut simple hai.<break time=\"300ms\"/>Agar ek cell ko sideways 2 columns mein stretch karna ho, toh <prosody rate=\"92%\">colspan=\"2\"</prosody> lagao. Agar niche 2 rows mein stretch karna ho, toh <prosody rate=\"92%\">rowspan=\"2\"</prosody> lagao.<break time=\"300ms\"/>Column math yaad rakhna: 5-column row mein agar ek cell par colspan=\"2\" hai, toh us row mein sirf 4 cell tags likho. Samajh aaya? Easy!</speak>",
+        "audio_file": "/audio/html-ch2-q10/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch2-q11",
@@ -591,7 +1479,9 @@
     "topic": "HTML Table Tags & Weekly Timetable with colspan",
     "order": 11,
     "marks": null,
-    "prerequisites": ["html-ch2-q10"],
+    "prerequisites": [
+      "html-ch2-q10"
+    ],
     "question": "Explain how an HTML table is built using <table>, <caption>, <thead>, <tbody>, <tr>, <th> and <td>. Then write the HTML for the timetable (Columns: Day, 9 am, 10 am, 2 pm, 3 pm; Monday: Maths, Web, Lab across both 2 pm & 3 pm; Tuesday: Web, Maths, Lunch across both 2 pm & 3 pm).",
     "simple_explanation": "Build HTML tables row by row: `<table>` wraps everything, `<caption>` is the title, `<thead>` wraps header row `<tr>` with bold `<th>` headings, and `<tbody>` wraps data rows `<tr>` with `<td>` cells. Since 'Lab' and 'Lunch' cover BOTH 2 pm and 3 pm, give them `colspan=\"2\"`—so Monday and Tuesday each have 4 `<td>` cells totalling 5 columns!",
     "missing_basics": [
@@ -614,10 +1504,22 @@
         "type": "match",
         "prompt": "Match each HTML table tag to its role",
         "pairs": [
-          { "left": "<caption>", "right": "Table title" },
-          { "left": "<tr>", "right": "Table row" },
-          { "left": "<th>", "right": "Header cell" },
-          { "left": "<td>", "right": "Data cell" }
+          {
+            "left": "<caption>",
+            "right": "Table title"
+          },
+          {
+            "left": "<tr>",
+            "right": "Table row"
+          },
+          {
+            "left": "<th>",
+            "right": "Header cell"
+          },
+          {
+            "left": "<td>",
+            "right": "Data cell"
+          }
         ],
         "explanation": "Every table row <tr> holds <th> or <td> cells."
       },
@@ -625,7 +1527,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "In the Monday row (Monday | Maths | Web | Lab spanning 2 slots), Lab uses <td _____=\"2\">Lab</td>.",
-        "acceptable_answers": ["colspan"],
+        "acceptable_answers": [
+          "colspan"
+        ],
         "hint": "Spans 2 columns.",
         "explanation": "colspan=\"2\" spans the 2 pm and 3 pm columns."
       },
@@ -640,7 +1544,84 @@
     "video_file": "",
     "video_title": "Build a Timetable With <thead>, <tbody> & colspan",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Timetable HTML builds row by row: <caption>, <thead> with 5 <th> columns, and <tbody> rows where Lab and Lunch expand across 2 pm & 3 pm with colspan='2'.\nVoiceover: Building an HTML table is row-by-row easy! Start with <table> and an optional <caption> title. Put your column headings inside <thead> using <tr> and <th>. Put your data inside <tbody> using <tr> and <td>. Notice Monday Lab and Tuesday Lunch cover two time slots—2 pm and 3 pm—so give both colspan='2'. Column check: 1 + 1 + 1 + 2 = 5 columns. Perfect!"
+    "video_script": "Visual: Timetable HTML builds row by row: <caption>, <thead> with 5 <th> columns, and <tbody> rows where Lab and Lunch expand across 2 pm & 3 pm with colspan='2'.\nVoiceover: Building an HTML table is row-by-row easy! Start with <table> and an optional <caption> title. Put your column headings inside <thead> using <tr> and <th>. Put your data inside <tbody> using <tr> and <td>. Notice Monday Lab and Tuesday Lunch cover two time slots—2 pm and 3 pm—so give both colspan='2'. Column check: 1 + 1 + 1 + 2 = 5 columns. Perfect!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Build HTML tables row by row: `<table>` wraps everything, `<caption>` is the title, `<thead>` wraps header row `<tr>` with bold `<th>` headings, and `<tbody>` wraps data rows `<tr>` with `<td>` cells. Since 'Lab' and 'Lunch' cover BOTH 2 pm and 3 pm, give them `colspan=\"2\"`—so Monday and Tuesday each have 4 `<td>` cells totalling 5 columns!",
+        "missing_basics": [
+          {
+            "term": "<th> vs <td>",
+            "explanation": "<th> marks a header cell (bold, centered, announced by screen readers); <td> marks normal table data."
+          }
+        ],
+        "real_life_example": "Class timetables, bus schedules, and pricing comparison tables all use <thead>, <tbody>, <th>, <td>, and colspan.",
+        "funny_example": "Every row in this timetable has 5 time slots: 1 + 1 + 1 + colspan=\"2\" = 5! Always check your column math on every <tr>!",
+        "exam_answer": "Table Elements:\n- <table>: Outer table container.\n- <caption>: Title/description of the table.\n- <thead> / <tbody>: Groups header rows and body rows.\n- <tr>: Table row.\n- <th>: Header cell (bold/centered by default).\n- <td>: Data cell.\n\nHTML Timetable:\n<table border=\"1\">\n  <caption>Weekly Timetable</caption>\n  <thead>\n    <tr>\n      <th>Day</th><th>9 am</th><th>10 am</th><th>2 pm</th><th>3 pm</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Monday</td><td>Maths</td><td>Web</td><td colspan=\"2\">Lab</td>\n    </tr>\n    <tr>\n      <td>Tuesday</td><td>Web</td><td>Maths</td><td colspan=\"2\">Lunch</td>\n    </tr>\n  </tbody>\n</table>",
+        "key_points": [
+          "<caption> titles the table; <thead> and <tbody> separate headers from data.",
+          "<tr> defines each row; <th> defines headers; <td> defines data cells.",
+          "Lab and Lunch span 2 pm and 3 pm using <td colspan=\"2\">."
+        ],
+        "game_explanations": {
+          "g1": "Every table row <tr> holds <th> or <td> cells.",
+          "g2": "colspan=\"2\" spans the 2 pm and 3 pm columns.",
+          "g3": "False! <thead> and <tbody> are sibling sections directly inside <table>."
+        },
+        "voice_script": "Let's build a weekly timetable in HTML! Start with the table tag and add a caption for the title. Then use thead for the header row—inside tr, put five th cells: Day, 9 am, 10 am, 2 pm, and 3 pm. Next, use tbody for the data rows with tr and td. Notice that Monday Lab and Tuesday Lunch each cover both 2 pm and 3 pm, so give those td cells colspan=\"2\". Let's check the column math: 1 plus 1 plus 1 plus 2 equals 5 columns! Got it? Nice work!",
+        "ssml": "<speak>Let's build a weekly timetable in HTML!<break time=\"300ms\"/>Start with the <prosody rate=\"92%\">table tag</prosody> and add a <prosody rate=\"92%\">caption</prosody> for the title. Use <prosody rate=\"92%\">thead</prosody> for the header row with five <prosody rate=\"92%\">th cells</prosody>.<break time=\"300ms\"/>Then use <prosody rate=\"92%\">tbody</prosody> for data rows with tr and td. Monday Lab and Tuesday Lunch cover both 2 pm and 3 pm, so give them <prosody rate=\"92%\">colspan=\"2\"</prosody>.<break time=\"300ms\"/>Column math: 1 + 1 + 1 + 2 = 5 columns! Got it? Nice work!</speak>",
+        "audio_file": "/audio/html-ch2-q11/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "HTML table एक-एक row करके बनती है: `<table>` सबको समेटता है, `<caption>` उसका शीर्षक है, `<thead>` में मोटे `<th>` अक्षरों वाली header row `<tr>` होती है, और `<tbody>` में `<td>` cells वाली data rows `<tr>` होती हैं। चूंकि \"Lab\" और \"Lunch\" दोनों 2 pm और 3 pm तक चलते हैं, उन्हें `colspan=\"2\"` दें—इस तरह Monday और Tuesday दोनों में 4 `<td>` मिलकर 5 columns पूरे करते हैं!",
+        "missing_basics": [
+          {
+            "term": "<th> vs <td>",
+            "explanation": "<th> header cell होता है (मोटा, बीच में, जिसे screen readers भी पहचानते हैं); <td> सामान्य data cell है।"
+          }
+        ],
+        "real_life_example": "Class timetables, bus schedules और pricing tables सभी में <thead>, <tbody>, <th>, <td> और colspan इस्तेमाल होता है।",
+        "funny_example": "इस timetable की हर row में 5 slots हैं: 1 + 1 + 1 + colspan=\"2\" = 5! हर <tr> में अपनी गिनती ज़रूर जांचें!",
+        "exam_answer": "Table Elements:\n- <table>: बाहरी table डिब्बा।\n- <caption>: Table का शीर्षक।\n- <thead> / <tbody>: Header rows और body rows के समूह।\n- <tr>: Table row।\n- <th>: Header cell (default रूप से bold/centered)।\n- <td>: Data cell।\n\nHTML Timetable:\n<table border=\"1\">\n  <caption>Weekly Timetable</caption>\n  <thead>\n    <tr>\n      <th>Day</th><th>9 am</th><th>10 am</th><th>2 pm</th><th>3 pm</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Monday</td><td>Maths</td><td>Web</td><td colspan=\"2\">Lab</td>\n    </tr>\n    <tr>\n      <td>Tuesday</td><td>Web</td><td>Maths</td><td colspan=\"2\">Lunch</td>\n    </tr>\n  </tbody>\n</table>",
+        "key_points": [
+          "<caption> table को शीर्षक देता है; <thead> और <tbody> headers को data से अलग करते हैं।",
+          "<tr> हर row बनाता है; <th> headers और <td> data cells बनाते हैं।",
+          "Lab और Lunch <td colspan=\"2\"> से 2 pm और 3 pm को जोड़ते हैं।"
+        ],
+        "game_explanations": {
+          "g1": "हर table row <tr> में <th> या <td> cells होते हैं।",
+          "g2": "colspan=\"2\" 2 pm और 3 pm वाले columns को जोड़ता है।",
+          "g3": "गलत! <thead> और <tbody> सीधे <table> के अंदर अगल-बगल के हिस्से हैं।"
+        },
+        "voice_script": "देखो, HTML में weekly timetable कैसे बनाते हैं। सबसे पहले table tag और शीर्षक के लिए caption लगाओ। फिर thead के अंदर एक tr बनाकर पाँच th headings लिखो: Day, 9 am, 10 am, 2 pm और 3 pm। अब tbody में Monday और Tuesday की rows बनाओ। ध्यान दो कि Monday की Lab और Tuesday का Lunch दोनों 2 pm और 3 pm तक हैं, इसलिए दोनों के td पर colspan=\"2\" लगाओ। गिनती देखो: 1 + 1 + 1 + 2 = 5 columns! समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, HTML में weekly timetable कैसे बनाते हैं।<break time=\"300ms\"/>सबसे पहले <prosody rate=\"92%\">table tag</prosody> और शीर्षक के लिए <prosody rate=\"92%\">caption</prosody> लगाओ। फिर <prosody rate=\"92%\">thead</prosody> में पाँच <prosody rate=\"92%\">th headings</prosody> लिखो।<break time=\"300ms\"/>अब <prosody rate=\"92%\">tbody</prosody> में Monday की Lab और Tuesday के Lunch पर <prosody rate=\"92%\">colspan=\"2\"</prosody> लगाओ।<break time=\"300ms\"/>गिनती देखो: 1 + 1 + 1 + 2 = 5 columns! समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch2-q11/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "HTML tables row by row bante hain: `<table>` sabko wrap karta hai, `<caption>` title hai, `<thead>` header row `<tr>` ko bold `<th>` headings ke saath wrap karta hai, aur `<tbody>` data rows `<tr>` ko `<td>` cells ke saath wrap karta hai. Kyunki \"Lab\" aur \"Lunch\" DONO 2 pm aur 3 pm cover karte hain, unhe `colspan=\"2\"` do—toh Monday aur Tuesday mein 4 `<td>` cells milkar 5 columns pure karte hain!",
+        "missing_basics": [
+          {
+            "term": "<th> vs <td>",
+            "explanation": "<th> header cell mark karta hai (bold, centered, screen readers announce karte hain); <td> normal table data mark karta hai."
+          }
+        ],
+        "real_life_example": "Class timetables, bus schedules, aur pricing comparison tables sab <thead>, <tbody>, <th>, <td>, aur colspan use karte hain.",
+        "funny_example": "Is timetable ki har row mein 5 time slots hain: 1 + 1 + 1 + colspan=\"2\" = 5! Har <tr> par apni column math zaroor check karo!",
+        "exam_answer": "Table Elements:\n- <table>: Outer table container.\n- <caption>: Table ka title/description.\n- <thead> / <tbody>: Header rows aur body rows group karta hai.\n- <tr>: Table row.\n- <th>: Header cell (default bold/centered).\n- <td>: Data cell.\n\nHTML Timetable:\n<table border=\"1\">\n  <caption>Weekly Timetable</caption>\n  <thead>\n    <tr>\n      <th>Day</th><th>9 am</th><th>10 am</th><th>2 pm</th><th>3 pm</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Monday</td><td>Maths</td><td>Web</td><td colspan=\"2\">Lab</td>\n    </tr>\n    <tr>\n      <td>Tuesday</td><td>Web</td><td>Maths</td><td colspan=\"2\">Lunch</td>\n    </tr>\n  </tbody>\n</table>",
+        "key_points": [
+          "<caption> table ko title deta hai; <thead> aur <tbody> headers ko data se alag karte hain.",
+          "<tr> har row define karta hai; <th> headers aur <td> data cells define karte hain.",
+          "Lab aur Lunch <td colspan=\"2\"> use karke 2 pm aur 3 pm span karte hain."
+        ],
+        "game_explanations": {
+          "g1": "Har table row <tr> mein <th> ya <td> cells hote hain.",
+          "g2": "colspan=\"2\" 2 pm aur 3 pm columns ko span karta hai.",
+          "g3": "False! <thead> aur <tbody> <table> ke andar sibling sections hain."
+        },
+        "voice_script": "Dekho, HTML mein weekly timetable row by row kaise banate hain. Table tag aur caption title se start karo. Phir thead mein ek tr ke andar paanch th headings dalo: Day, 9 am, 10 am, 2 pm aur 3 pm. Uske baad tbody mein data rows dalo. Monday Lab aur Tuesday Lunch dono 2 pm aur 3 pm cover karte hain, toh unke td par colspan=\"2\" lagao. Column math check: 1 + 1 + 1 + 2 = 5 columns. Samajh aaya? Perfect!",
+        "ssml": "<speak>Dekho, HTML mein weekly timetable row by row kaise banate hain.<break time=\"300ms\"/>Table tag aur <prosody rate=\"92%\">caption</prosody> se start karo. Phir <prosody rate=\"92%\">thead</prosody> mein paanch <prosody rate=\"92%\">th headings</prosody> dalo.<break time=\"300ms\"/>Uske baad <prosody rate=\"92%\">tbody</prosody> mein Monday Lab aur Tuesday Lunch ke td par <prosody rate=\"92%\">colspan=\"2\"</prosody> lagao.<break time=\"300ms\"/>Column math check: 1 + 1 + 1 + 2 = 5 columns. Samajh aaya? Perfect!</speak>",
+        "audio_file": "/audio/html-ch2-q11/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch2-q12",
@@ -650,7 +1631,9 @@
     "topic": "required vs placeholder vs disabled",
     "order": 12,
     "marks": null,
-    "prerequisites": ["html-ch2-q9"],
+    "prerequisites": [
+      "html-ch2-q9"
+    ],
     "question": "Which attribute stops a form from being submitted while a particular input field is empty?\na) placeholder\nb) required\nc) value\nd) disabled",
     "simple_explanation": "Adding `required` forces the user to fill that field before clicking Submit—otherwise the browser pops up a warning! `placeholder` is ONLY faint hint text inside the box; `disabled` greys the box out completely and doesn't even send it!",
     "missing_basics": [
@@ -672,7 +1655,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which attribute greys out an input AND prevents its value from being submitted?",
-        "options": ["required", "placeholder", "disabled", "readonly"],
+        "options": [
+          "required",
+          "placeholder",
+          "disabled",
+          "readonly"
+        ],
         "answer_index": 2,
         "explanation": "disabled locks the input and omits it from submitted data."
       },
@@ -687,7 +1675,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Add the _____ attribute to block submitting an empty form field.",
-        "acceptable_answers": ["required"],
+        "acceptable_answers": [
+          "required"
+        ],
         "hint": "Boolean validation attribute.",
         "explanation": "required enforces non-empty input."
       }
@@ -695,7 +1685,84 @@
     "video_file": "",
     "video_title": "required vs placeholder vs disabled",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Form submits empty box: placeholder vanishes and sends nothing; adding `required` pops 'Please fill out this field'; `disabled` greys out box.\nVoiceover: Want to stop empty form submissions without writing JavaScript? Add `required` to your input! Don't get fooled by `placeholder`—that's just faint hint text that disappears when you type. And `disabled`? That turns the box off completely and skips sending it!"
+    "video_script": "Visual: Form submits empty box: placeholder vanishes and sends nothing; adding `required` pops 'Please fill out this field'; `disabled` greys out box.\nVoiceover: Want to stop empty form submissions without writing JavaScript? Add `required` to your input! Don't get fooled by `placeholder`—that's just faint hint text that disappears when you type. And `disabled`? That turns the box off completely and skips sending it!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Adding `required` forces the user to fill that field before clicking Submit—otherwise the browser pops up a warning! `placeholder` is ONLY faint hint text inside the box; `disabled` greys the box out completely and doesn't even send it!",
+        "missing_basics": [
+          {
+            "term": "placeholder vs value vs required",
+            "explanation": "placeholder disappears when you type and isn't submitted; value pre-fills real text; required blocks empty submission."
+          }
+        ],
+        "real_life_example": "Sign-up forms mark Email and Password with `required` so empty forms never waste a server request.",
+        "funny_example": "A `placeholder` saying 'Enter your name' looks filled out at a glance, but if you hit Submit without `required`, it submits an empty string—ghost user!",
+        "exam_answer": "Correct Option: b) required\n\nComparison:\n- required: Boolean validation attribute that blocks form submission if the field is empty.\n- placeholder: Faint hint text only (not a submitted value, does not validate).\n- value: Sets an initial/default value.\n- disabled: Locks the field so the user cannot edit it and excludes it from submission.",
+        "key_points": [
+          "required prevents submitting an empty field.",
+          "placeholder is only a visual hint—it does not validate or submit data.",
+          "disabled locks a control and excludes it from form submission."
+        ],
+        "game_explanations": {
+          "g1": "disabled locks the input and omits it from submitted data.",
+          "g2": "False! Only value submits data; placeholder is purely visual hint text.",
+          "g3": "required enforces non-empty input."
+        },
+        "voice_script": "Let's compare four common form attributes! To stop a form from submitting when a field is empty, add required. Don't confuse it with placeholder—placeholder is just faint hint text that disappears when you type and never gets submitted. If you want a pre-filled value that does get submitted, use value. And disabled? That greys out the input so you can't edit it, and excludes it from submission completely. Got it? Required blocks empty submits. Nice!",
+        "ssml": "<speak>Let's compare four common form attributes!<break time=\"300ms\"/>To stop a form from submitting when a field is empty, add <prosody rate=\"92%\">required</prosody>.<break time=\"300ms\"/>Don't confuse it with <prosody rate=\"92%\">placeholder</prosody>—that's just faint hint text. Use <prosody rate=\"92%\">value</prosody> for a real default value, and <prosody rate=\"92%\">disabled</prosody> to lock the field and exclude it from submission. Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch2-q12/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`required` लगाने से user को Submit दबाने से पहले वह बॉक्स भरना ही पड़ता है—वरना browser चेतावनी दिखा देता है! `placeholder` तो बस बॉक्स के अंदर का हल्का-सा इशारा है; `disabled` बॉक्स को पूरी तरह बंद कर देता है और उसका डेटा भी नहीं भेजता!",
+        "missing_basics": [
+          {
+            "term": "placeholder vs value vs required",
+            "explanation": "placeholder टाइप करते ही गायब हो जाता है और submit नहीं होता; value असली default text भरता है; required खाली फॉर्म को जाने से रोकता है।"
+          }
+        ],
+        "real_life_example": "Sign-up forms में Email और Password पर `required` लगा होता है ताकि खाली फॉर्म server तक न जाएं।",
+        "funny_example": "\"Enter your name\" वाला `placeholder` देखने में भरा हुआ लगता है, लेकिन बिना `required` के Submit दबाओ तो खाली हवा submit हो जाती है!",
+        "exam_answer": "सही विकल्प: b) required\n\nतुलना:\n- required: Boolean validation attribute जो खाली होने पर form submit रोकता है।\n- placeholder: सिर्फ हल्का hint text (submit नहीं होता, जांच नहीं करता)।\n- value: शुरुआती या default मान सेट करता है।\n- disabled: Field को लॉक कर देता है और submission से बाहर रखता है।",
+        "key_points": [
+          "required खाली field को submit होने से रोकता है।",
+          "placeholder सिर्फ दिखाने का hint है—यह न जांच करता है न डेटा भेजता है।",
+          "disabled control को बंद करता है और form submission से बाहर रखता है।"
+        ],
+        "game_explanations": {
+          "g1": "disabled input को लॉक करता है और submit होने वाले डेटा से बाहर रखता है।",
+          "g2": "गलत! सिर्फ value डेटा भेजता है; placeholder केवल visual hint text है।",
+          "g3": "required खाली न छोड़ने का नियम लागू करता है।"
+        },
+        "voice_script": "देखो, form के चार ज़रूरी attributes का फर्क समझते हैं। अगर खाली बॉक्स होने पर form submit रोकना हो, तो required लगाओ। इसे placeholder से मत मिलाना—placeholder सिर्फ हल्का hint text है जो डेटा में नहीं जाता। असली default मान के लिए value होता है। और disabled बॉक्स को बंद कर देता है और उसे submit भी नहीं होने देता। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, form के चार ज़रूरी attributes का फर्क समझते हैं।<break time=\"300ms\"/>अगर खाली बॉक्स होने पर form submit रोकना हो, तो <prosody rate=\"92%\">required</prosody> लगाओ।<break time=\"300ms\"/>इसे <prosody rate=\"92%\">placeholder</prosody> से मत मिलाना—वह सिर्फ hint है। असली default मान के लिए <prosody rate=\"92%\">value</prosody> होता है, और <prosody rate=\"92%\">disabled</prosody> बॉक्स को बंद करके submit से बाहर रखता है। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch2-q12/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`required` add karne se user ko Submit click karne se pehle woh field bharna hi padta hai—warna browser warning pop up karta hai! `placeholder` SIRF box ke andar faint hint text hai; `disabled` box ko grey out kar deta hai aur data send bhi nahi karta!",
+        "missing_basics": [
+          {
+            "term": "placeholder vs value vs required",
+            "explanation": "placeholder type karne par gayab ho jata hai aur submit nahi hota; value real text pre-fill karta hai; required empty submission block karta hai."
+          }
+        ],
+        "real_life_example": "Sign-up forms Email aur Password par `required` lagate hain taaki empty forms server request waste na karein.",
+        "funny_example": "\"Enter your name\" wala `placeholder` dekhne mein bhara lagta hai, par bina `required` ke Submit dabao toh empty string submit ho jati hai—ghost user!",
+        "exam_answer": "Correct Option: b) required\n\nComparison:\n- required: Boolean validation attribute jo field empty hone par form submission block karta hai.\n- placeholder: Sirf faint hint text (submitted value nahi hai, validate nahi karta).\n- value: Initial/default value set karta hai.\n- disabled: Field ko lock karta hai aur submission se exclude karta hai.",
+        "key_points": [
+          "required empty field submit hone se rokta hai.",
+          "placeholder sirf ek visual hint hai—yeh validate ya submit nahi karta.",
+          "disabled control ko lock karta hai aur form submission se exclude karta hai."
+        ],
+        "game_explanations": {
+          "g1": "disabled input ko lock karta hai aur submitted data se omit karta hai.",
+          "g2": "False! Sirf value data submit karta hai; placeholder purely visual hint text hai.",
+          "g3": "required non-empty input enforce karta hai."
+        },
+        "voice_script": "Dekho, form ke char common attributes compare karte hain. Agar field empty hone par submit rokna ho, toh required lagao. Placeholder se confuse mat hona—woh sirf faint hint text hai jo submit nahi hota. Default text bhejne ke liye value use hota hai. Aur disabled field ko lock karke submission se hi bahar kar deta hai. Samajh aaya? Simple!",
+        "ssml": "<speak>Dekho, form ke char common attributes compare karte hain.<break time=\"300ms\"/>Agar field empty hone par submit rokna ho, toh <prosody rate=\"92%\">required</prosody> lagao.<break time=\"300ms\"/>Placeholder se confuse mat hona—woh sirf hint hai. Real default ke liye <prosody rate=\"92%\">value</prosody> use hota hai, aur <prosody rate=\"92%\">disabled</prosody> field ko lock karke submission se bahar kar deta hai. Samajh aaya? Simple!</speak>",
+        "audio_file": "/audio/html-ch2-q12/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch2-q13",
@@ -705,7 +1772,9 @@
     "topic": "Form method=\"get\" vs method=\"post\"",
     "order": 13,
     "marks": null,
-    "prerequisites": ["html-ch2-q12"],
+    "prerequisites": [
+      "html-ch2-q12"
+    ],
     "question": "Which value of the form's method attribute sends the form data as part of the URL (as a query string)?\na) post\nb) get\nc) put\nd) send",
     "simple_explanation": "A form's `method` chooses HOW data travels to the server! `method=\"get\"` sticks the form values right onto the end of the URL (`?q=css`)—great for bookmarkable searches, terrible for passwords! `method=\"post\"` hides data inside the HTTP request body—essential for logins, registrations, and sensitive data!",
     "missing_basics": [
@@ -727,7 +1796,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which form method MUST you use for a password login or registration form?",
-        "options": ["get", "post", "put", "query"],
+        "options": [
+          "get",
+          "post",
+          "put",
+          "query"
+        ],
         "answer_index": 1,
         "explanation": "POST sends credentials in the HTTP body instead of exposing them in the URL."
       },
@@ -742,7 +1816,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Form method=\"_____\" sends values visibly as ?name=value in the URL.",
-        "acceptable_answers": ["get", "GET"],
+        "acceptable_answers": [
+          "get",
+          "GET"
+        ],
         "hint": "Default form method.",
         "explanation": "GET appends data to the URL."
       }
@@ -750,7 +1827,84 @@
     "video_file": "",
     "video_title": "GET vs POST: Don't Put Passwords in the URL!",
     "video_duration_seconds": 35,
-    "video_script": "Visual: GET appends '?user=asha&pass=1234' visibly in address bar (red warning); POST tucks data invisibly inside the HTTP envelope.\nVoiceover: Two ways an HTML form sends data: GET and POST! GET sticks your inputs right onto the URL—like ?q=css—which is awesome for search bars you want to bookmark. POST packs data quietly inside the HTTP request body, keeping it out of the address bar. Rule of thumb: search = GET, passwords and registrations = POST!"
+    "video_script": "Visual: GET appends '?user=asha&pass=1234' visibly in address bar (red warning); POST tucks data invisibly inside the HTTP envelope.\nVoiceover: Two ways an HTML form sends data: GET and POST! GET sticks your inputs right onto the URL—like ?q=css—which is awesome for search bars you want to bookmark. POST packs data quietly inside the HTTP request body, keeping it out of the address bar. Rule of thumb: search = GET, passwords and registrations = POST!",
+    "languages": {
+      "en": {
+        "simple_explanation": "A form's `method` chooses HOW data travels to the server! `method=\"get\"` sticks the form values right onto the end of the URL (`?q=css`)—great for bookmarkable searches, terrible for passwords! `method=\"post\"` hides data inside the HTTP request body—essential for logins, registrations, and sensitive data!",
+        "missing_basics": [
+          {
+            "term": "Query String (?key=value)",
+            "explanation": "GET attaches inputs as ?name=value pairs at the end of the action URL, visible in browser history."
+          }
+        ],
+        "real_life_example": "Search bars use GET so you can share or bookmark `?q=flexbox`; login and checkout forms ALWAYS use POST.",
+        "funny_example": "Using method=\"get\" on a login form puts `?username=rahul&password=12345` right in the browser address bar for everyone peeking over your shoulder!",
+        "exam_answer": "Correct Option: b) get\n\nGET vs POST:\n- get: Appends form data to the URL as a query string (e.g. search.html?q=css). Bookmarkable, limited length, NOT safe for passwords.\n- post: Sends form data inside the HTTP request body (not shown in URL). Used for logins, registrations, and larger payloads.\n- HTML forms only support get and post natively (not put or send).",
+        "key_points": [
+          "method=\"get\" appends data to the URL query string (?key=val).",
+          "method=\"post\" sends data in the HTTP request body (use for passwords/writes).",
+          "HTML <form method> natively supports only get and post."
+        ],
+        "game_explanations": {
+          "g1": "POST sends credentials in the HTTP body instead of exposing them in the URL.",
+          "g2": "False! HTML <form> natively supports only get and post.",
+          "g3": "GET appends data to the URL."
+        },
+        "voice_script": "Let's see how a form's method sends data! HTML forms natively support only two methods: get and post. With method=\"get\", form values are attached right onto the URL as a query string like ?q=css—awesome for search bars you want to bookmark, but never for passwords! With method=\"post\", data goes inside the HTTP request body, hidden from the address bar, which is essential for logins and registrations. Got it? Search equals get, passwords equal post!",
+        "ssml": "<speak>Let's see how a form's <prosody rate=\"92%\">method</prosody> sends data!<break time=\"300ms\"/>HTML forms natively support only two methods: <prosody rate=\"92%\">get</prosody> and <prosody rate=\"92%\">post</prosody>. With get, form values attach right onto the URL as a query string—great for bookmarkable searches, never for passwords.<break time=\"300ms\"/>With post, data goes inside the <prosody rate=\"92%\">HTTP request body</prosody>, hidden from the address bar—essential for logins and registrations. Got it? Easy!</speak>",
+        "audio_file": "/audio/html-ch2-q13/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Form का `method` तय करता है कि डेटा server तक कैसे जाएगा! `method=\"get\"` फॉर्म के डेटा को URL के आखिर में जोड़ देता है (`?q=css`)—यह search को bookmark करने के लिए बढ़िया है, लेकिन passwords के लिए बहुत खतरनाक! `method=\"post\"` डेटा को HTTP request body के अंदर छिपाकर भेजता है—login, registration और ज़रूरी डेटा के लिए हमेशा यही सही है!",
+        "missing_basics": [
+          {
+            "term": "Query String (?key=value)",
+            "explanation": "GET inputs को action URL के आखिर में ?name=value के रूप में जोड़ता है, जो browser history में भी दिखता है।"
+          }
+        ],
+        "real_life_example": "Search bars में GET लगता है ताकि आप `?q=flexbox` वाला link share कर सकें; login और checkout forms में हमेशा POST लगता है।",
+        "funny_example": "Login form पर method=\"get\" लगाने से `?username=rahul&password=12345` सीधे address bar में दिखने लगेगा—पीछे खड़े हर इंसान को आपका password दिख जाएगा!",
+        "exam_answer": "सही विकल्प: b) get\n\nGET बनाम POST:\n- get: Form डेटा को query string के रूप में URL में जोड़ता है (जैसे search.html?q=css)। Bookmark किया जा सकता है, लंबाई सीमित है, passwords के लिए सुरक्षित नहीं।\n- post: Form डेटा को HTTP request body के अंदर भेजता है (URL में नहीं दिखता)। Login, registration और बड़े डेटा के लिए इस्तेमाल होता है।\n- HTML forms सीधे तौर पर सिर्फ get और post को ही support करते हैं (put या send को नहीं)।",
+        "key_points": [
+          "method=\"get\" डेटा को URL query string (?key=val) में जोड़ता है।",
+          "method=\"post\" डेटा को HTTP request body में भेजता है (passwords/writes के लिए)।",
+          "HTML <form method> सीधे सिर्फ get और post को ही support करता है।"
+        ],
+        "game_explanations": {
+          "g1": "POST पासवर्ड आदि को URL में दिखाने के बजाय HTTP body में भेजता है।",
+          "g2": "गलत! HTML <form> सीधे सिर्फ get और post को ही support करता है।",
+          "g3": "GET डेटा को URL के साथ जोड़ता है।"
+        },
+        "voice_script": "देखो, HTML form में डेटा भेजने के सीधे सिर्फ दो तरीके होते हैं: get और post। जब आप method=\"get\" लगाते हो, तो फॉर्म का डेटा URL के पीछे ?q=css की तरह जुड़ जाता है—यह search के लिए बढ़िया है, लेकिन password के लिए बिल्कुल नहीं। वहीं method=\"post\" डेटा को HTTP request body के अंदर छिपाकर भेजता है, इसलिए login और registration में हमेशा post ही लगाओ। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, HTML form में डेटा भेजने के सीधे सिर्फ दो तरीके होते हैं: <prosody rate=\"92%\">get</prosody> और <prosody rate=\"92%\">post</prosody>।<break time=\"300ms\"/>method=\"get\" में डेटा URL के पीछे query string की तरह जुड़ जाता है—search के लिए बढ़िया, password के लिए नहीं।<break time=\"300ms\"/>method=\"post\" डेटा को <prosody rate=\"92%\">HTTP request body</prosody> में छिपाकर भेजता है, इसलिए login में हमेशा post लगाओ। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch2-q13/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Form ka `method` choose karta hai ki data server tak KAISE jayega! `method=\"get\"` form values ko seedha URL ke end mein chipka deta hai (`?q=css`)—bookmarkable searches ke liye badhiya, passwords ke liye terrible! `method=\"post\"` data ko HTTP request body ke andar hide karta hai—logins, registrations aur sensitive data ke liye essential!",
+        "missing_basics": [
+          {
+            "term": "Query String (?key=value)",
+            "explanation": "GET inputs ko action URL ke end mein ?name=value pairs ki tarah attach karta hai, jo browser history mein dikhta hai."
+          }
+        ],
+        "real_life_example": "Search bars GET use karte hain taaki aap `?q=flexbox` share ya bookmark kar sakein; login aur checkout forms HAMESHA POST use karte hain.",
+        "funny_example": "Login form par method=\"get\" use karne se `?username=rahul&password=12345` seedha address bar mein dikhega—peeche se jhankne wale sabko password dikh jayega!",
+        "exam_answer": "Correct Option: b) get\n\nGET vs POST:\n- get: Form data ko URL mein query string ki tarah append karta hai (e.g. search.html?q=css). Bookmarkable, limited length, passwords ke liye safe NAHI.\n- post: Form data ko HTTP request body mein bhejta hai (URL mein nahi dikhta). Logins, registrations, aur bade payloads ke liye use hota hai.\n- HTML forms natively sirf get aur post support karte hain (put ya send nahi).",
+        "key_points": [
+          "method=\"get\" data ko URL query string (?key=val) mein append karta hai.",
+          "method=\"post\" data ko HTTP request body mein bhejta hai (passwords/writes ke liye).",
+          "HTML <form method> natively sirf get aur post support karta hai."
+        ],
+        "game_explanations": {
+          "g1": "POST credentials ko URL mein expose karne ke bajay HTTP body mein bhejta hai.",
+          "g2": "False! HTML <form> natively sirf get aur post support karta hai.",
+          "g3": "GET data ko URL mein append karta hai."
+        },
+        "voice_script": "Dekho, HTML form mein data bhejne ke natively sirf do methods hain: get aur post. Method=\"get\" values ko URL ke end mein query string ki tarah lagata hai—search bars ke liye mast hai, par passwords ke liye bilkul nahi. Method=\"post\" data ko HTTP request body mein bhejta hai, address bar se chupa kar—isliye login aur registration mein hamesha post use karo. Samajh aaya? Simple!",
+        "ssml": "<speak>Dekho, HTML form mein data bhejne ke natively sirf do methods hain: <prosody rate=\"92%\">get</prosody> aur <prosody rate=\"92%\">post</prosody>.<break time=\"300ms\"/>Method=\"get\" values ko URL ke end mein query string ki tarah lagata hai—search ke liye mast, passwords ke liye nahi.<break time=\"300ms\"/>Method=\"post\" data ko <prosody rate=\"92%\">HTTP request body</prosody> mein bhejta hai—isliye login aur registration mein hamesha post use karo. Samajh aaya? Simple!</speak>",
+        "audio_file": "/audio/html-ch2-q13/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch2-q14",
@@ -760,7 +1914,9 @@
     "topic": "Connecting <label> to <input> (Explicit vs Implicit)",
     "order": 14,
     "marks": null,
-    "prerequisites": ["html-ch2-q12"],
+    "prerequisites": [
+      "html-ch2-q12"
+    ],
     "question": "Why should every form input have a <label>? Show the two ways of connecting a label to an input.",
     "simple_explanation": "A `<label>` does 3 awesome things: (1) tells everyone what the box is for, (2) lets screen readers read the field name aloud, and (3) lets mobile users tap the LABEL TEXT itself to focus the input or toggle a tiny checkbox! Connect them by matching `for=\"id\"` to `id=\"id\"`, OR by wrapping the `<input>` right inside `<label>...</label>`.",
     "missing_basics": [
@@ -783,7 +1939,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "In explicit labeling, <label for=\"user_email\"> connects to which attribute on <input>?",
-        "options": ["name=\"user_email\"", "id=\"user_email\"", "type=\"user_email\"", "placeholder=\"user_email\""],
+        "options": [
+          "name=\"user_email\"",
+          "id=\"user_email\"",
+          "type=\"user_email\"",
+          "placeholder=\"user_email\""
+        ],
         "answer_index": 1,
         "explanation": "for always matches the input's unique id attribute."
       },
@@ -798,7 +1959,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "In implicit labeling, you nest the <input> directly inside the _____ element.",
-        "acceptable_answers": ["<label>", "label"],
+        "acceptable_answers": [
+          "<label>",
+          "label"
+        ],
         "hint": "No 'for' needed when wrapped inside...",
         "explanation": "Wrapping <input> inside <label> links them implicitly."
       }
@@ -806,7 +1970,87 @@
     "video_file": "",
     "video_title": "Two Ways to Link <label> & <input>",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Finger taps 'I agree' text and toggles a tiny checkbox; highlights for='email' matching id='email' vs wrapping <input> inside <label>.\nVoiceover: Never leave a form input naked without a <label>! Not only do screen readers rely on it, tapping the label text also focuses the box or flips a tiny checkbox on mobile! Two ways to link them: explicit—match <label for='email'> with <input id='email'>, never name—or implicit—just wrap the <input> right inside <label>!"
+    "video_script": "Visual: Finger taps 'I agree' text and toggles a tiny checkbox; highlights for='email' matching id='email' vs wrapping <input> inside <label>.\nVoiceover: Never leave a form input naked without a <label>! Not only do screen readers rely on it, tapping the label text also focuses the box or flips a tiny checkbox on mobile! Two ways to link them: explicit—match <label for='email'> with <input id='email'>, never name—or implicit—just wrap the <input> right inside <label>!",
+    "languages": {
+      "en": {
+        "simple_explanation": "A `<label>` does 3 awesome things: (1) tells everyone what the box is for, (2) lets screen readers read the field name aloud, and (3) lets mobile users tap the LABEL TEXT itself to focus the input or toggle a tiny checkbox! Connect them by matching `for=\"id\"` to `id=\"id\"`, OR by wrapping the `<input>` right inside `<label>...</label>`.",
+        "missing_basics": [
+          {
+            "term": "for Must Match id (Not name!)",
+            "explanation": "A very common bug is matching <label for=\"...\"> with name=\"...\"—it ONLY links to id=\"...\"!"
+          }
+        ],
+        "real_life_example": "Tapping the text 'I agree to terms' next to a tiny checkbox works ONLY because it's properly wrapped or linked with `<label>`.",
+        "funny_example": "Trying to tap a 12px checkbox on a bus without a `<label>` is like playing sniper on a moving train—add a `<label>` and the whole word becomes clickable!",
+        "exam_answer": "Why every input needs a <label>:\n1. Accessibility: Screen readers announce what the field expects.\n2. Usability & touch target: Clicking/tapping the label focuses the input or toggles the checkbox/radio.\n3. Clarity: Visible caption stays visible even after the user starts typing (unlike placeholder).\n\nTwo Ways to Connect <label> and <input>:\n1. Explicit (for matches id):\n   <label for=\"email\">Email Address</label>\n   <input id=\"email\" type=\"email\" name=\"email\">\n\n2. Implicit (wrapping the input):\n   <label>\n     <input type=\"checkbox\" name=\"agree\"> I agree to the rules\n   </label>",
+        "key_points": [
+          "<label> boosts accessibility, mobile tap area, and clarity.",
+          "Explicit way: <label for=\"x\"> linked to <input id=\"x\">.",
+          "Implicit way: nest <input> inside <label>...</label>.",
+          "Remember: for matches id, NOT name."
+        ],
+        "game_explanations": {
+          "g1": "for always matches the input's unique id attribute.",
+          "g2": "True! That makes mobile tap targets much easier to hit.",
+          "g3": "Wrapping <input> inside <label> links them implicitly."
+        },
+        "voice_script": "Let's see why every form input needs a label! Three reasons: screen readers announce it for accessibility, clicking the label focuses the box or toggles a tiny checkbox on mobile, and it stays visible while you type unlike placeholder. There are two ways to connect them: explicit, where label's for attribute matches the input's id—never name!—and implicit, where you wrap the input directly inside the label tag. Got it? Never leave an input without a label!",
+        "ssml": "<speak>Let's see why every form input needs a <prosody rate=\"92%\">label</prosody>!<break time=\"300ms\"/>It boosts accessibility for screen readers, widens the tap area on mobile, and stays visible unlike placeholder.<break time=\"300ms\"/>Two ways to connect: <prosody rate=\"92%\">explicit</prosody>, where label's for matches the input's id—never name—and <prosody rate=\"92%\">implicit</prosody>, where you wrap the input inside the label tag. Got it? Nice!</speak>",
+        "audio_file": "/audio/html-ch2-q14/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`<label>` तीन कमाल के काम करता है: (1) सबको बताता है कि बॉक्स किस लिए है, (2) screen readers को field का नाम पढ़कर सुनाने देता है, और (3) mobile users को label के text पर tap करके ही बॉक्स पर focus करने या छोटे checkbox को tick करने देता है! इन्हें `for=\"id\"` को `id=\"id\"` से मिलाकर जोड़ो, या `<input>` को सीधे `<label>...</label>` के अंदर रख दो।",
+        "missing_basics": [
+          {
+            "term": "for को id से मिलाना है (name से नहीं!)",
+            "explanation": "एक बहुत आम गलती <label for=\"...\"> को name=\"...\" से मिलाने की होती है—यह सिर्फ id=\"...\" से जुड़ता है!"
+          }
+        ],
+        "real_life_example": "छोटे checkbox के बगल में लिखे \"I agree to terms\" पर tap करते ही checkbox tick इसलिए होता है क्योंकि वह `<label>` से जुड़ा है।",
+        "funny_example": "चलती बस में बिना `<label>` के 12px वाले checkbox पर उंगली से निशाना लगाना नामुमकिन जैसा है—`<label>` लगाओ और पूरा शब्द clickable बन जाएगा!",
+        "exam_answer": "हर input को <label> की ज़रूरत क्यों है:\n1. Accessibility: Screen readers बताते हैं कि इस field में क्या भरना है।\n2. Usability और touch target: Label पर click/tap करने से input focus होता है या checkbox/radio बदलता है।\n3. स्पष्टता: Type शुरू करने के बाद भी नाम दिखता रहता है (placeholder की तरह गायब नहीं होता)।\n\n<label> और <input> जोड़ने के दो तरीके:\n1. Explicit (for और id बराबर):\n   <label for=\"email\">Email Address</label>\n   <input id=\"email\" type=\"email\" name=\"email\">\n\n2. Implicit (input को अंदर लपेटना):\n   <label>\n     <input type=\"checkbox\" name=\"agree\"> I agree to the rules\n   </label>",
+        "key_points": [
+          "<label> accessibility, mobile tap area और स्पष्टता बढ़ाता है।",
+          "Explicit तरीका: <label for=\"x\"> को <input id=\"x\"> से जोड़ें।",
+          "Implicit तरीका: <input> को <label>...</label> के अंदर रखें।",
+          "याद रखें: for हमेशा id से मिलता है, name से नहीं।"
+        ],
+        "game_explanations": {
+          "g1": "for हमेशा input के अनूठे id attribute से जुड़ता है।",
+          "g2": "सही! इससे mobile पर tap करना बहुत आसान हो जाता है।",
+          "g3": "<input> को <label> के अंदर रखने से वे अपने आप जुड़ जाते हैं।"
+        },
+        "voice_script": "देखो, हर form input के साथ label क्यों ज़रूरी है। इसके तीन फायदे हैं: screen readers इसे पढ़ सकते हैं, mobile पर label के शब्द पर tap करने से ही छोटा checkbox tick हो जाता है, और टाइप करने पर भी यह गायब नहीं होता। जोड़ने के दो तरीके हैं: पहला explicit, जिसमें label का for और input की id एक जैसी होती है—ध्यान रहे, name से नहीं, id से! दूसरा implicit, जिसमें आप input को सीधे label tag के अंदर रख देते हो। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, हर form input के साथ <prosody rate=\"92%\">label</prosody> क्यों ज़रूरी है।<break time=\"300ms\"/>Screen readers इसे पढ़ सकते हैं, mobile पर tap करना आसान होता है, और टाइप करने पर भी यह दिखता रहता है।<break time=\"300ms\"/>जोड़ने के दो तरीके: <prosody rate=\"92%\">explicit</prosody>, जिसमें for और id बराबर हों—name नहीं—और <prosody rate=\"92%\">implicit</prosody>, जिसमें input सीधे label के अंदर हो। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch2-q14/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`<label>` 3 awesome kaam karta hai: (1) sabko batata hai box kis liye hai, (2) screen readers ko field name read karne deta hai, aur (3) mobile users ko LABEL TEXT tap karke hi input focus karne ya tiny checkbox toggle karne deta hai! Inhe `for=\"id\"` ko `id=\"id\"` se match karke connect karo, YA `<input>` ko seedha `<label>...</label>` ke andar wrap kar do.",
+        "missing_basics": [
+          {
+            "term": "for ko id se Match Karna Hai (name se Nahi!)",
+            "explanation": "Ek bahut common bug <label for=\"...\"> ko name=\"...\" se match karna hai—yeh SIRF id=\"...\" se link hota hai!"
+          }
+        ],
+        "real_life_example": "Tiny checkbox ke side mein likhe \"I agree to terms\" text par tap karna SIRF isliye kaam karta hai kyunki woh `<label>` se properly linked hai.",
+        "funny_example": "Chalti bus mein bina `<label>` ke 12px checkbox tap karna sniper khelne jaisa hai—`<label>` add karo aur poora word clickable ban jayega!",
+        "exam_answer": "Har input ko <label> kyun chahiye:\n1. Accessibility: Screen readers announce karte hain ki field kya expect karta hai.\n2. Usability & touch target: Label click/tap karne se input focus hota hai ya checkbox/radio toggle hota hai.\n3. Clarity: Visible caption typing start karne ke baad bhi dikhta rehta hai (placeholder ki tarah gayab nahi hota).\n\n<label> aur <input> Connect Karne ke Do Tareeke:\n1. Explicit (for matches id):\n   <label for=\"email\">Email Address</label>\n   <input id=\"email\" type=\"email\" name=\"email\">\n\n2. Implicit (input wrap karna):\n   <label>\n     <input type=\"checkbox\" name=\"agree\"> I agree to the rules\n   </label>",
+        "key_points": [
+          "<label> accessibility, mobile tap area, aur clarity boost karta hai.",
+          "Explicit way: <label for=\"x\"> ko <input id=\"x\"> se link karein.",
+          "Implicit way: <input> ko <label>...</label> ke andar nest karein.",
+          "Yaad rakhein: for id se match hota hai, name se NAHI."
+        ],
+        "game_explanations": {
+          "g1": "for hamesha input ke unique id attribute se match hota hai.",
+          "g2": "True! Isse mobile tap targets hit karna bahut aasaan hota hai.",
+          "g3": "<input> ko <label> ke andar wrap karne se woh implicitly link ho jate hain."
+        },
+        "voice_script": "Dekho, har form input ke saath label kyun zaroori hai. Teen fayde: screen readers field read karte hain, mobile par label tap karne se box focus ya checkbox toggle hota hai, aur typing ke baad bhi caption dikhta rehta hai. Connect karne ke do tareeke hain: explicit mein label ka for input ki id se match karta hai—name se nahi!—aur implicit mein input ko seedha label ke andar wrap kar do. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, har form input ke saath <prosody rate=\"92%\">label</prosody> kyun zaroori hai.<break time=\"300ms\"/>Screen readers field read karte hain, mobile par tap area badhta hai, aur caption dikhta rehta hai.<break time=\"300ms\"/>Connect karne ke do tareeke: <prosody rate=\"92%\">explicit</prosody> mein for aur id match hote hain—name nahi—aur <prosody rate=\"92%\">implicit</prosody> mein input ko label ke andar wrap karte hain. Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch2-q14/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch2-q15",
@@ -816,7 +2060,10 @@
     "topic": "Complete Student Registration Form Controls",
     "order": 15,
     "marks": null,
-    "prerequisites": ["html-ch2-q13", "html-ch2-q14"],
+    "prerequisites": [
+      "html-ch2-q13",
+      "html-ch2-q14"
+    ],
     "question": "Explain the <form> element with its action and method attributes, and write a student registration form that collects name, password, gender (radio buttons), hobbies (checkboxes), branch (drop-down list) and address (multi-line text), with a submit button. Explain each control used.",
     "simple_explanation": "`<form action=\"/register\" method=\"post\">` defines WHERE data goes (`action`) and HOW it's sent (`method`). Two golden rules inside: (1) give EVERY input a `name` (or the server receives nothing!), and (2) give all radio buttons in a group the SAME `name` so picking one unpicks the others!",
     "missing_basics": [
@@ -853,10 +2100,22 @@
         "type": "match",
         "prompt": "Match each form control to its HTML tag/type",
         "pairs": [
-          { "left": "Multi-line address", "right": "<textarea>" },
-          { "left": "Drop-down branch list", "right": "<select> + <option>" },
-          { "left": "Hidden password characters", "right": "type=\"password\"" },
-          { "left": "Multi-select hobbies", "right": "type=\"checkbox\"" }
+          {
+            "left": "Multi-line address",
+            "right": "<textarea>"
+          },
+          {
+            "left": "Drop-down branch list",
+            "right": "<select> + <option>"
+          },
+          {
+            "left": "Hidden password characters",
+            "right": "type=\"password\""
+          },
+          {
+            "left": "Multi-select hobbies",
+            "right": "type=\"checkbox\""
+          }
         ],
         "explanation": "Each HTML control fits a specific input interaction."
       },
@@ -871,6 +2130,86 @@
     "video_file": "",
     "video_title": "Full Student Registration Form Controls",
     "video_duration_seconds": 55,
-    "video_script": "Visual: Registration form builds field by field—text, masked password, grouped gender radios, multi checkboxes, <select> dropdown, <textarea>, submit button.\nVoiceover: Let's wire a complete student registration form! Set <form action='/register' method='post'>. Use type='text' for name, type='password' to mask characters, radio buttons sharing the SAME name='gender' for single choice, checkboxes for multiple hobbies, <select> with <option>s for branch, and <textarea> for multi-line address. Golden rule: give every control a name attribute, or the browser skips sending it!"
+    "video_script": "Visual: Registration form builds field by field—text, masked password, grouped gender radios, multi checkboxes, <select> dropdown, <textarea>, submit button.\nVoiceover: Let's wire a complete student registration form! Set <form action='/register' method='post'>. Use type='text' for name, type='password' to mask characters, radio buttons sharing the SAME name='gender' for single choice, checkboxes for multiple hobbies, <select> with <option>s for branch, and <textarea> for multi-line address. Golden rule: give every control a name attribute, or the browser skips sending it!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`<form action=\"/register\" method=\"post\">` defines WHERE data goes (`action`) and HOW it's sent (`method`). Two golden rules inside: (1) give EVERY input a `name` (or the server receives nothing!), and (2) give all radio buttons in a group the SAME `name` so picking one unpicks the others!",
+        "missing_basics": [
+          {
+            "term": "Radio Group Sharing Same name",
+            "explanation": "Radios only become mutually exclusive when they share the exact same name=\"gender\" attribute (with distinct value=\"male\", value=\"female\")."
+          }
+        ],
+        "real_life_example": "College admission portals combine text, password, radio, checkbox, select dropdown, and textarea in one POST form.",
+        "funny_example": "Forget to give your radio buttons the same `name` and suddenly a user can select BOTH Male AND Female AND Other at the same time!",
+        "exam_answer": "<form> Attributes:\n- action: Destination URL on the server that processes the form.\n- method: HTTP method ('get' in URL vs 'post' in body).\n- Every control needs a name attribute to send name=value pairs.\n\nComplete Registration Form:\n<form action=\"/register\" method=\"post\">\n  <label for=\"nm\">Name:</label>\n  <input id=\"nm\" type=\"text\" name=\"name\" required>\n\n  <label for=\"pw\">Password:</label>\n  <input id=\"pw\" type=\"password\" name=\"password\" required>\n\n  <span>Gender:</span>\n  <label><input type=\"radio\" name=\"gender\" value=\"female\"> Female</label>\n  <label><input type=\"radio\" name=\"gender\" value=\"male\"> Male</label>\n\n  <span>Hobbies:</span>\n  <label><input type=\"checkbox\" name=\"hobbies\" value=\"coding\"> Coding</label>\n  <label><input type=\"checkbox\" name=\"hobbies\" value=\"music\"> Music</label>\n\n  <label for=\"br\">Branch:</label>\n  <select id=\"br\" name=\"branch\">\n    <option value=\"cse\">CSE</option>\n    <option value=\"ece\">ECE</option>\n  </select>\n\n  <label for=\"addr\">Address:</label>\n  <textarea id=\"addr\" name=\"address\" rows=\"3\"></textarea>\n\n  <button type=\"submit\">Register</button>\n</form>",
+        "key_points": [
+          "action = server URL; method = get or post.",
+          "Every control needs a name attribute to submit name=value data.",
+          "Radio buttons share the same name for single choice; checkboxes allow multiple.",
+          "Use <select>/<option> for dropdowns and <textarea> for multi-line text."
+        ],
+        "game_explanations": {
+          "g1": "Sharing the same name groups radio buttons so selecting one deselects the others.",
+          "g2": "Each HTML control fits a specific input interaction.",
+          "g3": "False! Browsers only submit form controls that have a name attribute."
+        },
+        "voice_script": "Let's wire up a complete student registration form! On the form tag, action sets the server URL and method=\"post\" sends the data in the HTTP body. Inside, use type=\"text\" for name and type=\"password\" to mask characters. For gender, give all radio buttons the exact same name=\"gender\" so only one can be picked at a time. Use checkboxes for multiple hobbies, select with option tags for the branch dropdown, and textarea for the multi-line address. Golden rule: every control needs a name attribute, or the browser won't send its value! Got it? Awesome job!",
+        "ssml": "<speak>Let's wire up a complete student registration form!<break time=\"300ms\"/>On the form tag, <prosody rate=\"92%\">action</prosody> sets the server URL and <prosody rate=\"92%\">method=\"post\"</prosody> sends data in the HTTP body.<break time=\"300ms\"/>Use text, password, radio buttons sharing the same <prosody rate=\"92%\">name=\"gender\"</prosody>, checkboxes for hobbies, <prosody rate=\"92%\">select</prosody> for the dropdown, and <prosody rate=\"92%\">textarea</prosody> for the address.<break time=\"300ms\"/>Golden rule: every control needs a name attribute, or the browser skips sending it! Got it? Awesome job!</speak>",
+        "audio_file": "/audio/html-ch2-q15/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`<form action=\"/register\" method=\"post\">` बताता है कि डेटा कहाँ जाएगा (`action`) और कैसे भेजा जाएगा (`method`)। इसके दो सुनहरे नियम हैं: (1) हर input को `name` दो (वरना server को कुछ नहीं मिलेगा!), और (2) एक समूह के सभी radio buttons को एक ही `name` दो ताकि एक चुनने पर दूसरा अपने आप हट जाए!",
+        "missing_basics": [
+          {
+            "term": "एक ही name वाले Radio Buttons",
+            "explanation": "Radio buttons में से सिर्फ एक चुनने की सुविधा तभी मिलती है जब उन सबका name=\"gender\" बिल्कुल एक जैसा हो (और value अलग-अलग जैसे \"male\", \"female\")।"
+          }
+        ],
+        "real_life_example": "College admission portals एक ही POST form में text, password, radio, checkbox, select dropdown और textarea सब जोड़ते हैं।",
+        "funny_example": "अगर radio buttons को एक जैसा `name` देना भूल गए, तो user एक साथ Male और Female दोनों चुन पाएगा!",
+        "exam_answer": "<form> Attributes:\n- action: Server का वह URL जो फॉर्म का डेटा संभालता है।\n- method: HTTP method (URL में \"get\" या body में \"post\")।\n- name=value जोड़े भेजने के लिए हर control में name attribute होना ज़रूरी है।\n\nपूरा Registration Form:\n<form action=\"/register\" method=\"post\">\n  <label for=\"nm\">Name:</label>\n  <input id=\"nm\" type=\"text\" name=\"name\" required>\n\n  <label for=\"pw\">Password:</label>\n  <input id=\"pw\" type=\"password\" name=\"password\" required>\n\n  <span>Gender:</span>\n  <label><input type=\"radio\" name=\"gender\" value=\"female\"> Female</label>\n  <label><input type=\"radio\" name=\"gender\" value=\"male\"> Male</label>\n\n  <span>Hobbies:</span>\n  <label><input type=\"checkbox\" name=\"hobbies\" value=\"coding\"> Coding</label>\n  <label><input type=\"checkbox\" name=\"hobbies\" value=\"music\"> Music</label>\n\n  <label for=\"br\">Branch:</label>\n  <select id=\"br\" name=\"branch\">\n    <option value=\"cse\">CSE</option>\n    <option value=\"ece\">ECE</option>\n  </select>\n\n  <label for=\"addr\">Address:</label>\n  <textarea id=\"addr\" name=\"address\" rows=\"3\"></textarea>\n\n  <button type=\"submit\">Register</button>\n</form>",
+        "key_points": [
+          "action = server URL; method = get या post।",
+          "name=value डेटा भेजने के लिए हर control में name attribute ज़रूरी है।",
+          "एक विकल्प के लिए radio buttons एक ही name बांटते हैं; checkboxes एक से ज़्यादा चुनने देते हैं।",
+          "Dropdown के लिए <select>/<option> और कई लाइनों के text के लिए <textarea> इस्तेमाल करें।"
+        ],
+        "game_explanations": {
+          "g1": "एक ही name रखने से radio buttons एक समूह बनते हैं और एक चुनने पर बाकी हट जाते हैं।",
+          "g2": "हर HTML control एक खास तरह के input के लिए बना है।",
+          "g3": "गलत! Browsers सिर्फ उन्हीं form controls का डेटा भेजते हैं जिनमें name attribute हो।"
+        },
+        "voice_script": "देखो, अब एक पूरा student registration form बनाते हैं। Form tag में action server का पता बताता है और method=\"post\" डेटा को सुरक्षित body में भेजता है। अंदर नाम के लिए text, छिपे हुए अक्षरों के लिए password, और gender के लिए radio buttons—बस सबका name=\"gender\" एक जैसा रखना ताकि एक ही चुना जा सके। एक से ज़्यादा hobbies के लिए checkboxes, branch dropdown के लिए select और option, और पते के लिए textarea लगाओ। सुनहरा नियम: हर control को name ज़रूर दो, वरना browser उसका डेटा नहीं भेजेगा। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, अब एक पूरा student registration form बनाते हैं।<break time=\"300ms\"/>Form tag में <prosody rate=\"92%\">action</prosody> server का पता बताता है और <prosody rate=\"92%\">method=\"post\"</prosody> डेटा को body में भेजता है।<break time=\"300ms\"/>अंदर text, password, एक जैसे <prosody rate=\"92%\">name=\"gender\"</prosody> वाले radio buttons, checkboxes, <prosody rate=\"92%\">select</prosody> dropdown और <prosody rate=\"92%\">textarea</prosody> लगाओ।<break time=\"300ms\"/>सुनहरा नियम: हर control को name ज़रूर दो, वरना browser डेटा नहीं भेजेगा। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch2-q15/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`<form action=\"/register\" method=\"post\">` define karta hai ki data KAHAN jayega (`action`) aur KAISE send hoga (`method`). Do golden rules: (1) HAR input ko `name` do (warna server ko kuch nahi milega!), aur (2) ek group ke sabhi radio buttons ko SAME `name` do taaki ek pick karne par dusra unpick ho jaye!",
+        "missing_basics": [
+          {
+            "term": "Radio Group Sharing Same name",
+            "explanation": "Radios tabhi mutually exclusive bante hain jab woh exact same name=\"gender\" attribute share karein (alag values jaise value=\"male\", value=\"female\" ke saath)."
+          }
+        ],
+        "real_life_example": "College admission portals text, password, radio, checkbox, select dropdown, aur textarea ko ek POST form mein combine karte hain.",
+        "funny_example": "Radio buttons ko same `name` dena bhool jao toh user ek saath Male AUR Female dono select kar sakta hai!",
+        "exam_answer": "<form> Attributes:\n- action: Server par destination URL jo form process karta hai.\n- method: HTTP method (URL mein \"get\" vs body mein \"post\").\n- name=value pairs bhejne ke liye har control ko name attribute chahiye.\n\nComplete Registration Form:\n<form action=\"/register\" method=\"post\">\n  <label for=\"nm\">Name:</label>\n  <input id=\"nm\" type=\"text\" name=\"name\" required>\n\n  <label for=\"pw\">Password:</label>\n  <input id=\"pw\" type=\"password\" name=\"password\" required>\n\n  <span>Gender:</span>\n  <label><input type=\"radio\" name=\"gender\" value=\"female\"> Female</label>\n  <label><input type=\"radio\" name=\"gender\" value=\"male\"> Male</label>\n\n  <span>Hobbies:</span>\n  <label><input type=\"checkbox\" name=\"hobbies\" value=\"coding\"> Coding</label>\n  <label><input type=\"checkbox\" name=\"hobbies\" value=\"music\"> Music</label>\n\n  <label for=\"br\">Branch:</label>\n  <select id=\"br\" name=\"branch\">\n    <option value=\"cse\">CSE</option>\n    <option value=\"ece\">ECE</option>\n  </select>\n\n  <label for=\"addr\">Address:</label>\n  <textarea id=\"addr\" name=\"address\" rows=\"3\"></textarea>\n\n  <button type=\"submit\">Register</button>\n</form>",
+        "key_points": [
+          "action = server URL; method = get ya post.",
+          "name=value data submit karne ke liye har control ko name attribute chahiye.",
+          "Radio buttons single choice ke liye same name share karte hain; checkboxes multiple allow karte hain.",
+          "Dropdowns ke liye <select>/<option> aur multi-line text ke liye <textarea> use karein."
+        ],
+        "game_explanations": {
+          "g1": "Same name share karne se radio buttons group hote hain aur ek select karne par dusra deselect ho jata hai.",
+          "g2": "Har HTML control ek specific input interaction ke liye fit hota hai.",
+          "g3": "False! Browsers sirf un form controls ko submit karte hain jinke paas name attribute ho."
+        },
+        "voice_script": "Dekho, ab ek complete student registration form banate hain. Form tag mein action server URL set karta hai aur method=\"post\" data ko HTTP body mein bhejta hai. Andar name ke liye text, password mask karne ke liye password, aur gender radio buttons ko exact same name=\"gender\" do taaki ek hi select ho. Multiple hobbies ke liye checkboxes, branch ke liye select aur option, aur address ke liye textarea use karo. Golden rule: har control ko name do, warna browser uski value nahi bhejega! Samajh aaya? Bahut acche!",
+        "ssml": "<speak>Dekho, ab ek complete student registration form banate hain.<break time=\"300ms\"/>Form tag mein <prosody rate=\"92%\">action</prosody> server URL set karta hai aur <prosody rate=\"92%\">method=\"post\"</prosody> data HTTP body mein bhejta hai.<break time=\"300ms\"/>Andar text, password, same <prosody rate=\"92%\">name=\"gender\"</prosody> wale radio buttons, checkboxes, <prosody rate=\"92%\">select</prosody> dropdown aur <prosody rate=\"92%\">textarea</prosody> use karo.<break time=\"300ms\"/>Golden rule: har control ko name do, warna browser value nahi bhejega! Samajh aaya? Bahut acche!</speak>",
+        "audio_file": "/audio/html-ch2-q15/hinglish.mp3"
+      }
+    }
   }
 ]

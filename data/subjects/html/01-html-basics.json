@@ -49,7 +49,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "To trigger standards mode in HTML5, line 1 must be _____.",
-        "acceptable_answers": ["<!DOCTYPE html>", "<!doctype html>"],
+        "acceptable_answers": [
+          "<!DOCTYPE html>",
+          "<!doctype html>"
+        ],
         "hint": "Starts with <!DOCTYPE ...",
         "explanation": "<!DOCTYPE html> activates HTML5 standards mode."
       }
@@ -57,7 +60,84 @@
     "video_file": "",
     "video_title": "Why Line 1 Is Always <!DOCTYPE html>",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Browser icon looking confused with crooked boxes ('Quirks Mode'), then <!DOCTYPE html> snaps onto line 1 and all boxes align cleanly ('Standards Mode').\nVoiceover: Ever wonder why every HTML file starts with <!DOCTYPE html>? It's not a tag—it doesn't even have a closing tag. Think of it like handing a chef the updated 2026 recipe book before they start cooking. Without it, browsers slip into 'quirks mode' mimicking weird 1990s layout bugs. One short line at the very top tells every browser: 'Use modern HTML5 rules!' Always put it on line 1, right above <html>."
+    "video_script": "Visual: Browser icon looking confused with crooked boxes ('Quirks Mode'), then <!DOCTYPE html> snaps onto line 1 and all boxes align cleanly ('Standards Mode').\nVoiceover: Ever wonder why every HTML file starts with <!DOCTYPE html>? It's not a tag—it doesn't even have a closing tag. Think of it like handing a chef the updated 2026 recipe book before they start cooking. Without it, browsers slip into 'quirks mode' mimicking weird 1990s layout bugs. One short line at the very top tells every browser: 'Use modern HTML5 rules!' Always put it on line 1, right above <html>.",
+    "languages": {
+      "en": {
+        "simple_explanation": "<!DOCTYPE html> is the very first line in any HTML5 page. It draws nothing on screen—it simply tells Chrome, Edge, or Safari: 'Use modern HTML5 rules (standards mode), not old 1990s guesswork (quirks mode)!'",
+        "missing_basics": [
+          {
+            "term": "Standards Mode vs Quirks Mode",
+            "explanation": "Old browsers had quirky layout bugs. Missing <!DOCTYPE html> forces browsers into 'quirks mode' to mimic 1990s pages, breaking modern CSS spacing and box sizing."
+          }
+        ],
+        "real_life_example": "Adding <!DOCTYPE html> on line 1 is like stamping 'Metric Units Only' at the top of a building blueprint so every contractor measures consistently.",
+        "funny_example": "Skipping <!DOCTYPE html> is like walking into a restaurant without saying which menu you want—the chef panics and serves you 1998 soup in a shoe!",
+        "exam_answer": "Correct Option: b) <!DOCTYPE html>\n\nExplanation:\n- <!DOCTYPE html> is the HTML5 document type declaration (not an HTML element, so it has no closing tag).\n- Placing it on line 1 triggers Standards Mode across modern browsers.\n- <html> is the root element that follows immediately after <!DOCTYPE html>.",
+        "key_points": [
+          "<!DOCTYPE html> must sit on line 1 before <html>.",
+          "It enables browser Standards Mode instead of Quirks Mode.",
+          "It is a declaration (not a tag), so it has no closing tag."
+        ],
+        "game_explanations": {
+          "g1": "Without <!DOCTYPE html>, browsers fall back to quirks mode with legacy layout rules.",
+          "g2": "False! <!DOCTYPE html> is a declaration, not an element, so it has no closing tag.",
+          "g3": "<!DOCTYPE html> activates HTML5 standards mode."
+        },
+        "voice_script": "Let's see why every HTML5 file starts with DOCTYPE html on line one. It doesn't draw anything on the screen. Instead, it tells browsers like Chrome, Edge, or Safari to use modern standards mode instead of old 1990s quirks mode. Without it, CSS spacing and box sizing can break! Also remember, DOCTYPE html is a declaration, not an HTML element, so it has no closing tag. Got it? Always put it on line one right before the html tag. You've got this!",
+        "ssml": "<speak>Let's see why every HTML5 file starts with <prosody rate=\"92%\">DOCTYPE html</prosody> on line one.<break time=\"300ms\"/>It doesn't draw anything on the screen. Instead, it tells browsers like Chrome, Edge, or Safari to use modern <prosody rate=\"92%\">standards mode</prosody> instead of old 1990s <prosody rate=\"92%\">quirks mode</prosody>.<break time=\"300ms\"/>Without it, CSS spacing and box sizing can break! Also remember, DOCTYPE html is a <prosody rate=\"92%\">declaration</prosody>, not an HTML element, so it has no closing tag.<break time=\"300ms\"/>Got it? Always put it on line one right before the html tag. You've got this!</speak>",
+        "audio_file": "/audio/html-ch1-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "<!DOCTYPE html> किसी भी HTML5 page की सबसे पहली line होती है। यह screen पर कुछ draw नहीं करता—यह बस Chrome, Edge या Safari को बताता है: \"पुराने 1990s के अंदाज़े (quirks mode) नहीं, आधुनिक HTML5 के नियम (standards mode) इस्तेमाल करो!\"",
+        "missing_basics": [
+          {
+            "term": "Standards Mode vs Quirks Mode",
+            "explanation": "पुराने browsers में layout की अजीब गड़बड़ियां थीं। <!DOCTYPE html> न लिखने पर browser पुराने 1990s के pages की नकल करने के लिए \"quirks mode\" में चला जाता है, जिससे modern CSS spacing और box sizing बिगड़ जाती है।"
+          }
+        ],
+        "real_life_example": "Line 1 पर <!DOCTYPE html> लिखना वैसा ही है जैसे किसी building के नक्शे के ऊपर \"Metric Units Only\" लिख देना, ताकि हर कोई एक ही नाप से काम करे।",
+        "funny_example": "<!DOCTYPE html> छोड़ देना वैसा ही है जैसे restaurant में जाकर बिना menu बताए बैठ जाना—chef घबराकर 1998 वाला सूप जूते में परोस दे!",
+        "exam_answer": "सही विकल्प: b) <!DOCTYPE html>\n\nव्याख्या:\n- <!DOCTYPE html> HTML5 का document type declaration है (यह HTML element नहीं है, इसलिए इसका कोई closing tag नहीं होता)।\n- इसे line 1 पर रखने से modern browsers में Standards Mode चालू होता है।\n- <html> एक root element है जो ठीक <!DOCTYPE html> के बाद आता है।",
+        "key_points": [
+          "<!DOCTYPE html> को हमेशा line 1 पर <html> से पहले लिखना चाहिए।",
+          "यह Quirks Mode के बजाय browser का Standards Mode चालू करता है।",
+          "यह एक declaration है (tag नहीं), इसलिए इसका closing tag नहीं होता।"
+        ],
+        "game_explanations": {
+          "g1": "<!DOCTYPE html> के बिना browsers पुराने layout नियमों वाले quirks mode में चले जाते हैं।",
+          "g2": "गलत! <!DOCTYPE html> एक declaration है, element नहीं, इसलिए इसका कोई closing tag नहीं होता।",
+          "g3": "<!DOCTYPE html> HTML5 का standards mode चालू करता है।"
+        },
+        "voice_script": "देखो, हर HTML5 page की सबसे पहली line पर DOCTYPE html क्यों लिखा होता है। यह screen पर कुछ दिखाता नहीं है, बल्कि Chrome, Edge या Safari जैसे browsers को बताता है कि अब आधुनिक standards mode के नियम चलाने हैं, पुराने 1990s वाले quirks mode नहीं। वरना CSS की spacing और box sizing बिगड़ सकती है। एक खास बात: DOCTYPE html कोई tag नहीं, एक declaration है, यानी सूचना है, इसलिए इसका कोई closing tag नहीं होता। समझ आया? हमेशा इसे line एक पर html tag से पहले रखो। बढ़िया!",
+        "ssml": "<speak>देखो, हर HTML5 page की सबसे पहली line पर <prosody rate=\"92%\">DOCTYPE html</prosody> क्यों लिखा होता है।<break time=\"300ms\"/>यह screen पर कुछ दिखाता नहीं है, बल्कि Chrome, Edge या Safari जैसे browsers को बताता है कि अब आधुनिक <prosody rate=\"92%\">standards mode</prosody> के नियम चलाने हैं, पुराने 1990s वाले <prosody rate=\"92%\">quirks mode</prosody> नहीं।<break time=\"300ms\"/>वरना CSS की spacing और box sizing बिगड़ सकती है। एक खास बात: DOCTYPE html कोई tag नहीं, एक <prosody rate=\"92%\">declaration</prosody> है, यानी सूचना है, इसलिए इसका कोई closing tag नहीं होता।<break time=\"300ms\"/>समझ आया? हमेशा इसे line एक पर html tag से पहले रखो। बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch1-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "<!DOCTYPE html> kisi bhi HTML5 page ki sabse pehli line hoti hai. Yeh screen par kuch draw nahi karta—bas Chrome, Edge ya Safari ko batata hai: \"Purane 1990s ke guesswork (quirks mode) nahi, modern HTML5 rules (standards mode) use karo!\"",
+        "missing_basics": [
+          {
+            "term": "Standards Mode vs Quirks Mode",
+            "explanation": "Purane browsers mein layout bugs the. <!DOCTYPE html> miss karne par browser 1990s ke pages ki tarah \"quirks mode\" mein chala jata hai, jisse modern CSS spacing aur box sizing toot jati hai."
+          }
+        ],
+        "real_life_example": "Line 1 par <!DOCTYPE html> lagana bilkul waisa hai jaise building blueprint ke top par \"Metric Units Only\" stamp karna, taaki har contractor ek hi measurement follow kare.",
+        "funny_example": "<!DOCTYPE html> skip karna aisa hai jaise restaurant mein jaakar bina menu bataye baith jana—chef panic hokar 1998 ka soup joote mein serve kar de!",
+        "exam_answer": "Correct Option: b) <!DOCTYPE html>\n\nExplanation:\n- <!DOCTYPE html> HTML5 document type declaration hai (yeh HTML element nahi hai, isliye iska closing tag nahi hota).\n- Ise line 1 par rakhne se modern browsers mein Standards Mode chalu hota hai.\n- <html> root element hai jo <!DOCTYPE html> ke turant baad aata hai.",
+        "key_points": [
+          "<!DOCTYPE html> line 1 par <html> se pehle aana chahiye.",
+          "Yeh Quirks Mode ke bajay browser ka Standards Mode enable karta hai.",
+          "Yeh ek declaration hai (tag nahi), isliye iska closing tag nahi hota."
+        ],
+        "game_explanations": {
+          "g1": "<!DOCTYPE html> ke bina browsers legacy layout rules wale quirks mode mein gir jate hain.",
+          "g2": "False! <!DOCTYPE html> ek declaration hai, element nahi, isliye iska closing tag nahi hota.",
+          "g3": "<!DOCTYPE html> HTML5 standards mode activate karta hai."
+        },
+        "voice_script": "Dekho, har HTML5 page ki line one par DOCTYPE html kyun hota hai. Yeh screen par kuch print nahi karta, bas browsers jaise Chrome, Edge ya Safari ko bolta hai ki modern standards mode use karo, purane 1990s ka quirks mode nahi. Agar yeh na ho toh CSS spacing aur box sizing bigad sakti hai. Yaad rakhna, DOCTYPE html ek declaration hai, tag nahi, toh iska koi closing tag nahi hota. Samajh aaya? Hamesha line one par html tag ke upar rakho. Easy hai na!",
+        "ssml": "<speak>Dekho, har HTML5 page ki line one par <prosody rate=\"92%\">DOCTYPE html</prosody> kyun hota hai.<break time=\"300ms\"/>Yeh screen par kuch print nahi karta, bas browsers jaise Chrome, Edge ya Safari ko bolta hai ki modern <prosody rate=\"92%\">standards mode</prosody> use karo, purane 1990s ka <prosody rate=\"92%\">quirks mode</prosody> nahi.<break time=\"300ms\"/>Agar yeh na ho toh CSS spacing aur box sizing bigad sakti hai. Yaad rakhna, DOCTYPE html ek <prosody rate=\"92%\">declaration</prosody> hai, tag nahi, toh iska koi closing tag nahi hota.<break time=\"300ms\"/>Samajh aaya? Hamesha line one par html tag ke upar rakho. Easy hai na!</speak>",
+        "audio_file": "/audio/html-ch1-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch1-q2",
@@ -67,7 +147,9 @@
     "topic": "HTML5 Skeleton & Head Tags Explained",
     "order": 2,
     "marks": null,
-    "prerequisites": ["html-ch1-q1"],
+    "prerequisites": [
+      "html-ch1-q1"
+    ],
     "question": "Write the basic structure of an HTML5 document and explain the role of <!DOCTYPE html>, <html>, <head>, <meta charset>, the viewport <meta> tag, <title>, <link> and <body>.",
     "simple_explanation": "Think of an HTML page like a human letter: <!DOCTYPE html> is the paper standard, <html> wraps the whole page, <head> is the invisible envelope with settings (character encoding, mobile viewport zoom, browser tab title, linked CSS), and <body> is everything the user actually sees on screen!",
     "missing_basics": [
@@ -91,10 +173,22 @@
         "type": "match",
         "prompt": "Match each HTML5 structural tag to its role",
         "pairs": [
-          { "left": "<title>", "right": "Text shown in the browser tab" },
-          { "left": "<meta charset=\"UTF-8\">", "right": "Character encoding support" },
-          { "left": "<link rel=\"stylesheet\">", "right": "Loads external CSS" },
-          { "left": "<body>", "right": "Visible page content" }
+          {
+            "left": "<title>",
+            "right": "Text shown in the browser tab"
+          },
+          {
+            "left": "<meta charset=\"UTF-8\">",
+            "right": "Character encoding support"
+          },
+          {
+            "left": "<link rel=\"stylesheet\">",
+            "right": "Loads external CSS"
+          },
+          {
+            "left": "<body>",
+            "right": "Visible page content"
+          }
         ],
         "explanation": "Each tag serves a clear structural job in the HTML5 skeleton."
       },
@@ -109,7 +203,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "The root element wrapping both <head> and <body> is _____.",
-        "acceptable_answers": ["<html>", "html"],
+        "acceptable_answers": [
+          "<html>",
+          "html"
+        ],
         "hint": "Placed right below <!DOCTYPE html>.",
         "explanation": "<html> is the root element of every HTML document."
       }
@@ -117,7 +214,87 @@
     "video_file": "",
     "video_title": "The 10-Line HTML5 Skeleton Tour",
     "video_duration_seconds": 50,
-    "video_script": "Visual: Code skeleton highlights <!DOCTYPE html>, <html>, <head> (tab title, UTF-8, viewport, CSS link), and <body> rendering 'Welcome' on screen.\nVoiceover: Every website starts with the same 10-line HTML5 skeleton! Line 1: <!DOCTYPE html> turns on modern mode. Then <html> wraps everything in two halves. Top half is <head>—invisible settings: UTF-8 for characters, viewport so phones don't zoom out, <title> for the browser tab, and <link> for CSS. Bottom half is <body>—everything your user actually sees!"
+    "video_script": "Visual: Code skeleton highlights <!DOCTYPE html>, <html>, <head> (tab title, UTF-8, viewport, CSS link), and <body> rendering 'Welcome' on screen.\nVoiceover: Every website starts with the same 10-line HTML5 skeleton! Line 1: <!DOCTYPE html> turns on modern mode. Then <html> wraps everything in two halves. Top half is <head>—invisible settings: UTF-8 for characters, viewport so phones don't zoom out, <title> for the browser tab, and <link> for CSS. Bottom half is <body>—everything your user actually sees!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Think of an HTML page like a human letter: <!DOCTYPE html> is the paper standard, <html> wraps the whole page, <head> is the invisible envelope with settings (character encoding, mobile viewport zoom, browser tab title, linked CSS), and <body> is everything the user actually sees on screen!",
+        "missing_basics": [
+          {
+            "term": "Viewport Meta Tag",
+            "explanation": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> tells phones to match screen width instead of zooming out to fake 980px desktop width."
+          }
+        ],
+        "real_life_example": "Every modern web page—from login portals to shopping sites—uses this exact 10-line skeleton as its starting template.",
+        "funny_example": "Putting visible headings inside <head> or forgetting <meta name='viewport'> on mobile is like writing your essay on the envelope and squeezing a billboard onto a postage stamp!",
+        "exam_answer": "Basic HTML5 Document Structure:\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>My First Page</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>Welcome</h1>\n  <p>This is my first web page.</p>\n</body>\n</html>\n\nRoles:\n- <!DOCTYPE html>: Triggers HTML5 standards mode.\n- <html lang=\"en\">: Root element; lang helps screen readers & search engines.\n- <head>: Container for metadata (not rendered on page).\n- <meta charset=\"UTF-8\">: Supports all characters, symbols, and emojis.\n- <meta name=\"viewport\" ...>: Makes mobile layouts fit the device width cleanly.\n- <title>: Sets browser tab & bookmark title.\n- <link rel=\"stylesheet\" href=\"style.css\">: Attaches an external CSS stylesheet.\n- <body>: Holds all visible page content.",
+        "key_points": [
+          "<head> holds metadata (charset, viewport, title, CSS link); <body> holds visible content.",
+          "<meta charset=\"UTF-8\"> prevents garbled text symbols.",
+          "Viewport meta prevents tiny zoomed-out mobile pages.",
+          "<link rel=\"stylesheet\" href=\"...\"> connects external CSS."
+        ],
+        "game_explanations": {
+          "g1": "Each tag serves a clear structural job in the HTML5 skeleton.",
+          "g2": "False! <title> appears on the browser tab/bookmark bar, not inside <body>.",
+          "g3": "<html> is the root element of every HTML document."
+        },
+        "voice_script": "Let's walk through the 10-line HTML5 skeleton! Line one is DOCTYPE html for standards mode. Right below it, the html tag is the root element wrapping the whole page into two halves. First half is head, which holds invisible metadata: meta charset UTF-8 for characters and emojis, meta viewport so phones don't zoom out, title for the browser tab, and link to attach external CSS. Second half is body, which holds everything the user actually sees on screen. Got it? Keep metadata in head and visible content in body. Nice!",
+        "ssml": "<speak>Let's walk through the 10-line HTML5 skeleton!<break time=\"300ms\"/>Line one is <prosody rate=\"92%\">DOCTYPE html</prosody> for standards mode. Right below it, the <prosody rate=\"92%\">html tag</prosody> is the root element wrapping the whole page into two halves.<break time=\"300ms\"/>First half is <prosody rate=\"92%\">head</prosody>, which holds invisible metadata: meta charset UTF-8 for characters and emojis, <prosody rate=\"92%\">meta viewport</prosody> so phones don't zoom out, <prosody rate=\"92%\">title</prosody> for the browser tab, and <prosody rate=\"92%\">link</prosody> to attach external CSS.<break time=\"300ms\"/>Second half is <prosody rate=\"92%\">body</prosody>, which holds everything the user actually sees on screen. Got it? Keep metadata in head and visible content in body. Nice!</speak>",
+        "audio_file": "/audio/html-ch1-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "HTML page को एक चिट्ठी जैसा समझो: <!DOCTYPE html> कागज़ का standard है, <html> पूरे page को लपेटता है, <head> वह अनदेखा लिफाफा है जिसमें settings होती हैं (character encoding, mobile viewport zoom, browser tab का title, और CSS का link), और <body> वह सब कुछ है जो user को screen पर दिखता है!",
+        "missing_basics": [
+          {
+            "term": "Viewport Meta Tag",
+            "explanation": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> फोन को बताता है कि page को असली screen की चौड़ाई के हिसाब से दिखाए, न कि छोटे zoom-out desktop page की तरह।"
+          }
+        ],
+        "real_life_example": "Login portals से लेकर shopping websites तक, हर modern web page इसी 10-line के skeleton से शुरू होता है।",
+        "funny_example": "<head> के अंदर दिखने वाली headings डालना या mobile पर viewport tag भूल जाना वैसा ही है जैसे चिट्ठी लिफाफे के ऊपर लिख देना और बड़े billboard को डाक टिकट पर चिपकाना!",
+        "exam_answer": "Basic HTML5 Document Structure:\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>My First Page</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>Welcome</h1>\n  <p>This is my first web page.</p>\n</body>\n</html>\n\nभूमिकाएं:\n- <!DOCTYPE html>: HTML5 standards mode चालू करता है।\n- <html lang=\"en\">: Root element; lang से screen readers और search engines को भाषा समझ आती है।\n- <head>: Metadata का container (screen पर नहीं दिखता)।\n- <meta charset=\"UTF-8\">: सभी अक्षर, symbols और emojis सही दिखाता है।\n- <meta name=\"viewport\" ...>: Mobile पर layout को device की चौड़ाई में फिट करता है।\n- <title>: Browser tab और bookmark का नाम तय करता है।\n- <link rel=\"stylesheet\" href=\"style.css\">: बाहरी CSS file जोड़ता है।\n- <body>: Page पर दिखने वाला सारा content रखता है।",
+        "key_points": [
+          "<head> में metadata (charset, viewport, title, CSS link) रहता है; <body> में दिखने वाला content।",
+          "<meta charset=\"UTF-8\"> अजीब टूटे हुए अक्षरों को रोकता है।",
+          "Viewport meta से mobile pages बहुत छोटे zoom-out नहीं होते।",
+          "<link rel=\"stylesheet\" href=\"...\"> बाहरी CSS को जोड़ता है।"
+        ],
+        "game_explanations": {
+          "g1": "HTML5 skeleton में हर tag का एक साफ structural काम होता है।",
+          "g2": "गलत! <title> browser tab और bookmark bar पर दिखता है, <body> के अंदर नहीं।",
+          "g3": "<html> हर HTML document का root element होता है।"
+        },
+        "voice_script": "देखो, हर website एक ही 10-line के HTML5 ढांचे से शुरू होती है। Line एक पर DOCTYPE html आधुनिक नियम चालू करता है। उसके बाद html tag पूरे page का मुख्य डिब्बा है, जिसके दो हिस्से होते हैं। ऊपर वाला हिस्सा head है, जिसमें दिखने वाली चीज़ें नहीं बल्कि settings रहती हैं: अक्षरों और emojis के लिए meta charset UTF-8, फोन की screen फिट करने के लिए meta viewport, browser tab के नाम के लिए title, और CSS जोड़ने के लिए link। नीचे वाला हिस्सा body है, जिसमें वह सब आता है जो screen पर दिखता है। समझ आया? तो settings head में और असली content body में रखो। बहुत बढ़िया!",
+        "ssml": "<speak>देखो, हर website एक ही 10-line के HTML5 ढांचे से शुरू होती है।<break time=\"300ms\"/>Line एक पर <prosody rate=\"92%\">DOCTYPE html</prosody> आधुनिक नियम चालू करता है। उसके बाद <prosody rate=\"92%\">html tag</prosody> पूरे page का मुख्य डिब्बा है, जिसके दो हिस्से होते हैं।<break time=\"300ms\"/>ऊपर वाला हिस्सा <prosody rate=\"92%\">head</prosody> है, जिसमें दिखने वाली चीज़ें नहीं बल्कि settings रहती हैं: अक्षरों के लिए meta charset UTF-8, फोन के लिए <prosody rate=\"92%\">meta viewport</prosody>, browser tab के लिए <prosody rate=\"92%\">title</prosody>, और CSS जोड़ने के लिए <prosody rate=\"92%\">link</prosody>।<break time=\"300ms\"/>नीचे वाला हिस्सा <prosody rate=\"92%\">body</prosody> है, जिसमें वह सब आता है जो screen पर दिखता है। समझ आया? Settings head में और असली content body में रखो। बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch1-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "HTML page ko ek letter ki tarah samjho: <!DOCTYPE html> paper ka standard hai, <html> poore page ko wrap karta hai, <head> invisible envelope hai jisme settings hoti hain (character encoding, mobile viewport zoom, browser tab title, linked CSS), aur <body> woh sab kuch hai jo user ko screen par dikhta hai!",
+        "missing_basics": [
+          {
+            "term": "Viewport Meta Tag",
+            "explanation": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> phones ko batata hai ki device ki screen width match karein, na ki fake 980px desktop width par zoom out karein."
+          }
+        ],
+        "real_life_example": "Login portals se lekar shopping sites tak, har modern web page isi 10-line skeleton ko apna starting template banata hai.",
+        "funny_example": "<head> ke andar visible headings dalna ya mobile par <meta name='viewport'> bhool jana aisa hai jaise essay envelope par likhna aur ek billboard ko postage stamp par squeeze karna!",
+        "exam_answer": "Basic HTML5 Document Structure:\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>My First Page</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>Welcome</h1>\n  <p>This is my first web page.</p>\n</body>\n</html>\n\nRoles:\n- <!DOCTYPE html>: HTML5 standards mode trigger karta hai.\n- <html lang=\"en\">: Root element; lang screen readers aur search engines ki help karta hai.\n- <head>: Metadata ka container (page par render nahi hota).\n- <meta charset=\"UTF-8\">: Sabhi characters, symbols aur emojis support karta hai.\n- <meta name=\"viewport\" ...>: Mobile layouts ko device width par cleanly fit karta hai.\n- <title>: Browser tab aur bookmark title set karta hai.\n- <link rel=\"stylesheet\" href=\"style.css\">: External CSS stylesheet attach karta hai.\n- <body>: Sabhi visible page content hold karta hai.",
+        "key_points": [
+          "<head> metadata (charset, viewport, title, CSS link) rakhta hai; <body> visible content rakhta hai.",
+          "<meta charset=\"UTF-8\"> garbled text symbols ko rokta hai.",
+          "Viewport meta tiny zoomed-out mobile pages ko prevent karta hai.",
+          "<link rel=\"stylesheet\" href=\"...\"> external CSS connect karta hai."
+        ],
+        "game_explanations": {
+          "g1": "Har tag HTML5 skeleton mein ek clear structural kaam karta hai.",
+          "g2": "False! <title> browser tab aur bookmark bar par dikhta hai, <body> ke andar nahi.",
+          "g3": "<html> har HTML document ka root element hai."
+        },
+        "voice_script": "Dekho, har website isi 10-line ke HTML5 skeleton se start hoti hai. Line one par DOCTYPE html modern mode on karta hai. Uske niche html tag root element hai jo poore page ko do parts mein wrap karta hai. Pehla part head hai, jisme invisible settings hoti hain: characters aur emojis ke liye meta charset UTF-8, mobile screen fit karne ke liye meta viewport, browser tab ke liye title, aur external CSS ke liye link. Dusra part body hai, jisme sab visible content aata hai. Samajh aaya? Metadata head mein aur screen par dikhne wala sab body mein. Great!",
+        "ssml": "<speak>Dekho, har website isi 10-line ke HTML5 skeleton se start hoti hai.<break time=\"300ms\"/>Line one par <prosody rate=\"92%\">DOCTYPE html</prosody> modern mode on karta hai. Uske niche <prosody rate=\"92%\">html tag</prosody> root element hai jo poore page ko do parts mein wrap karta hai.<break time=\"300ms\"/>Pehla part <prosody rate=\"92%\">head</prosody> hai, jisme invisible settings hoti hain: meta charset UTF-8, <prosody rate=\"92%\">meta viewport</prosody> mobile screen ke liye, <prosody rate=\"92%\">title</prosody> browser tab ke liye, aur <prosody rate=\"92%\">link</prosody> external CSS ke liye.<break time=\"300ms\"/>Dusra part <prosody rate=\"92%\">body</prosody> hai, jisme sab visible content aata hai. Samajh aaya? Metadata head mein aur visible content body mein. Great!</speak>",
+        "audio_file": "/audio/html-ch1-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch1-q3",
@@ -127,7 +304,9 @@
     "topic": "Ordered (<ol>) vs Unordered (<ul>) Lists",
     "order": 3,
     "marks": null,
-    "prerequisites": ["html-ch1-q2"],
+    "prerequisites": [
+      "html-ch1-q2"
+    ],
     "question": "Which HTML element creates a numbered (ordered) list?\na) <ul>\nb) <ol>\nc) <li>\nd) <dl>",
     "simple_explanation": "Easy memory trick: 'O' in <ol> stands for Ordered (1, 2, 3...), 'U' in <ul> stands for Unordered (bullet points), 'L' in <li> is each List Item inside them, and 'D' in <dl> is a Description List (term + definition)!",
     "missing_basics": [
@@ -151,10 +330,22 @@
         "type": "match",
         "prompt": "Match each HTML list tag to its purpose",
         "pairs": [
-          { "left": "<ol>", "right": "Numbered list" },
-          { "left": "<ul>", "right": "Bulleted list" },
-          { "left": "<li>", "right": "One item inside a list" },
-          { "left": "<dl>", "right": "Term-description list" }
+          {
+            "left": "<ol>",
+            "right": "Numbered list"
+          },
+          {
+            "left": "<ul>",
+            "right": "Bulleted list"
+          },
+          {
+            "left": "<li>",
+            "right": "One item inside a list"
+          },
+          {
+            "left": "<dl>",
+            "right": "Term-description list"
+          }
         ],
         "explanation": "O = Ordered, U = Unordered, L = List item, D = Description."
       },
@@ -169,7 +360,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "To display bullet points without numbers, wrap <li> items inside _____.",
-        "acceptable_answers": ["<ul>", "ul"],
+        "acceptable_answers": [
+          "<ul>",
+          "ul"
+        ],
         "hint": "Unordered list tag.",
         "explanation": "<ul> creates a bulleted unordered list."
       }
@@ -177,7 +371,87 @@
     "video_file": "",
     "video_title": "<ol> vs <ul> vs <li> in 30 Seconds",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Recipe steps numbered 1, 2, 3 under <ol> next to grocery bullets under <ul>, with <li> tags highlighting each row.\nVoiceover: Need a numbered list in HTML? Think 'O' for Ordered: <ol>! Need plain bullets where order doesn't matter? 'U' for Unordered: <ul>! And every single row inside either list goes in an <li> tag—List Item. Easy!"
+    "video_script": "Visual: Recipe steps numbered 1, 2, 3 under <ol> next to grocery bullets under <ul>, with <li> tags highlighting each row.\nVoiceover: Need a numbered list in HTML? Think 'O' for Ordered: <ol>! Need plain bullets where order doesn't matter? 'U' for Unordered: <ul>! And every single row inside either list goes in an <li> tag—List Item. Easy!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Easy memory trick: 'O' in <ol> stands for Ordered (1, 2, 3...), 'U' in <ul> stands for Unordered (bullet points), 'L' in <li> is each List Item inside them, and 'D' in <dl> is a Description List (term + definition)!",
+        "missing_basics": [
+          {
+            "term": "Parent List + Child <li>",
+            "explanation": "<ol> and <ul> are list containers; every item inside them MUST be wrapped in an <li>...</li> tag."
+          }
+        ],
+        "real_life_example": "A cooking recipe uses <ol> (Step 1, Step 2, Step 3), while a feature checklist uses <ul> (bullet points).",
+        "funny_example": "Put your morning routine in <ul> and brushing BEFORE waking up sounds fine—put it in <ol> so steps happen in the right order!",
+        "exam_answer": "Correct Option: b) <ol>\n\nList Elements Summary:\n- <ol> (Ordered List): Numbers items automatically (1, 2, 3...).\n- <ul> (Unordered List): Displays bullet points.\n- <li> (List Item): Defines each individual item inside <ol> or <ul>.\n- <dl> (Description List): Pairs terms (<dt>) with descriptions (<dd>).",
+        "key_points": [
+          "<ol> = Ordered (numbered) list.",
+          "<ul> = Unordered (bulleted) list.",
+          "<li> = Individual list item inside <ol> or <ul>.",
+          "<dl> = Description list."
+        ],
+        "game_explanations": {
+          "g1": "O = Ordered, U = Unordered, L = List item, D = Description.",
+          "g2": "True! Both list containers wrap their items with <li>.",
+          "g3": "<ul> creates a bulleted unordered list."
+        },
+        "voice_script": "Let's see an easy memory trick for HTML lists! O in ol stands for Ordered, which gives you numbered items like 1, 2, 3. U in ul stands for Unordered, which gives you plain bullet points. And every single item inside either ol or ul must sit inside an li tag, meaning List Item. Finally, dl is a Description List for pairing terms and definitions. Got it? Next time order matters, reach for ol. You're doing great!",
+        "ssml": "<speak>Let's see an easy memory trick for HTML lists!<break time=\"300ms\"/>O in <prosody rate=\"92%\">ol</prosody> stands for Ordered, which gives you numbered items like 1, 2, 3. U in <prosody rate=\"92%\">ul</prosody> stands for Unordered, which gives you plain bullet points.<break time=\"300ms\"/>And every single item inside either ol or ul must sit inside an <prosody rate=\"92%\">li tag</prosody>, meaning List Item. Finally, <prosody rate=\"92%\">dl</prosody> is a Description List for pairing terms and definitions.<break time=\"300ms\"/>Got it? Next time order matters, reach for ol. You're doing great!</speak>",
+        "audio_file": "/audio/html-ch1-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "आसान याद रखने की trick: <ol> में \"O\" का मतलब Ordered (1, 2, 3...), <ul> में \"U\" का मतलब Unordered (bullet points), <li> में \"L\" मतलब उनके अंदर का हर List Item, और <dl> में \"D\" मतलब Description List (शब्द और उसकी परिभाषा)!",
+        "missing_basics": [
+          {
+            "term": "Parent List + Child <li>",
+            "explanation": "<ol> और <ul> list के बक्से हैं; इनके अंदर आने वाले हर item को <li>...</li> tag में बंद करना ज़रूरी है।"
+          }
+        ],
+        "real_life_example": "खाना बनाने की recipe में <ol> इस्तेमाल होता है (Step 1, Step 2, Step 3), जबकि features की checklist में <ul> (bullet points) लगता है।",
+        "funny_example": "अगर सुबह के काम <ul> में डाल दिए तो जागने से पहले brush करना भी ठीक लगेगा—इसलिए क्रम वाले काम <ol> में रखो!",
+        "exam_answer": "सही विकल्प: b) <ol>\n\nList Elements का सार:\n- <ol> (Ordered List): Items को अपने आप नंबर देता है (1, 2, 3...)।\n- <ul> (Unordered List): Bullet points दिखाता है।\n- <li> (List Item): <ol> या <ul> के अंदर हर अकेले item को दिखाता है।\n- <dl> (Description List): Terms (<dt>) को descriptions (<dd>) से जोड़ता है।",
+        "key_points": [
+          "<ol> = Ordered (नंबर वाली) list।",
+          "<ul> = Unordered (bullet वाली) list।",
+          "<li> = <ol> या <ul> के अंदर का हर अकेला list item।",
+          "<dl> = Description list।"
+        ],
+        "game_explanations": {
+          "g1": "O = Ordered, U = Unordered, L = List item, D = Description।",
+          "g2": "सही! दोनों list containers अपने items को <li> में रखते हैं।",
+          "g3": "<ul> bullet points वाली unordered list बनाता है।"
+        },
+        "voice_script": "देखो, HTML lists को याद रखने की एक आसान trick है। ol में O का मतलब Ordered है, यानी 1, 2, 3 वाली नंबरदार list। ul में U का मतलब Unordered है, यानी बिना नंबर के bullet points। और दोनों के अंदर हर item को li tag यानी List Item में रखना ज़रूरी होता है। वहीं dl एक Description List है जिसमें शब्द और उसका मतलब जोड़े जाते हैं। समझ आया? जब भी क्रम मायने रखे, तो सीधा ol चुनना। शाबाश!",
+        "ssml": "<speak>देखो, HTML lists को याद रखने की एक आसान trick है।<break time=\"300ms\"/><prosody rate=\"92%\">ol</prosody> में O का मतलब Ordered है, यानी 1, 2, 3 वाली नंबरदार list। <prosody rate=\"92%\">ul</prosody> में U का मतलब Unordered है, यानी बिना नंबर के bullet points।<break time=\"300ms\"/>और दोनों के अंदर हर item को <prosody rate=\"92%\">li tag</prosody> यानी List Item में रखना ज़रूरी होता है। वहीं <prosody rate=\"92%\">dl</prosody> एक Description List है।<break time=\"300ms\"/>समझ आया? जब भी क्रम मायने रखे, तो सीधा ol चुनना। शाबाश!</speak>",
+        "audio_file": "/audio/html-ch1-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Easy memory trick: <ol> mein 'O' matlab Ordered (1, 2, 3...), <ul> mein 'U' matlab Unordered (bullet points), <li> mein 'L' matlab unke andar ka har List Item, aur <dl> mein 'D' matlab Description List (term + definition)!",
+        "missing_basics": [
+          {
+            "term": "Parent List + Child <li>",
+            "explanation": "<ol> aur <ul> list containers hain; unke andar har item ko <li>...</li> tag mein wrap karna zaroori hai."
+          }
+        ],
+        "real_life_example": "Cooking recipe mein <ol> use hota hai (Step 1, Step 2, Step 3), jabki feature checklist mein <ul> (bullet points) lagta hai.",
+        "funny_example": "Apna morning routine <ul> mein daloge toh uthne se pehle brush karna bhi theek lagega—<ol> mein dalo taaki steps sahi order mein rahein!",
+        "exam_answer": "Correct Option: b) <ol>\n\nList Elements Summary:\n- <ol> (Ordered List): Items ko automatically number deta hai (1, 2, 3...).\n- <ul> (Unordered List): Bullet points dikhata hai.\n- <li> (List Item): <ol> ya <ul> ke andar har individual item define karta hai.\n- <dl> (Description List): Terms (<dt>) ko descriptions (<dd>) ke saath pair karta hai.",
+        "key_points": [
+          "<ol> = Ordered (numbered) list.",
+          "<ul> = Unordered (bulleted) list.",
+          "<li> = <ol> ya <ul> ke andar individual list item.",
+          "<dl> = Description list."
+        ],
+        "game_explanations": {
+          "g1": "O = Ordered, U = Unordered, L = List item, D = Description.",
+          "g2": "True! Dono list containers apne items ko <li> se wrap karte hain.",
+          "g3": "<ul> bulleted unordered list banata hai."
+        },
+        "voice_script": "Dekho, HTML lists yaad rakhne ki ek simple trick hai. ol mein O matlab Ordered, jo 1, 2, 3 wali numbered list deta hai. ul mein U matlab Unordered, jo plain bullet points deta hai. Aur dono ke andar har item ko li tag yaani List Item mein rakhna compulsory hai. Last mein dl Description List hai terms aur definitions ke liye. Samajh aaya? Jab bhi order zaroori ho, ol use karo. Bahut badhiya!",
+        "ssml": "<speak>Dekho, HTML lists yaad rakhne ki ek simple trick hai.<break time=\"300ms\"/><prosody rate=\"92%\">ol</prosody> mein O matlab Ordered, jo 1, 2, 3 wali numbered list deta hai. <prosody rate=\"92%\">ul</prosody> mein U matlab Unordered, jo plain bullet points deta hai.<break time=\"300ms\"/>Aur dono ke andar har item ko <prosody rate=\"92%\">li tag</prosody> yaani List Item mein rakhna compulsory hai. Last mein <prosody rate=\"92%\">dl</prosody> Description List hai terms aur definitions ke liye.<break time=\"300ms\"/>Samajh aaya? Jab bhi order zaroori ho, ol use karo. Bahut badhiya!</speak>",
+        "audio_file": "/audio/html-ch1-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch1-q4",
@@ -187,7 +461,9 @@
     "topic": "Void Elements, <img> Attributes & list-style-type",
     "order": 4,
     "marks": null,
-    "prerequisites": ["html-ch1-q3"],
+    "prerequisites": [
+      "html-ch1-q3"
+    ],
     "question": "Explain void elements, the <img> element with its attributes, and ordered and unordered lists along with the list-style-type property.",
     "simple_explanation": "Most HTML tags wrap text like <p>Hi</p>. Void elements (like <img>, <br>, <hr>, <input>, <meta>, <link>) carry NO inner text—they just drop an object or break right onto the page, so they never have a closing tag! For <img>, src gives the image file and alt describes it if it fails to load (and for blind users' screen readers). And CSS list-style-type lets you swap bullets to squares or numbers to Roman numerals!",
     "missing_basics": [
@@ -209,7 +485,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which of these is NOT a void element?",
-        "options": ["<img>", "<br>", "<p>", "<hr>"],
+        "options": [
+          "<img>",
+          "<br>",
+          "<p>",
+          "<hr>"
+        ],
         "answer_index": 2,
         "explanation": "<p> wraps paragraph text and requires </p>; <img>, <br>, and <hr> are void elements."
       },
@@ -217,7 +498,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "To display Roman numerals (I, II, III) on an <ol>, set list-style-type: _____.",
-        "acceptable_answers": ["upper-roman"],
+        "acceptable_answers": [
+          "upper-roman"
+        ],
         "hint": "Uppercase Roman.",
         "explanation": "list-style-type: upper-roman renders I, II, III..."
       },
@@ -232,7 +515,84 @@
     "video_file": "",
     "video_title": "Void Elements, <img> & Custom List Markers",
     "video_duration_seconds": 50,
-    "video_script": "Visual: Tags <img>, <br>, <hr> appear with no closing tags; an <img> swaps between photo and alt text; CSS list-style-type flips bullets to squares and numbers to I, II, III.\nVoiceover: Most tags wrap text with a start and end tag. Void elements—like <img>, <br>, <hr>, <input>, <meta>, and <link>—hold nothing inside, so they never have an end tag! On <img>, always pass src for the file and alt for screen readers or broken-image fallback. Want custom list markers? Use CSS list-style-type: square for bullets, or upper-roman for I, II, III!"
+    "video_script": "Visual: Tags <img>, <br>, <hr> appear with no closing tags; an <img> swaps between photo and alt text; CSS list-style-type flips bullets to squares and numbers to I, II, III.\nVoiceover: Most tags wrap text with a start and end tag. Void elements—like <img>, <br>, <hr>, <input>, <meta>, and <link>—hold nothing inside, so they never have an end tag! On <img>, always pass src for the file and alt for screen readers or broken-image fallback. Want custom list markers? Use CSS list-style-type: square for bullets, or upper-roman for I, II, III!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Most HTML tags wrap text like <p>Hi</p>. Void elements (like <img>, <br>, <hr>, <input>, <meta>, <link>) carry NO inner text—they just drop an object or break right onto the page, so they never have a closing tag! For <img>, src gives the image file and alt describes it if it fails to load (and for blind users' screen readers). And CSS list-style-type lets you swap bullets to squares or numbers to Roman numerals!",
+        "missing_basics": [
+          {
+            "term": "Why alt on <img> Is Crucial",
+            "explanation": "alt text shows up when an image URL breaks AND is read aloud by screen readers for accessibility."
+          }
+        ],
+        "real_life_example": "Online stores set alt=\"Blue running shoes\" on product photos so visually impaired shoppers and search engines know what the photo shows.",
+        "funny_example": "Writing </img></img> is like opening and closing an empty pizza box with nothing inside—HTML void elements have no content, so one tag does the whole job!",
+        "exam_answer": "1. Void Elements:\n- Elements that cannot contain child content or end tags.\n- Examples: <img>, <br>, <hr>, <input>, <meta>, <link>.\n\n2. <img> Element & Attributes:\n- src: Path/URL of the image file.\n- alt: Alternative text shown if image fails & read by screen readers.\n- width / height: Display dimensions in pixels (helps prevent layout shift).\n- title: Optional hover tooltip.\nExample: <img src=\"campus.jpg\" alt=\"College campus\" width=\"400\" height=\"250\">\n\n3. Lists & CSS list-style-type:\n- <ul> values: disc (default), circle, square, none.\n- <ol> values: decimal (default 1,2,3), lower-alpha (a,b,c), upper-alpha (A,B,C), lower-roman (i,ii,iii), upper-roman (I,II,III), none.\nExample CSS:\n  ol.roman { list-style-type: upper-roman; }\n  ul.box { list-style-type: square; }",
+        "key_points": [
+          "Void elements (<img>, <br>, <hr>, <input>, <meta>, <link>) have no content and no end tag.",
+          "<img> needs src (path) and alt (fallback + accessibility description), plus optional width/height/title.",
+          "list-style-type controls markers: disc/circle/square/none for <ul>; decimal/alpha/roman/none for <ol>."
+        ],
+        "game_explanations": {
+          "g1": "<p> wraps paragraph text and requires </p>; <img>, <br>, and <hr> are void elements.",
+          "g2": "list-style-type: upper-roman renders I, II, III...",
+          "g3": "False! title shows on hover; alt is read by screen readers and displayed when the image fails to load."
+        },
+        "voice_script": "Let's cover three handy concepts together! First, void elements like img, br, hr, input, meta, and link hold no inner text, so they never have a closing tag. Second, on an img tag, always give src for the image file path, and alt for screen readers or when the image breaks. You can also add width, height, or a title tooltip. Third, want custom list markers? CSS list-style-type lets you switch bullets to square or circle, and numbers to upper-roman like I, II, III. Got it? Keep practising!",
+        "ssml": "<speak>Let's cover three handy concepts together!<break time=\"300ms\"/>First, <prosody rate=\"92%\">void elements</prosody> like img, br, hr, input, meta, and link hold no inner text, so they never have a closing tag.<break time=\"300ms\"/>Second, on an <prosody rate=\"92%\">img tag</prosody>, always give <prosody rate=\"92%\">src</prosody> for the image file path, and <prosody rate=\"92%\">alt</prosody> for screen readers or when the image breaks. You can also add width, height, or a title tooltip.<break time=\"300ms\"/>Third, want custom list markers? CSS <prosody rate=\"92%\">list-style-type</prosody> lets you switch bullets to square or circle, and numbers to upper-roman like I, II, III. Got it? Keep practising!</speak>",
+        "audio_file": "/audio/html-ch1-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "ज़्यादातर HTML tags के बीच text होता है, जैसे <p>Hi</p>। लेकिन void elements (जैसे <img>, <br>, <hr>, <input>, <meta>, <link>) के अंदर कोई text नहीं होता—वे सीधे कोई चीज़ या line break डालते हैं, इसलिए उनका कभी closing tag नहीं होता! <img> में src से photo की file का रास्ता मिलता है और alt बताता है कि photo किस बारे में है (अगर photo न खुले या screen reader पढ़े)। और CSS की list-style-type से आप bullets को square या नंबरों को Roman अंकों में बदल सकते हैं!",
+        "missing_basics": [
+          {
+            "term": "<img> पर alt क्यों ज़रूरी है",
+            "explanation": "जब image का URL टूट जाए तब alt text दिखता है, और दृष्टिबाधित users के लिए screen readers इसे पढ़कर सुनाते हैं।"
+          }
+        ],
+        "real_life_example": "Online shopping websites product की फोटो पर alt=\"Blue running shoes\" लगाती हैं ताकि screen reader और search engine समझ सकें कि फोटो में क्या है।",
+        "funny_example": "</img> लिखना वैसा ही है जैसे खाली pizza का डिब्बा खोलकर फिर बंद करना—HTML के void elements में अंदर कुछ होता ही नहीं, इसलिए एक ही tag काफी है!",
+        "exam_answer": "1. Void Elements:\n- ऐसे elements जिनमें child content या end tag नहीं हो सकता।\n- उदाहरण: <img>, <br>, <hr>, <input>, <meta>, <link>।\n\n2. <img> Element और Attributes:\n- src: Image file का path या URL।\n- alt: Image न खुलने पर दिखने वाला और screen readers द्वारा पढ़ा जाने वाला text।\n- width / height: Pixels में साइज (layout shift रोकने में मदद करता है)।\n- title: Mouse ले जाने पर दिखने वाला छोटा tooltip।\nउदाहरण: <img src=\"campus.jpg\" alt=\"College campus\" width=\"400\" height=\"250\">\n\n3. Lists और CSS list-style-type:\n- <ul> के मान: disc (default), circle, square, none।\n- <ol> के मान: decimal (default 1,2,3), lower-alpha (a,b,c), upper-alpha (A,B,C), lower-roman (i,ii,iii), upper-roman (I,II,III), none।\nCSS उदाहरण:\n  ol.roman { list-style-type: upper-roman; }\n  ul.box { list-style-type: square; }",
+        "key_points": [
+          "Void elements (<img>, <br>, <hr>, <input>, <meta>, <link>) में कोई content और end tag नहीं होता।",
+          "<img> में src (path) और alt (fallback + accessibility वर्णन) ज़रूरी हैं, साथ ही width/height/title भी दे सकते हैं।",
+          "list-style-type markers बदलता है: <ul> के लिए disc/circle/square/none; <ol> के लिए decimal/alpha/roman/none।"
+        ],
+        "game_explanations": {
+          "g1": "<p> paragraph text को लपेटता है और इसे </p> चाहिए; <img>, <br> और <hr> void elements हैं।",
+          "g2": "list-style-type: upper-roman से I, II, III... दिखता है।",
+          "g3": "गलत! title mouse ले जाने पर दिखता है; alt screen readers पढ़ते हैं और image न लोड होने पर दिखता है।"
+        },
+        "voice_script": "देखो, आज तीन ज़रूरी बातें एक साथ समझते हैं। पहली बात, void elements यानी ऐसे tags जिनके अंदर कोई text नहीं होता, जैसे img, br, hr, input, meta और link। इनका कभी closing tag नहीं होता। दूसरी बात, img tag में हमेशा src से photo का रास्ता दो और alt में photo का वर्णन लिखो, ताकि photo न खुले या screen reader पढ़े तो काम आए। तीसरी बात, अगर list के निशान बदलने हों तो CSS की list-style-type लगाओ—जैसे square या upper-roman। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, आज तीन ज़रूरी बातें एक साथ समझते हैं।<break time=\"300ms\"/>पहली बात, <prosody rate=\"92%\">void elements</prosody> यानी ऐसे tags जिनके अंदर कोई text नहीं होता, जैसे img, br, hr, input, meta और link। इनका कभी closing tag नहीं होता।<break time=\"300ms\"/>दूसरी बात, <prosody rate=\"92%\">img tag</prosody> में हमेशा <prosody rate=\"92%\">src</prosody> से photo का रास्ता दो और <prosody rate=\"92%\">alt</prosody> में photo का वर्णन लिखो, ताकि photo न खुले या screen reader पढ़े तो काम आए।<break time=\"300ms\"/>तीसरी बात, अगर list के निशान बदलने हों तो CSS की <prosody rate=\"92%\">list-style-type</prosody> लगाओ, जैसे square या upper-roman। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/html-ch1-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Zyadatar HTML tags text ko wrap karte hain jaise <p>Hi</p>. Void elements (jaise <img>, <br>, <hr>, <input>, <meta>, <link>) mein koi inner text nahi hota—woh seedha object ya break page par daal dete hain, isliye unka closing tag kabhi nahi hota! <img> ke liye src image file deta hai aur alt tab describe karta hai jab image load na ho (aur blind users ke screen readers ke liye). Aur CSS list-style-type se aap bullets ko squares ya numbers ko Roman numerals mein badal sakte ho!",
+        "missing_basics": [
+          {
+            "term": "<img> par alt Kyun Zaroori Hai",
+            "explanation": "alt text tab dikhta hai jab image URL break ho jaye, aur accessibility ke liye screen readers ise padh kar sunate hain."
+          }
+        ],
+        "real_life_example": "Online stores product photos par alt=\"Blue running shoes\" lagate hain taaki visually impaired shoppers aur search engines ko pata chale photo mein kya hai.",
+        "funny_example": "</img> likhna khali pizza box ko kholne aur band karne jaisa hai jisme andar kuch hai hi nahi—HTML void elements mein koi content nahi hota, toh ek tag kaafi hai!",
+        "exam_answer": "1. Void Elements:\n- Aise elements jinmein child content ya end tags nahi ho sakte.\n- Examples: <img>, <br>, <hr>, <input>, <meta>, <link>.\n\n2. <img> Element & Attributes:\n- src: Image file ka path/URL.\n- alt: Alternative text jo image fail hone par dikhta hai aur screen readers padhte hain.\n- width / height: Pixels mein display dimensions (layout shift rokne mein madad karta hai).\n- title: Optional hover tooltip.\nExample: <img src=\"campus.jpg\" alt=\"College campus\" width=\"400\" height=\"250\">\n\n3. Lists & CSS list-style-type:\n- <ul> values: disc (default), circle, square, none.\n- <ol> values: decimal (default 1,2,3), lower-alpha (a,b,c), upper-alpha (A,B,C), lower-roman (i,ii,iii), upper-roman (I,II,III), none.\nExample CSS:\n  ol.roman { list-style-type: upper-roman; }\n  ul.box { list-style-type: square; }",
+        "key_points": [
+          "Void elements (<img>, <br>, <hr>, <input>, <meta>, <link>) mein koi content aur end tag nahi hota.",
+          "<img> ko src (path) aur alt (fallback + accessibility description) chahiye, saath mein optional width/height/title.",
+          "list-style-type markers control karta hai: <ul> ke liye disc/circle/square/none; <ol> ke liye decimal/alpha/roman/none."
+        ],
+        "game_explanations": {
+          "g1": "<p> paragraph text wrap karta hai aur isko </p> chahiye; <img>, <br>, aur <hr> void elements hain.",
+          "g2": "list-style-type: upper-roman se I, II, III... render hota hai.",
+          "g3": "False! title hover par dikhta hai; alt screen readers padhte hain aur image load na hone par dikhta hai."
+        },
+        "voice_script": "Dekho, teen important cheezein ek saath samajhte hain. Pehli, void elements jaise img, br, hr, input, meta aur link ke andar koi text nahi hota, isliye unka closing tag kabhi nahi aata. Dusri, img tag mein hamesha src se file path do aur alt mein description likho, jo image break hone par ya screen reader ke kaam aata hai. Teesri, agar list ke bullets ya numbers change karne hon, toh CSS ki list-style-type use karo, jaise square ya upper-roman. Samajh aaya? Keep going!",
+        "ssml": "<speak>Dekho, teen important cheezein ek saath samajhte hain.<break time=\"300ms\"/>Pehli, <prosody rate=\"92%\">void elements</prosody> jaise img, br, hr, input, meta aur link ke andar koi text nahi hota, isliye unka closing tag kabhi nahi aata.<break time=\"300ms\"/>Dusri, <prosody rate=\"92%\">img tag</prosody> mein hamesha <prosody rate=\"92%\">src</prosody> se file path do aur <prosody rate=\"92%\">alt</prosody> mein description likho, jo image break hone par ya screen reader ke kaam aata hai.<break time=\"300ms\"/>Teesri, agar list ke bullets ya numbers change karne hon, toh CSS ki <prosody rate=\"92%\">list-style-type</prosody> use karo, jaise square ya upper-roman. Samajh aaya? Keep going!</speak>",
+        "audio_file": "/audio/html-ch1-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch1-q5",
@@ -242,7 +602,9 @@
     "topic": "Anatomy of an Element, Void Tags, <img> & List Choice",
     "order": 5,
     "marks": null,
-    "prerequisites": ["html-ch1-q4"],
+    "prerequisites": [
+      "html-ch1-q4"
+    ],
     "question": "Look at this line of HTML: <p class=\"intro\">Welcome to <b>our</b> college</p>\n(a) Name each part of the paragraph element: start tag, attribute (name and value), content and end tag. Which element is nested inside it?\n(b) Explain why elements such as <img> and <br> are written without an end tag.\n(c) Write an <img> tag for a photo team.png with suitable alternative text and a width of 300 pixels.\n(d) Write a shopping list (order does not matter) and the steps to make tea (order matters), and explain which list element you chose for each.",
     "simple_explanation": "This question tests 4 everyday HTML skills at once: dissecting tag anatomy (<p class=\"intro\"> is start tag, class=\"intro\" is attribute name+value, text+<b> is content, </p> is end tag, <b> is nested), knowing void tags have no content so no end tag, writing a clean <img src=\"team.png\" alt=\"...\" width=\"300\">, and picking <ul> for shopping vs <ol> for tea steps!",
     "missing_basics": [
@@ -266,10 +628,22 @@
         "type": "match",
         "prompt": "Match each part of <p class=\"intro\">Welcome to <b>our</b> college</p>",
         "pairs": [
-          { "left": "class", "right": "Attribute name" },
-          { "left": "\"intro\"", "right": "Attribute value" },
-          { "left": "<b>our</b>", "right": "Nested element" },
-          { "left": "</p>", "right": "End tag" }
+          {
+            "left": "class",
+            "right": "Attribute name"
+          },
+          {
+            "left": "\"intro\"",
+            "right": "Attribute value"
+          },
+          {
+            "left": "<b>our</b>",
+            "right": "Nested element"
+          },
+          {
+            "left": "</p>",
+            "right": "End tag"
+          }
         ],
         "explanation": "Attributes live inside the start tag; nested elements live inside the content."
       },
@@ -297,7 +671,87 @@
     "video_file": "",
     "video_title": "Tag Anatomy, Void Tags & Choosing <ol> vs <ul>",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Line <p class='intro'>Welcome to <b>our</b> college</p> breaks into color-coded labels; <img> builds with src, alt, width; tea steps appear in <ol>.\nVoiceover: Let's dissect one line of HTML! Start tag: <p class='intro'>. Inside it, class is the attribute name, 'intro' is its value. Everything up to </p> is content, with <b>our</b> nested inside. Why no </img> on images? Because void elements hold no content! Write <img src='team.png' alt='Our team' width='300'>. Finally, use <ul> for shopping items and <ol> for ordered tea steps!"
+    "video_script": "Visual: Line <p class='intro'>Welcome to <b>our</b> college</p> breaks into color-coded labels; <img> builds with src, alt, width; tea steps appear in <ol>.\nVoiceover: Let's dissect one line of HTML! Start tag: <p class='intro'>. Inside it, class is the attribute name, 'intro' is its value. Everything up to </p> is content, with <b>our</b> nested inside. Why no </img> on images? Because void elements hold no content! Write <img src='team.png' alt='Our team' width='300'>. Finally, use <ul> for shopping items and <ol> for ordered tea steps!",
+    "languages": {
+      "en": {
+        "simple_explanation": "This question tests 4 everyday HTML skills at once: dissecting tag anatomy (<p class=\"intro\"> is start tag, class=\"intro\" is attribute name+value, text+<b> is content, </p> is end tag, <b> is nested), knowing void tags have no content so no end tag, writing a clean <img src=\"team.png\" alt=\"...\" width=\"300\">, and picking <ul> for shopping vs <ol> for tea steps!",
+        "missing_basics": [
+          {
+            "term": "Nested Elements",
+            "explanation": "An HTML element placed completely inside another element's content (here <b>our</b> sits inside <p>...</p>)."
+          }
+        ],
+        "real_life_example": "Inspecting any real webpage in Chrome DevTools shows nested elements, attributes, and images structured just like this.",
+        "funny_example": "Making tea with <ul> instead of <ol> means your browser doesn't care if you drink cold water before boiling it—always use <ol> when sequence matters!",
+        "exam_answer": "(a) Anatomy of <p class=\"intro\">Welcome to <b>our</b> college</p>:\n    - Start tag: <p class=\"intro\">\n    - Attribute name: class | Attribute value: \"intro\"\n    - Content: Welcome to <b>our</b> college\n    - End tag: </p>\n    - Nested element: <b>our</b> (<b>)\n\n(b) Why <img> and <br> have no end tag:\n    They are void elements—they cannot hold inner text or child elements, so HTML forbids an end tag.\n\n(c) Image tag:\n    <img src=\"team.png\" alt=\"Our project team standing together\" width=\"300\">\n\n(d) Lists:\n    Shopping list (order does not matter -> <ul>):\n    <ul>\n      <li>Milk</li>\n      <li>Sugar</li>\n      <li>Tea powder</li>\n    </ul>\n\n    Steps to make tea (order matters -> <ol>):\n    <ol>\n      <li>Boil water in a pan.</li>\n      <li>Add tea powder and sugar.</li>\n      <li>Pour in milk and simmer.</li>\n      <li>Strain into a cup and serve.</li>\n    </ol>",
+        "key_points": [
+          "Start tag holds attributes (class=\"intro\"); content sits between start and end tags.",
+          "Void elements (<img>, <br>) cannot hold content, so no end tag.",
+          "<img> needs src, meaningful alt, and width=\"300\".",
+          "Use <ul> when order doesn't matter; <ol> when order matters."
+        ],
+        "game_explanations": {
+          "g1": "Attributes live inside the start tag; nested elements live inside the content.",
+          "g2": "<img> is void (no </img>), uses src (not href), includes meaningful alt, and HTML width attribute takes numeric 300.",
+          "g3": "False! Step-by-step instructions depend on sequence, so <ol> is the right choice."
+        },
+        "voice_script": "Let's break down a real line of HTML! Take a paragraph with class equals \"intro\", text, and a bold tag inside it. The opening part with class=\"intro\" is the start tag, where class is the attribute name and \"intro\" is the attribute value. Everything before the closing p tag is the content, and the bold tag sitting inside is a nested element. Why do img and br have no end tag? Because they are void elements—they hold no content. For team.png, write img with src=\"team.png\", a clear alt text, and width=\"300\". Finally, use ul for a shopping list where order doesn't matter, and ol for steps to make tea! Got it? Great job!",
+        "ssml": "<speak>Let's break down a real line of HTML!<break time=\"300ms\"/>The opening part with class=\"intro\" is the <prosody rate=\"92%\">start tag</prosody>, where class is the attribute name and \"intro\" is the attribute value. Everything before the closing p tag is the content, and the bold tag sitting inside is a <prosody rate=\"92%\">nested element</prosody>.<break time=\"300ms\"/>Why do img and br have no end tag? Because they are <prosody rate=\"92%\">void elements</prosody>—they hold no content. For team.png, write img with src=\"team.png\", a clear alt text, and width=\"300\".<break time=\"300ms\"/>Finally, use <prosody rate=\"92%\">ul</prosody> for a shopping list where order doesn't matter, and <prosody rate=\"92%\">ol</prosody> for steps to make tea! Got it? Great job!</speak>",
+        "audio_file": "/audio/html-ch1-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "यह सवाल एक साथ 4 रोज़मर्रा के HTML कौशल जांचता है: tag के हिस्से पहचानना (<p class=\"intro\"> start tag है, class=\"intro\" में attribute का नाम और मान है, अंदर का text और <b> content है, </p> end tag है, और <b> nested element है), यह जानना कि void tags में कोई content या end tag नहीं होता, साफ <img src=\"team.png\" alt=\"...\" width=\"300\"> लिखना, और shopping के लिए <ul> जबकि चाय बनाने के steps के लिए <ol> चुनना!",
+        "missing_basics": [
+          {
+            "term": "Nested Elements",
+            "explanation": "जब कोई HTML element किसी दूसरे element के content के अंदर पूरी तरह रखा जाए (यहाँ <b>our</b>, <p>...</p> के अंदर बैठा है)।"
+          }
+        ],
+        "real_life_example": "Chrome DevTools में किसी भी असली webpage को inspect करने पर बिल्कुल ऐसे ही nested elements, attributes और images दिखते हैं।",
+        "funny_example": "अगर चाय बनाने में <ol> के बजाय <ul> लगा दिया तो browser को फर्क नहीं पड़ेगा कि आपने पानी उबालने से पहले ही पी लिया—जहां क्रम ज़रूरी हो वहां हमेशा <ol> लगाओ!",
+        "exam_answer": "(a) <p class=\"intro\">Welcome to <b>our</b> college</p> के हिस्से:\n    - Start tag: <p class=\"intro\">\n    - Attribute name: class | Attribute value: \"intro\"\n    - Content: Welcome to <b>our</b> college\n    - End tag: </p>\n    - Nested element: <b>our</b> (<b>)\n\n(b) <img> और <br> में end tag क्यों नहीं होता:\n    ये void elements हैं—इनके अंदर कोई text या child element नहीं आ सकता, इसलिए HTML में इनका end tag मना है।\n\n(c) Image tag:\n    <img src=\"team.png\" alt=\"Our project team standing together\" width=\"300\">\n\n(d) Lists:\n    Shopping list (क्रम ज़रूरी नहीं -> <ul>):\n    <ul>\n      <li>Milk</li>\n      <li>Sugar</li>\n      <li>Tea powder</li>\n    </ul>\n\n    चाय बनाने के steps (क्रम ज़रूरी है -> <ol>):\n    <ol>\n      <li>Boil water in a pan.</li>\n      <li>Add tea powder and sugar.</li>\n      <li>Pour in milk and simmer.</li>\n      <li>Strain into a cup and serve.</li>\n    </ol>",
+        "key_points": [
+          "Start tag में attributes (class=\"intro\") होते हैं; content start और end tags के बीच रहता है।",
+          "Void elements (<img>, <br>) में content नहीं हो सकता, इसलिए end tag नहीं होता।",
+          "<img> में src, सही alt, और width=\"300\" होना चाहिए।",
+          "जब क्रम मायने न रखे तो <ul>; जब क्रम मायने रखे तो <ol> चुनें।"
+        ],
+        "game_explanations": {
+          "g1": "Attributes start tag के अंदर रहते हैं; nested elements content के अंदर रहते हैं।",
+          "g2": "<img> एक void element है (कोई </img> नहीं), इसमें src (href नहीं) और सही alt लगता है, और width में सिर्फ 300 लिखते हैं।",
+          "g3": "गलत! चाय बनाने के steps क्रम पर निर्भर करते हैं, इसलिए <ol> सही विकल्प है।"
+        },
+        "voice_script": "देखो, एक ही HTML line से हम चार ज़रूरी बातें सीख सकते हैं। पहला, start tag में class attribute का नाम है और \"intro\" उसका value। इसके और closing p tag के बीच जो है, वह content है, और अंदर बैठा b tag एक nested element है। दूसरा, img और br का end tag इसलिए नहीं होता क्योंकि वे void elements हैं और उनमें कोई content नहीं आता। तीसरा, team.png के लिए img tag में src, एक साफ alt और width=\"300\" लिखो। चौथा, shopping list बिना क्रम की होती है तो ul लगाओ, और चाय बनाने के steps क्रम से होते हैं तो ol। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, एक ही HTML line से हम चार ज़रूरी बातें सीख सकते हैं।<break time=\"300ms\"/>पहला, <prosody rate=\"92%\">start tag</prosody> में class attribute का नाम है और \"intro\" उसका value। इसके और closing p tag के बीच content है, और अंदर बैठा b tag एक <prosody rate=\"92%\">nested element</prosody> है।<break time=\"300ms\"/>दूसरा, img और br का end tag इसलिए नहीं होता क्योंकि वे <prosody rate=\"92%\">void elements</prosody> हैं। तीसरा, team.png के लिए img tag में src, साफ alt और width=\"300\" लिखो।<break time=\"300ms\"/>चौथा, shopping list के लिए <prosody rate=\"92%\">ul</prosody> लगाओ, और चाय बनाने के steps के लिए <prosody rate=\"92%\">ol</prosody>। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch1-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Yeh question ek saath 4 everyday HTML skills test karta hai: tag ki anatomy samajhna (<p class=\"intro\"> start tag hai, class=\"intro\" attribute name+value hai, text+<b> content hai, </p> end tag hai, <b> nested hai), yeh jaanna ki void tags mein koi content nahi hota isliye end tag nahi hota, ek clean <img src=\"team.png\" alt=\"...\" width=\"300\"> likhna, aur shopping ke liye <ul> vs chai banane ke steps ke liye <ol> choose karna!",
+        "missing_basics": [
+          {
+            "term": "Nested Elements",
+            "explanation": "Ek HTML element jo kisi dusre element ke content ke andar poori tarah rakha ho (yahan <b>our</b>, <p>...</p> ke andar baitha hai)."
+          }
+        ],
+        "real_life_example": "Chrome DevTools mein kisi bhi real webpage ko inspect karne par bilkul aise hi nested elements, attributes aur images dikhte hain.",
+        "funny_example": "Chai banane ke liye <ol> ke bajay <ul> use kiya toh browser ko farq nahi padta agar aap ubalne se pehle hi thanda paani pee lo—jahan sequence matter kare wahan hamesha <ol> use karo!",
+        "exam_answer": "(a) <p class=\"intro\">Welcome to <b>our</b> college</p> ki Anatomy:\n    - Start tag: <p class=\"intro\">\n    - Attribute name: class | Attribute value: \"intro\"\n    - Content: Welcome to <b>our</b> college\n    - End tag: </p>\n    - Nested element: <b>our</b> (<b>)\n\n(b) <img> aur <br> mein end tag kyun nahi hota:\n    Yeh void elements hain—inmein inner text ya child elements nahi aa sakte, isliye HTML end tag allow nahi karta.\n\n(c) Image tag:\n    <img src=\"team.png\" alt=\"Our project team standing together\" width=\"300\">\n\n(d) Lists:\n    Shopping list (order matter nahi karta -> <ul>):\n    <ul>\n      <li>Milk</li>\n      <li>Sugar</li>\n      <li>Tea powder</li>\n    </ul>\n\n    Steps to make tea (order matter karta hai -> <ol>):\n    <ol>\n      <li>Boil water in a pan.</li>\n      <li>Add tea powder and sugar.</li>\n      <li>Pour in milk and simmer.</li>\n      <li>Strain into a cup and serve.</li>\n    </ol>",
+        "key_points": [
+          "Start tag mein attributes (class=\"intro\") hote hain; content start aur end tags ke beech hota hai.",
+          "Void elements (<img>, <br>) content hold nahi kar sakte, toh end tag nahi hota.",
+          "<img> ko src, meaningful alt, aur width=\"300\" chahiye.",
+          "Jab order matter na kare toh <ul>; jab order matter kare toh <ol> use karo."
+        ],
+        "game_explanations": {
+          "g1": "Attributes start tag ke andar rehte hain; nested elements content ke andar rehte hain.",
+          "g2": "<img> void hai (koi </img> nahi), src use karta hai (href nahi), meaningful alt rakhta hai, aur width attribute numeric 300 leta hai.",
+          "g3": "False! Step-by-step instructions sequence par depend karte hain, isliye <ol> sahi choice hai."
+        },
+        "voice_script": "Dekho, ek hi HTML line se hum char core skills check kar sakte hain. Pehla, start tag mein class attribute name hai aur \"intro\" uski value. Opening aur closing p tag ke beech content hai, aur andar rakha b tag nested element hai. Dusra, img aur br mein end tag nahi hota kyunki woh void elements hain. Teesra, team.png ke liye img mein src, meaningful alt aur width=\"300\" likho. Chautha, shopping list ke liye ul aur chai ke steps ke liye ol choose karo. Samajh aaya? Bahut acche!",
+        "ssml": "<speak>Dekho, ek hi HTML line se hum char core skills check kar sakte hain.<break time=\"300ms\"/>Pehla, <prosody rate=\"92%\">start tag</prosody> mein class attribute name hai aur \"intro\" uski value. Opening aur closing p tag ke beech content hai, aur andar rakha b tag <prosody rate=\"92%\">nested element</prosody> hai.<break time=\"300ms\"/>Dusra, img aur br mein end tag nahi hota kyunki woh <prosody rate=\"92%\">void elements</prosody> hain. Teesra, team.png ke liye img mein src, meaningful alt aur width=\"300\" likho.<break time=\"300ms\"/>Chautha, shopping list ke liye <prosody rate=\"92%\">ul</prosody> aur chai ke steps ke liye <prosody rate=\"92%\">ol</prosody> choose karo. Samajh aaya? Bahut acche!</speak>",
+        "audio_file": "/audio/html-ch1-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch1-q6",
@@ -307,7 +761,9 @@
     "topic": "Anchor Tag href vs src vs target",
     "order": 6,
     "marks": null,
-    "prerequisites": ["html-ch1-q2"],
+    "prerequisites": [
+      "html-ch1-q2"
+    ],
     "question": "Which attribute of the <a> tag gives the destination URL of a hyperlink?\na) src\nb) href\nc) link\nd) target",
     "simple_explanation": "In an <a> (anchor) link tag, href ('Hypertext REFerence') holds the destination address! Don't mix it up with src (used on <img>, <video>, <script> to pull media into the current page) or target (decides WHERE the link opens, like _blank for a new tab).",
     "missing_basics": [
@@ -329,7 +785,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To make a link go to contact.html, write <a _____=\"contact.html\">Contact</a>.",
-        "acceptable_answers": ["href"],
+        "acceptable_answers": [
+          "href"
+        ],
         "hint": "Stands for Hypertext Reference.",
         "explanation": "href specifies the anchor's destination."
       },
@@ -344,7 +802,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "Which tag uses src instead of href?",
-        "options": ["<a>", "<link>", "<img>", "All of these"],
+        "options": [
+          "<a>",
+          "<link>",
+          "<img>",
+          "All of these"
+        ],
         "answer_index": 2,
         "explanation": "<img> uses src; <a> and <link> use href."
       }
@@ -352,7 +815,84 @@
     "video_file": "",
     "video_title": "href vs src vs target on <a> Links",
     "video_duration_seconds": 30,
-    "video_script": "Visual: <a href='...' target='_blank'> highlights href pointing to destination URL and target opening a new tab, while src is shown on <img>.\nVoiceover: Classic HTML mix-up: does an <a> link use src or href? Always href—Hypertext Reference! Use src when embedding media like <img> or <video>. Use href when linking with <a>. And what's target for? It only picks WHERE the link opens, like _blank for a new tab!"
+    "video_script": "Visual: <a href='...' target='_blank'> highlights href pointing to destination URL and target opening a new tab, while src is shown on <img>.\nVoiceover: Classic HTML mix-up: does an <a> link use src or href? Always href—Hypertext Reference! Use src when embedding media like <img> or <video>. Use href when linking with <a>. And what's target for? It only picks WHERE the link opens, like _blank for a new tab!",
+    "languages": {
+      "en": {
+        "simple_explanation": "In an <a> (anchor) link tag, href ('Hypertext REFerence') holds the destination address! Don't mix it up with src (used on <img>, <video>, <script> to pull media into the current page) or target (decides WHERE the link opens, like _blank for a new tab).",
+        "missing_basics": [
+          {
+            "term": "href vs src",
+            "explanation": "href links/navigates to another resource (<a>, <link>); src embeds a resource right into the page (<img>, <video>, <audio>)."
+          }
+        ],
+        "real_life_example": "<a href=\"about.html\">About Us</a> lets users click to navigate to another page of your site.",
+        "funny_example": "Putting src=\"page.html\" on an <a> tag makes a dead link that clicks nowhere—<a> ONLY listens to href ('Hypertext Reference')!",
+        "exam_answer": "Correct Option: b) href\n\nExplanation:\n- href (Hypertext Reference) specifies the destination URL or page fragment for <a>.\n- target decides where the link opens (_self same tab, _blank new tab).\n- src is used by embedded media elements like <img> and <video>, not <a>.",
+        "key_points": [
+          "<a> uses href for its destination URL.",
+          "target controls where the link opens (_self or _blank).",
+          "src belongs to <img>, <video>, <audio>, not <a>."
+        ],
+        "game_explanations": {
+          "g1": "href specifies the anchor's destination.",
+          "g2": "False! href sets the URL; target sets where it opens (e.g. _blank).",
+          "g3": "<img> uses src; <a> and <link> use href."
+        },
+        "voice_script": "Let's clear up a super common HTML mix-up! On an anchor link tag, which attribute holds the destination URL? Always href, which stands for Hypertext Reference. Don't confuse it with src—src is for embedding media like img, video, or audio right into the page. And what does target do? Target only decides where the link opens, like _blank for a new tab. Got it? Link equals href, media equals src. Easy!",
+        "ssml": "<speak>Let's clear up a super common HTML mix-up!<break time=\"300ms\"/>On an anchor link tag, which attribute holds the destination URL? Always <prosody rate=\"92%\">href</prosody>, which stands for Hypertext Reference.<break time=\"300ms\"/>Don't confuse it with <prosody rate=\"92%\">src</prosody>—src is for embedding media like img, video, or audio right into the page. And what does <prosody rate=\"92%\">target</prosody> do? Target only decides where the link opens, like _blank for a new tab.<break time=\"300ms\"/>Got it? Link equals href, media equals src. Easy!</speak>",
+        "audio_file": "/audio/html-ch1-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "<a> (anchor) link tag में href (\"Hypertext REFerence\") मंज़िल का पता यानी destination URL रखता है! इसे src (जो <img>, <video>, <script> पर page के अंदर media लाने के लिए लगता है) या target (जो तय करता है कि link कहाँ खुलेगा, जैसे नए tab के लिए _blank) से confuse मत करना।",
+        "missing_basics": [
+          {
+            "term": "href vs src",
+            "explanation": "href दूसरे resource पर जाने का link देता है (<a>, <link>); src किसी resource को सीधे इसी page में जोड़ता है (<img>, <video>, <audio>)।"
+          }
+        ],
+        "real_life_example": "<a href=\"about.html\">About Us</a> पर click करके user आपकी website के दूसरे page पर जा सकता है।",
+        "funny_example": "<a> tag पर src=\"page.html\" लगाना ऐसा है जैसे दरवाज़े पर हैंडल की जगह तस्वीर चिपका देना—क्लिक करने पर कुछ नहीं खुलेगा! <a> सिर्फ href की ही सुनता है!",
+        "exam_answer": "सही विकल्प: b) href\n\nव्याख्या:\n- href (Hypertext Reference) <a> के लिए destination URL या page fragment बताता है।\n- target तय करता है कि link कहाँ खुलेगा (_self उसी tab में, _blank नए tab में)।\n- src का उपयोग <img> और <video> जैसे embedded media elements करते हैं, <a> नहीं।",
+        "key_points": [
+          "<a> अपने destination URL के लिए href इस्तेमाल करता है।",
+          "target तय करता है कि link कहाँ खुलेगा (_self या _blank)।",
+          "src का इस्तेमाल <img>, <video>, <audio> करते हैं, <a> नहीं।"
+        ],
+        "game_explanations": {
+          "g1": "href anchor के destination का पता बताता है।",
+          "g2": "गलत! href URL सेट करता है; target तय करता है कि वह कहाँ खुलेगा (जैसे _blank)।",
+          "g3": "<img> src इस्तेमाल करता है; <a> और <link> href इस्तेमाल करते हैं।"
+        },
+        "voice_script": "देखो, HTML में एक बहुत आम confusion दूर करते हैं। Anchor यानी a tag में link का पता किस attribute में जाता है? हमेशा href में, जिसका मतलब Hypertext Reference है। इसे src से मत मिलाना—src तो img, video या audio जैसी media files को page में लगाने के लिए होता है। और target क्या करता है? वह बस यह तय करता है कि link कहाँ खुलेगा, जैसे नए tab के लिए _blank। समझ आया? Link के लिए href, media के लिए src। बिल्कुल साफ!",
+        "ssml": "<speak>देखो, HTML में एक बहुत आम confusion दूर करते हैं।<break time=\"300ms\"/>Anchor यानी a tag में link का पता किस attribute में जाता है? हमेशा <prosody rate=\"92%\">href</prosody> में, जिसका मतलब Hypertext Reference है।<break time=\"300ms\"/>इसे <prosody rate=\"92%\">src</prosody> से मत मिलाना—src तो img, video या audio जैसी media files को page में लगाने के लिए होता है। और <prosody rate=\"92%\">target</prosody> बस यह तय करता है कि link कहाँ खुलेगा, जैसे नए tab के लिए _blank।<break time=\"300ms\"/>समझ आया? Link के लिए href, media के लिए src। बिल्कुल साफ!</speak>",
+        "audio_file": "/audio/html-ch1-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "<a> (anchor) link tag mein href (\"Hypertext REFerence\") destination address hold karta hai! Ise src (jo <img>, <video>, <script> par page mein media laane ke liye use hota hai) ya target (jo decide karta hai ki link KAHAN khulega, jaise new tab ke liye _blank) se mix mat karo.",
+        "missing_basics": [
+          {
+            "term": "href vs src",
+            "explanation": "href dusre resource par navigate karne ke liye link karta hai (<a>, <link>); src resource ko seedha page mein embed karta hai (<img>, <video>, <audio>)."
+          }
+        ],
+        "real_life_example": "<a href=\"about.html\">About Us</a> users ko click karke aapki site ke dusre page par jaane deta hai.",
+        "funny_example": "<a> tag par src=\"page.html\" lagana ek dead link banata hai jo kahin nahi khulta—<a> SIRF href (\"Hypertext Reference\") ki sunta hai!",
+        "exam_answer": "Correct Option: b) href\n\nExplanation:\n- href (Hypertext Reference) <a> ke liye destination URL ya page fragment specify karta hai.\n- target decide karta hai link kahan khulega (_self same tab, _blank new tab).\n- src embedded media elements jaise <img> aur <video> use karte hain, <a> nahi.",
+        "key_points": [
+          "<a> apne destination URL ke liye href use karta hai.",
+          "target control karta hai ki link kahan khulega (_self ya _blank).",
+          "src <img>, <video>, <audio> ke liye hota hai, <a> ke liye nahi."
+        ],
+        "game_explanations": {
+          "g1": "href anchor ka destination specify karta hai.",
+          "g2": "False! href URL set karta hai; target set karta hai woh kahan khulega (jaise _blank).",
+          "g3": "<img> src use karta hai; <a> aur <link> href use karte hain."
+        },
+        "voice_script": "Dekho, ek classic HTML confusion clear karte hain. Anchor yaani a tag mein destination URL ke liye kaunsa attribute lagta hai? Hamesha href, matlab Hypertext Reference. Ise src se confuse mat karna—src toh img, video ya audio jaisa media embed karne ke liye hota hai. Aur target sirf yeh batata hai ki link kahan khulega, jaise new tab ke liye _blank. Samajh aaya? Link ke liye href, media ke liye src. Simple!",
+        "ssml": "<speak>Dekho, ek classic HTML confusion clear karte hain.<break time=\"300ms\"/>Anchor yaani a tag mein destination URL ke liye kaunsa attribute lagta hai? Hamesha <prosody rate=\"92%\">href</prosody>, matlab Hypertext Reference.<break time=\"300ms\"/>Ise <prosody rate=\"92%\">src</prosody> se confuse mat karna—src toh img, video ya audio jaisa media embed karne ke liye hota hai. Aur <prosody rate=\"92%\">target</prosody> sirf yeh batata hai ki link kahan khulega, jaise new tab ke liye _blank.<break time=\"300ms\"/>Samajh aaya? Link ke liye href, media ke liye src. Simple!</speak>",
+        "audio_file": "/audio/html-ch1-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch1-q7",
@@ -362,7 +902,10 @@
     "topic": "Types of href, target=\"_blank\", Same-Page Jump & Image Links",
     "order": 7,
     "marks": null,
-    "prerequisites": ["html-ch1-q4", "html-ch1-q6"],
+    "prerequisites": [
+      "html-ch1-q4",
+      "html-ch1-q6"
+    ],
     "question": "Explain HTML hyperlinks using the anchor element and its href and target attributes. Show with examples how to jump to another part of the same page and how to make an image work as a link.",
     "simple_explanation": "The <a> tag is super versatile! Its href can be a full external URL (https://...), a local file (about.html), or a #section-id to jump down the SAME page! Add target=\"_blank\" rel=\"noopener\" to open safely in a new tab. And to turn any logo or photo into a clickable link, simply wrap <img> inside <a>...</a>!",
     "missing_basics": [
@@ -385,7 +928,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To jump to <section id=\"courses\"> on the same page, set href=\"_____\".",
-        "acceptable_answers": ["#courses"],
+        "acceptable_answers": [
+          "#courses"
+        ],
         "hint": "Include the hash symbol before the id.",
         "explanation": "Fragment links prefix the target id with #: href=\"#courses\"."
       },
@@ -413,7 +958,87 @@
     "video_file": "",
     "video_title": "Page Jumps, New Tabs & Clickable Image Logos",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Clicking <a href='#contact'> scrolls smoothly down to <section id='contact'>; clicking <a href='index.html'><img ...></a> highlights the clickable logo.\nVoiceover: Three anchor tricks in 40 seconds! First, open in a new tab with target='_blank' plus rel='noopener' for safety. Second, jump inside the same page: put id='contact' on a section—no hash—and link to it with href='#contact'—with the hash! Third, want a clickable logo? Just wrap <img> right inside <a>...</a>!"
+    "video_script": "Visual: Clicking <a href='#contact'> scrolls smoothly down to <section id='contact'>; clicking <a href='index.html'><img ...></a> highlights the clickable logo.\nVoiceover: Three anchor tricks in 40 seconds! First, open in a new tab with target='_blank' plus rel='noopener' for safety. Second, jump inside the same page: put id='contact' on a section—no hash—and link to it with href='#contact'—with the hash! Third, want a clickable logo? Just wrap <img> right inside <a>...</a>!",
+    "languages": {
+      "en": {
+        "simple_explanation": "The <a> tag is super versatile! Its href can be a full external URL (https://...), a local file (about.html), or a #section-id to jump down the SAME page! Add target=\"_blank\" rel=\"noopener\" to open safely in a new tab. And to turn any logo or photo into a clickable link, simply wrap <img> inside <a>...</a>!",
+        "missing_basics": [
+          {
+            "term": "Why rel=\"noopener\" with target=\"_blank\"",
+            "explanation": "Prevents the newly opened tab from accessing window.opener on your original page (security + performance best practice)."
+          }
+        ],
+        "real_life_example": "Clicking a website's top-left logo almost always wraps <img src=\"logo.png\"> inside <a href=\"index.html\"> to take you home.",
+        "funny_example": "To make a page jump to #contact, remember BOTH sides: the link says href=\"#contact\" (with the #), and the target section says id=\"contact\" (NO # in the id!)!",
+        "exam_answer": "1. Anchor Attributes:\n- href types:\n  * Absolute URL: href=\"https://example.com\"\n  * Relative URL: href=\"courses.html\"\n  * Fragment (same page): href=\"#contact\"\n- target:\n  * _self (default, same tab)\n  * _blank (new tab; pair with rel=\"noopener\")\n\n2. Same-Page Jump Example:\n  <nav>\n    <a href=\"#about\">About</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n  <section id=\"about\">...</section>\n  <section id=\"contact\">...</section>\n\n3. Image as a Link:\n  <a href=\"index.html\">\n    <img src=\"logo.png\" alt=\"Site Home\" width=\"120\">\n  </a>",
+        "key_points": [
+          "href supports relative paths, absolute URLs, and #id page fragments.",
+          "Use target=\"_blank\" rel=\"noopener\" for new-tab links.",
+          "Same-page jump: <a href=\"#id\"> links to an element with id=\"id\".",
+          "Image link: nest <img> inside <a>...</a> with descriptive alt text."
+        ],
+        "game_explanations": {
+          "g1": "Fragment links prefix the target id with #: href=\"#courses\".",
+          "g2": "Wrap the <img> inside <a>...</a>!",
+          "g3": "False! Only href uses #about; the element's attribute is id=\"about\" without #."
+        },
+        "voice_script": "Let's see three super useful tricks with the anchor tag! First, href can take an absolute URL like https://example.com, a relative file like courses.html, or a hash fragment like #contact to jump on the same page. Remember: put the hash in href=\"#contact\", but never put a hash inside id=\"contact\"! Second, to open in a new tab safely, pair target=\"_blank\" with rel=\"noopener\". Third, want a clickable logo? Just wrap your img tag inside an a tag! Got it? Nice work!",
+        "ssml": "<speak>Let's see three super useful tricks with the anchor tag!<break time=\"300ms\"/>First, <prosody rate=\"92%\">href</prosody> can take an absolute URL, a relative file like courses.html, or a hash fragment like #contact to jump on the same page. Remember: put the hash in href=\"#contact\", but never inside id=\"contact\"!<break time=\"300ms\"/>Second, to open in a new tab safely, pair <prosody rate=\"92%\">target=\"_blank\"</prosody> with <prosody rate=\"92%\">rel=\"noopener\"</prosody>.<break time=\"300ms\"/>Third, want a clickable logo? Just wrap your img tag inside an a tag! Got it? Nice work!</speak>",
+        "audio_file": "/audio/html-ch1-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "<a> tag बड़े काम की चीज़ है! इसके href में आप पूरा बाहरी URL (https://...), कोई local file (about.html), या उसी page पर नीचे कूदने के लिए #section-id दे सकते हैं! नए tab में सुरक्षित खोलने के लिए target=\"_blank\" के साथ rel=\"noopener\" जोड़ें। और किसी भी logo या photo को clickable link बनाने के लिए बस <img> को <a>...</a> के अंदर रख दें!",
+        "missing_basics": [
+          {
+            "term": "target=\"_blank\" के साथ rel=\"noopener\" क्यों",
+            "explanation": "यह नए खुले tab को आपके पुराने page के window.opener तक पहुँचने से रोकता है (security और performance के लिए अच्छी आदत)।"
+          }
+        ],
+        "real_life_example": "किसी भी website के ऊपर बाईं तरफ का logo लगभग हमेशा <a href=\"index.html\"> के अंदर <img src=\"logo.png\"> रखकर बनाया जाता है ताकि click करते ही home page खुले।",
+        "funny_example": "#contact पर कूदने के लिए दोनों तरफ ध्यान रखना: link में href=\"#contact\" (# के साथ) लिखते हैं, लेकिन target section में id=\"contact\" (बिना # के) लिखते हैं!",
+        "exam_answer": "1. Anchor Attributes:\n- href के प्रकार:\n  * Absolute URL: href=\"https://example.com\"\n  * Relative URL: href=\"courses.html\"\n  * Fragment (उसी page पर): href=\"#contact\"\n- target:\n  * _self (default, उसी tab में)\n  * _blank (नया tab; साथ में rel=\"noopener\" लगाएं)\n\n2. Same-Page Jump का उदाहरण:\n  <nav>\n    <a href=\"#about\">About</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n  <section id=\"about\">...</section>\n  <section id=\"contact\">...</section>\n\n3. Image को Link बनाना:\n  <a href=\"index.html\">\n    <img src=\"logo.png\" alt=\"Site Home\" width=\"120\">\n  </a>",
+        "key_points": [
+          "href में relative paths, absolute URLs और #id page fragments सभी चलते हैं।",
+          "नए tab में खोलने के लिए target=\"_blank\" rel=\"noopener\" इस्तेमाल करें।",
+          "Same-page jump: <a href=\"#id\"> उस element से जुड़ता है जिसकी id=\"id\" हो।",
+          "Image link: सही alt text के साथ <img> को <a>...</a> के अंदर रखें।"
+        ],
+        "game_explanations": {
+          "g1": "Fragment links में target id से पहले # लगाया जाता है: href=\"#courses\"।",
+          "g2": "<img> को <a>...</a> के अंदर लपेटें!",
+          "g3": "गलत! # सिर्फ href=\"#about\" में लगता है; element के attribute में बिना # के id=\"about\" लिखते हैं।"
+        },
+        "voice_script": "देखो, anchor tag की तीन कमाल की बातें। पहली, href में आप पूरा URL, कोई local file, या उसी page पर jump करने के लिए #contact जैसा fragment दे सकते हो। बस याद रखना कि # सिर्फ href में लगता है, section की id में नहीं। दूसरी, नए tab में link खोलने के लिए target=\"_blank\" के साथ सुरक्षा के लिए rel=\"noopener\" ज़रूर लगाओ। तीसरी, किसी photo या logo को clickable बनाना हो, तो img को सीधे a tag के अंदर रख दो। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, anchor tag की तीन कमाल की बातें।<break time=\"300ms\"/>पहली, <prosody rate=\"92%\">href</prosody> में आप पूरा URL, कोई local file, या उसी page पर jump करने के लिए #contact जैसा fragment दे सकते हो। याद रखना कि # सिर्फ href में लगता है, section की id में नहीं।<break time=\"300ms\"/>दूसरी, नए tab में link खोलने के लिए <prosody rate=\"92%\">target=\"_blank\"</prosody> के साथ सुरक्षा के लिए <prosody rate=\"92%\">rel=\"noopener\"</prosody> ज़रूर लगाओ।<break time=\"300ms\"/>तीसरी, किसी photo या logo को clickable बनाना हो, तो img को सीधे a tag के अंदर रख दो। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/html-ch1-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "<a> tag bahut versatile hai! Iska href ek full external URL (https://...), ek local file (about.html), ya SAME page par niche jump karne ke liye #section-id ho sakta hai! New tab mein safely kholne ke liye target=\"_blank\" rel=\"noopener\" add karo. Aur kisi bhi logo ya photo ko clickable link banane ke liye bas <img> ko <a>...</a> ke andar wrap kar do!",
+        "missing_basics": [
+          {
+            "term": "target=\"_blank\" ke saath rel=\"noopener\" Kyun",
+            "explanation": "Naye khule tab ko aapke original page ke window.opener ko access karne se rokta hai (security + performance best practice)."
+          }
+        ],
+        "real_life_example": "Website ke top-left logo par click karne se home page khulna isliye hota hai kyunki <img src=\"logo.png\"> ko <a href=\"index.html\"> ke andar wrap kiya jata hai.",
+        "funny_example": "#contact par jump karne ke liye DONO sides yaad rakho: link mein href=\"#contact\" (# ke saath), aur target section mein id=\"contact\" (id mein NO #)!",
+        "exam_answer": "1. Anchor Attributes:\n- href types:\n  * Absolute URL: href=\"https://example.com\"\n  * Relative URL: href=\"courses.html\"\n  * Fragment (same page): href=\"#contact\"\n- target:\n  * _self (default, same tab)\n  * _blank (new tab; rel=\"noopener\" ke saath pair karein)\n\n2. Same-Page Jump Example:\n  <nav>\n    <a href=\"#about\">About</a>\n    <a href=\"#contact\">Contact</a>\n  </nav>\n  <section id=\"about\">...</section>\n  <section id=\"contact\">...</section>\n\n3. Image as a Link:\n  <a href=\"index.html\">\n    <img src=\"logo.png\" alt=\"Site Home\" width=\"120\">\n  </a>",
+        "key_points": [
+          "href relative paths, absolute URLs, aur #id page fragments support karta hai.",
+          "New-tab links ke liye target=\"_blank\" rel=\"noopener\" use karein.",
+          "Same-page jump: <a href=\"#id\"> us element se link hota hai jiska id=\"id\" ho.",
+          "Image link: descriptive alt text ke saath <img> ko <a>...</a> ke andar nest karein."
+        ],
+        "game_explanations": {
+          "g1": "Fragment links target id se pehle # lagate hain: href=\"#courses\".",
+          "g2": "<img> ko <a>...</a> ke andar wrap karein!",
+          "g3": "False! Sirf href #about use karta hai; element ka attribute bina # ke id=\"about\" hota hai."
+        },
+        "voice_script": "Dekho, anchor tag ki teen super useful tricks. Pehli, href mein aap absolute URL, relative file, ya same-page jump ke liye #contact jaisa fragment de sakte ho. Bas dhyan rakhna ki hash sirf href mein aata hai, section ki id mein nahi. Dusri, new tab mein safely kholne ke liye target=\"_blank\" ke saath rel=\"noopener\" lagao. Teesri, kisi logo ko clickable link banana ho toh img ko a tag ke andar wrap kar do. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, anchor tag ki teen super useful tricks.<break time=\"300ms\"/>Pehli, <prosody rate=\"92%\">href</prosody> mein aap absolute URL, relative file, ya same-page jump ke liye #contact jaisa fragment de sakte ho. Dhyan rakhna ki hash sirf href mein aata hai, section ki id mein nahi.<break time=\"300ms\"/>Dusri, new tab mein safely kholne ke liye <prosody rate=\"92%\">target=\"_blank\"</prosody> ke saath <prosody rate=\"92%\">rel=\"noopener\"</prosody> lagao.<break time=\"300ms\"/>Teesri, kisi logo ko clickable link banana ho toh img ko a tag ke andar wrap kar do. Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/html-ch1-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "html-ch1-q8",
@@ -423,7 +1048,9 @@
     "topic": "Building a One-Page College Profile (Nav, Logo Link, <hr>, <br>)",
     "order": 8,
     "marks": null,
-    "prerequisites": ["html-ch1-q7"],
+    "prerequisites": [
+      "html-ch1-q7"
+    ],
     "question": "You are building a one-page profile of a college with three parts: About, Courses and Contact. Write the HTML for:\n(a) a menu at the top whose links jump to each of the three parts;\n(b) a link to https://admissions.example.edu that opens in a new tab;\n(c) the college logo logo.png that takes the user to home.html when clicked;\n(d) the college address on three separate lines without using three paragraphs, and a horizontal line separating Courses from Contact.",
     "simple_explanation": "Combine everything you learned in Chapter 1! Wrap logo.png inside <a href=\"home.html\">. Build a <nav> with #about, #courses, #contact plus the admissions link using target=\"_blank\" rel=\"noopener\". Put a clean <hr> divider between Courses and Contact, and use <br> inside one <address> (or <p>) to break the address into 3 lines without 3 separate paragraphs!",
     "missing_basics": [
@@ -446,7 +1073,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which void tag separates Courses from Contact with a horizontal line?",
-        "options": ["<br>", "<hr>", "<line>", "<divider>"],
+        "options": [
+          "<br>",
+          "<hr>",
+          "<line>",
+          "<divider>"
+        ],
         "answer_index": 1,
         "explanation": "<hr> (horizontal rule) creates a thematic horizontal line."
       },
@@ -454,7 +1086,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "To break an address onto 3 lines inside a single element without creating 3 paragraphs, use the _____ tag.",
-        "acceptable_answers": ["<br>", "br"],
+        "acceptable_answers": [
+          "<br>",
+          "br"
+        ],
         "hint": "Line break void element.",
         "explanation": "<br> inserts a single line break."
       },
@@ -469,6 +1104,86 @@
     "video_file": "",
     "video_title": "Mini Project: One-Page College Profile HTML",
     "video_duration_seconds": 50,
-    "video_script": "Visual: Wireframe builds piece by piece: clickable logo -> #about/#courses/#contact nav -> external Apply link -> <hr> divider -> 3-line <address> with <br>.\nVoiceover: Let's assemble a clean college profile page! Top-left: wrap logo.png inside <a href='home.html'>. Next, a <nav> with #about, #courses, #contact jumping to matching section ids, plus an admissions link with target='_blank' rel='noopener'. Drop an <hr> line before Contact, and break your 3-line address inside one <address> tag using <br> instead of three roomy paragraphs!"
+    "video_script": "Visual: Wireframe builds piece by piece: clickable logo -> #about/#courses/#contact nav -> external Apply link -> <hr> divider -> 3-line <address> with <br>.\nVoiceover: Let's assemble a clean college profile page! Top-left: wrap logo.png inside <a href='home.html'>. Next, a <nav> with #about, #courses, #contact jumping to matching section ids, plus an admissions link with target='_blank' rel='noopener'. Drop an <hr> line before Contact, and break your 3-line address inside one <address> tag using <br> instead of three roomy paragraphs!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Combine everything you learned in Chapter 1! Wrap logo.png inside <a href=\"home.html\">. Build a <nav> with #about, #courses, #contact plus the admissions link using target=\"_blank\" rel=\"noopener\". Put a clean <hr> divider between Courses and Contact, and use <br> inside one <address> (or <p>) to break the address into 3 lines without 3 separate paragraphs!",
+        "missing_basics": [
+          {
+            "term": "<br> vs <p> and <hr>",
+            "explanation": "<br> breaks a line inside one block (great for addresses/poems); <hr> draws a thematic horizontal divider line."
+          }
+        ],
+        "real_life_example": "Landing pages and college profile microsites use #section menus, clickable header logos, and <address> with <br> in their footer.",
+        "funny_example": "Using 3 separate <p> tags for a 3-line postal address puts huge blank gaps between every line like a poem with social distancing—<br> keeps the address lines snug together!",
+        "exam_answer": "<header>\n  <a href=\"home.html\">\n    <img src=\"logo.png\" alt=\"College Logo\" width=\"120\">\n  </a>\n  <nav>\n    <a href=\"#about\">About</a> |\n    <a href=\"#courses\">Courses</a> |\n    <a href=\"#contact\">Contact</a> |\n    <a href=\"https://admissions.example.edu\" target=\"_blank\" rel=\"noopener\">Apply Online</a>\n  </nav>\n</header>\n\n<section id=\"about\"><h2>About</h2><p>...</p></section>\n<section id=\"courses\"><h2>Courses</h2><p>...</p></section>\n<hr>\n<section id=\"contact\">\n  <h2>Contact</h2>\n  <address>\n    Alard College Campus,<br>\n    Marunji Road, Hinjewadi,<br>\n    Pune 411057\n  </address>\n</section>",
+        "key_points": [
+          "Logo link: <a href=\"home.html\"><img src=\"logo.png\" alt=\"...\"></a>.",
+          "In-page nav uses #about, #courses, #contact matching section ids.",
+          "New tab uses target=\"_blank\" rel=\"noopener\".",
+          "<br> breaks address lines cleanly inside one block; <hr> draws a horizontal divider."
+        ],
+        "game_explanations": {
+          "g1": "<hr> (horizontal rule) creates a thematic horizontal line.",
+          "g2": "<br> inserts a single line break.",
+          "g3": "True! rel=\"noopener\" protects the opening page from tab-nabbing."
+        },
+        "voice_script": "Let's put all of Chapter 1 together in one mini-project! First, wrap logo.png inside an anchor tag pointing to home.html. Next, build a nav menu with #about, #courses, and #contact jumping to matching section ids, plus the admissions link with target=\"_blank\" and rel=\"noopener\". Then drop an hr tag between Courses and Contact to draw a clean horizontal divider. Finally, put the 3-line college address inside one address tag using br line breaks instead of three separate paragraphs. Got it? You just built a clean one-page site!",
+        "ssml": "<speak>Let's put all of Chapter 1 together in one mini-project!<break time=\"300ms\"/>First, wrap logo.png inside an anchor tag pointing to home.html. Next, build a <prosody rate=\"92%\">nav menu</prosody> with #about, #courses, and #contact jumping to matching section ids, plus the admissions link with <prosody rate=\"92%\">target=\"_blank\"</prosody> and <prosody rate=\"92%\">rel=\"noopener\"</prosody>.<break time=\"300ms\"/>Then drop an <prosody rate=\"92%\">hr tag</prosody> between Courses and Contact to draw a clean horizontal divider. Finally, put the 3-line college address inside one address tag using <prosody rate=\"92%\">br</prosody> line breaks instead of three separate paragraphs.<break time=\"300ms\"/>Got it? You just built a clean one-page site!</speak>",
+        "audio_file": "/audio/html-ch1-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Chapter 1 में जो सीखा, सब एक साथ जोड़ो! logo.png को <a href=\"home.html\"> के अंदर रखो। #about, #courses, #contact और target=\"_blank\" rel=\"noopener\" वाले admissions link के साथ एक <nav> बनाओ। Courses और Contact के बीच एक साफ <hr> divider डालो, और 3 अलग paragraphs बनाने के बजाय एक ही <address> (या <p>) के अंदर <br> लगाकर पते को 3 लाइनों में तोड़ो!",
+        "missing_basics": [
+          {
+            "term": "<br> vs <p> और <hr>",
+            "explanation": "<br> एक ही block के अंदर line तोड़ता है (पते या कविता के लिए बढ़िया); <hr> एक आड़ी divider line खींचता है।"
+          }
+        ],
+        "real_life_example": "Landing pages और college profile websites अपने header में clickable logo, #section menu और footer में <br> के साथ <address> इस्तेमाल करती हैं।",
+        "funny_example": "3 लाइन के पते के लिए 3 अलग <p> tags लगाने से हर लाइन के बीच बड़ा खाली गैप आ जाता है—<br> पते की लाइनों को पास-पास और साफ रखता है!",
+        "exam_answer": "<header>\n  <a href=\"home.html\">\n    <img src=\"logo.png\" alt=\"College Logo\" width=\"120\">\n  </a>\n  <nav>\n    <a href=\"#about\">About</a> |\n    <a href=\"#courses\">Courses</a> |\n    <a href=\"#contact\">Contact</a> |\n    <a href=\"https://admissions.example.edu\" target=\"_blank\" rel=\"noopener\">Apply Online</a>\n  </nav>\n</header>\n\n<section id=\"about\"><h2>About</h2><p>...</p></section>\n<section id=\"courses\"><h2>Courses</h2><p>...</p></section>\n<hr>\n<section id=\"contact\">\n  <h2>Contact</h2>\n  <address>\n    Alard College Campus,<br>\n    Marunji Road, Hinjewadi,<br>\n    Pune 411057\n  </address>\n</section>",
+        "key_points": [
+          "Logo link: <a href=\"home.html\"><img src=\"logo.png\" alt=\"...\"></a>।",
+          "In-page nav में #about, #courses, #contact उन्हीं नाम की section ids से जुड़ते हैं।",
+          "नए tab के लिए target=\"_blank\" rel=\"noopener\" लगता है।",
+          "<br> एक block में address की lines तोड़ता है; <hr> एक आड़ी divider line बनाता है।"
+        ],
+        "game_explanations": {
+          "g1": "<hr> (horizontal rule) एक आड़ी divider line बनाता है।",
+          "g2": "<br> एक अकेला line break डालता है।",
+          "g3": "सही! rel=\"noopener\" पुराने page को सुरक्षा देता है।"
+        },
+        "voice_script": "देखो, अब Chapter 1 की सारी चीज़ों को एक mini-project में जोड़ते हैं। सबसे पहले logo.png को home.html वाले a tag में रखो। फिर nav में #about, #courses और #contact के links बनाओ, और admissions वाले link पर target=\"_blank\" के साथ rel=\"noopener\" लगाओ। Courses और Contact के बीच एक hr tag डालकर आड़ी लाइन खींचो। आखिर में, तीन अलग p tags के बजाय एक ही address tag में br लगाकर तीन लाइनों का पता लिखो। समझ आया? पूरा college profile page तैयार है!",
+        "ssml": "<speak>देखो, अब Chapter 1 की सारी चीज़ों को एक mini-project में जोड़ते हैं।<break time=\"300ms\"/>सबसे पहले logo.png को home.html वाले a tag में रखो। फिर <prosody rate=\"92%\">nav</prosody> में #about, #courses और #contact के links बनाओ, और admissions वाले link पर <prosody rate=\"92%\">target=\"_blank\"</prosody> के साथ <prosody rate=\"92%\">rel=\"noopener\"</prosody> लगाओ।<break time=\"300ms\"/>Courses और Contact के बीच एक <prosody rate=\"92%\">hr tag</prosody> डालकर आड़ी लाइन खींचो। आखिर में, एक ही address tag में <prosody rate=\"92%\">br</prosody> लगाकर तीन लाइनों का पता लिखो।<break time=\"300ms\"/>समझ आया? पूरा college profile page तैयार है!</speak>",
+        "audio_file": "/audio/html-ch1-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Chapter 1 mein jo kuch seekha, sab combine karo! logo.png ko <a href=\"home.html\"> ke andar wrap karo. #about, #courses, #contact aur target=\"_blank\" rel=\"noopener\" wale admissions link ke saath ek <nav> banao. Courses aur Contact ke beech ek clean <hr> divider dalo, aur 3 alag paragraphs ke bina ek hi <address> (ya <p>) mein <br> use karke address ko 3 lines mein break karo!",
+        "missing_basics": [
+          {
+            "term": "<br> vs <p> aur <hr>",
+            "explanation": "<br> ek block ke andar line break karta hai (addresses/poems ke liye best); <hr> ek horizontal divider line draw karta hai."
+          }
+        ],
+        "real_life_example": "Landing pages aur college profile microsites #section menus, clickable header logos, aur footer mein <br> ke saath <address> use karte hain.",
+        "funny_example": "3-line postal address ke liye 3 alag <p> tags use karne se har line ke beech bade blank gaps aa jate hain—<br> address lines ko paas aur neat rakhta hai!",
+        "exam_answer": "<header>\n  <a href=\"home.html\">\n    <img src=\"logo.png\" alt=\"College Logo\" width=\"120\">\n  </a>\n  <nav>\n    <a href=\"#about\">About</a> |\n    <a href=\"#courses\">Courses</a> |\n    <a href=\"#contact\">Contact</a> |\n    <a href=\"https://admissions.example.edu\" target=\"_blank\" rel=\"noopener\">Apply Online</a>\n  </nav>\n</header>\n\n<section id=\"about\"><h2>About</h2><p>...</p></section>\n<section id=\"courses\"><h2>Courses</h2><p>...</p></section>\n<hr>\n<section id=\"contact\">\n  <h2>Contact</h2>\n  <address>\n    Alard College Campus,<br>\n    Marunji Road, Hinjewadi,<br>\n    Pune 411057\n  </address>\n</section>",
+        "key_points": [
+          "Logo link: <a href=\"home.html\"><img src=\"logo.png\" alt=\"...\"></a>.",
+          "In-page nav #about, #courses, #contact matching section ids use karta hai.",
+          "New tab ke liye target=\"_blank\" rel=\"noopener\" use hota hai.",
+          "<br> ek block ke andar address lines break karta hai; <hr> horizontal divider draw karta hai."
+        ],
+        "game_explanations": {
+          "g1": "<hr> (horizontal rule) ek horizontal line banata hai.",
+          "g2": "<br> ek single line break insert karta hai.",
+          "g3": "True! rel=\"noopener\" opening page ko tab-nabbing se bachata hai."
+        },
+        "voice_script": "Dekho, ab Chapter 1 ke saare concepts ek mini-project mein lagate hain. Sabse pehle logo.png ko home.html wale a tag mein wrap karo. Phir nav mein #about, #courses aur #contact links banao, aur admissions link par target=\"_blank\" ke saath rel=\"noopener\" lagao. Courses aur Contact ke beech ek hr tag dalo horizontal line ke liye. Aur teen alag p tags ke bajay ek hi address tag mein br lagakar 3-line address likho. Samajh aaya? Clean one-page site ready hai!",
+        "ssml": "<speak>Dekho, ab Chapter 1 ke saare concepts ek mini-project mein lagate hain.<break time=\"300ms\"/>Sabse pehle logo.png ko home.html wale a tag mein wrap karo. Phir <prosody rate=\"92%\">nav</prosody> mein #about, #courses aur #contact links banao, aur admissions link par <prosody rate=\"92%\">target=\"_blank\"</prosody> ke saath <prosody rate=\"92%\">rel=\"noopener\"</prosody> lagao.<break time=\"300ms\"/>Courses aur Contact ke beech ek <prosody rate=\"92%\">hr tag</prosody> dalo horizontal line ke liye. Aur ek hi address tag mein <prosody rate=\"92%\">br</prosody> lagakar 3-line address likho.<break time=\"300ms\"/>Samajh aaya? Clean one-page site ready hai!</speak>",
+        "audio_file": "/audio/html-ch1-q8/hinglish.mp3"
+      }
+    }
   }
 ]
