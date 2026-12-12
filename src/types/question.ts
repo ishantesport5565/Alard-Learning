@@ -68,6 +68,12 @@ export interface CaptionLine {
   highlight_terms?: string[];
 }
 
+export interface SentenceTiming {
+  start_seconds: number;
+  end_seconds: number;
+  text: string;
+}
+
 export interface VideoStep {
   step_name: VideoStepName;
   label?: string;
@@ -97,6 +103,8 @@ export interface LocalizedTopicContent {
   voice_script: string;
   ssml?: string;
   audio_file?: string;
+  audio_duration_seconds?: number;
+  sentence_timings?: SentenceTiming[];
   captions?: CaptionLine[];
   video_steps?: VideoStep[];
   checkpoint?: VideoCheckpoint;

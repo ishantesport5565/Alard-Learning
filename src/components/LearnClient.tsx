@@ -246,6 +246,7 @@ export function LearnClient({
                 <ListenExplanationButton
                   text={localized.simple_explanation}
                   audioFile={localized.audio_file}
+                  sentenceTimings={localized.sentence_timings}
                   language={language}
                 />
               </section>
@@ -296,12 +297,14 @@ export function LearnClient({
               </div>
 
               <section className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
-                <h2 className="text-sm font-bold text-white">
+                <h2 className="mb-2.5 text-sm font-bold text-white">
                   Structured Exam Answer
                 </h2>
-                <div className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">
-                  {localized.exam_answer}
-                </div>
+                <ListenExplanationButton
+                  text={localized.exam_answer}
+                  language={language}
+                  preserveNewlines
+                />
               </section>
 
               <section className="rounded-2xl border border-slate-800 bg-slate-900 p-4">

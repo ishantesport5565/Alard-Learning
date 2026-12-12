@@ -36,10 +36,26 @@ SUBJECTS_DIR = ROOT / "data" / "subjects"
 AUDIO_DIR = ROOT / "public" / "audio"
 
 EDGE_VOICES = {
-    "en": "en-IN-PrabhatNeural",
-    "hi": "hi-IN-MadhurNeural",
-    "hinglish": "hi-IN-MadhurNeural",
+    "en": "en-IN-NeerjaExpressiveNeural",
+    "hi": "hi-IN-SwaraNeural",
+    "hinglish": "hi-IN-SwaraNeural",
 }
+
+
+def split_sentences(text: str) -> list[str]:
+    clean = re.sub(r"<[^>]+>", " ", text)
+    clean = re.sub(r"\s+", " ", clean).strip()
+    parts = re.findall(r"[^.!?।]+[.!?।]*", clean)
+    return [p.strip() for p in parts if p.strip()]
+
+
+def clean_for_speech(text: str) -> str:
+    s = re.sub(r"<[^>]+>", " ", text)
+    s = s.replace('"', "").replace("'", "")
+    s = re.sub(r"\s*\*\s*", " times ", s)
+    s = re.sub(r"\s*\+\s*", " plus ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s or "..."
 
 GCLOUD_VOICES = {
     "en": ("en-IN", "en-IN-Neural2-B"),
@@ -131,14 +147,87 @@ async def generate_for_language(
     if out_mp3.exists() and out_mp3.stat().st_size > 5000 and not force:
         return False
 
-    # Voice-only mode (when no video_steps exist): synthesize full SSML or voice_script directly
+    # Voice-only mode (when no video_steps exist): synthesize sentence-by-sentence with natural 280ms pauses
     if not steps:
-        spoken_input = full_ssml if (provider == "gcloud" and full_ssml) else (full_voice_script or full_ssml)
-        if provider == "gcloud":
-            synth_gcloud(spoken_input, lang, out_mp3)
-        else:
-            await synth_edge(spoken_input, EDGE_VOICES[lang], out_mp3)
+        if provider == "gcloud" and full_ssml:
+            synth_gcloud(full_ssml, lang, out_mp3)
+            dur = round(get_mp3_duration(ffmpeg_exe, out_mp3), 2)
+            lang_data["audio_file"] = f"/audio/{topic_id}/{lang}.mp3"
+            lang_data["audio_duration_seconds"] = dur
+            sentences = split_sentences(full_voice_script or full_ssml)
+            if sentences and dur > 0:
+                step_dur = dur / len(sentences)
+                lang_data["sentence_timings"] = [
+                    {
+                        "start_seconds": round(i * step_dur, 2),
+                        "end_seconds": round((i + 1) * step_dur, 2),
+                        "text": st,
+                    }
+                    for i, st in enumerate(sentences)
+                ]
+            return True
+
+        sentences = split_sentences(full_voice_script or full_ssml)
+        if not sentences:
+            return False
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            sil = tmp_path / "sil.mp3"
+            subprocess.run(
+                [
+                    ffmpeg_exe, "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
+                    "-t", "0.28", "-c:a", "libmp3lame", "-b:a", "48k", str(sil),
+                ],
+                check=True,
+                capture_output=True,
+            )
+
+            parts = []
+            timings = []
+            cursor = 0.0
+            for idx, st in enumerate(sentences):
+                seg = tmp_path / f"seg_{idx}.mp3"
+                spoken = clean_for_speech(st)
+                if provider == "gcloud":
+                    synth_gcloud(spoken, lang, seg)
+                else:
+                    await synth_edge(spoken, EDGE_VOICES[lang], seg)
+
+                seg_dur = get_mp3_duration(ffmpeg_exe, seg)
+                if seg_dur <= 0.1:
+                    seg_dur = 2.0
+
+                timings.append(
+                    {
+                        "start_seconds": round(cursor, 2),
+                        "end_seconds": round(cursor + seg_dur, 2),
+                        "text": st,
+                    }
+                )
+                parts.append(seg)
+                cursor += seg_dur
+                if idx < len(sentences) - 1:
+                    parts.append(sil)
+                    cursor += 0.28
+
+            concat_list = tmp_path / "concat.txt"
+            concat_list.write_text(
+                "\n".join(f"file '{p.as_posix()}'" for p in parts),
+                encoding="utf-8",
+            )
+            subprocess.run(
+                [
+                    ffmpeg_exe, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
+                    "-c:a", "libmp3lame", "-b:a", "64k", "-ar", "24000", "-ac", "1", str(out_mp3),
+                ],
+                check=True,
+                capture_output=True,
+            )
+
         lang_data["audio_file"] = f"/audio/{topic_id}/{lang}.mp3"
+        lang_data["audio_duration_seconds"] = round(cursor, 2)
+        lang_data["sentence_timings"] = timings
         return True
 
     with tempfile.TemporaryDirectory() as tmp:

@@ -3,19 +3,21 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, Volume2 } from "lucide-react";
 import { resolveMediaUrl } from "@/lib/localize";
-import type { LanguageCode } from "@/types/question";
+import type { LanguageCode, SentenceTiming } from "@/types/question";
 
 interface ListenExplanationButtonProps {
   text: string;
   audioFile?: string;
+  sentenceTimings?: SentenceTiming[];
   language: LanguageCode;
   voiceLabel?: string;
+  preserveNewlines?: boolean;
 }
 
 const SPEEDS = [0.75, 1, 1.25] as const;
 
 export function splitIntoSentences(text: string): string[] {
-  const parts = text.match(/[^.!?।]+[.!?।]*/g);
+  const parts = text.match(/[^.!?।\n]+[.!?।]*/g);
   if (!parts) return text.trim() ? [text.trim()] : [];
   return parts.map((s) => s.trim()).filter(Boolean);
 }
@@ -23,8 +25,10 @@ export function splitIntoSentences(text: string): string[] {
 export function ListenExplanationButton({
   text,
   audioFile,
+  sentenceTimings,
   language,
   voiceLabel = "Aarav",
+  preserveNewlines = false,
 }: ListenExplanationButtonProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -121,8 +125,24 @@ export function ListenExplanationButton({
 
   const handleTimeUpdate = () => {
     const audio = audioRef.current;
-    if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
-    if (sentences.length === 0) return;
+    if (!audio || sentences.length === 0) return;
+
+    if (sentenceTimings && sentenceTimings.length > 0) {
+      const t = audio.currentTime;
+      const timingIdx = sentenceTimings.findIndex(
+        (st) => t >= st.start_seconds && t <= st.end_seconds + 0.15
+      );
+      if (timingIdx !== -1) {
+        const mapped = Math.min(
+          sentences.length - 1,
+          Math.floor((timingIdx / sentenceTimings.length) * sentences.length)
+        );
+        setActiveSentenceIndex(mapped);
+        return;
+      }
+    }
+
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
     const ratio = Math.min(0.999, audio.currentTime / audio.duration);
     setActiveSentenceIndex(Math.floor(ratio * sentences.length));
   };
@@ -181,7 +201,11 @@ export function ListenExplanationButton({
         </span>
       </div>
 
-      <p className="text-sm leading-relaxed text-slate-200">
+      <div
+        className={`text-sm leading-relaxed text-slate-200 ${
+          preserveNewlines ? "whitespace-pre-wrap" : ""
+        }`}
+      >
         {sentences.map((sentence, idx) => {
           const highlighted = isPlaying && activeSentenceIndex === idx;
           return (
@@ -193,11 +217,12 @@ export function ListenExplanationButton({
                   : ""
               }`}
             >
-              {sentence}{" "}
+              {sentence}
+              {preserveNewlines ? "\n" : " "}
             </span>
           );
         })}
-      </p>
+      </div>
     </div>
   );
 }

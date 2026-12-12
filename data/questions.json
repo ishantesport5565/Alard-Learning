@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-12-12T01:22:10.110Z",
+  "updated_at": "2026-12-12T02:39:18.191Z",
   "subjects": [
     "Mathematics for Computer Science",
     "Web Application Development",
@@ -21221,7 +21221,45 @@
           },
           "voice_script": "Let's see what happens when Python runs print of \"5\" times 2. Most people guess 10, right? Wait—\"5\" is inside quotes, so Python treats it as a string, or text, not an int number. When you multiply a string by 2, Python repeats that text twice and glues it together into \"55\". Careful though: string times int works, but \"5\" plus 2 crashes with a TypeError! Got it? Watch those quotes and you'll nail output questions!",
           "ssml": "<speak>Let's see what happens when Python runs print of \"5\" times 2.<break time=\"300ms\"/>Most people guess 10, right? Wait—\"5\" is inside quotes, so Python treats it as a <prosody rate=\"92%\">str</prosody>, or text, not an <prosody rate=\"92%\">int</prosody> number. When you multiply a string by 2, Python repeats that text twice and glues it together into \"55\".<break time=\"300ms\"/>Careful though: string times int works, but \"5\" plus 2 crashes with a <prosody rate=\"92%\">TypeError</prosody>!<break time=\"300ms\"/>Got it? Watch those quotes and you'll nail output questions!</speak>",
-          "audio_file": "/audio/py-ch1-q1/en.mp3"
+          "audio_file": "/audio/py-ch1-q1/en.mp3",
+          "audio_duration_seconds": 39.77,
+          "sentence_timings": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 4.92,
+              "text": "Let's see what happens when Python runs print of \"5\" times 2."
+            },
+            {
+              "start_seconds": 5.2,
+              "end_seconds": 8.42,
+              "text": "Most people guess 10, right?"
+            },
+            {
+              "start_seconds": 8.7,
+              "end_seconds": 17.41,
+              "text": "Wait—\"5\" is inside quotes, so Python treats it as a string, or text, not an int number."
+            },
+            {
+              "start_seconds": 17.69,
+              "end_seconds": 25.73,
+              "text": "When you multiply a string by 2, Python repeats that text twice and glues it together into \"55\"."
+            },
+            {
+              "start_seconds": 26.01,
+              "end_seconds": 32.8,
+              "text": "Careful though: string times int works, but \"5\" plus 2 crashes with a TypeError!"
+            },
+            {
+              "start_seconds": 33.08,
+              "end_seconds": 34.95,
+              "text": "Got it?"
+            },
+            {
+              "start_seconds": 35.23,
+              "end_seconds": 39.77,
+              "text": "Watch those quotes and you'll nail output questions!"
+            }
+          ]
         },
         "hi": {
           "simple_explanation": "क्योंकि \"5\" quotes में लिखा है, Python इसे number 5 (int) नहीं बल्कि text (str) मानता है! किसी string को integer 2 से multiply करने पर वह text दो बार repeat हो जाता है—\"5\" और \"5\" जुड़कर \"55\" बनते हैं, 10 नहीं!",
@@ -21246,7 +21284,45 @@
           },
           "voice_script": "देखो, जब Python में \"5\" को 2 से multiply करते हैं, तो output क्या आएगा? ज़्यादातर लोग 10 सोचते हैं, लेकिन यहाँ एक trap है! \"5\" quotes के अंदर है, इसलिए Python इसे number नहीं बल्कि string, यानी text मानता है। जब किसी string को 2 से multiply करते हैं, तो वह text दो बार repeat होकर \"55\" बन जाता है। एक बात और: \"5\" * 2 तो चलता है, पर \"5\" + 2 लिखोगे तो TypeError आ जाएगा। समझ आया? बस quotes पर ध्यान रखो, आराम से हो जाएगा!",
           "ssml": "<speak>देखो, जब Python में \"5\" को 2 से multiply करते हैं, तो output क्या आएगा?<break time=\"300ms\"/>ज़्यादातर लोग 10 सोचते हैं, लेकिन यहाँ एक trap है! \"5\" quotes के अंदर है, इसलिए Python इसे number नहीं बल्कि <prosody rate=\"92%\">string</prosody>, यानी text मानता है। जब किसी string को 2 से multiply करते हैं, तो वह text दो बार repeat होकर \"55\" बन जाता है।<break time=\"300ms\"/>एक बात और: \"5\" * 2 तो चलता है, पर \"5\" + 2 लिखोगे तो <prosody rate=\"92%\">TypeError</prosody> आ जाएगा।<break time=\"300ms\"/>समझ आया? बस quotes पर ध्यान रखो, आराम से हो जाएगा!</speak>",
-          "audio_file": "/audio/py-ch1-q1/hi.mp3"
+          "audio_file": "/audio/py-ch1-q1/hi.mp3",
+          "audio_duration_seconds": 45.07,
+          "sentence_timings": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 7.18,
+              "text": "देखो, जब Python में \"5\" को 2 से multiply करते हैं, तो output क्या आएगा?"
+            },
+            {
+              "start_seconds": 7.46,
+              "end_seconds": 12.62,
+              "text": "ज़्यादातर लोग 10 सोचते हैं, लेकिन यहाँ एक trap है!"
+            },
+            {
+              "start_seconds": 12.9,
+              "end_seconds": 20.96,
+              "text": "\"5\" quotes के अंदर है, इसलिए Python इसे number नहीं बल्कि string, यानी text मानता है।"
+            },
+            {
+              "start_seconds": 21.24,
+              "end_seconds": 29.42,
+              "text": "जब किसी string को 2 से multiply करते हैं, तो वह text दो बार repeat होकर \"55\" बन जाता है।"
+            },
+            {
+              "start_seconds": 29.7,
+              "end_seconds": 37.81,
+              "text": "एक बात और: \"5\" * 2 तो चलता है, पर \"5\" + 2 लिखोगे तो TypeError आ जाएगा।"
+            },
+            {
+              "start_seconds": 38.09,
+              "end_seconds": 40.11,
+              "text": "समझ आया?"
+            },
+            {
+              "start_seconds": 40.39,
+              "end_seconds": 45.07,
+              "text": "बस quotes पर ध्यान रखो, आराम से हो जाएगा!"
+            }
+          ]
         },
         "hinglish": {
           "simple_explanation": "Kyunki \"5\" quotes mein band hai, Python ise number 5 (int) nahi balki text (str) maanta hai! String ko integer 2 se multiply karne par woh text do baar repeat hota hai—\"5\" aur \"5\" judkar \"55\" bante hain, 10 nahi!",
@@ -21271,7 +21347,45 @@
           },
           "voice_script": "Dekho, jab Python mein \"5\" ko 2 se multiply karte hain, toh output kya aayega? Zyaadatar log 10 bolte hain, par yahan ek catch hai! \"5\" quotes ke andar hai, toh Python ise number nahi balki string, yaani text samajhta hai. String ko 2 se multiply karne par woh text do baar repeat hokar \"55\" ban jata hai. Haan, \"5\" * 2 toh chalta hai, par \"5\" + 2 likhoge toh TypeError aa jayega. Samajh aaya? Quotes par dhyan rakho, aaram se solve hoga!",
           "ssml": "<speak>Dekho, jab Python mein \"5\" ko 2 se multiply karte hain, toh output kya aayega?<break time=\"300ms\"/>Zyaadatar log 10 bolte hain, par yahan ek catch hai! \"5\" quotes ke andar hai, toh Python ise number nahi balki <prosody rate=\"92%\">string</prosody>, yaani text samajhta hai. String ko 2 se multiply karne par woh text do baar repeat hokar \"55\" ban jata hai.<break time=\"300ms\"/>Haan, \"5\" * 2 toh chalta hai, par \"5\" + 2 likhoge toh <prosody rate=\"92%\">TypeError</prosody> aa jayega.<break time=\"300ms\"/>Samajh aaya? Quotes par dhyan rakho, aaram se solve hoga!</speak>",
-          "audio_file": "/audio/py-ch1-q1/hinglish.mp3"
+          "audio_file": "/audio/py-ch1-q1/hinglish.mp3",
+          "audio_duration_seconds": 42.29,
+          "sentence_timings": [
+            {
+              "start_seconds": 0,
+              "end_seconds": 7.15,
+              "text": "Dekho, jab Python mein \"5\" ko 2 se multiply karte hain, toh output kya aayega?"
+            },
+            {
+              "start_seconds": 7.43,
+              "end_seconds": 12.25,
+              "text": "Zyaadatar log 10 bolte hain, par yahan ek catch hai!"
+            },
+            {
+              "start_seconds": 12.53,
+              "end_seconds": 20.26,
+              "text": "\"5\" quotes ke andar hai, toh Python ise number nahi balki string, yaani text samajhta hai."
+            },
+            {
+              "start_seconds": 20.54,
+              "end_seconds": 27.64,
+              "text": "String ko 2 se multiply karne par woh text do baar repeat hokar \"55\" ban jata hai."
+            },
+            {
+              "start_seconds": 27.92,
+              "end_seconds": 35.1,
+              "text": "Haan, \"5\" * 2 toh chalta hai, par \"5\" + 2 likhoge toh TypeError aa jayega."
+            },
+            {
+              "start_seconds": 35.38,
+              "end_seconds": 37.4,
+              "text": "Samajh aaya?"
+            },
+            {
+              "start_seconds": 37.68,
+              "end_seconds": 42.29,
+              "text": "Quotes par dhyan rakho, aaram se solve hoga!"
+            }
+          ]
         }
       }
     },

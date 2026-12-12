@@ -50,6 +50,8 @@ export function getLocalizedTopicContent(
     voice_script: entry?.voice_script || question.simple_explanation,
     ssml: entry?.ssml,
     audio_file: entry?.audio_file,
+    audio_duration_seconds: entry?.audio_duration_seconds,
+    sentence_timings: entry?.sentence_timings,
     captions: entry?.captions ?? [],
     video_steps: entry?.video_steps ?? [],
     checkpoint: entry?.checkpoint ?? {
