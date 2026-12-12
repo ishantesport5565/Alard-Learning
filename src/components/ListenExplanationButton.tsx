@@ -92,10 +92,16 @@ export function ListenExplanationButton({
     }
 
     if (resolvedAudio && audioRef.current) {
-      audioRef.current.playbackRate = speed;
-      audioRef.current.currentTime = 0;
-      void audioRef.current.play().catch(() => {
-        speakWithBrowserFallback(speed);
+      const audio = audioRef.current;
+      audio.playbackRate = speed;
+      if (audio.readyState > 0 && audio.currentTime > 0) {
+        audio.currentTime = 0;
+      }
+      void audio.play().catch((err: unknown) => {
+        const name = err instanceof DOMException ? err.name : "";
+        if (name !== "AbortError") {
+          speakWithBrowserFallback(speed);
+        }
       });
       setIsPlaying(true);
       setActiveSentenceIndex(0);
@@ -127,7 +133,7 @@ export function ListenExplanationButton({
         <audio
           ref={audioRef}
           src={resolvedAudio}
-          preload="none"
+          preload="metadata"
           onTimeUpdate={handleTimeUpdate}
           onEnded={() => {
             setIsPlaying(false);
