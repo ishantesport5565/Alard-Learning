@@ -7,7 +7,9 @@
     "topic": "Missing return Statement Returns None",
     "order": 1,
     "marks": null,
-    "prerequisites": ["py-ch1-q2"],
+    "prerequisites": [
+      "py-ch1-q2"
+    ],
     "question": "Predict the output of the following code:\ndef increment(a):\n    a += 1\n\nresult = increment(5)\nprint(result)\na) 6\nb) 5\nc) None\nd) Error",
     "simple_explanation": "Look inside `increment(a)`—there is **NO `return` statement**! In Python, any function that finishes without hitting `return` automatically hands back **`None`**! So `result` stores `None` and `print(result)` prints `None` (NOT 6)!",
     "missing_basics": [
@@ -29,7 +31,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "If a Python function executes without a `return` statement, it returns _____.",
-        "acceptable_answers": ["None"],
+        "acceptable_answers": [
+          "None"
+        ],
         "hint": "Capital N.",
         "explanation": "Functions without return implicitly return None."
       },
@@ -57,7 +61,84 @@
     "video_file": "",
     "video_title": "No return? Python Hands Back None!",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Function box computes a = 6 inside, has no `return` exit door, and hands `None` out to `result`.\nVoiceover: Quick function trap! `def increment(a): a += 1`, then `result = increment(5)`—what prints? Not 6, not 5—`None`! Because there's no `return` statement! In Python, any function that finishes without `return` automatically hands back `None`. Always write `return a` if you want the answer back!"
+    "video_script": "Visual: Function box computes a = 6 inside, has no `return` exit door, and hands `None` out to `result`.\nVoiceover: Quick function trap! `def increment(a): a += 1`, then `result = increment(5)`—what prints? Not 6, not 5—`None`! Because there's no `return` statement! In Python, any function that finishes without `return` automatically hands back `None`. Always write `return a` if you want the answer back!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Look inside `increment(a)`—there is **NO `return` statement**! In Python, any function that finishes without hitting `return` automatically hands back **`None`**! So `result` stores `None` and `print(result)` prints `None` (NOT 6)!",
+        "missing_basics": [
+          {
+            "term": "Implicit Return Value None",
+            "explanation": "Every Python function returns something: if you omit `return`, it implicitly executes `return None`."
+          }
+        ],
+        "real_life_example": "Forgetting `return` in helper functions is a super common bug that shows up later as `TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'`.",
+        "funny_example": "Writing `a += 1` inside a function without `return a` is like baking a cake in a locked kitchen and never opening the serving window—the caller outside gets an empty plate (`None`)!",
+        "exam_answer": "Correct Option: c) None\n\nExplanation:\n- Inside increment(a), local variable `a` becomes 6, then the function ends.\n- Because there is no `return` statement, Python implicitly returns `None`.\n- `result` receives `None`, so `print(result)` outputs `None`.",
+        "key_points": [
+          "A function without a `return` statement implicitly returns None.",
+          "Modifying local parameter `a += 1` does not return 6 or change the caller's value.",
+          "Output is None."
+        ],
+        "game_explanations": {
+          "g1": "Functions without return implicitly return None.",
+          "g2": "True! Then `a` (6) is returned to `result`.",
+          "g3": "No error occurs; `a` is simply rebound locally and `None` is returned."
+        },
+        "voice_script": "Watch out for this quick function trap! Here we define increment(a), add 1 to a, and then call result = increment(5). Most people guess 6, right? Nope! Look closely inside increment(a)—there is no return statement at all. In Python, whenever a function finishes without hitting return, it automatically hands back None. So result gets None, and print(result) prints None! Always add return a if you want the answer sent back. Got it? Nice!",
+        "ssml": "<speak>Watch out for this quick function trap! <break time=\"300ms\"/> Here we define increment of a, add 1 to a, and then call result equals increment(5). Most people guess 6, right? Nope! <break time=\"300ms\"/> Look closely inside increment of a: there is no <prosody rate=\"92%\">return</prosody> statement at all. In Python, whenever a function finishes without hitting return, it automatically hands back <prosody rate=\"92%\">None</prosody>. <break time=\"300ms\"/> So result gets None, and print(result) prints None! Always add return a if you want the answer sent back. Got it? Nice!</speak>",
+        "audio_file": "/audio/py-ch6-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`increment(a)` के अंदर ध्यान से देखो—यहाँ कोई **`return` statement** ही नहीं है! Python में जब कोई function (कोड का दोबारा इस्तेमाल होने वाला ब्लॉक) बिना `return` के खत्म होता है, तो वह अपने आप **`None`** लौटाता है! इसलिए `result` में `None` जाता है और `print(result)` `None` print करता है (6 नहीं)!",
+        "missing_basics": [
+          {
+            "term": "अपने आप None लौटना (Implicit Return)",
+            "explanation": "हर Python function कुछ न कुछ लौटाता है: अगर आप `return` न लिखें, तो वह अपने आप `return None` चला देता है।"
+          }
+        ],
+        "real_life_example": "Helper functions में `return` भूल जाना एक बहुत आम गलती है, जिससे आगे चलकर `TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'` आता है।",
+        "funny_example": "बिना `return a` के function में `a += 1` करना ऐसा है जैसे बंद रसोई में केक बनाकर खिड़की खोलना ही भूल जाना—बाहर वाले को खाली प्लेट (`None`) मिलती है!",
+        "exam_answer": "सही विकल्प: c) None\n\nव्याख्या:\n- increment(a) के अंदर local variable `a` 6 बनता है, फिर function खत्म हो जाता है।\n- कोई `return` statement न होने से Python अपने आप `None` लौटाता है।\n- `result` को `None` मिलता है, इसलिए `print(result)` `None` दिखाता है।",
+        "key_points": [
+          "बिना `return` वाला function अपने आप None लौटाता है।",
+          "Local parameter `a += 1` बदलने से न 6 लौटता है न बाहर की value बदलती है।",
+          "Output None आता है।"
+        ],
+        "game_explanations": {
+          "g1": "बिना return वाले functions अपने आप None लौटाते हैं।",
+          "g2": "True! तब `a` (6) `result` को लौटता है।",
+          "g3": "कोई error नहीं आता; `a` बस अंदर बदलता है और `None` लौटता है।"
+        },
+        "voice_script": "चलो एक बहुत आम function trap देखते हैं! यहाँ increment(a) के अंदर a += 1 लिखा है, और फिर result = increment(5) चलाया है। पहली नज़र में लगता है 6 print होगा, है न? लेकिन नहीं! अंदर ध्यान से देखो—कोई return statement ही नहीं है। Python में जब कोई function बिना return के खत्म होता है, तो वह अपने आप None वापस भेजता है। इसलिए result में None आया और print(result) ने None दिखाया। समझ आया? बढ़िया!",
+        "ssml": "<speak>चलो एक बहुत आम function trap देखते हैं! <break time=\"300ms\"/> यहाँ increment of a के अंदर a += 1 लिखा है, और फिर result = increment(5) चलाया है। पहली नज़र में लगता है 6 print होगा, है न? लेकिन नहीं! <break time=\"300ms\"/> अंदर ध्यान से देखो, कोई <prosody rate=\"92%\">return</prosody> statement ही नहीं है। Python में जब कोई function बिना return के खत्म होता है, तो वह अपने आप <prosody rate=\"92%\">None</prosody> वापस भेजता है। <break time=\"300ms\"/> इसलिए result में None आया और print(result) ने None दिखाया। समझ आया? बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch6-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`increment(a)` ke andar dekho—yahan **KOI `return` statement** nahi hai! Python mein jo bhi function (reusable code block) bina `return` hit kiye finish hota hai, woh automatically **`None`** return karta hai! Isliye `result` mein `None` store hota hai aur `print(result)` `None` print karta hai (6 NAHI)!",
+        "missing_basics": [
+          {
+            "term": "Implicit Return Value None",
+            "explanation": "Har Python function kuch na kuch return karta hai: agar aap `return` skip karo, toh woh implicitly `return None` execute karta hai."
+          }
+        ],
+        "real_life_example": "Helper functions mein `return` bhool jaana ek super common bug hai jo baad mein `TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'` dikhata hai.",
+        "funny_example": "Bina `return a` ke function mein `a += 1` likhna aisa hai jaise locked kitchen mein cake banana aur serving window kholna hi bhool jaana—bahar wale ko empty plate (`None`) milti hai!",
+        "exam_answer": "Correct Option: c) None\n\nExplanation:\n- increment(a) ke andar local variable `a` 6 banta hai, phir function end ho jaata hai.\n- Koi `return` statement na hone se Python implicitly `None` return karta hai.\n- `result` ko `None` milta hai, toh `print(result)` `None` output karta hai.",
+        "key_points": [
+          "Bina `return` statement wala function implicitly None return karta hai.",
+          "Local parameter `a += 1` modify karne se 6 return nahi hota aur na caller ki value badalti hai.",
+          "Output None hai."
+        ],
+        "game_explanations": {
+          "g1": "Bina return wale functions implicitly None return karte hain.",
+          "g2": "True! Tab `a` (6) `result` ko return hota hai.",
+          "g3": "Koi error nahi aata; `a` bas locally rebind hota hai aur `None` return hota hai."
+        },
+        "voice_script": "Dekho, yeh ek classic function trap hai! Yahan increment(a) mein a += 1 hai, aur humne call kiya result = increment(5). Zyadatar log 6 guess karte hain, par nahi! Function ke andar dekho—koi return statement hi nahi hai. Python mein agar koi function bina return ke khatam ho jaaye, toh woh automatically None return karta hai. Isliye print(result) None print karega! Hamesha return a likho agar value wapas chahiye. Samajh aaya? Nice!",
+        "ssml": "<speak>Dekho, yeh ek classic function trap hai! <break time=\"300ms\"/> Yahan increment of a mein a += 1 hai, aur humne call kiya result = increment(5). Zyadatar log 6 guess karte hain, par nahi! <break time=\"300ms\"/> Function ke andar dekho, koi <prosody rate=\"92%\">return</prosody> statement hi nahi hai. Python mein agar koi function bina return ke khatam ho jaaye, toh woh automatically <prosody rate=\"92%\">None</prosody> return karta hai. <break time=\"300ms\"/> Isliye print(result) None print karega! Hamesha return a likho agar value wapas chahiye. Samajh aaya? Nice!</speak>",
+        "audio_file": "/audio/py-ch6-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch6-q2",
@@ -67,7 +148,9 @@
     "topic": "Keyword Arguments & Local Variable NameError Outside",
     "order": 2,
     "marks": null,
-    "prerequisites": ["py-ch6-q1"],
+    "prerequisites": [
+      "py-ch6-q1"
+    ],
     "question": "Write a function simple_interest(principal, rate, years) that returns simple interest. Call it using keyword arguments in order years, principal, rate for principal 2000, rate 5 and 3 years, and display the result. What happens if `print(interest)` is written outside the function? Why?",
     "simple_explanation": "Keyword arguments let you pass parameters in ANY order by naming them (`simple_interest(years=3, principal=2000, rate=5)` -> `300.0`). Any variable created inside the function (like `interest`) is **local** to that function—the moment the function returns, `interest` vanishes, so `print(interest)` outside crashes with `NameError`!",
     "missing_basics": [
@@ -89,7 +172,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "What error occurs if `print(interest)` is called outside `simple_interest`?",
-        "options": ["TypeError", "ValueError", "NameError", "KeyError"],
+        "options": [
+          "TypeError",
+          "ValueError",
+          "NameError",
+          "KeyError"
+        ],
         "answer_index": 2,
         "explanation": "interest is local to the function, so outside code raises NameError."
       },
@@ -97,7 +185,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "Calling `simple_interest(years=3, principal=2000, rate=5)` returns _____.",
-        "acceptable_answers": ["300.0", "300"],
+        "acceptable_answers": [
+          "300.0",
+          "300"
+        ],
         "hint": "(2000 * 5 * 3) / 100.",
         "explanation": "30000 / 100 = 300.0 (float because of /)."
       },
@@ -112,7 +203,84 @@
     "video_file": "",
     "video_title": "Keyword Arguments & Local Variable NameError",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Call simple_interest(years=3, principal=2000, rate=5) matches parameters by name and returns 300.0; outside `print(interest)` hits a wall labeled NameError.\nVoiceover: With keyword arguments, parameter order doesn't matter—`simple_interest(years=3, principal=2000, rate=5)` matches each name cleanly and returns 300.0! Now try `print(interest)` outside the function—crash! `NameError`! Because `interest` was born inside the function, it lives locally and disappears when the function finishes!"
+    "video_script": "Visual: Call simple_interest(years=3, principal=2000, rate=5) matches parameters by name and returns 300.0; outside `print(interest)` hits a wall labeled NameError.\nVoiceover: With keyword arguments, parameter order doesn't matter—`simple_interest(years=3, principal=2000, rate=5)` matches each name cleanly and returns 300.0! Now try `print(interest)` outside the function—crash! `NameError`! Because `interest` was born inside the function, it lives locally and disappears when the function finishes!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Keyword arguments let you pass parameters in ANY order by naming them (`simple_interest(years=3, principal=2000, rate=5)` -> `300.0`). Any variable created inside the function (like `interest`) is **local** to that function—the moment the function returns, `interest` vanishes, so `print(interest)` outside crashes with `NameError`!",
+        "missing_basics": [
+          {
+            "term": "Local Scope Lifetime",
+            "explanation": "Local variables inside a function exist ONLY while that function is running; outside code cannot see them."
+          }
+        ],
+        "real_life_example": "Naming keyword arguments (`timeout=5, retries=3`) makes function calls self-documenting and prevents swapped-parameter bugs.",
+        "funny_example": "Trying `print(interest)` outside the function is like asking the front desk what scratch-paper notes the chef threw away in the kitchen—`NameError: name 'interest' is not defined`!",
+        "exam_answer": "Program:\ndef simple_interest(principal, rate, years):\n    interest = (principal * rate * years) / 100\n    return interest\n\nans = simple_interest(years=3, principal=2000, rate=5)\nprint(\"Interest:\", ans)   # Output: Interest: 300.0\n\n# Outside call:\n# print(interest) -> raises NameError: name 'interest' is not defined\n# Why: `interest` is a local variable inside simple_interest and does not exist in the global scope.",
+        "key_points": [
+          "Keyword arguments match by parameter name, so call order can vary.",
+          "(2000 * 5 * 3) / 100 = 300.0.",
+          "Local variable `interest` cannot be accessed outside the function -> NameError."
+        ],
+        "game_explanations": {
+          "g1": "interest is local to the function, so outside code raises NameError.",
+          "g2": "30000 / 100 = 300.0 (float because of /).",
+          "g3": "False! Keyword arguments match by name, so any order works."
+        },
+        "voice_script": "Let's see how keyword arguments and local scope work together. When you call simple_interest(years=3, principal=2000, rate=5), you're naming every parameter, so the order doesn't matter at all! Python matches each name and returns 300.0. Now, what happens if you write print(interest) outside the function? Boom—NameError! Why? Because interest was created inside the function, so it's in local scope and disappears as soon as the function finishes. Makes sense? Great job!",
+        "ssml": "<speak>Let's see how <prosody rate=\"92%\">keyword arguments</prosody> and <prosody rate=\"92%\">local scope</prosody> work together. <break time=\"300ms\"/> When you call simple_interest(years=3, principal=2000, rate=5), you're naming every parameter, so the order doesn't matter at all! Python matches each name and returns 300.0. <break time=\"300ms\"/> Now, what happens if you write print(interest) outside the function? Boom, <prosody rate=\"92%\">NameError</prosody>! <break time=\"300ms\"/> Why? Because interest was created inside the function, so it's in local scope and disappears as soon as the function finishes. Makes sense? Great job!</speak>",
+        "audio_file": "/audio/py-ch6-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Keyword arguments (नाम लिखकर value देना) की मदद से आप parameters को किसी भी क्रम में भेज सकते हैं (`simple_interest(years=3, principal=2000, rate=5)` -> `300.0`)। Function के अंदर बना कोई भी variable (जैसे `interest`) उस function का **local** होता है—function खत्म होते ही `interest` गायब हो जाता है, इसलिए बाहर `print(interest)` लिखने पर `NameError` आता है!",
+        "missing_basics": [
+          {
+            "term": "Local Scope का जीवनकाल",
+            "explanation": "Function के अंदर बने local variables सिर्फ़ तब तक रहते हैं जब तक वह function चल रहा होता है; बाहर का code उन्हें नहीं देख सकता।"
+          }
+        ],
+        "real_life_example": "Keyword arguments (`timeout=5, retries=3`) का नाम लिखने से code खुद-ब-खुद समझ आता है और parameters उल्टे-सीधे होने की गलती नहीं होती।",
+        "funny_example": "Function के बाहर `print(interest)` लिखना ऐसा है जैसे बाहर receptionist से पूछना कि रसोई में chef ने किस रफ़ कागज़ पर हिसाब लिखा था—`NameError: name 'interest' is not defined`!",
+        "exam_answer": "Program:\ndef simple_interest(principal, rate, years):\n    interest = (principal * rate * years) / 100\n    return interest\n\nans = simple_interest(years=3, principal=2000, rate=5)\nprint(\"Interest:\", ans)   # Output: Interest: 300.0\n\n# बाहर call करने पर:\n# print(interest) -> NameError: name 'interest' is not defined\n# क्यों: `interest` simple_interest के अंदर एक local variable है और global scope में मौजूद नहीं है।",
+        "key_points": [
+          "Keyword arguments parameter के नाम से जुड़ते हैं, इसलिए क्रम बदल सकता है।",
+          "(2000 * 5 * 3) / 100 = 300.0.",
+          "Local variable `interest` को function के बाहर access नहीं किया जा सकता -> NameError."
+        ],
+        "game_explanations": {
+          "g1": "interest function का local variable है, इसलिए बाहर के code में NameError आता है।",
+          "g2": "30000 / 100 = 300.0 (/ के कारण float)।",
+          "g3": "False! Keyword arguments नाम से जुड़ते हैं, इसलिए कोई भी क्रम चलता है।"
+        },
+        "voice_script": "चलो keyword arguments और local scope को समझते हैं! जब आप simple_interest(years=3, principal=2000, rate=5) लिखते हो, तो हर parameter का नाम साथ में होता है, इसलिए क्रम से कोई फर्क नहीं पड़ता। Python सही नाम से value जोड़कर 300.0 लौटा देता है। अब अगर बाहर print(interest) लिखोगे तो क्या होगा? NameError! क्योंकि interest function के अंदर बना था—उसका scope यानी दायरा सिर्फ़ function के अंदर तक है। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>चलो <prosody rate=\"92%\">keyword arguments</prosody> और <prosody rate=\"92%\">local scope</prosody> को समझते हैं! <break time=\"300ms\"/> जब आप simple_interest(years=3, principal=2000, rate=5) लिखते हो, तो हर parameter का नाम साथ में होता है, इसलिए क्रम से कोई फर्क नहीं पड़ता। Python सही नाम से value जोड़कर 300.0 लौटा देता है। <break time=\"300ms\"/> अब अगर बाहर print(interest) लिखोगे तो क्या होगा? <prosody rate=\"92%\">NameError</prosody>! <break time=\"300ms\"/> क्योंकि interest function के अंदर बना था, उसका scope सिर्फ़ function के अंदर तक है। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch6-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Keyword arguments (naam se value pass karna) aapko parameters KISI BHI order mein pass karne dete hain (`simple_interest(years=3, principal=2000, rate=5)` -> `300.0`). Function ke andar bana koi bhi variable (jaise `interest`) us function ke liye **local** hota hai—function return karte hi `interest` gayab ho jaata hai, isliye bahar `print(interest)` karne par `NameError` aata hai!",
+        "missing_basics": [
+          {
+            "term": "Local Scope Lifetime",
+            "explanation": "Function ke andar ke local variables SIRF tab tak exist karte hain jab tak function chal raha ho; bahar ka code unhe dekh nahi sakta."
+          }
+        ],
+        "real_life_example": "Keyword arguments (`timeout=5, retries=3`) likhne se function calls self-documenting bante hain aur swapped-parameter bugs rukte hain.",
+        "funny_example": "Function ke bahar `print(interest)` try karna aisa hai jaise front desk se poochna ki chef ne kitchen mein kya rough notes phenke—`NameError: name 'interest' is not defined`!",
+        "exam_answer": "Program:\ndef simple_interest(principal, rate, years):\n    interest = (principal * rate * years) / 100\n    return interest\n\nans = simple_interest(years=3, principal=2000, rate=5)\nprint(\"Interest:\", ans)   # Output: Interest: 300.0\n\n# Outside call:\n# print(interest) -> NameError: name 'interest' is not defined\n# Why: `interest` simple_interest ke andar ek local variable hai aur global scope mein exist nahi karta.",
+        "key_points": [
+          "Keyword arguments parameter name se match hote hain, toh call order badal sakta hai.",
+          "(2000 * 5 * 3) / 100 = 300.0.",
+          "Local variable `interest` function ke bahar access nahi ho sakta -> NameError."
+        ],
+        "game_explanations": {
+          "g1": "interest function ka local variable hai, isliye bahar ka code NameError raise karta hai.",
+          "g2": "30000 / 100 = 300.0 (/ ki wajah se float).",
+          "g3": "False! Keyword arguments name se match hote hain, toh koi bhi order chalta hai."
+        },
+        "voice_script": "Chalo keyword arguments aur local scope ko samajhte hain! Jab aap simple_interest(years=3, principal=2000, rate=5) call karte ho, toh har parameter ka naam diya hai, isliye order matter hi nahi karta. Python naam match karke 300.0 return karta hai. Par agar aap bahar print(interest) likhoge toh kya hoga? NameError! Kyunki interest function ke andar bana tha—uska scope local hai aur function khatam hote hi woh gayab ho jaata hai. Samajh aaya? Badhiya!",
+        "ssml": "<speak>Chalo <prosody rate=\"92%\">keyword arguments</prosody> aur <prosody rate=\"92%\">local scope</prosody> ko samajhte hain! <break time=\"300ms\"/> Jab aap simple_interest(years=3, principal=2000, rate=5) call karte ho, toh har parameter ka naam diya hai, isliye order matter hi nahi karta. Python naam match karke 300.0 return karta hai. <break time=\"300ms\"/> Par agar aap bahar print(interest) likhoge toh kya hoga? <prosody rate=\"92%\">NameError</prosody>! <break time=\"300ms\"/> Kyunki interest function ke andar bana tha, uska scope local hai aur function khatam hote hi woh gayab ho jaata hai. Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/py-ch6-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch6-q3",
@@ -122,7 +290,9 @@
     "topic": "Default Parameter Values (greet(\"Ravi\"))",
     "order": 3,
     "marks": null,
-    "prerequisites": ["py-ch6-q1"],
+    "prerequisites": [
+      "py-ch6-q1"
+    ],
     "question": "Predict the output of the following code:\ndef greet(name, msg=\"Hi\"):\n    return msg + \" \" + name\n\nprint(greet(\"Ravi\"))\na) Ravi\nb) Hi\nc) Hi Ravi\nd) Error",
     "simple_explanation": "`msg=\"Hi\"` is a **default argument**! If you call `greet(\"Ravi\")` without passing `msg`, Python fills in `\"Hi\"` automatically -> `\"Hi\" + \" \" + \"Ravi\" = \"Hi Ravi\"`! If you DO pass a second string like `greet(\"Ravi\", \"Hello\")`, it overrides the default!",
     "missing_basics": [
@@ -144,7 +314,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "What does `greet(\"Ravi\", \"Welcome\")` return? _____",
-        "acceptable_answers": ["Welcome Ravi", "\"Welcome Ravi\""],
+        "acceptable_answers": [
+          "Welcome Ravi",
+          "\"Welcome Ravi\""
+        ],
         "hint": "Explicit second argument overrides \"Hi\".",
         "explanation": "\"Welcome\" + \" \" + \"Ravi\" = \"Welcome Ravi\"."
       },
@@ -159,7 +332,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "In `def greet(name, msg=\"Hi\"):`, what happens if you call `greet()` with 0 arguments?",
-        "options": ["Prints Hi", "Raises TypeError (missing required 'name')", "Returns None", "Prints Hi None"],
+        "options": [
+          "Prints Hi",
+          "Raises TypeError (missing required 'name')",
+          "Returns None",
+          "Prints Hi None"
+        ],
         "answer_index": 1,
         "explanation": "`name` has no default, so omitting it raises TypeError."
       }
@@ -167,7 +345,84 @@
     "video_file": "",
     "video_title": "Default Parameters in Python (greet('Ravi'))",
     "video_duration_seconds": 30,
-    "video_script": "Visual: `def greet(name, msg='Hi'):` receives 'Ravi' -> msg falls back to 'Hi' -> returns 'Hi Ravi'; passing 'Hey' overrides default.\nVoiceover: Default arguments let you skip optional parameters! In `def greet(name, msg='Hi'):`, calling `greet('Ravi')` sets name to 'Ravi' and fills in default `msg = 'Hi'`, returning 'Hi Ravi'! Pass a second string and it overrides 'Hi'. Just remember: default parameters always sit on the right!"
+    "video_script": "Visual: `def greet(name, msg='Hi'):` receives 'Ravi' -> msg falls back to 'Hi' -> returns 'Hi Ravi'; passing 'Hey' overrides default.\nVoiceover: Default arguments let you skip optional parameters! In `def greet(name, msg='Hi'):`, calling `greet('Ravi')` sets name to 'Ravi' and fills in default `msg = 'Hi'`, returning 'Hi Ravi'! Pass a second string and it overrides 'Hi'. Just remember: default parameters always sit on the right!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`msg=\"Hi\"` is a **default argument**! If you call `greet(\"Ravi\")` without passing `msg`, Python fills in `\"Hi\"` automatically -> `\"Hi\" + \" \" + \"Ravi\" = \"Hi Ravi\"`! If you DO pass a second string like `greet(\"Ravi\", \"Hello\")`, it overrides the default!",
+        "missing_basics": [
+          {
+            "term": "Default Parameters Go After Non-Default Ones",
+            "explanation": "In def f(a, b=1): valid. In def f(a=1, b): SyntaxError! All default parameters must come on the right."
+          }
+        ],
+        "real_life_example": "Built-ins like `sorted(nums, reverse=False)` and `open(file, mode='r')` use default arguments so common calls stay short.",
+        "funny_example": "Default arguments are like 'regular coffee' unless you specifically ask for caramel—`greet(\"Ravi\")` serves default `\"Hi\"`!",
+        "exam_answer": "Correct Option: c) Hi Ravi\n\nExplanation:\n- `name` receives positional argument \"Ravi\".\n- No second argument is passed, so `msg` takes its default value \"Hi\".\n- `msg + \" \" + name` returns \"Hi Ravi\".",
+        "key_points": [
+          "Default parameter values apply only when the caller omits that argument.",
+          "Passing an explicit value overrides the default.",
+          "Default parameters must be listed AFTER required parameters in `def`."
+        ],
+        "game_explanations": {
+          "g1": "Explicit second argument overrides \"Hi\".",
+          "g2": "False! Non-default parameter `name` cannot follow default parameter `msg=\"Hi\"` (SyntaxError).",
+          "g3": "`name` has no default, so omitting it raises TypeError."
+        },
+        "voice_script": "Let's see how default arguments save you typing! In def greet(name, msg='Hi'), msg has a default value of 'Hi'. So when we call greet('Ravi') with just one argument, name gets 'Ravi' and msg automatically falls back to 'Hi'. Joining them gives 'Hi Ravi'! Of course, if you pass a second string, it overrides 'Hi'. Just one rule to remember: in def, all default parameters must sit on the right, after required ones. Got it? Nice!",
+        "ssml": "<speak>Let's see how <prosody rate=\"92%\">default arguments</prosody> save you typing! <break time=\"300ms\"/> In def greet(name, msg='Hi'), msg has a default value of 'Hi'. So when we call greet('Ravi') with just one argument, name gets 'Ravi' and msg automatically falls back to 'Hi'. Joining them gives 'Hi Ravi'! <break time=\"300ms\"/> Of course, if you pass a second string, it overrides 'Hi'. Just one rule to remember: in def, all default parameters must sit on the right, after required ones. Got it? Nice!</speak>",
+        "audio_file": "/audio/py-ch6-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`msg=\"Hi\"` एक **default argument** है! अगर आप बिना `msg` दिए `greet(\"Ravi\")` call करते हैं, तो Python अपने आप `\"Hi\"` भर देता है -> `\"Hi\" + \" \" + \"Ravi\" = \"Hi Ravi\"`! अगर आप दूसरी string दें, जैसे `greet(\"Ravi\", \"Hello\")`, तो वह default की जगह ले लेती है!",
+        "missing_basics": [
+          {
+            "term": "Default Parameters हमेशा बाद में आते हैं",
+            "explanation": "def f(a, b=1): सही है। def f(a=1, b): में SyntaxError आएगा! सारे default parameters दाईं तरफ होने चाहिए।"
+          }
+        ],
+        "real_life_example": "`sorted(nums, reverse=False)` और `open(file, mode='r')` जैसे built-ins default arguments इस्तेमाल करते हैं ताकि आम calls छोटे रहें।",
+        "funny_example": "Default arguments 'regular coffee' जैसे हैं जब तक आप अलग से caramel न माँगें—`greet(\"Ravi\")` default `\"Hi\"` ही सर्व करता है!",
+        "exam_answer": "सही विकल्प: c) Hi Ravi\n\nव्याख्या:\n- `name` को positional argument \"Ravi\" मिलता है।\n- दूसरा argument नहीं दिया गया, इसलिए `msg` अपनी default value \"Hi\" लेता है।\n- `msg + \" \" + name` से \"Hi Ravi\" लौटता है।",
+        "key_points": [
+          "Default parameter value तभी लगती है जब caller वह argument न दे।",
+          "कोई value pass करने पर default बदल जाता है।",
+          "`def` में default parameters हमेशा required parameters के बाद लिखे जाते हैं।"
+        ],
+        "game_explanations": {
+          "g1": "दूसरा argument देने पर \"Hi\" की जगह वह value आ जाती है।",
+          "g2": "False! Default parameter `msg=\"Hi\"` के बाद non-default `name` नहीं आ सकता (SyntaxError)।",
+          "g3": "`name` का कोई default नहीं है, इसलिए उसे न देने पर TypeError आता है।"
+        },
+        "voice_script": "देखो, default arguments हमारा काम कितना आसान बनाते हैं! यहाँ def greet(name, msg='Hi') में msg की default value 'Hi' रखी है। तो जब हम सिर्फ़ greet('Ravi') call करते हैं, तो name को 'Ravi' मिलता है और msg अपने आप 'Hi' ले लेता है। दोनों जुड़कर 'Hi Ravi' बनते हैं! हाँ, अगर आप दूसरा argument दे दो, तो 'Hi' की जगह वह आ जाएगा। बस एक नियम याद रखना: default parameters हमेशा दाईं तरफ होने चाहिए। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">default arguments</prosody> हमारा काम कितना आसान बनाते हैं! <break time=\"300ms\"/> यहाँ def greet(name, msg='Hi') में msg की default value 'Hi' रखी है। तो जब हम सिर्फ़ greet('Ravi') call करते हैं, तो name को 'Ravi' मिलता है और msg अपने आप 'Hi' ले लेता है। दोनों जुड़कर 'Hi Ravi' बनते हैं! <break time=\"300ms\"/> हाँ, अगर आप दूसरा argument दे दो, तो 'Hi' की जगह वह आ जाएगा। बस एक नियम याद रखना: default parameters हमेशा दाईं तरफ होने चाहिए। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch6-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`msg=\"Hi\"` ek **default argument** hai! Agar aap bina `msg` pass kiye `greet(\"Ravi\")` call karte ho, toh Python automatically `\"Hi\"` fill kar deta hai -> `\"Hi\" + \" \" + \"Ravi\" = \"Hi Ravi\"`! Agar aap second string pass karo jaise `greet(\"Ravi\", \"Hello\")`, toh woh default ko override kar deta hai!",
+        "missing_basics": [
+          {
+            "term": "Default Parameters Non-Default ke Baad Aate Hain",
+            "explanation": "def f(a, b=1): valid hai. def f(a=1, b): SyntaxError! Saare default parameters right side par hone chahiye."
+          }
+        ],
+        "real_life_example": "`sorted(nums, reverse=False)` aur `open(file, mode='r')` jaise built-ins default arguments use karte hain taaki common calls short rahein.",
+        "funny_example": "Default arguments 'regular coffee' jaise hain jab tak aap specifically caramel na maango—`greet(\"Ravi\")` default `\"Hi\"` serve karta hai!",
+        "exam_answer": "Correct Option: c) Hi Ravi\n\nExplanation:\n- `name` ko positional argument \"Ravi\" milta hai.\n- Koi second argument pass nahi hua, toh `msg` apni default value \"Hi\" leta hai.\n- `msg + \" \" + name` \"Hi Ravi\" return karta hai.",
+        "key_points": [
+          "Default parameter values tabhi lagti hain jab caller woh argument omit kare.",
+          "Explicit value pass karne par default override ho jaata hai.",
+          "`def` mein default parameters hamesha required parameters ke BAAD aane chahiye."
+        ],
+        "game_explanations": {
+          "g1": "Explicit second argument \"Hi\" ko override karta hai.",
+          "g2": "False! Non-default parameter `name` default parameter `msg=\"Hi\"` ke baad nahi aa sakta (SyntaxError).",
+          "g3": "`name` ka koi default nahi hai, isliye omit karne par TypeError aata hai."
+        },
+        "voice_script": "Dekho, default arguments kitne handy hote hain! Yahan def greet(name, msg='Hi') mein msg ki default value 'Hi' hai. Jab hum greet('Ravi') call karte hain bina second argument ke, toh name ko 'Ravi' milta hai aur msg automatically 'Hi' le leta hai. Output aata hai 'Hi Ravi'! Agar aap second string pass karoge, toh woh default ko override kar degi. Bas ek rule yaad rakhna: default parameters hamesha right side mein aate hain. Samajh aaya? Nice!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">default arguments</prosody> kitne handy hote hain! <break time=\"300ms\"/> Yahan def greet(name, msg='Hi') mein msg ki default value 'Hi' hai. Jab hum greet('Ravi') call karte hain bina second argument ke, toh name ko 'Ravi' milta hai aur msg automatically 'Hi' le leta hai. Output aata hai 'Hi Ravi'! <break time=\"300ms\"/> Agar aap second string pass karoge, toh woh default ko override kar degi. Bas ek rule yaad rakhna: default parameters hamesha right side mein aate hain. Samajh aaya? Nice!</speak>",
+        "audio_file": "/audio/py-ch6-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch6-q4",
@@ -177,7 +432,10 @@
     "topic": "Positional vs Keyword Calls & SyntaxError Rule",
     "order": 4,
     "marks": null,
-    "prerequisites": ["py-ch6-q2", "py-ch6-q3"],
+    "prerequisites": [
+      "py-ch6-q2",
+      "py-ch6-q3"
+    ],
     "question": "Write a function bill(item, qty=1, price=10) returning 'item: qty*price'. Call it (i) all positional, (ii) all keyword in different order, (iii) item only, (iv) item + price only. Write outputs, and explain why `bill(item=\"Pen\", 3)` is invalid.",
     "simple_explanation": "All 4 valid calls work smoothly: `bill(\"Pen\", 3, 15)` -> `Pen: 45`, `bill(price=40, item=\"Book\", qty=2)` -> `Book: 80`, `bill(\"Eraser\")` -> `Eraser: 10`, `bill(\"Ink\", price=25)` -> `Ink: 25` (positional `item` + keyword `price`, skipping `qty` so `qty=1` default stays!). Why does `bill(item=\"Pen\", 3)` fail? Python's strict rule: **positional arguments MUST ALWAYS come BEFORE keyword arguments** (`SyntaxError`)!",
     "missing_basics": [
@@ -212,7 +470,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "What does `bill(\"Ink\", price=25)` return when `qty=1` by default? _____",
-        "acceptable_answers": ["Ink: 25", "\"Ink: 25\""],
+        "acceptable_answers": [
+          "Ink: 25",
+          "\"Ink: 25\""
+        ],
         "hint": "1 * 25 = 25.",
         "explanation": "qty stays default 1, so 1 * 25 = 25 -> \"Ink: 25\"."
       },
@@ -227,7 +488,84 @@
     "video_file": "",
     "video_title": "4 Ways to Call bill() & The Positional-First Rule",
     "video_duration_seconds": 45,
-    "video_script": "Visual: 4 valid calls output Pen:45, Book:80, Eraser:10, Ink:25; then `bill(item='Pen', 3)` lights up red SyntaxError.\nVoiceover: Look how flexible Python calls are on `def bill(item, qty=1, price=10):`! Pass all positional (`bill('Pen', 3, 15)` -> Pen: 45). Pass all keyword in any order (`Book: 80`). Pass just `'Eraser'` using both defaults (`Eraser: 10`). Or pass `'Ink', price=25` to skip qty (`Ink: 25`)! Only one rule is strict: positional MUST come BEFORE keyword—so `bill(item='Pen', 3)` is a SyntaxError!"
+    "video_script": "Visual: 4 valid calls output Pen:45, Book:80, Eraser:10, Ink:25; then `bill(item='Pen', 3)` lights up red SyntaxError.\nVoiceover: Look how flexible Python calls are on `def bill(item, qty=1, price=10):`! Pass all positional (`bill('Pen', 3, 15)` -> Pen: 45). Pass all keyword in any order (`Book: 80`). Pass just `'Eraser'` using both defaults (`Eraser: 10`). Or pass `'Ink', price=25` to skip qty (`Ink: 25`)! Only one rule is strict: positional MUST come BEFORE keyword—so `bill(item='Pen', 3)` is a SyntaxError!",
+    "languages": {
+      "en": {
+        "simple_explanation": "All 4 valid calls work smoothly: `bill(\"Pen\", 3, 15)` -> `Pen: 45`, `bill(price=40, item=\"Book\", qty=2)` -> `Book: 80`, `bill(\"Eraser\")` -> `Eraser: 10`, `bill(\"Ink\", price=25)` -> `Ink: 25` (positional `item` + keyword `price`, skipping `qty` so `qty=1` default stays!). Why does `bill(item=\"Pen\", 3)` fail? Python's strict rule: **positional arguments MUST ALWAYS come BEFORE keyword arguments** (`SyntaxError`)!",
+        "missing_basics": [
+          {
+            "term": "Positional Before Keyword Rule",
+            "explanation": "bill(\"Pen\", price=25) works (positional first, keyword second). bill(item=\"Pen\", 3) puts positional AFTER keyword -> SyntaxError!"
+          }
+        ],
+        "real_life_example": "Libraries like `matplotlib` and `pandas` mix 1–2 required positional inputs first followed by named keyword options (`color='red', alpha=0.5`).",
+        "funny_example": "Once you start naming arguments (`item=\"Pen\"`), Python forgets slot numbers—throwing a nameless `3` afterward makes Python yell `SyntaxError: positional argument follows keyword argument`!",
+        "exam_answer": "Function:\ndef bill(item, qty=1, price=10):\n    return item + \": \" + str(qty * price)\n\nCalls & Outputs:\n(i)   bill(\"Pen\", 3, 15)                    -> Pen: 45\n(ii)  bill(price=40, item=\"Book\", qty=2)    -> Book: 80\n(iii) bill(\"Eraser\")                        -> Eraser: 10\n(iv)  bill(\"Ink\", price=25)                 -> Ink: 25\n\nWhy `bill(item=\"Pen\", 3)` is invalid:\nRaises `SyntaxError: positional argument follows keyword argument` — Python requires all positional arguments to appear BEFORE any keyword argument.",
+        "key_points": [
+          "Positional arguments match by position; keyword arguments match by name.",
+          "Combining positional + keyword lets you skip middle defaults like qty in bill(\"Ink\", price=25).",
+          "Positional arguments MUST always precede keyword arguments (SyntaxError otherwise)."
+        ],
+        "game_explanations": {
+          "g1": "Positional argument 3 cannot follow keyword argument item=\"Pen\".",
+          "g2": "qty stays default 1, so 1 * 25 = 25 -> \"Ink: 25\".",
+          "g3": "True! item='Pen', qty=3, price=15."
+        },
+        "voice_script": "Look how flexible Python function calls are with bill(item, qty=1, price=10)! You can pass all positional arguments like bill('Pen', 3, 15) to get Pen: 45. You can pass all keyword arguments in any order to get Book: 80. You can pass just 'Eraser' and let both defaults kick in for Eraser: 10. Or you can mix them—'Ink', price=25—to skip qty and get Ink: 25! Just never break Python's golden rule: positional arguments must always come before keyword arguments. That's why bill(item='Pen', 3) throws a SyntaxError. Got it? Awesome!",
+        "ssml": "<speak>Look how flexible Python function calls are with bill(item, qty=1, price=10)! <break time=\"300ms\"/> You can pass all positional arguments to get Pen: 45. You can pass all keyword arguments in any order to get Book: 80. You can pass just 'Eraser' and let both defaults kick in for Eraser: 10. <break time=\"300ms\"/> Or you can mix them, 'Ink' and price=25, to skip qty and get Ink: 25! <break time=\"300ms\"/> Just never break Python's golden rule: <prosody rate=\"92%\">positional arguments must always come before keyword arguments</prosody>. That's why bill(item='Pen', 3) throws a <prosody rate=\"92%\">SyntaxError</prosody>. Got it? Awesome!</speak>",
+        "audio_file": "/audio/py-ch6-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "सभी 4 सही calls आराम से चलती हैं: `bill(\"Pen\", 3, 15)` -> `Pen: 45`, `bill(price=40, item=\"Book\", qty=2)` -> `Book: 80`, `bill(\"Eraser\")` -> `Eraser: 10`, `bill(\"Ink\", price=25)` -> `Ink: 25` (positional `item` + keyword `price`, जिससे `qty=1` default बना रहता है!)। `bill(item=\"Pen\", 3)` क्यों fail होता है? Python का सख़्त नियम: **positional arguments हमेशा keyword arguments से पहले आने चाहिए** (`SyntaxError`)!",
+        "missing_basics": [
+          {
+            "term": "Positional पहले, Keyword बाद में",
+            "explanation": "bill(\"Pen\", price=25) सही है (positional पहले, keyword बाद में)। bill(item=\"Pen\", 3) में positional बाद में आया -> SyntaxError!"
+          }
+        ],
+        "real_life_example": "`matplotlib` और `pandas` जैसी libraries पहले 1–2 positional inputs लेती हैं और बाद में named keyword options (`color='red', alpha=0.5`)।",
+        "funny_example": "एक बार जब आप नाम लिखना शुरू कर देते हैं (`item=\"Pen\"`), तो Python जगह की गिनती भूल जाता है—उसके बाद बिना नाम का `3` फेंकने पर Python `SyntaxError` दे देता है!",
+        "exam_answer": "Function:\ndef bill(item, qty=1, price=10):\n    return item + \": \" + str(qty * price)\n\nCalls और Outputs:\n(i)   bill(\"Pen\", 3, 15)                    -> Pen: 45\n(ii)  bill(price=40, item=\"Book\", qty=2)    -> Book: 80\n(iii) bill(\"Eraser\")                        -> Eraser: 10\n(iv)  bill(\"Ink\", price=25)                 -> Ink: 25\n\n`bill(item=\"Pen\", 3)` गलत क्यों है:\nयह `SyntaxError: positional argument follows keyword argument` देता है — Python में सभी positional arguments किसी भी keyword argument से पहले आने ज़रूरी हैं।",
+        "key_points": [
+          "Positional arguments जगह से जुड़ते हैं; keyword arguments नाम से जुड़ते हैं।",
+          "Positional + keyword मिलाकर आप बीच के defaults (जैसे qty) छोड़ सकते हैं।",
+          "Positional arguments हमेशा keyword arguments से पहले आने चाहिए (वरना SyntaxError)।"
+        ],
+        "game_explanations": {
+          "g1": "Keyword argument item=\"Pen\" के बाद positional argument 3 नहीं आ सकता।",
+          "g2": "qty default 1 रहता है, तो 1 * 25 = 25 -> \"Ink: 25\"।",
+          "g3": "True! item='Pen', qty=3, price=15."
+        },
+        "voice_script": "देखो bill(item, qty=1, price=10) को हम चार अलग तरीकों से call कर सकते हैं! चारों positional दो तो Pen: 45, चारों keyword से किसी भी क्रम में दो तो Book: 80, सिर्फ़ 'Eraser' दो तो दोनों defaults से Eraser: 10, और 'Ink', price=25 दो तो बीच का qty छूटकर Ink: 25 बनता है! बस एक पक्का नियम याद रखो: positional arguments हमेशा keyword arguments से पहले आने चाहिए। इसलिए bill(item='Pen', 3) में SyntaxError आ जाता है। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो bill(item, qty=1, price=10) को हम चार अलग तरीकों से call कर सकते हैं! <break time=\"300ms\"/> चारों positional दो तो Pen: 45, चारों keyword से किसी भी क्रम में दो तो Book: 80, सिर्फ़ 'Eraser' दो तो Eraser: 10, और 'Ink', price=25 दो तो Ink: 25 बनता है! <break time=\"300ms\"/> बस एक पक्का नियम याद रखो: <prosody rate=\"92%\">positional arguments हमेशा keyword arguments से पहले आने चाहिए</prosody>। इसलिए bill(item='Pen', 3) में <prosody rate=\"92%\">SyntaxError</prosody> आ जाता है। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch6-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Saare 4 valid calls smoothly chalte hain: `bill(\"Pen\", 3, 15)` -> `Pen: 45`, `bill(price=40, item=\"Book\", qty=2)` -> `Book: 80`, `bill(\"Eraser\")` -> `Eraser: 10`, `bill(\"Ink\", price=25)` -> `Ink: 25` (positional `item` + keyword `price`, `qty` skip kiya toh `qty=1` default raha!). `bill(item=\"Pen\", 3)` kyun fail hota hai? Python ka strict rule: **positional arguments HAMESHA keyword arguments se PEHLE aane chahiye** (`SyntaxError`)!",
+        "missing_basics": [
+          {
+            "term": "Positional Before Keyword Rule",
+            "explanation": "bill(\"Pen\", price=25) chalta hai (positional pehle, keyword baad mein). bill(item=\"Pen\", 3) positional ko keyword ke BAAD rakhta hai -> SyntaxError!"
+          }
+        ],
+        "real_life_example": "`matplotlib` aur `pandas` jaisi libraries pehle 1–2 required positional inputs leti hain aur baad mein named keyword options (`color='red', alpha=0.5`).",
+        "funny_example": "Ek baar aapne naam lena shuru kiya (`item=\"Pen\"`), Python slot numbers bhool jaata hai—uske baad bina naam ka `3` bhejne par Python bolta hai `SyntaxError: positional argument follows keyword argument`!",
+        "exam_answer": "Function:\ndef bill(item, qty=1, price=10):\n    return item + \": \" + str(qty * price)\n\nCalls & Outputs:\n(i)   bill(\"Pen\", 3, 15)                    -> Pen: 45\n(ii)  bill(price=40, item=\"Book\", qty=2)    -> Book: 80\n(iii) bill(\"Eraser\")                        -> Eraser: 10\n(iv)  bill(\"Ink\", price=25)                 -> Ink: 25\n\nWhy `bill(item=\"Pen\", 3)` is invalid:\n`SyntaxError: positional argument follows keyword argument` raise hota hai — Python mein saare positional arguments kisi bhi keyword argument se PEHLE aane zaroori hain.",
+        "key_points": [
+          "Positional arguments position se match hote hain; keyword arguments naam se.",
+          "Positional + keyword mix karke aap middle defaults skip kar sakte ho jaise bill(\"Ink\", price=25).",
+          "Positional arguments HAMESHA keyword arguments se pehle aane chahiye (warna SyntaxError)."
+        ],
+        "game_explanations": {
+          "g1": "Keyword argument item=\"Pen\" ke baad positional argument 3 nahi aa sakta.",
+          "g2": "qty default 1 rehta hai, toh 1 * 25 = 25 -> \"Ink: 25\".",
+          "g3": "True! item='Pen', qty=3, price=15."
+        },
+        "voice_script": "Dekho bill(item, qty=1, price=10) ko call karne ke chaar tareeke! All positional do toh Pen: 45, all keyword kisi bhi order mein do toh Book: 80, sirf 'Eraser' do toh dono defaults se Eraser: 10, aur 'Ink', price=25 do toh qty skip hoke Ink: 25! Bas ek strict rule yaad rakhna: positional arguments hamesha keyword arguments se pehle aane chahiye. Isliye bill(item='Pen', 3) SyntaxError deta hai. Samajh aaya? Bahut acche!",
+        "ssml": "<speak>Dekho bill(item, qty=1, price=10) ko call karne ke chaar tareeke! <break time=\"300ms\"/> All positional do toh Pen: 45, all keyword kisi bhi order mein do toh Book: 80, sirf 'Eraser' do toh Eraser: 10, aur 'Ink', price=25 do toh Ink: 25! <break time=\"300ms\"/> Bas ek strict rule yaad rakhna: <prosody rate=\"92%\">positional arguments hamesha keyword arguments se pehle aane chahiye</prosody>. Isliye bill(item='Pen', 3) <prosody rate=\"92%\">SyntaxError</prosody> deta hai. Samajh aaya? Bahut acche!</speak>",
+        "audio_file": "/audio/py-ch6-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch6-q5",
@@ -237,7 +575,9 @@
     "topic": "Packing Extra Positional Args into a Tuple (*rest)",
     "order": 5,
     "marks": null,
-    "prerequisites": ["py-ch6-q4"],
+    "prerequisites": [
+      "py-ch6-q4"
+    ],
     "question": "Predict the output of the following code:\ndef show(first, *rest):\n    print(first, rest)\n\nshow(1, 2, 3)\na) 1 [2, 3]\nb) 1 (2, 3)\nc) (1, 2, 3)\nd) Error",
     "simple_explanation": "`first` catches the first argument (`1`), and `*rest` scoops up ALL remaining positional arguments into a **TUPLE** `(2, 3)`—NOT a list! So `print(first, rest)` outputs `1 (2, 3)`!",
     "missing_basics": [
@@ -259,7 +599,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "What data structure does `*rest` always create inside `def show(first, *rest):`?",
-        "options": ["list", "tuple", "set", "dict"],
+        "options": [
+          "list",
+          "tuple",
+          "set",
+          "dict"
+        ],
         "answer_index": 1,
         "explanation": "*args / *rest always packs remaining positional arguments into a tuple."
       },
@@ -267,7 +612,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "If you call `show(1)` with no extra arguments, what is `rest`? _____",
-        "acceptable_answers": ["()"],
+        "acceptable_answers": [
+          "()"
+        ],
         "hint": "Empty tuple.",
         "explanation": "No extra arguments produce the empty tuple ()."
       },
@@ -282,7 +629,84 @@
     "video_file": "",
     "video_title": "*rest Collects Extras Into a Tuple (Not a List!)",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Call show(1, 2, 3) routes 1 into `first` and funnels 2, 3 into tuple (2, 3) for `*rest`.\nVoiceover: Look at `def show(first, *rest):` called with `1, 2, 3`! `first` grabs `1`. And what does `*rest` do with `2` and `3`? It packs them into a TUPLE—not a list! So `print(first, rest)` outputs `1 (2, 3)`. Even with zero extra arguments, `*rest` gives an empty tuple `()`!"
+    "video_script": "Visual: Call show(1, 2, 3) routes 1 into `first` and funnels 2, 3 into tuple (2, 3) for `*rest`.\nVoiceover: Look at `def show(first, *rest):` called with `1, 2, 3`! `first` grabs `1`. And what does `*rest` do with `2` and `3`? It packs them into a TUPLE—not a list! So `print(first, rest)` outputs `1 (2, 3)`. Even with zero extra arguments, `*rest` gives an empty tuple `()`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`first` catches the first argument (`1`), and `*rest` scoops up ALL remaining positional arguments into a **TUPLE** `(2, 3)`—NOT a list! So `print(first, rest)` outputs `1 (2, 3)`!",
+        "missing_basics": [
+          {
+            "term": "*args Always Creates a Tuple",
+            "explanation": "Even if 0 extra args are passed, *rest is an empty tuple (); with extras, it's always a tuple (not a list)."
+          }
+        ],
+        "real_life_example": "Python's built-in `print(a, b, c, ...)` uses `*objects` to accept any number of values at once!",
+        "funny_example": "Careful: option `a) 1 [2, 3]` tries to trick you into thinking `*rest` makes a list—`*` in function parameters ALWAYS packs a **tuple** `(2, 3)`!",
+        "exam_answer": "Correct Option: b) 1 (2, 3)\n\nExplanation:\n- `first` binds to 1.\n- `*rest` packs all remaining positional arguments into a tuple `(2, 3)`.\n- `print(first, rest)` prints `1 (2, 3)`.",
+        "key_points": [
+          "*rest collects extra positional arguments into a tuple (not a list).",
+          "first gets 1, rest gets (2, 3).",
+          "If called as show(1), rest is empty tuple ()."
+        ],
+        "game_explanations": {
+          "g1": "*args / *rest always packs remaining positional arguments into a tuple.",
+          "g2": "No extra arguments produce the empty tuple ().",
+          "g3": "False! `args` and `rest` are conventions; any valid variable name after `*` works."
+        },
+        "voice_script": "Let's check out how *rest works in def show(first, *rest)! When we call show(1, 2, 3), the first argument 1 goes straight into first. Then *rest scoops up all the leftover positional values—2 and 3—and packs them together. Now here's the exam trick: does it pack them into a list or a tuple? Always a tuple! So print(first, rest) outputs 1 followed by (2, 3). Even if you pass nothing extra, rest is an empty tuple (). Got it? Nice!",
+        "ssml": "<speak>Let's check out how *rest works in def show(first, *rest)! <break time=\"300ms\"/> When we call show(1, 2, 3), the first argument 1 goes straight into first. Then *rest scoops up all the leftover positional values, 2 and 3, and packs them together. <break time=\"300ms\"/> Now here's the exam trick: does it pack them into a list or a tuple? Always a <prosody rate=\"92%\">tuple</prosody>! <break time=\"300ms\"/> So print(first, rest) outputs 1 followed by (2, 3). Even if you pass nothing extra, rest is an empty tuple. Got it? Nice!</speak>",
+        "audio_file": "/audio/py-ch6-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`first` पहला argument (`1`) पकड़ता है, और `*rest` बाकी बचे सारे positional arguments को एक **TUPLE** `(2, 3)` में भर लेता है—list में नहीं! इसलिए `print(first, rest)` `1 (2, 3)` print करता है!",
+        "missing_basics": [
+          {
+            "term": "*args हमेशा एक Tuple बनाता है",
+            "explanation": "अगर 0 extra args भी दिए जाएँ, तो *rest एक खाली tuple () होता है; extra होने पर भी हमेशा tuple ही बनता है (list नहीं)।"
+          }
+        ],
+        "real_life_example": "Python का built-in `print(a, b, c, ...)` भी एक साथ कितनी भी values लेने के लिए `*objects` का इस्तेमाल करता है!",
+        "funny_example": "सावधान: option `a) 1 [2, 3]` आपको फँसाने के लिए list दिखाता है—function parameters में `*` हमेशा एक **tuple** `(2, 3)` बनाता है!",
+        "exam_answer": "सही विकल्प: b) 1 (2, 3)\n\nव्याख्या:\n- `first` को 1 मिलता है।\n- `*rest` बाकी सभी positional arguments को एक tuple `(2, 3)` में पैक करता है।\n- `print(first, rest)` `1 (2, 3)` print करता है।",
+        "key_points": [
+          "*rest extra positional arguments को एक tuple में इकट्ठा करता है (list में नहीं)।",
+          "first को 1 और rest को (2, 3) मिलता है।",
+          "अगर show(1) call करें, तो rest खाली tuple () होगा।"
+        ],
+        "game_explanations": {
+          "g1": "*args / *rest हमेशा बचे हुए positional arguments को tuple में पैक करता है।",
+          "g2": "कोई extra argument न होने पर खाली tuple () बनता है।",
+          "g3": "False! `args` और `rest` बस नाम हैं; `*` के बाद कोई भी सही variable नाम चल सकता है।"
+        },
+        "voice_script": "देखो def show(first, *rest) में *rest क्या कमाल करता है! जब हम show(1, 2, 3) चलाते हैं, तो पहला नंबर 1 सीधा first में चला जाता है। और बाकी बचे 2 और 3 को *rest एक साथ समेट लेता है। अब exam का असली सवाल: ये list बनेगी या tuple? हमेशा tuple! इसलिए print(first, rest) से 1 और (2, 3) print होता है। और अगर कुछ extra न भेजें, तो rest खाली tuple () बन जाता है। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो def show(first, *rest) में *rest क्या कमाल करता है! <break time=\"300ms\"/> जब हम show(1, 2, 3) चलाते हैं, तो पहला नंबर 1 सीधा first में चला जाता है। और बाकी बचे 2 और 3 को *rest एक साथ समेट लेता है। <break time=\"300ms\"/> अब exam का असली सवाल: ये list बनेगी या tuple? हमेशा <prosody rate=\"92%\">tuple</prosody>! <break time=\"300ms\"/> इसलिए print(first, rest) से 1 और (2, 3) print होता है। और अगर कुछ extra न भेजें, तो rest खाली tuple बन जाता है। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch6-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`first` pehla argument (`1`) catch karta hai, aur `*rest` baaki saare positional arguments ko ek **TUPLE** `(2, 3)` mein pack kar deta hai—list mein NAHI! Toh `print(first, rest)` `1 (2, 3)` output deta hai!",
+        "missing_basics": [
+          {
+            "term": "*args Hamesha Ek Tuple Banata Hai",
+            "explanation": "Agar 0 extra args bhi pass hon, toh *rest empty tuple () hota hai; extras hone par bhi hamesha tuple hi banta hai (list nahi)."
+          }
+        ],
+        "real_life_example": "Python ka built-in `print(a, b, c, ...)` bhi kitni bhi values ek saath lene ke liye `*objects` use karta hai!",
+        "funny_example": "Careful: option `a) 1 [2, 3]` aapko trick karne ki koshish karta hai ki `*rest` list banata hai—function parameters mein `*` HAMESHA ek **tuple** `(2, 3)` pack karta hai!",
+        "exam_answer": "Correct Option: b) 1 (2, 3)\n\nExplanation:\n- `first` 1 se bind hota hai.\n- `*rest` saare remaining positional arguments ko ek tuple `(2, 3)` mein pack karta hai.\n- `print(first, rest)` `1 (2, 3)` print karta hai.",
+        "key_points": [
+          "*rest extra positional arguments ko tuple mein collect karta hai (list mein nahi).",
+          "first ko 1 milta hai, rest ko (2, 3).",
+          "Agar show(1) call karein, toh rest empty tuple () hota hai."
+        ],
+        "game_explanations": {
+          "g1": "*args / *rest hamesha remaining positional arguments ko tuple mein pack karta hai.",
+          "g2": "Koi extra arguments na hone par empty tuple () banta hai.",
+          "g3": "False! `args` aur `rest` bas conventions hain; `*` ke baad koi bhi valid variable name chalega."
+        },
+        "voice_script": "Dekho def show(first, *rest) kaise kaam karta hai! Jab hum show(1, 2, 3) call karte hain, toh 1 seedha first mein jaata hai. Aur *rest baaki bache saare positional values, 2 aur 3, ko pakad leta hai. Ab exam trap: yeh list banata hai ya tuple? Hamesha tuple! Isliye print(first, rest) ka output aata hai 1 (2, 3). Aur agar koi extra argument na do, toh rest empty tuple () hota hai. Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho def show(first, *rest) kaise kaam karta hai! <break time=\"300ms\"/> Jab hum show(1, 2, 3) call karte hain, toh 1 seedha first mein jaata hai. Aur *rest baaki bache saare positional values, 2 aur 3, ko pakad leta hai. <break time=\"300ms\"/> Ab exam trap: yeh list banata hai ya tuple? Hamesha <prosody rate=\"92%\">tuple</prosody>! <break time=\"300ms\"/> Isliye print(first, rest) ka output aata hai 1 (2, 3). Aur agar koi extra argument na do, toh rest empty tuple hota hai. Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/py-ch6-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch6-q6",
@@ -292,7 +716,9 @@
     "topic": "*args (Tuple) & **kwargs (Dictionary) Output",
     "order": 6,
     "marks": null,
-    "prerequisites": ["py-ch6-q5"],
+    "prerequisites": [
+      "py-ch6-q5"
+    ],
     "question": "Explain variable-length positional arguments (*args) and keyword arguments (**kwargs) in a function. Write the output:\ndef show(*args): print(args)\ndef info(**kwargs): print(kwargs)\nshow(1, 2, 3)\ninfo(a=1, b=2)",
     "simple_explanation": "Single star `*args` catches any number of **positional** values and packs them into a **tuple** `(1, 2, 3)`. Double star `**kwargs` catches any number of **named keyword** pairs `key=value` and packs them into a **dictionary** `{'a': 1, 'b': 2}`! Super handy when you don't know how many options a caller will pass!",
     "missing_basics": [
@@ -315,8 +741,14 @@
         "type": "match",
         "prompt": "Match *args and **kwargs to their container type and inputs",
         "pairs": [
-          { "left": "*args", "right": "Tuple of extra positional values" },
-          { "left": "**kwargs", "right": "Dictionary of extra key=value arguments" }
+          {
+            "left": "*args",
+            "right": "Tuple of extra positional values"
+          },
+          {
+            "left": "**kwargs",
+            "right": "Dictionary of extra key=value arguments"
+          }
         ],
         "explanation": "1 star = tuple; 2 stars = dictionary."
       },
@@ -324,7 +756,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "Calling `info(a=1, b=2)` where `def info(**kwargs): print(kwargs)` prints _____.",
-        "acceptable_answers": ["{'a': 1, 'b': 2}", "{'a':1,'b':2}"],
+        "acceptable_answers": [
+          "{'a': 1, 'b': 2}",
+          "{'a':1,'b':2}"
+        ],
         "hint": "A dictionary with string keys 'a' and 'b'.",
         "explanation": "**kwargs packs keyword arguments into {'a': 1, 'b': 2}."
       },
@@ -339,7 +774,84 @@
     "video_file": "",
     "video_title": "*args (Tuple) vs **kwargs (Dict) in 35s",
     "video_duration_seconds": 35,
-    "video_script": "Visual: show(1, 2, 3) fills tuple (1, 2, 3); info(a=1, b=2) fills dict {'a': 1, 'b': 2}.\nVoiceover: Remember the star count! ONE star `*args` catches any number of positional values and packs them into a tuple: `show(1, 2, 3)` prints `(1, 2, 3)`. TWO stars `**kwargs` catches any number of `key=value` pairs and packs them into a dictionary: `info(a=1, b=2)` prints `{'a': 1, 'b': 2}`! Together, always put `*args` before `**kwargs`."
+    "video_script": "Visual: show(1, 2, 3) fills tuple (1, 2, 3); info(a=1, b=2) fills dict {'a': 1, 'b': 2}.\nVoiceover: Remember the star count! ONE star `*args` catches any number of positional values and packs them into a tuple: `show(1, 2, 3)` prints `(1, 2, 3)`. TWO stars `**kwargs` catches any number of `key=value` pairs and packs them into a dictionary: `info(a=1, b=2)` prints `{'a': 1, 'b': 2}`! Together, always put `*args` before `**kwargs`.",
+    "languages": {
+      "en": {
+        "simple_explanation": "Single star `*args` catches any number of **positional** values and packs them into a **tuple** `(1, 2, 3)`. Double star `**kwargs` catches any number of **named keyword** pairs `key=value` and packs them into a **dictionary** `{'a': 1, 'b': 2}`! Super handy when you don't know how many options a caller will pass!",
+        "missing_basics": [
+          {
+            "term": "Order When Using Both: (pos, *args, **kwargs)",
+            "explanation": "If a function takes both, *args MUST come before **kwargs."
+          }
+        ],
+        "real_life_example": "Wrapper functions, loggers, and API request builders forward flexible options cleanly using `*args, **kwargs`.",
+        "funny_example": "1 star `*args` -> 1-dimensional tuple `(1, 2, 3)`. 2 stars `**kwargs` -> 2-part key:value dictionary `{'a': 1, 'b': 2}`!",
+        "exam_answer": "Explanation:\n- *args (arbitrary positional arguments): Collects any number of positional arguments into a tuple.\n- **kwargs (arbitrary keyword arguments): Collects any number of key=value keyword arguments into a dictionary.\n\nExact Output:\n(1, 2, 3)\n{'a': 1, 'b': 2}",
+        "key_points": [
+          "*args packs positional arguments into a tuple -> (1, 2, 3).",
+          "**kwargs packs keyword arguments into a dict -> {'a': 1, 'b': 2}.",
+          "Together, order is always (*args, **kwargs)."
+        ],
+        "game_explanations": {
+          "g1": "1 star = tuple; 2 stars = dictionary.",
+          "g2": "**kwargs packs keyword arguments into {'a': 1, 'b': 2}.",
+          "g3": "False! *args only accepts positional arguments; keyword x=1 raises TypeError unless **kwargs is present."
+        },
+        "voice_script": "Here's an easy way to never mix up *args and **kwargs—just count the stars! One star, *args, catches any number of positional values and packs them into a tuple. So show(1, 2, 3) prints (1, 2, 3). Two stars, **kwargs, catches any number of key=value keyword pairs and packs them into a dictionary! So info(a=1, b=2) prints {'a': 1, 'b': 2}. And if you ever use both in the same function, *args always comes before **kwargs. Got it? You're crushing it!",
+        "ssml": "<speak>Here's an easy way to never mix up <prosody rate=\"92%\">*args</prosody> and <prosody rate=\"92%\">**kwargs</prosody>: just count the stars! <break time=\"300ms\"/> One star, *args, catches any number of positional values and packs them into a <prosody rate=\"92%\">tuple</prosody>. So show(1, 2, 3) prints (1, 2, 3). <break time=\"300ms\"/> Two stars, **kwargs, catches any number of key=value keyword pairs and packs them into a <prosody rate=\"92%\">dictionary</prosody>! So info(a=1, b=2) prints {'a': 1, 'b': 2}. <break time=\"300ms\"/> And if you ever use both in the same function, *args always comes before **kwargs. Got it? You're crushing it!</speak>",
+        "audio_file": "/audio/py-ch6-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "एक तारा `*args` कितनी भी **positional** values को पकड़कर एक **tuple** `(1, 2, 3)` में पैक करता है। दो तारे `**kwargs` कितने भी **named keyword** जोड़ों `key=value` को पकड़कर एक **dictionary** `{'a': 1, 'b': 2}` में पैक करते हैं! जब पता न हो कि caller कितने options भेजेगा, तब ये बहुत काम आते हैं!",
+        "missing_basics": [
+          {
+            "term": "दोनों साथ हों तो क्रम: (pos, *args, **kwargs)",
+            "explanation": "अगर किसी function में दोनों हों, तो *args हमेशा **kwargs से पहले आना चाहिए।"
+          }
+        ],
+        "real_life_example": "Wrapper functions, loggers, और API request builders `*args, **kwargs` से कितने भी options आसानी से आगे भेजते हैं।",
+        "funny_example": "1 star `*args` -> 1-हिस्से वाला tuple `(1, 2, 3)`। 2 stars `**kwargs` -> 2-हिस्सों वाली key:value dictionary `{'a': 1, 'b': 2}`!",
+        "exam_answer": "व्याख्या:\n- *args (arbitrary positional arguments): कितने भी positional arguments को एक tuple में इकट्ठा करता है।\n- **kwargs (arbitrary keyword arguments): कितने भी key=value keyword arguments को एक dictionary में इकट्ठा करता है।\n\nसटीक Output:\n(1, 2, 3)\n{'a': 1, 'b': 2}",
+        "key_points": [
+          "*args positional arguments को tuple में पैक करता है -> (1, 2, 3)।",
+          "**kwargs keyword arguments को dict में पैक करता है -> {'a': 1, 'b': 2}।",
+          "साथ होने पर क्रम हमेशा (*args, **kwargs) रहता है।"
+        ],
+        "game_explanations": {
+          "g1": "1 star = tuple; 2 stars = dictionary.",
+          "g2": "**kwargs keyword arguments को {'a': 1, 'b': 2} में पैक करता है।",
+          "g3": "False! *args सिर्फ़ positional arguments लेता है; **kwargs न हो तो x=1 से TypeError आएगा।"
+        },
+        "voice_script": "*args और **kwargs को याद रखने का सबसे आसान तरीका है—बस stars गिन लो! एक star वाला *args कितनी भी positional values लेता है और उन्हें tuple में डाल देता है, इसलिए show(1, 2, 3) से (1, 2, 3) print होता है। दो star वाला **kwargs कितने भी key=value pairs लेता है और उन्हें dictionary में डाल देता है, इसलिए info(a=1, b=2) से {'a': 1, 'b': 2} print होता है। दोनों साथ हों, तो *args हमेशा पहले आता है। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak><prosody rate=\"92%\">*args</prosody> और <prosody rate=\"92%\">**kwargs</prosody> को याद रखने का सबसे आसान तरीका है, बस stars गिन लो! <break time=\"300ms\"/> एक star वाला *args कितनी भी positional values लेता है और उन्हें <prosody rate=\"92%\">tuple</prosody> में डाल देता है, इसलिए show(1, 2, 3) से (1, 2, 3) print होता है। <break time=\"300ms\"/> दो star वाला **kwargs कितने भी key=value pairs लेता है और उन्हें <prosody rate=\"92%\">dictionary</prosody> में डाल देता है, इसलिए info(a=1, b=2) से {'a': 1, 'b': 2} print होता है। <break time=\"300ms\"/> दोनों साथ हों, तो *args हमेशा पहले आता है। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch6-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Single star `*args` kitni bhi **positional** values catch karke ek **tuple** `(1, 2, 3)` mein pack karta hai. Double star `**kwargs` kitne bhi **named keyword** pairs `key=value` catch karke ek **dictionary** `{'a': 1, 'b': 2}` mein pack karta hai! Jab pata na ho ki caller kitne options pass karega, tab yeh super handy hai!",
+        "missing_basics": [
+          {
+            "term": "Dono Saath Use Karne Par Order: (pos, *args, **kwargs)",
+            "explanation": "Agar function dono le raha hai, toh *args HAMESHA **kwargs se pehle aana chahiye."
+          }
+        ],
+        "real_life_example": "Wrapper functions, loggers, aur API request builders `*args, **kwargs` use karke flexible options cleanly forward karte hain.",
+        "funny_example": "1 star `*args` -> 1-dimensional tuple `(1, 2, 3)`. 2 stars `**kwargs` -> 2-part key:value dictionary `{'a': 1, 'b': 2}`!",
+        "exam_answer": "Explanation:\n- *args (arbitrary positional arguments): Kitne bhi positional arguments ko ek tuple mein collect karta hai.\n- **kwargs (arbitrary keyword arguments): Kitne bhi key=value keyword arguments ko ek dictionary mein collect karta hai.\n\nExact Output:\n(1, 2, 3)\n{'a': 1, 'b': 2}",
+        "key_points": [
+          "*args positional arguments ko tuple mein pack karta hai -> (1, 2, 3).",
+          "**kwargs keyword arguments ko dict mein pack karta hai -> {'a': 1, 'b': 2}.",
+          "Saath mein order hamesha (*args, **kwargs) hota hai."
+        ],
+        "game_explanations": {
+          "g1": "1 star = tuple; 2 stars = dictionary.",
+          "g2": "**kwargs keyword arguments ko {'a': 1, 'b': 2} mein pack karta hai.",
+          "g3": "False! *args sirf positional arguments accept karta hai; **kwargs ke bina x=1 TypeError dega."
+        },
+        "voice_script": "*args aur **kwargs ko yaad rakhne ka best shortcut hai: stars count karo! Ek star *args kitni bhi positional values ko ek tuple mein pack karta hai, toh show(1, 2, 3) print karega (1, 2, 3). Do star **kwargs kitne bhi key=value pairs ko ek dictionary mein pack karta hai, toh info(a=1, b=2) print karega {'a': 1, 'b': 2}. Aur agar dono saath hon, toh *args hamesha **kwargs se pehle aata hai! Samajh aaya? Nice!",
+        "ssml": "<speak><prosody rate=\"92%\">*args</prosody> aur <prosody rate=\"92%\">**kwargs</prosody> ko yaad rakhne ka best shortcut hai: stars count karo! <break time=\"300ms\"/> Ek star *args kitni bhi positional values ko ek <prosody rate=\"92%\">tuple</prosody> mein pack karta hai, toh show(1, 2, 3) print karega (1, 2, 3). <break time=\"300ms\"/> Do star **kwargs kitne bhi key=value pairs ko ek <prosody rate=\"92%\">dictionary</prosody> mein pack karta hai, toh info(a=1, b=2) print karega {'a': 1, 'b': 2}. <break time=\"300ms\"/> Aur agar dono saath hon, toh *args hamesha **kwargs se pehle aata hai! Samajh aaya? Nice!</speak>",
+        "audio_file": "/audio/py-ch6-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch6-q7",
@@ -349,7 +861,9 @@
     "topic": "Local vs Global Scope & the `global` Keyword",
     "order": 7,
     "marks": null,
-    "prerequisites": ["py-ch6-q2"],
+    "prerequisites": [
+      "py-ch6-q2"
+    ],
     "question": "Explain local and global variables and the use of the global keyword. Write the output:\ncount = 10\ndef show():\n    count = 5\n    print(\"Inside:\", count)\ndef change():\n    global count\n    count = count + 1\nshow()\nprint(\"Outside:\", count)\nchange()\nprint(\"After change:\", count)",
     "simple_explanation": "Assigning `count = 5` inside `show()` does NOT touch the outer `count = 10`—it creates a separate **local** `count` that dies when `show()` exits, so outside `count` is STILL `10`! Only adding `global count` inside `change()` tells Python: 'Don't create a local variable—actually edit the outer global `count` (`10 -> 11`)!'",
     "missing_basics": [
@@ -371,7 +885,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "Right after `show()` runs, `print(\"Outside:\", count)` prints Outside: _____.",
-        "acceptable_answers": ["10", "ten"],
+        "acceptable_answers": [
+          "10",
+          "ten"
+        ],
         "hint": "show() only modified a local variable.",
         "explanation": "Global count remained 10."
       },
@@ -386,7 +903,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "Which keyword lets a function modify a variable defined at module/global scope?",
-        "options": ["outer", "public", "global", "shared"],
+        "options": [
+          "outer",
+          "public",
+          "global",
+          "shared"
+        ],
         "answer_index": 2,
         "explanation": "`global var_name` allows modifying a module-level variable."
       }
@@ -394,7 +916,84 @@
     "video_file": "",
     "video_title": "Local Shadowing vs global Keyword Trace",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Global box `count=10` sits outside; `show()` makes temporary local `count=5` (prints Inside:5, Outside stays 10); `change()` uses `global count` to bump global box to 11.\nVoiceover: Why doesn't `count = 5` inside `show()` change the global `count = 10`? Because assigning inside a function creates a separate LOCAL variable! So `show()` prints `Inside: 5`, and outside is STILL `10`. To actually modify the outer variable, `change()` writes `global count` first—now `count = count + 1` updates the global variable to `11`!"
+    "video_script": "Visual: Global box `count=10` sits outside; `show()` makes temporary local `count=5` (prints Inside:5, Outside stays 10); `change()` uses `global count` to bump global box to 11.\nVoiceover: Why doesn't `count = 5` inside `show()` change the global `count = 10`? Because assigning inside a function creates a separate LOCAL variable! So `show()` prints `Inside: 5`, and outside is STILL `10`. To actually modify the outer variable, `change()` writes `global count` first—now `count = count + 1` updates the global variable to `11`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Assigning `count = 5` inside `show()` does NOT touch the outer `count = 10`—it creates a separate **local** `count` that dies when `show()` exits, so outside `count` is STILL `10`! Only adding `global count` inside `change()` tells Python: 'Don't create a local variable—actually edit the outer global `count` (`10 -> 11`)!'",
+        "missing_basics": [
+          {
+            "term": "Reading Global vs Modifying Global",
+            "explanation": "Functions can READ global variables without the `global` keyword, but assigning to a global name creates a local variable UNLESS `global name` is declared."
+          }
+        ],
+        "real_life_example": "Prefer passing arguments and using `return` instead of `global` in real apps so functions stay predictable and easy to test.",
+        "funny_example": "`show()` declaring `count = 5` is like someone inside a room saying 'My name is Count now'—the global Count outside (`10`) doesn't change at all unless you shout `global count`!",
+        "exam_answer": "Local vs Global:\n- Global variable: Defined outside functions; readable anywhere in the module.\n- Local variable: Assigned inside a function; exists only during that function call.\n- `global` keyword: Allows a function to rebind/modify a global variable instead of creating a local one.\n\nExact Output:\nInside: 5\nOutside: 10\nAfter change: 11",
+        "key_points": [
+          "show() creates a separate local count = 5; outer global count stays 10.",
+          "change() uses `global count` to increment the outer global count to 11.",
+          "Exact output: Inside: 5, Outside: 10, After change: 11."
+        ],
+        "game_explanations": {
+          "g1": "Global count remained 10.",
+          "g2": "False! Assigning to `count` makes Python treat `count` as local, raising UnboundLocalError.",
+          "g3": "`global var_name` allows modifying a module-level variable."
+        },
+        "voice_script": "Let's see why local variables don't touch global ones unless you say so! Outside, count is 10. Inside show(), we write count = 5. That creates a brand-new local count that only lives inside show(). So show() prints Inside: 5, and outside count is still 10! Next, look at change(). It writes global count first, which tells Python to edit the outer count directly. So count = count + 1 updates it to 11! Output: Inside: 5, Outside: 10, After change: 11. Got it? Great!",
+        "ssml": "<speak>Let's see why local variables don't touch global ones unless you say so! <break time=\"300ms\"/> Outside, count is 10. Inside show(), we write count = 5. That creates a brand-new <prosody rate=\"92%\">local</prosody> count that only lives inside show(). So show() prints Inside: 5, and outside count is still 10! <break time=\"300ms\"/> Next, look at change(). It writes <prosody rate=\"92%\">global count</prosody> first, which tells Python to edit the outer count directly. So count = count + 1 updates it to 11! <break time=\"300ms\"/> Output: Inside: 5, Outside: 10, After change: 11. Got it? Great!</speak>",
+        "audio_file": "/audio/py-ch6-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`show()` के अंदर `count = 5` लिखने से बाहर वाला `count = 10` नहीं बदलता—यह एक अलग **local** `count` बनाता है जो `show()` के खत्म होते ही मिट जाता है, इसलिए बाहर `count` अभी भी `10` है! `change()` के अंदर `global count` लिखने पर ही Python समझता है कि 'नया local मत बनाओ—बाहर वाले global `count` को ही बदलकर `10 -> 11` करो!'",
+        "missing_basics": [
+          {
+            "term": "Global पढ़ना बनाम Global बदलना",
+            "explanation": "Functions बिना `global` के भी global variable को पढ़ सकते हैं, लेकिन उसमें नई value डालने पर local variable बन जाता है जब तक `global name` न लिखा जाए।"
+          }
+        ],
+        "real_life_example": "असली apps में `global` की जगह arguments pass करना और `return` इस्तेमाल करना बेहतर होता है ताकि functions को test करना आसान रहे।",
+        "funny_example": "`show()` में `count = 5` लिखना ऐसा है जैसे कमरे के अंदर कोई कहे 'मेरा नाम भी Count है'—बाहर वाला असली Count (`10`) तब तक नहीं बदलता जब तक आप `global count` न बोलें!",
+        "exam_answer": "Local बनाम Global:\n- Global variable: Functions के बाहर बनता है; पूरे module में कहीं भी पढ़ा जा सकता है।\n- Local variable: Function के अंदर बनता है; सिर्फ़ उसी function call के दौरान रहता है।\n- `global` keyword: Local बनाने के बजाय बाहर के global variable को बदलने की अनुमति देता है।\n\nसटीक Output:\nInside: 5\nOutside: 10\nAfter change: 11",
+        "key_points": [
+          "show() एक अलग local count = 5 बनाता है; बाहर का global count 10 ही रहता है।",
+          "change() `global count` की मदद से बाहर वाले count को 11 कर देता है।",
+          "सटीक output: Inside: 5, Outside: 10, After change: 11."
+        ],
+        "game_explanations": {
+          "g1": "Global count 10 ही रहा।",
+          "g2": "False! `count` को assign करने पर Python उसे local मानता है और UnboundLocalError दे देता है।",
+          "g3": "`global var_name` module-level variable को बदलने देता है।"
+        },
+        "voice_script": "चलो समझते हैं local और global scope का खेल! बाहर count की value 10 है। show() के अंदर count = 5 लिखने से एक अलग local variable बनता है, जिसका बाहर वाले 10 से कोई लेना-देना नहीं। इसलिए Inside: 5 और Outside: 10 print होता है। अब change() देखो—वहाँ सबसे पहले global count लिखा है। इसका मतलब Python अब बाहर वाले असली count को ही 10 से 11 कर देगा! तो आखिरी output हुआ After change: 11। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>चलो समझते हैं <prosody rate=\"92%\">local</prosody> और <prosody rate=\"92%\">global scope</prosody> का खेल! <break time=\"300ms\"/> बाहर count की value 10 है। show() के अंदर count = 5 लिखने से एक अलग local variable बनता है, जिसका बाहर वाले 10 से कोई लेना-देना नहीं। इसलिए Inside: 5 और Outside: 10 print होता है। <break time=\"300ms\"/> अब change() देखो, वहाँ सबसे पहले <prosody rate=\"92%\">global count</prosody> लिखा है। इसका मतलब Python अब बाहर वाले असली count को ही 10 से 11 कर देगा! <break time=\"300ms\"/> तो आखिरी output हुआ After change: 11। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch6-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`show()` ke andar `count = 5` assign karne se bahar wala `count = 10` touch nahi hota—yeh ek alag **local** `count` banata hai jo `show()` exit hote hi khatam ho jaata hai, toh bahar `count` ABHI BHI `10` hai! Sirf `change()` mein `global count` likhne se Python ko pata chalta hai: 'Local mat banao—outer global `count` ko hi edit karo (`10 -> 11`)!'",
+        "missing_basics": [
+          {
+            "term": "Global Read karna vs Modify karna",
+            "explanation": "Functions bina `global` keyword ke global variables READ kar sakte hain, par assign karne par local variable ban jaata hai jab tak `global name` declare na ho."
+          }
+        ],
+        "real_life_example": "Real apps mein `global` ki jagah arguments pass karna aur `return` use karna prefer karo taaki functions predictable aur easy to test rahein.",
+        "funny_example": "`show()` mein `count = 5` bolna aisa hai jaise room ke andar koi bole 'Mera naam Count hai'—bahar ka global Count (`10`) bilkul nahi badalta jab tak aap `global count` na bolo!",
+        "exam_answer": "Local vs Global:\n- Global variable: Functions ke bahar define hota hai; module mein kahin bhi readable hai.\n- Local variable: Function ke andar assign hota hai; sirf us function call ke dauran exist karta hai.\n- `global` keyword: Function ko local banane ke bajaye global variable modify karne deta hai.\n\nExact Output:\nInside: 5\nOutside: 10\nAfter change: 11",
+        "key_points": [
+          "show() ek alag local count = 5 banata hai; outer global count 10 rehta hai.",
+          "change() `global count` use karke outer global count ko 11 karta hai.",
+          "Exact output: Inside: 5, Outside: 10, After change: 11."
+        ],
+        "game_explanations": {
+          "g1": "Global count 10 hi raha.",
+          "g2": "False! `count` ko assign karne par Python usse local maanta hai aur UnboundLocalError deta hai.",
+          "g3": "`global var_name` module-level variable modify karne deta hai."
+        },
+        "voice_script": "Chalo dekhte hain local aur global scope kaise kaam karta hai! Bahar count = 10 hai. Jab show() ke andar count = 5 likhte hain, toh woh ek naya local variable banata hai—bahar wala count 10 hi rehta hai. Toh print hota hai Inside: 5 aur Outside: 10. Ab change() dekho: usne pehle global count likha. Yeh Python ko batata hai ki outer count ko hi edit karo. Toh count = count + 1 usse 11 kar deta hai! Samajh aaya? Badhiya!",
+        "ssml": "<speak>Chalo dekhte hain <prosody rate=\"92%\">local</prosody> aur <prosody rate=\"92%\">global scope</prosody> kaise kaam karta hai! <break time=\"300ms\"/> Bahar count = 10 hai. Jab show() ke andar count = 5 likhte hain, toh woh ek naya local variable banata hai, bahar wala count 10 hi rehta hai. Toh print hota hai Inside: 5 aur Outside: 10. <break time=\"300ms\"/> Ab change() dekho: usne pehle <prosody rate=\"92%\">global count</prosody> likha. Yeh Python ko batata hai ki outer count ko hi edit karo. Toh count = count + 1 usse 11 kar deta hai! Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/py-ch6-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch6-q8",
@@ -404,7 +1003,10 @@
     "topic": "Passing Immutable Ints vs Mutating & Rebinding Lists",
     "order": 8,
     "marks": null,
-    "prerequisites": ["py-ch4-q11", "py-ch6-q7"],
+    "prerequisites": [
+      "py-ch4-q11",
+      "py-ch6-q7"
+    ],
     "question": "Write the output and explain why n is unchanged, why data gets one new item, and why 0 and 1 never appear in data:\ndef update(n, items):\n    n = n * 2\n    items.append(n)\n    items = [0]\n    items.append(1)\n\nn = 4\ndata = [7]\nupdate(n, data)\nprint(n)\nprint(data)",
     "simple_explanation": "Trace the arrows! `n = 4` is immutable, so `n = n * 2` inside `update()` just moves local `n` to `8`, leaving outer `n` at `4`. Meanwhile `items` points to the SAME list `data` (`[7]`)—so `items.append(8)` mutates `data` into `[7, 8]`! Right after that, `items = [0]` REBINDS local `items` to a brand-new list `[0]`, so `items.append(1)` only modifies `[0, 1]` and NEVER touches `data`! Output: `4` and `[7, 8]`!",
     "missing_basics": [
@@ -426,7 +1028,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "After `update(n, data)` runs, `print(data)` prints _____.",
-        "acceptable_answers": ["[7, 8]", "[7,8]"],
+        "acceptable_answers": [
+          "[7, 8]",
+          "[7,8]"
+        ],
         "hint": "8 was appended before `items = [0]` rebound local `items`.",
         "explanation": "data becomes [7, 8]."
       },
@@ -454,7 +1059,84 @@
     "video_file": "",
     "video_title": "Mutate vs Rebind Inside a Python Function",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Local `n` rebinds 4->8 (global n stays 4); `items` shares `[7]` with `data`, appends 8 -> `[7, 8]`, then `items = [0]` moves local arrow to new box `[0, 1]`.\nVoiceover: Favorite Python interview & exam puzzle! `n` is 4, `data` is `[7]`. Inside `update`, `n = n * 2` makes local `n` 8—global `n` stays 4. Next, `items` points to `data`, so `items.append(8)` mutates `data` to `[7, 8]`! Now watch `items = [0]`—that switches `items` onto a brand-new list, so `append(1)` never touches `data`! Output: 4 and `[7, 8]`!"
+    "video_script": "Visual: Local `n` rebinds 4->8 (global n stays 4); `items` shares `[7]` with `data`, appends 8 -> `[7, 8]`, then `items = [0]` moves local arrow to new box `[0, 1]`.\nVoiceover: Favorite Python interview & exam puzzle! `n` is 4, `data` is `[7]`. Inside `update`, `n = n * 2` makes local `n` 8—global `n` stays 4. Next, `items` points to `data`, so `items.append(8)` mutates `data` to `[7, 8]`! Now watch `items = [0]`—that switches `items` onto a brand-new list, so `append(1)` never touches `data`! Output: 4 and `[7, 8]`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Trace the arrows! `n = 4` is immutable, so `n = n * 2` inside `update()` just moves local `n` to `8`, leaving outer `n` at `4`. Meanwhile `items` points to the SAME list `data` (`[7]`)—so `items.append(8)` mutates `data` into `[7, 8]`! Right after that, `items = [0]` REBINDS local `items` to a brand-new list `[0]`, so `items.append(1)` only modifies `[0, 1]` and NEVER touches `data`! Output: `4` and `[7, 8]`!",
+        "missing_basics": [
+          {
+            "term": "Mutate In-Place vs Rebind Local Parameter",
+            "explanation": "items.append(8) mutates the caller's shared list object; items = [0] rebinds ONLY the local parameter name to a new object."
+          }
+        ],
+        "real_life_example": "Understanding pass-by-object-reference prevents silent list mutation bugs when passing lists into functions.",
+        "funny_example": "Line 3 (`items.append(8)`) drops `8` into `data`'s shared backpack; line 4 (`items = [0]`) throws away that reference and buys a brand-new backpack `[0]`—so `1` goes in the new bag, leaving `data` at `[7, 8]`!",
+        "exam_answer": "Exact Output:\n4\n[7, 8]\n\nExplanation:\n1. Why `n` stays 4: `n` is an immutable integer; `n = n * 2` rebinds only the local parameter `n` to 8 without affecting global `n`.\n2. Why `data` gets 8: Initially `items` and `data` reference the same mutable list `[7]`, so `items.append(n)` mutates that list in place to `[7, 8]`.\n3. Why 0 and 1 never appear in `data`: `items = [0]` rebinds the local name `items` to a brand-new list `[0]`, disconnecting it from `data`; `items.append(1)` only mutates `[0, 1]`.",
+        "key_points": [
+          "n = n * 2 rebinds local n only; caller's n stays 4.",
+          "items.append(8) mutates the shared list object -> data becomes [7, 8].",
+          "items = [0] rebinds local items to a new list, so 0 and 1 never enter data."
+        ],
+        "game_explanations": {
+          "g1": "data becomes [7, 8].",
+          "g2": "Reassigning `items = [0]` disconnects local `items` from `data`.",
+          "g3": "False! Rebinding local `n` inside the function never changes global `n` (4)."
+        },
+        "voice_script": "This is a classic Python puzzle—let's trace it slowly! Outside, n is 4 and data is [7]. Inside update(), n = n * 2 makes local n equal to 8, but outer n stays 4 because integers are immutable. Next, items points to the exact same list as data. So items.append(8) mutates data in place to [7, 8]! Now watch carefully: items = [0] points the local name items to a brand-new list [0]. From that moment on, items.append(1) only changes that new list, never data! So outside, we print 4 and [7, 8]. Got it? Awesome!",
+        "ssml": "<speak>This is a classic Python puzzle, let's trace it slowly! <break time=\"300ms\"/> Outside, n is 4 and data is [7]. Inside update(), n = n * 2 makes local n equal to 8, but outer n stays 4 because integers are <prosody rate=\"92%\">immutable</prosody>. <break time=\"300ms\"/> Next, items points to the exact same list as data. So <prosody rate=\"92%\">items.append(8)</prosody> mutates data in place to [7, 8]! <break time=\"300ms\"/> Now watch carefully: <prosody rate=\"92%\">items = [0]</prosody> points the local name items to a brand-new list [0]. From that moment on, items.append(1) only changes that new list, never data! So outside, we print 4 and [7, 8]. Got it? Awesome!</speak>",
+        "audio_file": "/audio/py-ch6-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "तीरों को trace करो! `n = 4` immutable है, इसलिए `update()` के अंदर `n = n * 2` सिर्फ़ local `n` को `8` करता है, बाहर वाला `n` `4` ही रहता है। वहीं `items` उसी `data` list (`[7]`) की तरफ इशारा करता है—तो `items.append(8)` `data` को बदलकर `[7, 8]` कर देता है! इसके तुरंत बाद `items = [0]` local `items` को एक बिल्कुल नई list `[0]` से जोड़ देता है, इसलिए `items.append(1)` सिर्फ़ `[0, 1]` को बदलता है और `data` को छूता भी नहीं! Output: `4` और `[7, 8]`!",
+        "missing_basics": [
+          {
+            "term": "In-Place बदलना बनाम Local Parameter को नई चीज़ से जोड़ना",
+            "explanation": "items.append(8) caller की shared list को बदलता है; items = [0] सिर्फ़ local नाम को एक नए object से जोड़ देता है।"
+          }
+        ],
+        "real_life_example": "Pass-by-object-reference समझने से functions में lists भेजते समय होने वाले अनचाहे बदलावों से बचा जा सकता है।",
+        "funny_example": "लाइन 3 (`items.append(8)`) `data` के साझा बैग में `8` डालती है; लाइन 4 (`items = [0]`) उस बैग को छोड़कर एक नया बैग `[0]` खरीद लेती है—तो `1` नए बैग में जाता है और `data` में `[7, 8]` ही रहता है!",
+        "exam_answer": "सटीक Output:\n4\n[7, 8]\n\nव्याख्या:\n1. `n` 4 क्यों रहता है: `n` एक immutable integer है; `n = n * 2` सिर्फ़ local `n` को 8 से जोड़ता है, global `n` नहीं बदलता।\n2. `data` में 8 क्यों आता है: शुरू में `items` और `data` एक ही mutable list `[7]` को दिखाते हैं, इसलिए `items.append(n)` उसे `[7, 8]` कर देता है।\n3. `data` में 0 और 1 क्यों नहीं आते: `items = [0]` local `items` को एक नई list `[0]` से जोड़ देता है, जिससे `data` से रिश्ता टूट जाता है; `items.append(1)` सिर्फ़ `[0, 1]` को बदलता है।",
+        "key_points": [
+          "n = n * 2 सिर्फ़ local n बदलता है; बाहर का n 4 ही रहता है।",
+          "items.append(8) shared list को बदलता है -> data [7, 8] बनता है।",
+          "items = [0] local items को नई list से जोड़ता है, इसलिए 0 और 1 data में नहीं जाते।"
+        ],
+        "game_explanations": {
+          "g1": "data [7, 8] बन जाता है।",
+          "g2": "`items = [0]` लिखने से local `items` का `data` से जुड़ाव टूट जाता है।",
+          "g3": "False! Function के अंदर local `n` बदलने से global `n` (4) कभी नहीं बदलता।"
+        },
+        "voice_script": "ये exam का बहुत पसंदीदा सवाल है—चलो आराम से trace करते हैं! बाहर n = 4 है और data = [7]। update() के अंदर n = n * 2 से सिर्फ़ अंदर का n 8 बनता है, बाहर वाला n 4 ही रहता है। अब items और data एक ही list को देख रहे हैं, तो items.append(8) से data बदलकर [7, 8] हो जाता है! लेकिन अगली ही लाइन में items = [0] लिखा है—इसने items को एक बिल्कुल नई list पर मोड़ दिया! अब items.append(1) उस नई list में जुड़ेगा, data में नहीं। तो output आया 4 और [7, 8]। समझ आया? शाबाश!",
+        "ssml": "<speak>ये exam का बहुत पसंदीदा सवाल है, चलो आराम से trace करते हैं! <break time=\"300ms\"/> बाहर n = 4 है और data = [7]। update() के अंदर n = n * 2 से सिर्फ़ अंदर का n 8 बनता है, बाहर वाला n 4 ही रहता है। <break time=\"300ms\"/> अब items और data एक ही list को देख रहे हैं, तो <prosody rate=\"92%\">items.append(8)</prosody> से data बदलकर [7, 8] हो जाता है! <break time=\"300ms\"/> लेकिन अगली ही लाइन में <prosody rate=\"92%\">items = [0]</prosody> लिखा है, इसने items को एक बिल्कुल नई list पर मोड़ दिया! अब items.append(1) उस नई list में जुड़ेगा, data में नहीं। तो output आया 4 और [7, 8]। समझ आया? शाबाश!</speak>",
+        "audio_file": "/audio/py-ch6-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Arrows trace karo! `n = 4` immutable hai, toh `update()` ke andar `n = n * 2` sirf local `n` ko `8` par move karta hai, outer `n` `4` hi rehta hai. Wahin `items` SAME list `data` (`[7]`) ko point karta hai—toh `items.append(8)` `data` ko mutate karke `[7, 8]` bana deta hai! Uske turant baad `items = [0]` local `items` ko ek brand-new list `[0]` se REBIND kar deta hai, toh `items.append(1)` sirf `[0, 1]` ko modify karta hai aur `data` ko touch bhi nahi karta! Output: `4` aur `[7, 8]`!",
+        "missing_basics": [
+          {
+            "term": "Mutate In-Place vs Rebind Local Parameter",
+            "explanation": "items.append(8) caller ki shared list mutate karta hai; items = [0] SIRF local parameter name ko ek naye object se rebind karta hai."
+          }
+        ],
+        "real_life_example": "Pass-by-object-reference samajhne se functions mein lists pass karte waqt silent mutation bugs rukte hain.",
+        "funny_example": "Line 3 (`items.append(8)`) `data` ke shared backpack mein `8` daalti hai; line 4 (`items = [0]`) woh reference phenk kar brand-new backpack `[0]` le leti hai—toh `1` naye bag mein jaata hai aur `data` `[7, 8]` rehta hai!",
+        "exam_answer": "Exact Output:\n4\n[7, 8]\n\nExplanation:\n1. `n` 4 kyun rehta hai: `n` immutable integer hai; `n = n * 2` sirf local parameter `n` ko 8 se rebind karta hai.\n2. `data` ko 8 kyun milta hai: Shuru mein `items` aur `data` same mutable list `[7]` reference karte hain, toh `items.append(n)` usse `[7, 8]` mutate karta hai.\n3. 0 aur 1 `data` mein kyun nahi aate: `items = [0]` local `items` ko brand-new list `[0]` se rebind karke `data` se disconnect kar deta hai; `items.append(1)` sirf `[0, 1]` mutate karta hai.",
+        "key_points": [
+          "n = n * 2 sirf local n rebind karta hai; caller ka n 4 rehta hai.",
+          "items.append(8) shared list object mutate karta hai -> data [7, 8] banta hai.",
+          "items = [0] local items ko nayi list se rebind karta hai, toh 0 aur 1 data mein kabhi nahi aate."
+        ],
+        "game_explanations": {
+          "g1": "data [7, 8] ban jaata hai.",
+          "g2": "`items = [0]` reassign karne se local `items` `data` se disconnect ho jaata hai.",
+          "g3": "False! Function ke andar local `n` rebind karne se global `n` (4) kabhi change nahi hota."
+        },
+        "voice_script": "Yeh ek classic Python puzzle hai—chalo isse step by step trace karte hain! Bahar n 4 hai aur data [7] hai. update() ke andar n = n * 2 sirf local n ko 8 banata hai, outer n 4 hi rehta hai. Ab items aur data same list ko point kar rahe hain, toh items.append(8) data ko mutate karke [7, 8] kar deta hai! Par agle hi step mein items = [0] local items ko ek brand-new list par shift kar deta hai. Toh items.append(1) data ko touch hi nahi karta! Output aaya 4 aur [7, 8]. Samajh aaya? Bahut badhiya!",
+        "ssml": "<speak>Yeh ek classic Python puzzle hai, chalo isse step by step trace karte hain! <break time=\"300ms\"/> Bahar n 4 hai aur data [7] hai. update() ke andar n = n * 2 sirf local n ko 8 banata hai, outer n 4 hi rehta hai. <break time=\"300ms\"/> Ab items aur data same list ko point kar rahe hain, toh <prosody rate=\"92%\">items.append(8)</prosody> data ko mutate karke [7, 8] kar deta hai! <break time=\"300ms\"/> Par agle hi step mein <prosody rate=\"92%\">items = [0]</prosody> local items ko ek brand-new list par shift kar deta hai. Toh items.append(1) data ko touch hi nahi karta! Output aaya 4 aur [7, 8]. Samajh aaya? Bahut badhiya!</speak>",
+        "audio_file": "/audio/py-ch6-q8/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch6-q9",
@@ -464,7 +1146,9 @@
     "topic": "Recursive Factorial, Call Trace for factorial(4) & Base Case",
     "order": 9,
     "marks": null,
-    "prerequisites": ["py-ch6-q1"],
+    "prerequisites": [
+      "py-ch6-q1"
+    ],
     "question": "What is recursion? Write a recursive function to find the factorial of a number, show how the calls proceed for factorial(4), and explain why a base case is necessary.",
     "simple_explanation": "Recursion is when a function solves a big problem by calling **ITSELF** on a slightly smaller version—like `factorial(4) = 4 * factorial(3)`—until it hits an instant stopping answer (`0` or `1` -> return `1`, called the **base case**)! Without that base case, it keeps calling `factorial(0) -> factorial(-1) -> factorial(-2)...` forever until Python stops it with `RecursionError`!",
     "missing_basics": [
@@ -486,7 +1170,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In `factorial(4)`, how many total calls to `factorial` execute (counting factorial(4) down to factorial(1))? _____",
-        "acceptable_answers": ["4", "four"],
+        "acceptable_answers": [
+          "4",
+          "four"
+        ],
         "hint": "factorial(4), (3), (2), (1).",
         "explanation": "Four calls: 4 -> 3 -> 2 -> 1 (base case)."
       },
@@ -494,7 +1181,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "What error does Python raise if you forget the base case in a recursive function?",
-        "options": ["MemoryOverflow", "RecursionError", "ValueError", "SyntaxError"],
+        "options": [
+          "MemoryOverflow",
+          "RecursionError",
+          "ValueError",
+          "SyntaxError"
+        ],
         "answer_index": 1,
         "explanation": "RecursionError: maximum recursion depth exceeded."
       },
@@ -509,6 +1201,83 @@
     "video_file": "",
     "video_title": "How Recursive factorial(4) Unwinds to 24",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Stack frames climb up factorial(4) -> (3) -> (2) -> (1) hitting base case 1, then unwind multiplying 2 -> 6 -> 24; removing base case triggers RecursionError.\nVoiceover: Recursion is a function calling itself on a smaller piece! Look at `factorial(4)`: it pauses and asks `4 * factorial(3)`, which asks `3 * factorial(2)`, which asks `2 * factorial(1)`. When `n <= 1`, the BASE CASE returns `1`! Now the chain unwinds back up: 2 times 1 is 2, 3 times 2 is 6, 4 times 6 is 24! Skip the base case and it dives forever until `RecursionError`!"
+    "video_script": "Visual: Stack frames climb up factorial(4) -> (3) -> (2) -> (1) hitting base case 1, then unwind multiplying 2 -> 6 -> 24; removing base case triggers RecursionError.\nVoiceover: Recursion is a function calling itself on a smaller piece! Look at `factorial(4)`: it pauses and asks `4 * factorial(3)`, which asks `3 * factorial(2)`, which asks `2 * factorial(1)`. When `n <= 1`, the BASE CASE returns `1`! Now the chain unwinds back up: 2 times 1 is 2, 3 times 2 is 6, 4 times 6 is 24! Skip the base case and it dives forever until `RecursionError`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Recursion is when a function solves a big problem by calling **ITSELF** on a slightly smaller version—like `factorial(4) = 4 * factorial(3)`—until it hits an instant stopping answer (`0` or `1` -> return `1`, called the **base case**)! Without that base case, it keeps calling `factorial(0) -> factorial(-1) -> factorial(-2)...` forever until Python stops it with `RecursionError`!",
+        "missing_basics": [
+          {
+            "term": "Base Case + Recursive Step",
+            "explanation": "Every valid recursion needs: (1) a base case that returns immediately, and (2) a recursive call that shrinks toward that base case."
+          }
+        ],
+        "real_life_example": "Traversing nested folder trees, JSON documents, and divide-and-conquer sorting (Merge Sort, Quick Sort) use recursion.",
+        "funny_example": "Recursion without a base case is like standing between two mirrors—infinite copies until Python pulls the plug with `RecursionError: maximum recursion depth exceeded`!",
+        "exam_answer": "Recursion:\nA programming technique where a function calls itself on a smaller subproblem until reaching a stopping condition (base case).\n\nRecursive Factorial Function:\ndef factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(4))  # Output: 24\n\nCall Trace for factorial(4):\n  factorial(4)\n  = 4 * factorial(3)\n  = 4 * (3 * factorial(2))\n  = 4 * (3 * (2 * factorial(1)))\n  = 4 * (3 * (2 * 1))    [base case hit at n = 1]\n  = 4 * (3 * 2)\n  = 4 * 6\n  = 24\n\nWhy a base case is necessary:\nWithout a base case (`if n <= 1: return 1`), recursive calls never terminate (going 0, -1, -2, ...), exhausting the call stack and raising `RecursionError: maximum recursion depth exceeded`.",
+        "key_points": [
+          "Recursion = function calling itself on a smaller subproblem.",
+          "Base case (n <= 1 -> return 1) stops infinite recursion / RecursionError.",
+          "factorial(4) unwinds: 4 * 3 * 2 * 1 = 24."
+        ],
+        "game_explanations": {
+          "g1": "Four calls: 4 -> 3 -> 2 -> 1 (base case).",
+          "g2": "RecursionError: maximum recursion depth exceeded.",
+          "g3": "True! 0 <= 1 is True, so it returns 0! = 1."
+        },
+        "voice_script": "Let's demystify recursion in under a minute! Recursion simply means a function calls itself on a smaller piece of the problem. Look at factorial(4). It pauses and asks for 4 times factorial(3), which asks for 3 times factorial(2), which asks for 2 times factorial(1). When n is 1 or less, we hit the base case, which immediately returns 1! Now everything unwinds back up: 2 times 1 is 2, 3 times 2 is 6, and 4 times 6 is 24. Without that base case, it would keep calling forever until Python raises a RecursionError! Got it? Nice work!",
+        "ssml": "<speak>Let's demystify <prosody rate=\"92%\">recursion</prosody> in under a minute! <break time=\"300ms\"/> Recursion simply means a function calls itself on a smaller piece of the problem. Look at factorial(4). It pauses and asks for 4 times factorial(3), which asks for 3 times factorial(2), which asks for 2 times factorial(1). <break time=\"300ms\"/> When n is 1 or less, we hit the <prosody rate=\"92%\">base case</prosody>, which immediately returns 1! <break time=\"300ms\"/> Now everything unwinds back up: 2 times 1 is 2, 3 times 2 is 6, and 4 times 6 is 24. Without that base case, it would keep calling forever until Python raises a <prosody rate=\"92%\">RecursionError</prosody>! Got it? Nice work!</speak>",
+        "audio_file": "/audio/py-ch6-q9/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Recursion का मतलब है जब कोई function किसी बड़े सवाल को हल करने के लिए थोड़ा छोटे हिस्से पर **खुद को ही call** करे—जैसे `factorial(4) = 4 * factorial(3)`—जब तक कि वह तुरंत रुकने वाले जवाब (`0` या `1` पर `1` लौटाना, जिसे **base case** कहते हैं) तक न पहुँच जाए! बिना base case के वह `factorial(0) -> factorial(-1) -> factorial(-2)...` चलता रहेगा और Python `RecursionError` दे देगा!",
+        "missing_basics": [
+          {
+            "term": "Base Case + Recursive Step",
+            "explanation": "हर सही recursion में दो चीज़ें होती हैं: (1) एक base case जो तुरंत value लौटा दे, और (2) एक recursive call जो problem को छोटा करते हुए base case की तरफ ले जाए।"
+          }
+        ],
+        "real_life_example": "Nested folders, JSON documents, और Merge Sort / Quick Sort जैसी sorting algorithms में recursion का इस्तेमाल होता है।",
+        "funny_example": "बिना base case का recursion दो आमने-सामने लगे शीशों के बीच खड़े होने जैसा है—अनगिनत परछाइयाँ बनती जाएँगी जब तक Python `RecursionError: maximum recursion depth exceeded` देकर बंद न कर दे!",
+        "exam_answer": "Recursion:\nएक programming तरीका जहाँ function किसी छोटे subproblem पर खुद को call करता है जब तक रुकने की शर्त (base case) न आ जाए।\n\nRecursive Factorial Function:\ndef factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(4))  # Output: 24\n\nfactorial(4) का Call Trace:\n  factorial(4)\n  = 4 * factorial(3)\n  = 4 * (3 * factorial(2))\n  = 4 * (3 * (2 * factorial(1)))\n  = 4 * (3 * (2 * 1))    [n = 1 पर base case]\n  = 4 * (3 * 2)\n  = 4 * 6\n  = 24\n\nBase case क्यों ज़रूरी है:\nबिना base case (`if n <= 1: return 1`) के calls कभी नहीं रुकतीं (0, -1, -2, ...), जिससे call stack भर जाता है और `RecursionError: maximum recursion depth exceeded` आता है।",
+        "key_points": [
+          "Recursion = function का छोटे subproblem पर खुद को call करना।",
+          "Base case (n <= 1 -> return 1) अनंत recursion और RecursionError से बचाता है।",
+          "factorial(4) खुलकर 4 * 3 * 2 * 1 = 24 देता है।"
+        ],
+        "game_explanations": {
+          "g1": "चार calls: 4 -> 3 -> 2 -> 1 (base case)।",
+          "g2": "RecursionError: maximum recursion depth exceeded.",
+          "g3": "True! 0 <= 1 सच है, इसलिए यह 0! = 1 लौटाता है।"
+        },
+        "voice_script": "चलो recursion को एकदम आसान भाषा में समझते हैं! Recursion का मतलब है जब एक function छोटे हिस्से के लिए खुद को ही call करे। जैसे factorial(4) पूछता है 4 गुणा factorial(3), वो पूछता है 3 गुणा factorial(2), और वो पूछता है 2 गुणा factorial(1)। जैसे ही n 1 या उससे कम होता है, base case आ जाता है और तुरंत 1 लौटता है! फिर ऊपर आते हुए गुणा होता है: 2 गुणा 1 हुआ 2, 3 गुणा 2 हुआ 6, और 4 गुणा 6 हुआ 24। अगर base case न हो, तो Python RecursionError दे देगा। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>चलो <prosody rate=\"92%\">recursion</prosody> को एकदम आसान भाषा में समझते हैं! <break time=\"300ms\"/> Recursion का मतलब है जब एक function छोटे हिस्से के लिए खुद को ही call करे। जैसे factorial(4) पूछता है 4 गुणा factorial(3), वो पूछता है 3 गुणा factorial(2), और वो पूछता है 2 गुणा factorial(1)। <break time=\"300ms\"/> जैसे ही n 1 या उससे कम होता है, <prosody rate=\"92%\">base case</prosody> आ जाता है और तुरंत 1 लौटता है! <break time=\"300ms\"/> फिर ऊपर आते हुए गुणा होता है: 2 गुणा 1 हुआ 2, 3 गुणा 2 हुआ 6, और 4 गुणा 6 हुआ 24। अगर base case न हो, तो Python <prosody rate=\"92%\">RecursionError</prosody> दे देगा। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch6-q9/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Recursion tab hota hai jab ek function bade problem ko solve karne ke liye thode chhote version par **KHUD KO** call kare—jaise `factorial(4) = 4 * factorial(3)`—jab tak woh ek instant stopping answer (`0` ya `1` -> return `1`, jisse **base case** kehte hain) par na pahunch jaaye! Bina base case ke woh `factorial(0) -> factorial(-1) -> factorial(-2)...` chalta rahega jab tak Python `RecursionError` na de de!",
+        "missing_basics": [
+          {
+            "term": "Base Case + Recursive Step",
+            "explanation": "Har valid recursion ko chahiye: (1) ek base case jo turant return kare, aur (2) ek recursive call jo base case ki taraf shrink kare."
+          }
+        ],
+        "real_life_example": "Nested folder trees, JSON documents, aur divide-and-conquer sorting (Merge Sort, Quick Sort) recursion use karte hain.",
+        "funny_example": "Bina base case ke recursion do mirrors ke beech khade hone jaisa hai—infinite copies banti rahengi jab tak Python `RecursionError: maximum recursion depth exceeded` na de de!",
+        "exam_answer": "Recursion:\nEk programming technique jahan function chhote subproblem par khud ko call karta hai jab tak stopping condition (base case) na aa jaaye.\n\nRecursive Factorial Function:\ndef factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(4))  # Output: 24\n\nCall Trace for factorial(4):\n  factorial(4)\n  = 4 * factorial(3)\n  = 4 * (3 * factorial(2))\n  = 4 * (3 * (2 * factorial(1)))\n  = 4 * (3 * (2 * 1))    [base case hit at n = 1]\n  = 4 * (3 * 2)\n  = 4 * 6\n  = 24\n\nBase case kyun zaroori hai:\nBina base case (`if n <= 1: return 1`) ke recursive calls kabhi terminate nahi hoti (0, -1, -2, ...), jisse call stack exhaust hota hai aur `RecursionError: maximum recursion depth exceeded` aata hai.",
+        "key_points": [
+          "Recursion = function ka chhote subproblem par khud ko call karna.",
+          "Base case (n <= 1 -> return 1) infinite recursion / RecursionError rokta hai.",
+          "factorial(4) unwind hota hai: 4 * 3 * 2 * 1 = 24."
+        ],
+        "game_explanations": {
+          "g1": "Chaar calls: 4 -> 3 -> 2 -> 1 (base case).",
+          "g2": "RecursionError: maximum recursion depth exceeded.",
+          "g3": "True! 0 <= 1 True hai, toh yeh 0! = 1 return karta hai."
+        },
+        "voice_script": "Chalo recursion ko easy tareeke se samajhte hain! Recursion matlab ek function apne aap ko chhote problem par call kare. Jaise factorial(4) kehta hai 4 times factorial(3), woh kehta hai 3 times factorial(2), aur woh 2 times factorial(1). Jab n 1 ya usse kam hota hai, toh base case hit hota hai aur turant 1 return hota hai! Phir wapas upar multiply hote hote 2, 6, aur final 24 milta hai. Agar base case bhool gaye, toh RecursionError aa jaayega! Samajh aaya? Bahut badhiya!",
+        "ssml": "<speak>Chalo <prosody rate=\"92%\">recursion</prosody> ko easy tareeke se samajhte hain! <break time=\"300ms\"/> Recursion matlab ek function apne aap ko chhote problem par call kare. Jaise factorial(4) kehta hai 4 times factorial(3), woh kehta hai 3 times factorial(2), aur woh 2 times factorial(1). <break time=\"300ms\"/> Jab n 1 ya usse kam hota hai, toh <prosody rate=\"92%\">base case</prosody> hit hota hai aur turant 1 return hota hai! <break time=\"300ms\"/> Phir wapas upar multiply hote hote 2, 6, aur final 24 milta hai. Agar base case bhool gaye, toh <prosody rate=\"92%\">RecursionError</prosody> aa jaayega! Samajh aaya? Bahut badhiya!</speak>",
+        "audio_file": "/audio/py-ch6-q9/hinglish.mp3"
+      }
+    }
   }
 ]

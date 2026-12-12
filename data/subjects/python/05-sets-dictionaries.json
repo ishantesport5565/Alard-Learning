@@ -7,7 +7,9 @@
     "topic": "Set Uniqueness With add() and update()",
     "order": 1,
     "marks": null,
-    "prerequisites": ["py-ch4-q6"],
+    "prerequisites": [
+      "py-ch4-q6"
+    ],
     "question": "Predict the output of the following code:\ns = {2, 4, 6}\ns.add(4)\ns.update([8, 10, 2])\nprint(len(s))\na) 5\nb) 6\nc) 8\nd) 3",
     "simple_explanation": "A Python `set` automatically drops duplicates! `s` starts with `{2, 4, 6}`. Calling `s.add(4)` ignores `4` (already there!). Calling `s.update([8, 10, 2])` adds `8` and `10` while ignoring `2`. Final set is `{2, 4, 6, 8, 10}`, whose length is `5`!",
     "missing_basics": [
@@ -29,7 +31,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "After s = {1, 2}; s.update([2, 3, 4, 1]), len(s) = _____.",
-        "acceptable_answers": ["4", "four"],
+        "acceptable_answers": [
+          "4",
+          "four"
+        ],
         "hint": "Unique elements are 1, 2, 3, 4.",
         "explanation": "Duplicates 2 and 1 are ignored, leaving 4 elements."
       },
@@ -44,7 +49,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "Which set method adds ALL items from a list `[8, 10, 2]` into `s`?",
-        "options": ["s.append([8, 10, 2])", "s.add([8, 10, 2])", "s.update([8, 10, 2])", "s.insert([8, 10, 2])"],
+        "options": [
+          "s.append([8, 10, 2])",
+          "s.add([8, 10, 2])",
+          "s.update([8, 10, 2])",
+          "s.insert([8, 10, 2])"
+        ],
         "answer_index": 2,
         "explanation": "update() unpacks an iterable into the set (add([8,10,2]) raises TypeError because lists are unhashable)."
       }
@@ -52,7 +62,84 @@
     "video_file": "",
     "video_title": "Sets Automatically Drop Duplicates (add & update)",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Bag {2, 4, 6} bounces duplicate 4 away on add(4), accepts 8 and 10 on update([8, 10, 2]) while bouncing 2, showing len = 5.\nVoiceover: Python sets have one superpower: zero duplicates allowed! Start with `{2, 4, 6}`. Call `s.add(4)`—4 is already there, ignored! Call `s.update([8, 10, 2])`—8 and 10 enter, duplicate 2 is ignored! You're left with `{2, 4, 6, 8, 10}`, so `len(s)` prints 5!"
+    "video_script": "Visual: Bag {2, 4, 6} bounces duplicate 4 away on add(4), accepts 8 and 10 on update([8, 10, 2]) while bouncing 2, showing len = 5.\nVoiceover: Python sets have one superpower: zero duplicates allowed! Start with `{2, 4, 6}`. Call `s.add(4)`—4 is already there, ignored! Call `s.update([8, 10, 2])`—8 and 10 enter, duplicate 2 is ignored! You're left with `{2, 4, 6, 8, 10}`, so `len(s)` prints 5!",
+    "languages": {
+      "en": {
+        "simple_explanation": "A Python `set` automatically drops duplicates! `s` starts with `{2, 4, 6}`. Calling `s.add(4)` ignores `4` (already there!). Calling `s.update([8, 10, 2])` adds `8` and `10` while ignoring `2`. Final set is `{2, 4, 6, 8, 10}`, whose length is `5`!",
+        "missing_basics": [
+          {
+            "term": "add() vs update() on Sets",
+            "explanation": "s.add(x) adds ONE item; s.update(iterable) adds MULTIPLE items from a list/tuple/string/set."
+          }
+        ],
+        "real_life_example": "Tracking unique website visitors or unique tags on a post uses `set.add()` and `set.update()` automatically.",
+        "funny_example": "A set is a picky VIP club—try sneaking in a duplicate `4` or `2` and the bouncer says 'Already inside, skip!'",
+        "exam_answer": "Correct Option: a) 5\n\nWorking:\n- Initial set: {2, 4, 6}\n- s.add(4): 4 is already present -> {2, 4, 6}\n- s.update([8, 10, 2]): adds 8 and 10; 2 is ignored -> {2, 4, 6, 8, 10}\n- len(s) = 5.",
+        "key_points": [
+          "Sets store only unique elements (duplicates are ignored silently).",
+          "add() adds one element; update() adds elements from an iterable.",
+          "Final set {2, 4, 6, 8, 10} has length 5."
+        ],
+        "game_explanations": {
+          "g1": "Duplicates 2 and 1 are ignored, leaving 4 elements.",
+          "g2": "False! Sets silently ignore duplicate additions.",
+          "g3": "update() unpacks an iterable into the set (add([8,10,2]) raises TypeError because lists are unhashable)."
+        },
+        "voice_script": "Hey! Let's see how Python sets handle duplicates. Think of a set like a VIP club that never lets the same item in twice. Here, s starts with 2, 4, and 6. Next, we call s.add(4). Since 4 is already inside, Python quietly ignores it. Then we call s.update([8, 10, 2]). Notice update() adds multiple items from a list. So 8 and 10 go in, while 2 is skipped because it is already there! That leaves 2, 4, 6, 8, and 10. So len(s) is 5. Got it? Nice work!",
+        "ssml": "<speak>Hey! <break time=\"300ms\"/> Let's see how Python <prosody rate=\"92%\">sets</prosody> handle duplicates. Think of a set like a VIP club that never lets the same item in twice. <break time=\"300ms\"/> Here, s starts with 2, 4, and 6. Next, we call <prosody rate=\"92%\">s.add(4)</prosody>. Since 4 is already inside, Python quietly ignores it. <break time=\"300ms\"/> Then we call <prosody rate=\"92%\">s.update([8, 10, 2])</prosody>. Notice update adds multiple items from a list. So 8 and 10 go in, while 2 is skipped because it is already there! <break time=\"300ms\"/> That leaves 2, 4, 6, 8, and 10. So len of s is 5. Got it? Nice work!</speak>",
+        "audio_file": "/audio/py-ch5-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Python में set (ऐसी collection जिसमें हर item सिर्फ़ एक बार रहता है) अपने आप duplicates हटा देता है! `s` में शुरू में `{2, 4, 6}` है। `s.add(4)` करने पर `4` पहले से मौजूद होने के कारण ignore हो जाता है। `s.update([8, 10, 2])` से `8` और `10` जुड़ जाते हैं और `2` फिर से ignore हो जाता है। आखिर में `{2, 4, 6, 8, 10}` बचता है, जिसकी length `5` है!",
+        "missing_basics": [
+          {
+            "term": "Set में add() बनाम update()",
+            "explanation": "s.add(x) एक अकेला item जोड़ता है; s.update(iterable) किसी list, tuple, string या set से कई items एक साथ जोड़ता है।"
+          }
+        ],
+        "real_life_example": "किसी website के unique visitors या किसी post के unique tags track करने के लिए `set.add()` और `set.update()` अपने आप काम आते हैं।",
+        "funny_example": "Set एक सख़्त VIP club जैसा है—अगर आप duplicate `4` या `2` अंदर ले जाने की कोशिश करोगे, तो bouncer कहेगा 'ये पहले से अंदर है, skip करो!'",
+        "exam_answer": "सही विकल्प: a) 5\n\nतरीका:\n- शुरुआती set: {2, 4, 6}\n- s.add(4): 4 पहले से है -> {2, 4, 6}\n- s.update([8, 10, 2]): 8 और 10 जुड़ते हैं; 2 ignore होता है -> {2, 4, 6, 8, 10}\n- len(s) = 5.",
+        "key_points": [
+          "Set में सिर्फ़ unique elements रहते हैं (duplicates चुपचाप ignore हो जाते हैं)।",
+          "add() एक element जोड़ता है; update() किसी iterable से कई elements जोड़ता है।",
+          "अंतिम set {2, 4, 6, 8, 10} की length 5 है।"
+        ],
+        "game_explanations": {
+          "g1": "Duplicate 2 और 1 ignore हो जाते हैं, इसलिए 4 elements बचते हैं।",
+          "g2": "False! Set duplicate जोड़ने पर कोई error नहीं देता, बस ignore कर देता है।",
+          "g3": "update() iterable के सारे items को set में खोलकर जोड़ता है (add([8,10,2]) से TypeError आएगा क्योंकि list unhashable है)।"
+        },
+        "voice_script": "देखो, Python का set बहुत कमाल की चीज़ है। ये एक ऐसी collection है जहाँ हर item सिर्फ़ एक बार रह सकता है। यहाँ s में पहले से 2, 4 और 6 हैं। जब हम s.add(4) चलाते हैं, तो 4 पहले से अंदर है, इसलिए Python उसे चुपचाप ignore कर देता है। अब s.update([8, 10, 2]) देखो। update() एक साथ कई items जोड़ता है। तो 8 और 10 अंदर आ जाते हैं, और 2 फिर से skip हो जाता है। आखिर में बचा 2, 4, 6, 8, 10—यानी कुल 5 items! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> Python का <prosody rate=\"92%\">set</prosody> बहुत कमाल की चीज़ है। ये एक ऐसी collection है जहाँ हर item सिर्फ़ एक बार रह सकता है। <break time=\"300ms\"/> यहाँ s में पहले से 2, 4 और 6 हैं। जब हम <prosody rate=\"92%\">s.add(4)</prosody> चलाते हैं, तो 4 पहले से अंदर है, इसलिए Python उसे चुपचाप ignore कर देता है। <break time=\"300ms\"/> अब <prosody rate=\"92%\">s.update([8, 10, 2])</prosody> देखो। update एक साथ कई items जोड़ता है। तो 8 और 10 अंदर आ जाते हैं, और 2 फिर से skip हो जाता है। <break time=\"300ms\"/> आखिर में बचा 2, 4, 6, 8, 10, यानी कुल 5 items! समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch5-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Python mein `set` (ek collection jo sirf unique items rakhti hai) automatically duplicates drop kar deta hai! `s` start hota hai `{2, 4, 6}` se. `s.add(4)` karne par `4` ignore ho jaata hai kyunki woh pehle se hai. `s.update([8, 10, 2])` se `8` aur `10` add hote hain aur `2` ignore ho jaata hai. Final set `{2, 4, 6, 8, 10}` banta hai, jiski length `5` hai!",
+        "missing_basics": [
+          {
+            "term": "Sets par add() vs update()",
+            "explanation": "s.add(x) EK item add karta hai; s.update(iterable) list, tuple, string ya set se MULTIPLE items add karta hai."
+          }
+        ],
+        "real_life_example": "Website ke unique visitors ya post ke unique tags track karne ke liye `set.add()` aur `set.update()` automatically use hote hain.",
+        "funny_example": "Set ek picky VIP club hai—duplicate `4` ya `2` andar bhejne ki koshish karo toh bouncer bolta hai 'Already inside, skip!'",
+        "exam_answer": "Correct Option: a) 5\n\nWorking:\n- Initial set: {2, 4, 6}\n- s.add(4): 4 pehle se present hai -> {2, 4, 6}\n- s.update([8, 10, 2]): 8 aur 10 add hote hain; 2 ignore -> {2, 4, 6, 8, 10}\n- len(s) = 5.",
+        "key_points": [
+          "Sets sirf unique elements store karte hain (duplicates silently ignore hote hain).",
+          "add() ek element add karta hai; update() iterable se elements add karta hai.",
+          "Final set {2, 4, 6, 8, 10} ki length 5 hai."
+        ],
+        "game_explanations": {
+          "g1": "Duplicates 2 aur 1 ignore ho jaate hain, isliye 4 elements bachte hain.",
+          "g2": "False! Sets duplicate add karne par error nahi dete, bas ignore kar dete hain.",
+          "g3": "update() iterable ko unpack karke set mein add karta hai (add([8,10,2]) TypeError dega kyunki list unhashable hai)."
+        },
+        "voice_script": "Dekho, Python ka set ek VIP club jaisa hai jahan duplicate entry allowed hi nahi hai. Yahan s mein pehle 2, 4, aur 6 hain. Jab hum s.add(4) chalate hain, toh 4 pehle se andar hai, isliye Python usse chupchaap ignore kar deta hai. Ab s.update([8, 10, 2]) dekho—update() ek saath multiple items add karta hai. Toh 8 aur 10 add ho gaye, aur 2 skip ho gaya. Final set bana 2, 4, 6, 8, 10, matlab len(s) hoga 5! Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> Python ka <prosody rate=\"92%\">set</prosody> ek VIP club jaisa hai jahan duplicate entry allowed hi nahi hai. <break time=\"300ms\"/> Yahan s mein pehle 2, 4, aur 6 hain. Jab hum <prosody rate=\"92%\">s.add(4)</prosody> chalate hain, toh 4 pehle se andar hai, isliye Python usse chupchaap ignore kar deta hai. <break time=\"300ms\"/> Ab <prosody rate=\"92%\">s.update([8, 10, 2])</prosody> dekho. update ek saath multiple items add karta hai. Toh 8 aur 10 add ho gaye, aur 2 skip ho gaya. <break time=\"300ms\"/> Final set bana 2, 4, 6, 8, 10, matlab len of s hoga 5! Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/py-ch5-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch5-q2",
@@ -62,7 +149,9 @@
     "topic": "set.remove() KeyError vs set.discard()",
     "order": 2,
     "marks": null,
-    "prerequisites": ["py-ch5-q1"],
+    "prerequisites": [
+      "py-ch5-q1"
+    ],
     "question": "What happens when the following code is executed?\nset_a = {1, 3, 9}\nset_a.remove(5)\na) The set becomes {1, 3, 9}\nb) ValueError\nc) KeyError: 5\nd) TypeError",
     "simple_explanation": "Careful! On a **list**, `.remove(missing)` raises `ValueError`. On a **set**, `.remove(5)` raises **`KeyError: 5`** when `5` isn't there! If you want Python to stay chill and do nothing when an item is missing, use `set_a.discard(5)` instead!",
     "missing_basics": [
@@ -84,7 +173,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which method removes `5` from `{1, 3, 9}` WITHOUT crashing when 5 is missing?",
-        "options": ["set_a.pop(5)", "set_a.delete(5)", "set_a.discard(5)", "set_a.drop(5)"],
+        "options": [
+          "set_a.pop(5)",
+          "set_a.delete(5)",
+          "set_a.discard(5)",
+          "set_a.drop(5)"
+        ],
         "answer_index": 2,
         "explanation": "discard() never raises KeyError for missing items."
       },
@@ -99,7 +193,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Calling set.remove(missing) raises _____.",
-        "acceptable_answers": ["KeyError"],
+        "acceptable_answers": [
+          "KeyError"
+        ],
         "hint": "Not ValueError.",
         "explanation": "KeyError is raised when a set item isn't found in remove()."
       }
@@ -107,7 +203,84 @@
     "video_file": "",
     "video_title": "set.remove() KeyError vs set.discard()",
     "video_duration_seconds": 30,
-    "video_script": "Visual: {1, 3, 9}.remove(5) flashes red KeyError: 5, while .discard(5) passes calmly with green checkmark.\nVoiceover: Watch out for this set trap! Call `set_a.remove(5)` when 5 isn't in `{1, 3, 9}` and Python crashes with `KeyError: 5`—NOT ValueError! Want to remove an item safely whether it's there or not? Use `set_a.discard(5)` instead!"
+    "video_script": "Visual: {1, 3, 9}.remove(5) flashes red KeyError: 5, while .discard(5) passes calmly with green checkmark.\nVoiceover: Watch out for this set trap! Call `set_a.remove(5)` when 5 isn't in `{1, 3, 9}` and Python crashes with `KeyError: 5`—NOT ValueError! Want to remove an item safely whether it's there or not? Use `set_a.discard(5)` instead!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Careful! On a **list**, `.remove(missing)` raises `ValueError`. On a **set**, `.remove(5)` raises **`KeyError: 5`** when `5` isn't there! If you want Python to stay chill and do nothing when an item is missing, use `set_a.discard(5)` instead!",
+        "missing_basics": [
+          {
+            "term": "set.remove() vs set.discard()",
+            "explanation": "remove(x) raises KeyError if x is absent. discard(x) removes x if present and silently does nothing if absent."
+          }
+        ],
+        "real_life_example": "Unsubscribing an optional tag or cleaning flags safely uses `.discard()` so missing tags don't crash your app.",
+        "funny_example": "`remove(5)` throws a tantrum (`KeyError: 5`) if 5 isn't home; `discard(5)` just shrugs and moves on!",
+        "exam_answer": "Correct Option: c) KeyError: 5\n\nExplanation:\n- Calling set.remove(x) when x is not in the set raises `KeyError: 5`.\n- Calling set.discard(5) instead would silently leave `{1, 3, 9}` unchanged without error.",
+        "key_points": [
+          "set.remove(missing) raises KeyError (NOT ValueError like list.remove!).",
+          "set.discard(missing) succeeds quietly with no error.",
+          "For set_a = {1, 3, 9}, set_a.remove(5) raises KeyError: 5."
+        ],
+        "game_explanations": {
+          "g1": "discard() never raises KeyError for missing items.",
+          "g2": "False! Sets raise KeyError; lists raise ValueError.",
+          "g3": "KeyError is raised when a set item isn't found in remove()."
+        },
+        "voice_script": "Watch out for this classic Python trap! Suppose set_a has 1, 3, and 9, and you call set_a.remove(5). Since 5 is not in the set, Python crashes. And here is the twist: on a list, remove() raises ValueError, but on a set, it raises KeyError: 5! If you want to remove an item safely without crashing when it is missing, use set_a.discard(5) instead. Discard just shrugs and moves on. Makes sense? Keep that distinction sharp!",
+        "ssml": "<speak>Watch out for this classic Python trap! <break time=\"300ms\"/> Suppose set_a has 1, 3, and 9, and you call <prosody rate=\"92%\">set_a.remove(5)</prosody>. Since 5 is not in the set, Python crashes. <break time=\"300ms\"/> And here is the twist: on a list, remove raises ValueError, but on a set, it raises <prosody rate=\"92%\">KeyError: 5</prosody>! <break time=\"300ms\"/> If you want to remove an item safely without crashing when it is missing, use <prosody rate=\"92%\">set_a.discard(5)</prosody> instead. Discard just shrugs and moves on. Makes sense? Keep that distinction sharp!</speak>",
+        "audio_file": "/audio/py-ch5-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "ध्यान देना! **list** पर `.remove(missing)` चलाने से `ValueError` आता है, लेकिन **set** पर `.remove(5)` चलाने से **`KeyError: 5`** आता है जब `5` उसमें न हो! अगर आप चाहते हैं कि item न होने पर भी Python शांत रहे और कोई error न दे, तो `set_a.discard(5)` इस्तेमाल करो!",
+        "missing_basics": [
+          {
+            "term": "set.remove() बनाम set.discard()",
+            "explanation": "अगर x set में नहीं है तो remove(x) KeyError देता है। discard(x) अगर x है तो हटा देता है, और नहीं है तो चुपचाप कुछ नहीं करता।"
+          }
+        ],
+        "real_life_example": "कोई optional tag हटाने या flags साफ करने के लिए `.discard()` इस्तेमाल होता है ताकि tag न मिलने पर app crash न हो।",
+        "funny_example": "अगर 5 घर पर न मिले तो `remove(5)` नखरे दिखाकर `KeyError: 5` फेंकता है; `discard(5)` बस कंधे उचकाकर आगे बढ़ जाता है!",
+        "exam_answer": "सही विकल्प: c) KeyError: 5\n\nव्याख्या:\n- जब x set में न हो, तब set.remove(x) चलाने से `KeyError: 5` आता है।\n- इसकी जगह set.discard(5) चलाने पर `{1, 3, 9}` बिना किसी error के वैसा ही रहता।",
+        "key_points": [
+          "set.remove(missing) से KeyError आता है (list.remove जैसा ValueError नहीं!)।",
+          "set.discard(missing) बिना error के चुपचाप चल जाता है।",
+          "set_a = {1, 3, 9} के लिए set_a.remove(5) से KeyError: 5 आएगा।"
+        ],
+        "game_explanations": {
+          "g1": "discard() कभी भी missing items के लिए KeyError नहीं देता।",
+          "g2": "False! Set में KeyError आता है; list में ValueError आता है।",
+          "g3": "remove() में set का item न मिलने पर KeyError आता है।"
+        },
+        "voice_script": "चलो एक ज़रूरी trap से बचते हैं! मान लो set_a में 1, 3 और 9 हैं, और हमने चलाया set_a.remove(5)। अब 5 तो इसमें है ही नहीं, तो Python crash हो जाएगा। लेकिन कौन-सा error आएगा? याद रखना, list में ValueError आता है, पर set में KeyError: 5 आता है! और अगर आप चाहते हो कि item न हो तो भी code न टूटे, तो set_a.discard(5) इस्तेमाल करो। समझ आया? बढ़िया!",
+        "ssml": "<speak>चलो एक ज़रूरी trap से बचते हैं! <break time=\"300ms\"/> मान लो set_a में 1, 3 और 9 हैं, और हमने चलाया <prosody rate=\"92%\">set_a.remove(5)</prosody>। अब 5 तो इसमें है ही नहीं, तो Python crash हो जाएगा। <break time=\"300ms\"/> लेकिन कौन-सा error आएगा? याद रखना, list में ValueError आता है, पर set में <prosody rate=\"92%\">KeyError: 5</prosody> आता है! <break time=\"300ms\"/> और अगर आप चाहते हो कि item न हो तो भी code न टूटे, तो <prosody rate=\"92%\">set_a.discard(5)</prosody> इस्तेमाल करो। समझ आया? बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch5-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Dhyan rakhna! **list** par `.remove(missing)` karne se `ValueError` aata hai, par **set** par `.remove(5)` karne se **`KeyError: 5`** aata hai jab `5` usmein na ho! Agar aap chahte ho ki item missing hone par bhi error na aaye, toh `set_a.discard(5)` use karo!",
+        "missing_basics": [
+          {
+            "term": "set.remove() vs set.discard()",
+            "explanation": "remove(x) KeyError deta hai agar x absent ho. discard(x) x ko remove karta hai agar present ho, aur absent hone par silently kuch nahi karta."
+          }
+        ],
+        "real_life_example": "Optional tag unsubscribe karne ya flags clean karne ke liye `.discard()` use hota hai taaki missing tags app crash na karein.",
+        "funny_example": "`remove(5)` tantrum dikhata hai (`KeyError: 5`) agar 5 ghar par nahi hai; `discard(5)` bas shrug karke aage badh jaata hai!",
+        "exam_answer": "Correct Option: c) KeyError: 5\n\nExplanation:\n- Jab x set mein na ho tab set.remove(x) call karne se `KeyError: 5` aata hai.\n- Iski jagah set.discard(5) call karne se `{1, 3, 9}` bina error ke unchanged rehta.",
+        "key_points": [
+          "set.remove(missing) KeyError deta hai (list.remove ki tarah ValueError nahi!).",
+          "set.discard(missing) bina error ke quietly kaam karta hai.",
+          "set_a = {1, 3, 9} ke liye set_a.remove(5) KeyError: 5 raise karta hai."
+        ],
+        "game_explanations": {
+          "g1": "discard() missing items par kabhi KeyError raise nahi karta.",
+          "g2": "False! Sets KeyError raise karte hain; lists ValueError.",
+          "g3": "remove() mein set item na milne par KeyError raise hota hai."
+        },
+        "voice_script": "Dekho, yahan ek tricky exam trap hai! Maan lo set_a mein 1, 3, aur 9 hain, aur aapne call kiya set_a.remove(5). Kyunki 5 set mein nahi hai, Python error dega. Par dhyan rakhna—list mein remove() ValueError deta hai, jabki set mein KeyError: 5 aata hai! Agar safe tareeke se remove karna ho bina crash ke, toh set_a.discard(5) use karo. Samajh aaya? Bahut acche!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> yahan ek tricky exam trap hai! Maan lo set_a mein 1, 3, aur 9 hain, aur aapne call kiya <prosody rate=\"92%\">set_a.remove(5)</prosody>. Kyunki 5 set mein nahi hai, Python error dega. <break time=\"300ms\"/> Par dhyan rakhna, list mein remove ValueError deta hai, jabki set mein <prosody rate=\"92%\">KeyError: 5</prosody> aata hai! <break time=\"300ms\"/> Agar safe tareeke se remove karna ho bina crash ke, toh <prosody rate=\"92%\">set_a.discard(5)</prosody> use karo. Samajh aaya? Bahut acche!</speak>",
+        "audio_file": "/audio/py-ch5-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch5-q3",
@@ -117,7 +290,10 @@
     "topic": "Set Operators (&, -, |, ^) & issubset()",
     "order": 3,
     "marks": null,
-    "prerequisites": ["cse-ch6-q5", "py-ch5-q1"],
+    "prerequisites": [
+      "cse-ch6-q5",
+      "py-ch5-q1"
+    ],
     "question": "Given X = {2, 4, 6, 8, 10}, Y = {6, 8, 12, 14} and Z = {2, 4, 6, 8, 10, 16}, write the result of each statement and name the set operation:\nprint(X & Y)\nprint(Y - X)\nprint(X | Y)\nprint(X ^ Y)\nprint(X.issubset(Z))",
     "simple_explanation": "Python turns Venn-diagram math directly into clean 1-character symbols! `&` is **intersection** (both: `{6, 8}`), `-` is **difference** (in Y not X: `{12, 14}`), `|` is **union** (all combined: `{2,4,6,8,10,12,14}`), `^` is **symmetric difference** (in X or Y, NOT both: `{2,4,10,12,14}`), and `.issubset()` checks if every item of X is inside Z (`True`)!",
     "missing_basics": [
@@ -141,10 +317,22 @@
         "type": "match",
         "prompt": "Match each Python set operator to its meaning",
         "pairs": [
-          { "left": "X & Y", "right": "Intersection (in both)" },
-          { "left": "X | Y", "right": "Union (in either)" },
-          { "left": "Y - X", "right": "Difference (in Y only)" },
-          { "left": "X ^ Y", "right": "Symmetric difference (in one, not both)" }
+          {
+            "left": "X & Y",
+            "right": "Intersection (in both)"
+          },
+          {
+            "left": "X | Y",
+            "right": "Union (in either)"
+          },
+          {
+            "left": "Y - X",
+            "right": "Difference (in Y only)"
+          },
+          {
+            "left": "X ^ Y",
+            "right": "Symmetric difference (in one, not both)"
+          }
         ],
         "explanation": "Python maps standard mathematical set operations directly to &, |, -, ^."
       },
@@ -152,7 +340,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "For X = {2, 4, 6, 8, 10} and Y = {6, 8, 12, 14}, how many elements are in `X ^ Y`? _____",
-        "acceptable_answers": ["5", "five"],
+        "acceptable_answers": [
+          "5",
+          "five"
+        ],
         "hint": "{2, 4, 10, 12, 14}.",
         "explanation": "5 elements (2, 4, 10 from X and 12, 14 from Y)."
       },
@@ -167,7 +358,87 @@
     "video_file": "",
     "video_title": "Python Set Operators (&, |, -, ^) in 40s",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Venn circles X and Y light up for &, -, |, ^, then X slides neatly inside Z for issubset() = True.\nVoiceover: Python brings Venn diagrams straight into code with four symbols! `&` is intersection—only `{6, 8}` in both. `Y - X` starts with Y and removes X, leaving `{12, 14}`. `|` is union—all elements combined. `^` is symmetric difference—everything EXCEPT the `{6, 8}` overlap! And `X.issubset(Z)` checks if all of X fits inside Z: True!"
+    "video_script": "Visual: Venn circles X and Y light up for &, -, |, ^, then X slides neatly inside Z for issubset() = True.\nVoiceover: Python brings Venn diagrams straight into code with four symbols! `&` is intersection—only `{6, 8}` in both. `Y - X` starts with Y and removes X, leaving `{12, 14}`. `|` is union—all elements combined. `^` is symmetric difference—everything EXCEPT the `{6, 8}` overlap! And `X.issubset(Z)` checks if all of X fits inside Z: True!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Python turns Venn-diagram math directly into clean 1-character symbols! `&` is **intersection** (both: `{6, 8}`), `-` is **difference** (in Y not X: `{12, 14}`), `|` is **union** (all combined: `{2,4,6,8,10,12,14}`), `^` is **symmetric difference** (in X or Y, NOT both: `{2,4,10,12,14}`), and `.issubset()` checks if every item of X is inside Z (`True`)!",
+        "missing_basics": [
+          {
+            "term": "Order in Set Printing",
+            "explanation": "Sets are unordered in Python, so elements may print in any order (e.g. {8, 6} equals {6, 8})."
+          }
+        ],
+        "real_life_example": "Finding mutual skills (`a & b`), missing permissions (`needed - granted`), or combined user roles (`a | b`) takes 1 operator in Python.",
+        "funny_example": "Notice `Y - X` is NOT `X - Y`! `Y - X` starts with Y `{6, 8, 12, 14}` and kicks out X's `6, 8` -> `{12, 14}`!",
+        "exam_answer": "Results & Operations (elements may print in any order):\n1. X & Y          -> {6, 8}                       (Intersection)\n2. Y - X          -> {12, 14}                     (Set difference)\n3. X | Y          -> {2, 4, 6, 8, 10, 12, 14}     (Union)\n4. X ^ Y          -> {2, 4, 10, 12, 14}           (Symmetric difference)\n5. X.issubset(Z)  -> True                         (Subset check)",
+        "key_points": [
+          "& = intersection, | = union, - = difference, ^ = symmetric difference.",
+          "Y - X keeps elements in Y that are not in X ({12, 14}).",
+          "X ^ Y drops the intersection {6, 8} from the union.",
+          "X.issubset(Z) is True since every element of X is in Z."
+        ],
+        "game_explanations": {
+          "g1": "Python maps standard mathematical set operations directly to &, |, -, ^.",
+          "g2": "5 elements (2, 4, 10 from X and 12, 14 from Y).",
+          "g3": "False! X - Y = {2, 4, 10} while Y - X = {12, 14}."
+        },
+        "voice_script": "Let's see how Python turns Venn diagrams into four super clean symbols. First, ampersand is intersection, meaning items in both X and Y, which gives 6 and 8. Next, Y minus X is set difference: start with Y and kick out anything in X, leaving 12 and 14. Then the pipe symbol is union, combining everything from both sets. Caret is symmetric difference: everything in X or Y, except the overlap 6 and 8! Finally, X.issubset(Z) checks if every item of X lives inside Z, which is True. Got it? You're doing great!",
+        "ssml": "<speak>Let's see how Python turns Venn diagrams into four super clean symbols. <break time=\"300ms\"/> First, ampersand is <prosody rate=\"92%\">intersection</prosody>, meaning items in both X and Y, which gives 6 and 8. <break time=\"300ms\"/> Next, Y minus X is <prosody rate=\"92%\">set difference</prosody>: start with Y and kick out anything in X, leaving 12 and 14. <break time=\"300ms\"/> Then the pipe symbol is <prosody rate=\"92%\">union</prosody>, combining everything from both sets. Caret is <prosody rate=\"92%\">symmetric difference</prosody>: everything in X or Y, except the overlap 6 and 8! <break time=\"300ms\"/> Finally, X.issubset(Z) checks if every item of X lives inside Z, which is True. Got it? You're doing great!</speak>",
+        "audio_file": "/audio/py-ch5-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Python वेन-डायग्राम (Venn diagram) की गणित को सीधे 1-अक्षर वाले चिह्नों में बदल देता है! `&` मतलब **intersection** (दोनों में common: `{6, 8}`), `-` मतलब **difference** (जो Y में है पर X में नहीं: `{12, 14}`), `|` मतलब **union** (सब मिलाकर: `{2,4,6,8,10,12,14}`), `^` मतलब **symmetric difference** (X या Y में हो, पर दोनों में नहीं: `{2,4,10,12,14}`), और `.issubset()` जाँचता है कि क्या X के सारे items Z के अंदर हैं (`True`)!",
+        "missing_basics": [
+          {
+            "term": "Set Print करने का क्रम (Order)",
+            "explanation": "Python में sets unordered होते हैं, इसलिए print करने पर elements किसी भी क्रम में आ सकते हैं (जैसे {8, 6} और {6, 8} बराबर हैं)।"
+          }
+        ],
+        "real_life_example": "Mutual skills (`a & b`), बची हुई permissions (`needed - granted`), या combined user roles (`a | b`) निकालना Python में सिर्फ़ 1 operator का काम है।",
+        "funny_example": "ध्यान दो `Y - X` और `X - Y` एक नहीं हैं! `Y - X` पहले Y `{6, 8, 12, 14}` लेता है और उसमें से X के `6, 8` को बाहर कर देता है -> `{12, 14}`!",
+        "exam_answer": "परिणाम और Operations (elements किसी भी क्रम में print हो सकते हैं):\n1. X & Y          -> {6, 8}                       (Intersection)\n2. Y - X          -> {12, 14}                     (Set difference)\n3. X | Y          -> {2, 4, 6, 8, 10, 12, 14}     (Union)\n4. X ^ Y          -> {2, 4, 10, 12, 14}           (Symmetric difference)\n5. X.issubset(Z)  -> True                         (Subset check)",
+        "key_points": [
+          "& = intersection, | = union, - = difference, ^ = symmetric difference.",
+          "Y - X में Y के वे elements रहते हैं जो X में नहीं हैं ({12, 14})।",
+          "X ^ Y पूरे union में से common हिस्से {6, 8} को हटा देता है।",
+          "X.issubset(Z) True है क्योंकि X का हर element Z में मौजूद है।"
+        ],
+        "game_explanations": {
+          "g1": "Python गणित के set operations को सीधे &, |, -, ^ से जोड़ता है।",
+          "g2": "5 elements (X से 2, 4, 10 और Y से 12, 14)।",
+          "g3": "False! X - Y = {2, 4, 10} है जबकि Y - X = {12, 14} है।"
+        },
+        "voice_script": "देखो, Python में set के चार symbols बिल्कुल Venn diagram की तरह काम करते हैं। पहला, ampersand यानी intersection—जो दोनों X और Y में हो, यानी 6 और 8। दूसरा, Y minus X यानी difference—Y से शुरू करो और X के 6, 8 हटा दो, तो बचा 12 और 14। तीसरा, pipe symbol यानी union—सबको मिला दो। चौथा, caret यानी symmetric difference—सब कुछ रखो, बस common 6 और 8 को छोड़ दो। और आखिर में X.issubset(Z) जाँचता है कि क्या X के सारे items Z में हैं—जवाब है True! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> Python में set के चार symbols बिल्कुल Venn diagram की तरह काम करते हैं। <break time=\"300ms\"/> पहला, ampersand यानी <prosody rate=\"92%\">intersection</prosody>, जो दोनों X और Y में हो, यानी 6 और 8। दूसरा, Y minus X यानी <prosody rate=\"92%\">difference</prosody>, Y से शुरू करो और X के 6, 8 हटा दो, तो बचा 12 और 14। <break time=\"300ms\"/> तीसरा, pipe symbol यानी <prosody rate=\"92%\">union</prosody>, सबको मिला दो। चौथा, caret यानी <prosody rate=\"92%\">symmetric difference</prosody>, सब कुछ रखो, बस common 6 और 8 को छोड़ दो। <break time=\"300ms\"/> और आखिर में X.issubset(Z) जाँचता है कि क्या X के सारे items Z में हैं, जवाब है True! समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch5-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Python Venn-diagram math ko seedhe 1-character symbols mein badal deta hai! `&` hai **intersection** (dono mein common: `{6, 8}`), `-` hai **difference** (Y mein ho par X mein nahi: `{12, 14}`), `|` hai **union** (sab combined: `{2,4,6,8,10,12,14}`), `^` hai **symmetric difference** (X ya Y mein ho, dono mein NAHI: `{2,4,10,12,14}`), aur `.issubset()` check karta hai ki kya X ka har item Z ke andar hai (`True`)!",
+        "missing_basics": [
+          {
+            "term": "Set Printing mein Order",
+            "explanation": "Python mein sets unordered hote hain, isliye elements kisi bhi order mein print ho sakte hain (jaise {8, 6} aur {6, 8} barabar hain)."
+          }
+        ],
+        "real_life_example": "Mutual skills (`a & b`), missing permissions (`needed - granted`), ya combined user roles (`a | b`) nikalna Python mein sirf 1 operator ka kaam hai.",
+        "funny_example": "Dhyan do `Y - X` aur `X - Y` same nahi hote! `Y - X` Y `{6, 8, 12, 14}` se start karke X ke `6, 8` ko bahar nikal deta hai -> `{12, 14}`!",
+        "exam_answer": "Results & Operations (elements kisi bhi order mein print ho sakte hain):\n1. X & Y          -> {6, 8}                       (Intersection)\n2. Y - X          -> {12, 14}                     (Set difference)\n3. X | Y          -> {2, 4, 6, 8, 10, 12, 14}     (Union)\n4. X ^ Y          -> {2, 4, 10, 12, 14}           (Symmetric difference)\n5. X.issubset(Z)  -> True                         (Subset check)",
+        "key_points": [
+          "& = intersection, | = union, - = difference, ^ = symmetric difference.",
+          "Y - X mein Y ke woh elements rehte hain jo X mein nahi hain ({12, 14}).",
+          "X ^ Y union mein se intersection {6, 8} hata deta hai.",
+          "X.issubset(Z) True hai kyunki X ka har element Z mein hai."
+        ],
+        "game_explanations": {
+          "g1": "Python standard math set operations ko seedhe &, |, -, ^ par map karta hai.",
+          "g2": "5 elements (X se 2, 4, 10 aur Y se 12, 14).",
+          "g3": "False! X - Y = {2, 4, 10} hai jabki Y - X = {12, 14} hai."
+        },
+        "voice_script": "Dekho, Python mein set ke chaar symbols seedhe Venn diagram ki tarah kaam karte hain. Pehla, ampersand matlab intersection, jo dono X aur Y mein common ho, yani 6 aur 8. Doosra, Y minus X matlab difference—Y mein se X ke 6 aur 8 hata do, bacha 12 aur 14. Teesra, pipe symbol matlab union, sabko mila do. Chautha, caret matlab symmetric difference—sab rakho, bas overlap 6 aur 8 chhod do. Aur last mein X.issubset(Z) check karta hai ki kya X ke saare items Z mein hain, jo ki True hai! Samajh aaya? Bahut badhiya!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> Python mein set ke chaar symbols seedhe Venn diagram ki tarah kaam karte hain. <break time=\"300ms\"/> Pehla, ampersand matlab <prosody rate=\"92%\">intersection</prosody>, jo dono X aur Y mein common ho, yani 6 aur 8. Doosra, Y minus X matlab <prosody rate=\"92%\">difference</prosody>, Y mein se X ke 6 aur 8 hata do, bacha 12 aur 14. <break time=\"300ms\"/> Teesra, pipe symbol matlab <prosody rate=\"92%\">union</prosody>, sabko mila do. Chautha, caret matlab <prosody rate=\"92%\">symmetric difference</prosody>, sab rakho, bas overlap 6 aur 8 chhod do. <break time=\"300ms\"/> Aur last mein X.issubset(Z) check karta hai ki kya X ke saare items Z mein hain, jo ki True hai! Samajh aaya? Bahut badhiya!</speak>",
+        "audio_file": "/audio/py-ch5-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch5-q4",
@@ -177,7 +448,9 @@
     "topic": "Set Properties, Tracing Operations & Unsubscriptable TypeError",
     "order": 4,
     "marks": null,
-    "prerequisites": ["py-ch5-q2"],
+    "prerequisites": [
+      "py-ch5-q2"
+    ],
     "question": "State the main properties of a set. Write the output of the code, and explain what happens if (a) discard(\"z\") becomes remove(\"z\"), and (b) we try print(set_a[0]):\nset_a = set(\"banana\")\nprint(len(set_a))\nset_a.add(\"x\")\nset_a.discard(\"n\")\nset_a.discard(\"z\")\nprint(sorted(set_a))\nset_a.update(\"ab\")\nprint(len(set_a))",
     "simple_explanation": "`set(\"banana\")` splits the string into unique characters `{'b', 'a', 'n'}` (length `3`!). Adding `'x'` gives 4, discarding `'n'` leaves 3 (`{'a', 'b', 'x'}`), discarding `'z'` silently does nothing, and `sorted(set_a)` outputs `['a', 'b', 'x']`! Updating with `\"ab\"` adds `'a'` and `'b'` (already there!), so length stays `3`. And remember: sets have NO index positions, so `set_a[0]` crashes with `TypeError: 'set' object is not subscriptable`!",
     "missing_basics": [
@@ -200,7 +473,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "What does `set_a[0]` raise in Python?",
-        "options": ["IndexError", "KeyError", "TypeError", "ValueError"],
+        "options": [
+          "IndexError",
+          "KeyError",
+          "TypeError",
+          "ValueError"
+        ],
         "answer_index": 2,
         "explanation": "TypeError: 'set' object is not subscriptable."
       },
@@ -208,7 +486,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "How do you create an EMPTY set in Python? _____",
-        "acceptable_answers": ["set()"],
+        "acceptable_answers": [
+          "set()"
+        ],
         "hint": "Not {} (that's a dict!).",
         "explanation": "set() creates an empty set; {} creates an empty dictionary."
       },
@@ -223,7 +503,87 @@
     "video_file": "",
     "video_title": "Tracing set('banana') & Why set[0] Fails",
     "video_duration_seconds": 40,
-    "video_script": "Visual: 'banana' drops into set() leaving {'a','b','n'} (len 3), adds 'x', discards 'n' and 'z', prints sorted ['a','b','x'], stays len 3; set_a[0] flashes TypeError.\nVoiceover: Watch `set('banana')`: it splits the string into unique letters {'b', 'a', 'n'}—length 3! Add 'x', discard 'n', safely discard missing 'z', and `sorted(set_a)` prints the list `['a', 'b', 'x']`. Update with 'ab'—both are already inside, so length stays 3! And remember: sets have NO order, so `set_a[0]` raises `TypeError`—and an empty set is `set()`, never `{}`!"
+    "video_script": "Visual: 'banana' drops into set() leaving {'a','b','n'} (len 3), adds 'x', discards 'n' and 'z', prints sorted ['a','b','x'], stays len 3; set_a[0] flashes TypeError.\nVoiceover: Watch `set('banana')`: it splits the string into unique letters {'b', 'a', 'n'}—length 3! Add 'x', discard 'n', safely discard missing 'z', and `sorted(set_a)` prints the list `['a', 'b', 'x']`. Update with 'ab'—both are already inside, so length stays 3! And remember: sets have NO order, so `set_a[0]` raises `TypeError`—and an empty set is `set()`, never `{}`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`set(\"banana\")` splits the string into unique characters `{'b', 'a', 'n'}` (length `3`!). Adding `'x'` gives 4, discarding `'n'` leaves 3 (`{'a', 'b', 'x'}`), discarding `'z'` silently does nothing, and `sorted(set_a)` outputs `['a', 'b', 'x']`! Updating with `\"ab\"` adds `'a'` and `'b'` (already there!), so length stays `3`. And remember: sets have NO index positions, so `set_a[0]` crashes with `TypeError: 'set' object is not subscriptable`!",
+        "missing_basics": [
+          {
+            "term": "Empty Set Is set(), NOT {}!",
+            "explanation": "{} creates an empty DICTIONARY in Python! You MUST write set() to create an empty set."
+          }
+        ],
+        "real_life_example": "Finding unique characters in text with `set(text)` and sorting them with `sorted(...)` is a classic one-liner.",
+        "funny_example": "Because sets are like a shuffled bag with no order, asking for `set_a[0]` ('hand me item #0!') makes no sense—Python replies `TypeError: 'set' object is not subscriptable`!",
+        "exam_answer": "Set Properties:\n- Unordered (no indexing/slicing).\n- Stores unique items only (no duplicates).\n- Elements must be immutable/hashable, though the set itself is mutable.\n- Empty set must be created with set() (not {}, which is an empty dict).\n\nExact Output:\n3\n['a', 'b', 'x']\n3\n\nFollow-ups:\n(a) Replacing discard(\"z\") with remove(\"z\") raises KeyError: 'z'.\n(b) print(set_a[0]) raises TypeError: 'set' object is not subscriptable (sets do not support indexing).",
+        "key_points": [
+          "set(\"banana\") creates {'b', 'a', 'n'} (len 3).",
+          "sorted(set_a) returns a sorted list: ['a', 'b', 'x'].",
+          "remove(\"z\") raises KeyError; set_a[0] raises TypeError (not subscriptable).",
+          "Create empty set with set(), never {}."
+        ],
+        "game_explanations": {
+          "g1": "TypeError: 'set' object is not subscriptable.",
+          "g2": "set() creates an empty set; {} creates an empty dictionary.",
+          "g3": "False! Duplicates are dropped, leaving {'b', 'a', 'n'} of length 3."
+        },
+        "voice_script": "Let's trace set('banana') step by step! Passing a string into set() breaks it into unique letters: b, a, and n. So the first print gives length 3. Next, we add 'x', discard 'n', and discard 'z'—which isn't there, so discard quietly ignores it. Then sorted(set_a) gives the sorted list ['a', 'b', 'x']. Updating with 'ab' adds nothing new, so length stays 3. Now watch the two traps: if discard('z') were remove('z'), you'd get a KeyError. And because sets have no order, set_a[0] raises a TypeError! Also, an empty set is always set(), never curly braces. Got it? Awesome!",
+        "ssml": "<speak>Let's trace <prosody rate=\"92%\">set('banana')</prosody> step by step! Passing a string into set() breaks it into unique letters: b, a, and n. So the first print gives length 3. <break time=\"300ms\"/> Next, we add 'x', discard 'n', and discard 'z', which isn't there, so discard quietly ignores it. Then <prosody rate=\"92%\">sorted(set_a)</prosody> gives the sorted list ['a', 'b', 'x']. Updating with 'ab' adds nothing new, so length stays 3. <break time=\"300ms\"/> Now watch the two traps: if discard('z') were remove('z'), you'd get a <prosody rate=\"92%\">KeyError</prosody>. And because sets have no order, set_a[0] raises a <prosody rate=\"92%\">TypeError</prosody>! Also, an empty set is always <prosody rate=\"92%\">set()</prosody>, never curly braces. Got it? Awesome!</speak>",
+        "audio_file": "/audio/py-ch5-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`set(\"banana\")` इस string को unique अक्षरों `{'b', 'a', 'n'}` में तोड़ देता है (length `3`!)। `'x'` जोड़ने पर 4 होते हैं, `'n'` discard करने पर 3 बचते हैं (`{'a', 'b', 'x'}`), `'z'` discard करने से चुपचाप कुछ नहीं होता, और `sorted(set_a)` `['a', 'b', 'x']` देता है! `\"ab\"` से update करने पर `'a'` और `'b'` पहले से मौजूद हैं, तो length `3` ही रहती है। और याद रखना: sets में कोई index position नहीं होती, इसलिए `set_a[0]` चलाने पर `TypeError: 'set' object is not subscriptable` आता है!",
+        "missing_basics": [
+          {
+            "term": "Empty Set set() होता है, {} नहीं!",
+            "explanation": "Python में {} एक खाली DICTIONARY बनाता है! खाली set बनाने के लिए आपको set() लिखना ही होगा।"
+          }
+        ],
+        "real_life_example": "`set(text)` से text के unique characters निकालना और `sorted(...)` से उन्हें sort करना एक मशहूर one-liner है।",
+        "funny_example": "Sets एक मिले-जुले झोले जैसे हैं जिनका कोई क्रम नहीं होता, इसलिए `set_a[0]` ('मुझे 0 नंबर वाला item दो!') पूछने का कोई मतलब नहीं—Python जवाब देता है `TypeError: 'set' object is not subscriptable`!",
+        "exam_answer": "Set की मुख्य बातें:\n- Unordered (कोई indexing/slicing नहीं)।\n- सिर्फ़ unique items रखता है (कोई duplicate नहीं)।\n- Elements immutable/hashable होने चाहिए, जबकि set खुद mutable है।\n- खाली set `set()` से बनता है (`{}` खाली dictionary बनाता है)।\n\nसटीक Output:\n3\n['a', 'b', 'x']\n3\n\nFollow-ups:\n(a) discard(\"z\") की जगह remove(\"z\") लिखने पर KeyError: 'z' आएगा।\n(b) print(set_a[0]) से TypeError: 'set' object is not subscriptable आएगा (sets indexing support नहीं करते)।",
+        "key_points": [
+          "set(\"banana\") से {'b', 'a', 'n'} बनता है (len 3)।",
+          "sorted(set_a) एक sorted list लौटाता है: ['a', 'b', 'x']।",
+          "remove(\"z\") से KeyError आता है; set_a[0] से TypeError (not subscriptable) आता है।",
+          "खाली set हमेशा set() से बनाओ, {} से कभी नहीं।"
+        ],
+        "game_explanations": {
+          "g1": "TypeError: 'set' object is not subscriptable.",
+          "g2": "set() खाली set बनाता है; {} खाली dictionary बनाता है।",
+          "g3": "False! Duplicates हट जाते हैं और {'b', 'a', 'n'} की length 3 बचती है।"
+        },
+        "voice_script": "चलो set('banana') को step by step समझते हैं! String को set() में डालने पर सिर्फ़ unique अक्षर b, a, और n बचते हैं, तो पहली length हुई 3। फिर 'x' जुड़ा, 'n' discard हुआ, और 'z' है ही नहीं तो discard ने कोई error नहीं दिया। इसके बाद sorted(set_a) ने sorted list ['a', 'b', 'x'] print की। 'ab' से update करने पर भी length 3 ही रही। अब दो ज़रूरी बातें: अगर discard('z') की जगह remove('z') होता तो KeyError आता। और set में index नहीं होता, इसलिए set_a[0] से TypeError आता है! और हाँ, खाली set हमेशा set() से बनता है। समझ आया?",
+        "ssml": "<speak>चलो <prosody rate=\"92%\">set('banana')</prosody> को step by step समझते हैं! <break time=\"300ms\"/> String को set() में डालने पर सिर्फ़ unique अक्षर b, a, और n बचते हैं, तो पहली length हुई 3। <break time=\"300ms\"/> फिर 'x' जुड़ा, 'n' discard हुआ, और 'z' है ही नहीं तो discard ने कोई error नहीं दिया। इसके बाद <prosody rate=\"92%\">sorted(set_a)</prosody> ने sorted list ['a', 'b', 'x'] print की। 'ab' से update करने पर भी length 3 ही रही। <break time=\"300ms\"/> अब दो ज़रूरी बातें: अगर discard('z') की जगह remove('z') होता तो <prosody rate=\"92%\">KeyError</prosody> आता। और set में index नहीं होता, इसलिए set_a[0] से <prosody rate=\"92%\">TypeError</prosody> आता है! और हाँ, खाली set हमेशा <prosody rate=\"92%\">set()</prosody> से बनता है। समझ आया?</speak>",
+        "audio_file": "/audio/py-ch5-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`set(\"banana\")` string ko unique characters `{'b', 'a', 'n'}` mein tod deta hai (length `3`!). `'x'` add karne par 4, `'n'` discard karne par 3 (`{'a', 'b', 'x'}`), `'z'` discard karne par silently kuch nahi hota, aur `sorted(set_a)` `['a', 'b', 'x']` output deta hai! `\"ab\"` se update karne par `'a'` aur `'b'` pehle se hain, toh length `3` rehti hai. Aur yaad rakhna: sets mein index positions nahi hoti, isliye `set_a[0]` par `TypeError: 'set' object is not subscriptable` aata hai!",
+        "missing_basics": [
+          {
+            "term": "Empty Set set() hota hai, {} NAHI!",
+            "explanation": "Python mein {} ek empty DICTIONARY banata hai! Empty set banane ke liye set() likhna zaroori hai."
+          }
+        ],
+        "real_life_example": "`set(text)` se unique characters nikalna aur `sorted(...)` se sort karna ek classic one-liner hai.",
+        "funny_example": "Sets ek shuffled bag jaise hain jahan koi order nahi hota, toh `set_a[0]` ('item #0 do!') maangna sense nahi banata—Python bolta hai `TypeError: 'set' object is not subscriptable`!",
+        "exam_answer": "Set Properties:\n- Unordered (no indexing/slicing).\n- Sirf unique items store karta hai (no duplicates).\n- Elements immutable/hashable hone chahiye, jabki set khud mutable hai.\n- Empty set set() se banta hai ({} empty dict hai).\n\nExact Output:\n3\n['a', 'b', 'x']\n3\n\nFollow-ups:\n(a) discard(\"z\") ko remove(\"z\") se replace karne par KeyError: 'z' aata hai.\n(b) print(set_a[0]) TypeError: 'set' object is not subscriptable raise karta hai (sets indexing support nahi karte).",
+        "key_points": [
+          "set(\"banana\") {'b', 'a', 'n'} banata hai (len 3).",
+          "sorted(set_a) ek sorted list return karta hai: ['a', 'b', 'x'].",
+          "remove(\"z\") KeyError deta hai; set_a[0] TypeError (not subscriptable) deta hai.",
+          "Empty set hamesha set() se banao, {} se kabhi nahi."
+        ],
+        "game_explanations": {
+          "g1": "TypeError: 'set' object is not subscriptable.",
+          "g2": "set() empty set banata hai; {} empty dictionary banata hai.",
+          "g3": "False! Duplicates drop ho jaate hain, aur {'b', 'a', 'n'} ki length 3 bachti hai."
+        },
+        "voice_script": "Chalo set('banana') ko trace karte hain! String ko set() mein daalne par sirf unique letters b, a, aur n bachte hain, matlab pehli length 3. Phir 'x' add hua, 'n' discard hua, aur 'z' toh hai hi nahi toh discard chupchaap aage badh gaya. Next sorted(set_a) ne ['a', 'b', 'x'] print kiya. 'ab' se update karne par length 3 hi rahi. Ab do traps yaad rakhna: discard('z') agar remove('z') hota toh KeyError aata. Aur sets unordered hote hain, isliye set_a[0] TypeError deta hai! Empty set hamesha set() hota hai. Samajh aaya? Badhiya!",
+        "ssml": "<speak>Chalo <prosody rate=\"92%\">set('banana')</prosody> ko trace karte hain! <break time=\"300ms\"/> String ko set() mein daalne par sirf unique letters b, a, aur n bachte hain, matlab pehli length 3. <break time=\"300ms\"/> Phir 'x' add hua, 'n' discard hua, aur 'z' toh hai hi nahi toh discard chupchaap aage badh gaya. Next <prosody rate=\"92%\">sorted(set_a)</prosody> ne ['a', 'b', 'x'] print kiya. 'ab' se update karne par length 3 hi rahi. <break time=\"300ms\"/> Ab do traps yaad rakhna: discard('z') agar remove('z') hota toh <prosody rate=\"92%\">KeyError</prosody> aata. Aur sets unordered hote hain, isliye set_a[0] <prosody rate=\"92%\">TypeError</prosody> deta hai! Empty set hamesha <prosody rate=\"92%\">set()</prosody> hota hai. Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/py-ch5-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch5-q5",
@@ -233,7 +593,9 @@
     "topic": "Safe Dictionary Lookup With .get()",
     "order": 5,
     "marks": null,
-    "prerequisites": ["py-ch5-q1"],
+    "prerequisites": [
+      "py-ch5-q1"
+    ],
     "question": "Predict the output of the following code:\ndict_a = {'name': 'Teja', 'age': 15}\nprint(dict_a.get('city'))\na) 'city'\nb) KeyError\nc) None\nd) 0",
     "simple_explanation": "Writing `dict_a['city']` when `'city'` isn't in the dictionary crashes with `KeyError`! Using `dict_a.get('city')` safely returns **`None`** (or a custom default you pass as a 2nd argument, like `dict_a.get('city', 'Unknown')`) without crashing!",
     "missing_basics": [
@@ -255,7 +617,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "What does `{'name': 'Teja'}.get('city', 'Pune')` return?",
-        "options": ["None", "KeyError", "'Pune'", "'city'"],
+        "options": [
+          "None",
+          "KeyError",
+          "'Pune'",
+          "'city'"
+        ],
         "answer_index": 2,
         "explanation": "When 'city' is missing, .get() returns the second argument 'Pune'."
       },
@@ -270,7 +637,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "If no second argument is given to .get(missing_key), it returns _____.",
-        "acceptable_answers": ["None"],
+        "acceptable_answers": [
+          "None"
+        ],
         "hint": "Python's null value (capital N).",
         "explanation": ".get() defaults to returning None."
       }
@@ -278,7 +647,84 @@
     "video_file": "",
     "video_title": "d[key] Crash vs Safe d.get(key)",
     "video_duration_seconds": 30,
-    "video_script": "Visual: dict_a['city'] crashes with KeyError, while dict_a.get('city') smoothly returns None (or 'Unknown' if passed).\nVoiceover: Looking up a missing key in a Python dictionary? Square brackets `dict_a['city']` crash with a `KeyError`! Use `dict_a.get('city')` instead—it safely returns `None` (or any custom default you pass as the second argument) without crashing!"
+    "video_script": "Visual: dict_a['city'] crashes with KeyError, while dict_a.get('city') smoothly returns None (or 'Unknown' if passed).\nVoiceover: Looking up a missing key in a Python dictionary? Square brackets `dict_a['city']` crash with a `KeyError`! Use `dict_a.get('city')` instead—it safely returns `None` (or any custom default you pass as the second argument) without crashing!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Writing `dict_a['city']` when `'city'` isn't in the dictionary crashes with `KeyError`! Using `dict_a.get('city')` safely returns **`None`** (or a custom default you pass as a 2nd argument, like `dict_a.get('city', 'Unknown')`) without crashing!",
+        "missing_basics": [
+          {
+            "term": "d[key] vs d.get(key, default)",
+            "explanation": "d[key] raises KeyError if missing; d.get(key) returns None (or default if supplied)."
+          }
+        ],
+        "real_life_example": "Reading optional JSON API fields or config keys always uses `.get()` so missing keys don't crash the app.",
+        "funny_example": "`dict_a['city']` kicks down the door and crashes if `'city'` isn't home (`KeyError`); `dict_a.get('city')` knocks politely and returns `None`!",
+        "exam_answer": "Correct Option: c) None\n\nExplanation:\n- 'city' is not a key in dict_a.\n- Unlike dict_a['city'] (which raises KeyError), dict_a.get('city') safely returns None by default (or a specified fallback value if passed as a second argument).",
+        "key_points": [
+          "dict.get(key) returns None if the key is absent (no KeyError).",
+          "dict.get(key, default) returns your custom default when missing.",
+          "Square brackets dict[key] raise KeyError when missing."
+        ],
+        "game_explanations": {
+          "g1": "When 'city' is missing, .get() returns the second argument 'Pune'.",
+          "g2": "False! Square bracket lookup raises KeyError when the key is missing.",
+          "g3": ".get() defaults to returning None."
+        },
+        "voice_script": "Let's see a super useful dictionary habit! Here dict_a has 'name' and 'age', but no 'city'. If you look it up with square brackets like dict_a['city'], Python crashes with a KeyError. Instead, this code uses dict_a.get('city'). Think of .get() as knocking politely—if the key isn't home, it safely returns None instead of crashing! And if you pass a second argument, like 'Unknown', it returns that default. Got it? Nice!",
+        "ssml": "<speak>Let's see a super useful <prosody rate=\"92%\">dictionary</prosody> habit! <break time=\"300ms\"/> Here dict_a has 'name' and 'age', but no 'city'. If you look it up with square brackets like dict_a['city'], Python crashes with a <prosody rate=\"92%\">KeyError</prosody>. <break time=\"300ms\"/> Instead, this code uses <prosody rate=\"92%\">dict_a.get('city')</prosody>. Think of .get() as knocking politely: if the key isn't home, it safely returns <prosody rate=\"92%\">None</prosody> instead of crashing! <break time=\"300ms\"/> And if you pass a second argument, like 'Unknown', it returns that default. Got it? Nice!</speak>",
+        "audio_file": "/audio/py-ch5-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Dictionary (key और value की जोड़ी रखने वाली collection) में अगर `'city'` नहीं है और आप `dict_a['city']` लिखते हैं, तो `KeyError` से program crash हो जाता है! लेकिन `dict_a.get('city')` बिना crash किए सुरक्षित तरीके से **`None`** लौटाता है (या दूसरा argument देने पर वह default value, जैसे `'Unknown'`)!",
+        "missing_basics": [
+          {
+            "term": "d[key] बनाम d.get(key, default)",
+            "explanation": "Key न होने पर d[key] से KeyError आता है; d.get(key) से None (या दिया गया default) मिलता है।"
+          }
+        ],
+        "real_life_example": "JSON API या config के optional fields पढ़ते समय हमेशा `.get()` का इस्तेमाल होता है ताकि कोई key न होने पर app crash न हो।",
+        "funny_example": "अगर `'city'` घर पर न हो, तो `dict_a['city']` दरवाज़ा तोड़कर `KeyError` कर देता है; `dict_a.get('city')` प्यार से दस्तक देकर `None` ले आता है!",
+        "exam_answer": "सही विकल्प: c) None\n\nव्याख्या:\n- 'city' dict_a में मौजूद नहीं है।\n- dict_a['city'] (जो KeyError देता है) के बजाय dict_a.get('city') बिना error के None लौटाता है (या दूसरा argument देने पर वह default value)।",
+        "key_points": [
+          "Key न होने पर dict.get(key) None लौटाता है (कोई KeyError नहीं)।",
+          "dict.get(key, default) missing होने पर आपका दिया हुआ default लौटाता है।",
+          "Square brackets dict[key] missing होने पर KeyError देते हैं।"
+        ],
+        "game_explanations": {
+          "g1": "'city' न होने पर .get() दूसरा argument 'Pune' लौटाता है।",
+          "g2": "False! Key न होने पर square bracket lookup से KeyError आता है।",
+          "g3": ".get() default रूप से None लौटाता है।"
+        },
+        "voice_script": "देखो, dictionary से data निकालने का एक बहुत अच्छा तरीका है! यहाँ dict_a में 'name' और 'age' हैं, लेकिन 'city' नहीं है। अगर आप square brackets में dict_a['city'] लिखोगे, तो Python KeyError देकर रुक जाएगा। लेकिन dict_a.get('city') प्यार से पूछता है—key नहीं मिली, तो crash नहीं करता, बल्कि None लौटा देता है! और अगर आप दूसरा argument दे दो, तो वह default value मिल जाती है। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">dictionary</prosody> से data निकालने का एक बहुत अच्छा तरीका है! <break time=\"300ms\"/> यहाँ dict_a में 'name' और 'age' हैं, लेकिन 'city' नहीं है। अगर आप square brackets में dict_a['city'] लिखोगे, तो Python <prosody rate=\"92%\">KeyError</prosody> देकर रुक जाएगा। <break time=\"300ms\"/> लेकिन <prosody rate=\"92%\">dict_a.get('city')</prosody> प्यार से पूछता है: key नहीं मिली, तो crash नहीं करता, बल्कि <prosody rate=\"92%\">None</prosody> लौटा देता है! <break time=\"300ms\"/> और अगर आप दूसरा argument दे दो, तो वह default value मिल जाती है। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch5-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Dictionary (key-value pairs rakhne wali collection) mein agar `'city'` nahi hai aur aap `dict_a['city']` likhte ho, toh `KeyError` se crash ho jaata hai! Lekin `dict_a.get('city')` bina crash kiye safely **`None`** return karta hai (ya 2nd argument dene par woh custom default, jaise `'Unknown'`)!",
+        "missing_basics": [
+          {
+            "term": "d[key] vs d.get(key, default)",
+            "explanation": "Key missing hone par d[key] KeyError deta hai; d.get(key) None (ya supplied default) return karta hai."
+          }
+        ],
+        "real_life_example": "Optional JSON API fields ya config keys padhte waqt hamesha `.get()` use hota hai taaki missing keys app crash na karein.",
+        "funny_example": "`dict_a['city']` darwaza tod ke crash kar deta hai agar `'city'` ghar par na ho (`KeyError`); `dict_a.get('city')` politely knock karke `None` le aata hai!",
+        "exam_answer": "Correct Option: c) None\n\nExplanation:\n- 'city' dict_a mein key nahi hai.\n- dict_a['city'] (jo KeyError deta hai) ke opposite, dict_a.get('city') safely None return karta hai (ya second argument mein diya fallback value).",
+        "key_points": [
+          "Key absent hone par dict.get(key) None return karta hai (no KeyError).",
+          "dict.get(key, default) missing hone par aapka custom default return karta hai.",
+          "Square brackets dict[key] missing hone par KeyError raise karte hain."
+        ],
+        "game_explanations": {
+          "g1": "Jab 'city' missing hai, .get() second argument 'Pune' return karta hai.",
+          "g2": "False! Key missing hone par square bracket lookup KeyError raise karta hai.",
+          "g3": ".get() default mein None return karta hai."
+        },
+        "voice_script": "Dekho, dictionary se value nikalne ki ek smart habit! Yahan dict_a mein 'name' aur 'age' hain, par 'city' nahi hai. Agar aap square brackets se dict_a['city'] likhoge, toh Python KeyError dekar crash kar dega. Isliye code mein dict_a.get('city') use kiya hai. .get() politely check karta hai—key nahi mili toh bina crash kiye None return kar deta hai! Aur agar second argument pass karo, toh woh default mil jaata hai. Samajh aaya? Nice!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> <prosody rate=\"92%\">dictionary</prosody> se value nikalne ki ek smart habit! Yahan dict_a mein 'name' aur 'age' hain, par 'city' nahi hai. <break time=\"300ms\"/> Agar aap square brackets se dict_a['city'] likhoge, toh Python <prosody rate=\"92%\">KeyError</prosody> dekar crash kar dega. Isliye code mein <prosody rate=\"92%\">dict_a.get('city')</prosody> use kiya hai. <break time=\"300ms\"/> .get() politely check karta hai: key nahi mili toh bina crash kiye <prosody rate=\"92%\">None</prosody> return kar deta hai! Aur agar second argument pass karo, toh woh default mil jaata hai. Samajh aaya? Nice!</speak>",
+        "audio_file": "/audio/py-ch5-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch5-q6",
@@ -288,7 +734,10 @@
     "topic": "Word Frequency Counter Using a Dictionary",
     "order": 6,
     "marks": null,
-    "prerequisites": ["py-ch5-q5", "py-ch3-q6"],
+    "prerequisites": [
+      "py-ch5-q5",
+      "py-ch3-q6"
+    ],
     "question": "Write a Python program that reads a sentence and uses a dictionary to display the frequency of each word.",
     "simple_explanation": "Split the sentence into words with `.split()`, create an empty `freq = {}` dictionary, and for every word set `freq[word] = freq.get(word, 0) + 1`! Using `.get(word, 0)` handles BOTH cases cleanly in one line: first time seeing a word gives `0 + 1 = 1`, next time adds `+1` to its existing count!",
     "missing_basics": [
@@ -310,7 +759,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "Using `freq[w] = freq._____(w, 0) + 1` safely starts unseen words at 1.",
-        "acceptable_answers": ["get"],
+        "acceptable_answers": [
+          "get"
+        ],
         "hint": "Safe dictionary lookup method.",
         "explanation": "freq.get(w, 0) returns 0 if w isn't in freq yet."
       },
@@ -318,7 +769,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "Which dictionary method lets you loop over BOTH keys and values like `for k, v in freq.___():`?",
-        "options": [".keys()", ".values()", ".items()", ".pairs()"],
+        "options": [
+          ".keys()",
+          ".values()",
+          ".items()",
+          ".pairs()"
+        ],
         "answer_index": 2,
         "explanation": "freq.items() yields (key, value) pairs."
       },
@@ -333,7 +789,84 @@
     "video_file": "",
     "video_title": "1-Line Dictionary Word Counter With .get()",
     "video_duration_seconds": 35,
-    "video_script": "Visual: 'to be or not to be' splits into words and updates `freq` via `freq[w] = freq.get(w, 0) + 1`, printing to:2, be:2, or:1, not:1.\nVoiceover: Word frequency counter in 6 lines! First split the sentence with `sentence.split()`. Create `freq = {}`. For each word, don't write `freq[w] += 1`—that crashes on unseen words! Use `freq[w] = freq.get(w, 0) + 1`! First visit starts at 0 + 1 = 1; repeat visits increment cleanly. Loop with `freq.items()` to print every word and count!"
+    "video_script": "Visual: 'to be or not to be' splits into words and updates `freq` via `freq[w] = freq.get(w, 0) + 1`, printing to:2, be:2, or:1, not:1.\nVoiceover: Word frequency counter in 6 lines! First split the sentence with `sentence.split()`. Create `freq = {}`. For each word, don't write `freq[w] += 1`—that crashes on unseen words! Use `freq[w] = freq.get(w, 0) + 1`! First visit starts at 0 + 1 = 1; repeat visits increment cleanly. Loop with `freq.items()` to print every word and count!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Split the sentence into words with `.split()`, create an empty `freq = {}` dictionary, and for every word set `freq[word] = freq.get(word, 0) + 1`! Using `.get(word, 0)` handles BOTH cases cleanly in one line: first time seeing a word gives `0 + 1 = 1`, next time adds `+1` to its existing count!",
+        "missing_basics": [
+          {
+            "term": "Looping Over Dictionary Pairs (.items())",
+            "explanation": "for word, count in freq.items(): gives you both the key and its value on every turn."
+          }
+        ],
+        "real_life_example": "Search engines, spam detectors, and NLP tokenizers start by building word-frequency dictionaries exactly like this.",
+        "funny_example": "Try writing `freq[word] += 1` without checking `.get(word, 0)` or `if word in freq:` and the very first word crashes with `KeyError`!",
+        "exam_answer": "Program:\nsentence = input(\"Enter a sentence: \")\nfreq = {}\nfor word in sentence.split():\n    freq[word] = freq.get(word, 0) + 1\nfor word, count in freq.items():\n    print(word, \":\", count)\n\n# Sample output for \"to be or not to be\":\n# to : 2\n# be : 2\n# or : 1\n# not : 1",
+        "key_points": [
+          "Split sentence into words using sentence.split().",
+          "freq[w] = freq.get(w, 0) + 1 avoids KeyError on the first occurrence.",
+          "Iterate pairs using freq.items()."
+        ],
+        "game_explanations": {
+          "g1": "freq.get(w, 0) returns 0 if w isn't in freq yet.",
+          "g2": "freq.items() yields (key, value) pairs.",
+          "g3": "True! 'to' and 'be' both appear twice; 'or' and 'not' appear once."
+        },
+        "voice_script": "Let's build a word frequency counter in just a few clean lines! First, we break the sentence into words using sentence.split(), and start with an empty dictionary called freq. Now, here's the neat trick: inside the loop, we write freq[word] = freq.get(word, 0) + 1. Why .get(word, 0)? Because the very first time we see a word, it isn't in freq yet, so .get() gives 0, and 0 + 1 sets it to 1. Next time, it adds 1 to the existing count! Finally, we loop with freq.items() to print each word and count. Got it? You've got this!",
+        "ssml": "<speak>Let's build a word frequency counter in just a few clean lines! <break time=\"300ms\"/> First, we break the sentence into words using <prosody rate=\"92%\">sentence.split()</prosody>, and start with an empty dictionary called freq. <break time=\"300ms\"/> Now, here's the neat trick: inside the loop, we write <prosody rate=\"92%\">freq[word] = freq.get(word, 0) + 1</prosody>. Why .get(word, 0)? Because the very first time we see a word, it isn't in freq yet, so .get() gives 0, and 0 plus 1 sets it to 1. Next time, it adds 1 to the existing count! <break time=\"300ms\"/> Finally, we loop with <prosody rate=\"92%\">freq.items()</prosody> to print each word and count. Got it? You've got this!</speak>",
+        "audio_file": "/audio/py-ch5-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Sentence को `.split()` से शब्दों में तोड़ो, एक खाली `freq = {}` dictionary बनाओ, और हर शब्द के लिए `freq[word] = freq.get(word, 0) + 1` लिखो! `.get(word, 0)` एक ही लाइन में दोनों काम संभाल लेता है: पहली बार शब्द दिखने पर `0 + 1 = 1` बनता है, और अगली बार पुराने count में `+1` जुड़ जाता है!",
+        "missing_basics": [
+          {
+            "term": "Dictionary के Pairs पर Loop (.items())",
+            "explanation": "for word, count in freq.items(): हर चक्कर में आपको key और उसकी value दोनों एक साथ देता है।"
+          }
+        ],
+        "real_life_example": "Search engines, spam detectors, और NLP tokenizers बिल्कुल इसी तरह word-frequency dictionaries बनाकर शुरुआत करते हैं।",
+        "funny_example": "अगर आपने `.get(word, 0)` या `if word in freq:` के बिना सीधे `freq[word] += 1` लिखा, तो पहले ही शब्द पर `KeyError` आ जाएगा!",
+        "exam_answer": "Program:\nsentence = input(\"Enter a sentence: \")\nfreq = {}\nfor word in sentence.split():\n    freq[word] = freq.get(word, 0) + 1\nfor word, count in freq.items():\n    print(word, \":\", count)\n\n# \"to be or not to be\" का sample output:\n# to : 2\n# be : 2\n# or : 1\n# not : 1",
+        "key_points": [
+          "sentence.split() से sentence को शब्दों में बाँटें।",
+          "freq[w] = freq.get(w, 0) + 1 पहली बार में KeyError से बचाता है।",
+          "freq.items() से key-value pairs पर loop चलाएँ।"
+        ],
+        "game_explanations": {
+          "g1": "अगर w अभी freq में नहीं है, तो freq.get(w, 0) 0 लौटाता है।",
+          "g2": "freq.items() हर (key, value) जोड़ी देता है।",
+          "g3": "True! 'to' और 'be' दो-दो बार आते हैं; 'or' और 'not' एक-एक बार।"
+        },
+        "voice_script": "चलो कुछ ही लाइनों में एक word frequency counter बनाते हैं! सबसे पहले sentence.split() से वाक्य को शब्दों में बाँट लो, और एक खाली dictionary freq = {} बना लो। अब असली जादू देखो: loop के अंदर लिखो freq[word] = freq.get(word, 0) + 1। जब कोई शब्द पहली बार आता है, तो .get() 0 देता है और 0 + 1 से उसकी गिनती 1 हो जाती है। अगली बार उसी गिनती में 1 और जुड़ जाता है! आखिर में freq.items() से हर शब्द और उसका count print कर दो। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>चलो कुछ ही लाइनों में एक word frequency counter बनाते हैं! <break time=\"300ms\"/> सबसे पहले <prosody rate=\"92%\">sentence.split()</prosody> से वाक्य को शब्दों में बाँट लो, और एक खाली dictionary freq = {} बना लो। <break time=\"300ms\"/> अब असली जादू देखो: loop के अंदर लिखो <prosody rate=\"92%\">freq[word] = freq.get(word, 0) + 1</prosody>। जब कोई शब्द पहली बार आता है, तो .get() 0 देता है और 0 + 1 से उसकी गिनती 1 हो जाती है। अगली बार उसी गिनती में 1 और जुड़ जाता है! <break time=\"300ms\"/> आखिर में <prosody rate=\"92%\">freq.items()</prosody> से हर शब्द और उसका count print कर दो। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch5-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Sentence ko `.split()` se words mein todo, ek empty `freq = {}` dictionary banao, aur har word ke liye `freq[word] = freq.get(word, 0) + 1` likho! `.get(word, 0)` ek hi line mein dono cases handle kar leta hai: pehli baar word milne par `0 + 1 = 1` hota hai, aur agli baar existing count mein `+1` add hota hai!",
+        "missing_basics": [
+          {
+            "term": "Dictionary Pairs par Loop (.items())",
+            "explanation": "for word, count in freq.items(): har turn par key aur value dono deta hai."
+          }
+        ],
+        "real_life_example": "Search engines, spam detectors, aur NLP tokenizers bilkul aisi hi word-frequency dictionaries se start karte hain.",
+        "funny_example": "Agar `.get(word, 0)` ya `if word in freq:` ke bina seedhe `freq[word] += 1` likha, toh pehle hi word par `KeyError` aa jaayega!",
+        "exam_answer": "Program:\nsentence = input(\"Enter a sentence: \")\nfreq = {}\nfor word in sentence.split():\n    freq[word] = freq.get(word, 0) + 1\nfor word, count in freq.items():\n    print(word, \":\", count)\n\n# Sample output for \"to be or not to be\":\n# to : 2\n# be : 2\n# or : 1\n# not : 1",
+        "key_points": [
+          "sentence.split() use karke sentence ko words mein split karo.",
+          "freq[w] = freq.get(w, 0) + 1 pehli occurrence par KeyError se bachata hai.",
+          "freq.items() se pairs par iterate karo."
+        ],
+        "game_explanations": {
+          "g1": "freq.get(w, 0) 0 return karta hai agar w abhi freq mein nahi hai.",
+          "g2": "freq.items() (key, value) pairs yield karta hai.",
+          "g3": "True! 'to' aur 'be' dono do baar aate hain; 'or' aur 'not' ek baar."
+        },
+        "voice_script": "Chalo kuch hi lines mein ek word frequency counter banate hain! Pehle sentence.split() se sentence ko words mein todo, aur ek empty dictionary freq = {} banao. Ab loop ke andar ek smart trick dekho: freq[word] = freq.get(word, 0) + 1. Jab word pehli baar aata hai, toh .get(word, 0) humein 0 deta hai aur 0 + 1 se count 1 ho jaata hai. Agli baar ussi count mein +1 jud jaata hai! Last mein freq.items() se har word aur count print kar do. Samajh aaya? Bahut badhiya!",
+        "ssml": "<speak>Chalo kuch hi lines mein ek word frequency counter banate hain! <break time=\"300ms\"/> Pehle <prosody rate=\"92%\">sentence.split()</prosody> se sentence ko words mein todo, aur ek empty dictionary freq = {} banao. <break time=\"300ms\"/> Ab loop ke andar ek smart trick dekho: <prosody rate=\"92%\">freq[word] = freq.get(word, 0) + 1</prosody>. Jab word pehli baar aata hai, toh .get(word, 0) humein 0 deta hai aur 0 + 1 se count 1 ho jaata hai. Agli baar ussi count mein +1 jud jaata hai! <break time=\"300ms\"/> Last mein <prosody rate=\"92%\">freq.items()</prosody> se har word aur count print kar do. Samajh aaya? Bahut badhiya!</speak>",
+        "audio_file": "/audio/py-ch5-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch5-q7",
@@ -343,7 +876,9 @@
     "topic": "Dictionary CRUD Operations (Read, get Default, Add, Update, pop)",
     "order": 7,
     "marks": null,
-    "prerequisites": ["py-ch5-q5"],
+    "prerequisites": [
+      "py-ch5-q5"
+    ],
     "question": "For book = {'title': 'Wings', 'price': 250}, write Python statements to:\n(i) display the price;\n(ii) display 'author', showing 'Unknown' if absent;\n(iii) add 'author': 'Kalam';\n(iv) increase price by 50;\n(v) remove 'title' using pop(), then display the removed value and the dictionary.\nWrite the output.",
     "simple_explanation": "Five clean dictionary operations on `book`: (i) read `book['price']` (`250`), (ii) safe read with default `book.get('author', 'Unknown')` (`Unknown`), (iii) add new key `book['author'] = 'Kalam'`, (iv) update key `book['price'] = book['price'] + 50` (`300`), (v) `removed = book.pop('title')` returns `'Wings'` while leaving `{'price': 300, 'author': 'Kalam'}`!",
     "missing_basics": [
@@ -365,7 +900,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "After `book['price'] += 50` and `book.pop('title')`, what is `book['price']`? _____",
-        "acceptable_answers": ["300"],
+        "acceptable_answers": [
+          "300"
+        ],
         "hint": "250 + 50.",
         "explanation": "250 + 50 = 300."
       },
@@ -380,7 +917,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "What value does `book.pop('title')` return here?",
-        "options": ["'title'", "'Wings'", "None", "{'title': 'Wings'}"],
+        "options": [
+          "'title'",
+          "'Wings'",
+          "None",
+          "{'title': 'Wings'}"
+        ],
         "answer_index": 1,
         "explanation": "pop(key) removes the entry and returns its value ('Wings')."
       }
@@ -388,7 +930,84 @@
     "video_file": "",
     "video_title": "5 Dictionary Operations: Read, Default, Add, Update & Pop",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Dict {'title':'Wings', 'price':250} prints 250, 'Unknown' via get(), adds 'author':'Kalam', bumps price to 300, and pops 'title' -> 'Wings'.\nVoiceover: Five essential dictionary moves on `book`! Read price: `book['price']` prints 250. Safely read missing 'author' with fallback: `book.get('author', 'Unknown')` prints Unknown without modifying the dict. Add a key: `book['author'] = 'Kalam'`. Update existing key: `book['price'] += 50` makes it 300. Remove and grab value: `book.pop('title')` returns 'Wings', leaving `{'price': 300, 'author': 'Kalam'}`!"
+    "video_script": "Visual: Dict {'title':'Wings', 'price':250} prints 250, 'Unknown' via get(), adds 'author':'Kalam', bumps price to 300, and pops 'title' -> 'Wings'.\nVoiceover: Five essential dictionary moves on `book`! Read price: `book['price']` prints 250. Safely read missing 'author' with fallback: `book.get('author', 'Unknown')` prints Unknown without modifying the dict. Add a key: `book['author'] = 'Kalam'`. Update existing key: `book['price'] += 50` makes it 300. Remove and grab value: `book.pop('title')` returns 'Wings', leaving `{'price': 300, 'author': 'Kalam'}`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Five clean dictionary operations on `book`: (i) read `book['price']` (`250`), (ii) safe read with default `book.get('author', 'Unknown')` (`Unknown`), (iii) add new key `book['author'] = 'Kalam'`, (iv) update key `book['price'] = book['price'] + 50` (`300`), (v) `removed = book.pop('title')` returns `'Wings'` while leaving `{'price': 300, 'author': 'Kalam'}`!",
+        "missing_basics": [
+          {
+            "term": "Adding vs Updating a Dict Key",
+            "explanation": "d[k] = v uses the EXACT same syntax whether k is new (adds it) or already exists (updates/overwrites it)."
+          }
+        ],
+        "real_life_example": "Updating shopping cart items, user profiles, and JSON state objects uses these exact 5 CRUD operations.",
+        "funny_example": "Notice `book.get('author', 'Unknown')` does NOT add `'author': 'Unknown'` to `book`—it only returns `'Unknown'` for that print!",
+        "exam_answer": "Code:\nbook = {'title': 'Wings', 'price': 250}\nprint(book['price'])                     # (i)\nprint(book.get('author', 'Unknown'))     # (ii)\nbook['author'] = 'Kalam'                 # (iii)\nbook['price'] = book['price'] + 50       # (iv)\nremoved = book.pop('title')              # (v)\nprint(removed)\nprint(book)\n\nExact Output:\n250\nUnknown\nWings\n{'price': 300, 'author': 'Kalam'}",
+        "key_points": [
+          "book.get('author', 'Unknown') returns 'Unknown' without adding it to the dict.",
+          "book['key'] = value adds if missing or updates if existing.",
+          "book.pop('title') deletes the key and returns its value ('Wings')."
+        ],
+        "game_explanations": {
+          "g1": "250 + 50 = 300.",
+          "g2": "False! get() only returns the fallback value without modifying the dictionary.",
+          "g3": "pop(key) removes the entry and returns its value ('Wings')."
+        },
+        "voice_script": "Let's walk through five everyday dictionary moves on book. First, read price with book['price']—that prints 250. Second, safely check 'author' using book.get('author', 'Unknown'). That prints Unknown, and notice it does NOT add 'author' to book. Third, add 'author': 'Kalam' with book['author'] = 'Kalam'. Fourth, bump price by 50 so it becomes 300. Notice adding and updating use the exact same bracket assignment syntax! Fifth, book.pop('title') removes 'title' and returns 'Wings', leaving price 300 and author 'Kalam'. Got it? Nice!",
+        "ssml": "<speak>Let's walk through five everyday dictionary moves on book. <break time=\"300ms\"/> First, read price with <prosody rate=\"92%\">book['price']</prosody>, which prints 250. Second, safely check 'author' using <prosody rate=\"92%\">book.get('author', 'Unknown')</prosody>. That prints Unknown, and notice it does NOT add 'author' to book. <break time=\"300ms\"/> Third, add 'author': 'Kalam'. Fourth, bump price by 50 so it becomes 300. Notice adding and updating use the exact same bracket assignment syntax! <break time=\"300ms\"/> Fifth, <prosody rate=\"92%\">book.pop('title')</prosody> removes 'title' and returns 'Wings', leaving price 300 and author 'Kalam'. Got it? Nice!</speak>",
+        "audio_file": "/audio/py-ch5-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`book` dictionary पर पाँच आसान operations: (i) `book['price']` पढ़ो (`250`), (ii) default के साथ सुरक्षित पढ़ो `book.get('author', 'Unknown')` (`Unknown`), (iii) नई key जोड़ो `book['author'] = 'Kalam'`, (iv) key update करो `book['price'] = book['price'] + 50` (`300`), (v) `removed = book.pop('title')` से `'Wings'` निकलकर मिलता है और dictionary में `{'price': 300, 'author': 'Kalam'}` बचता है!",
+        "missing_basics": [
+          {
+            "term": "Dict Key जोड़ना बनाम Update करना",
+            "explanation": "d[k] = v का syntax बिल्कुल एक जैसा है, चाहे k नया हो (तो जुड़ जाता है) या पहले से हो (तो update हो जाता है)।"
+          }
+        ],
+        "real_life_example": "Shopping cart के items, user profiles, और JSON state objects को update करने में यही 5 CRUD operations काम आते हैं।",
+        "funny_example": "ध्यान दो `book.get('author', 'Unknown')` से `book` में `'author': 'Unknown'` जुड़ता नहीं है—वह बस उस print के लिए `'Unknown'` लौटाता है!",
+        "exam_answer": "Code:\nbook = {'title': 'Wings', 'price': 250}\nprint(book['price'])                     # (i)\nprint(book.get('author', 'Unknown'))     # (ii)\nbook['author'] = 'Kalam'                 # (iii)\nbook['price'] = book['price'] + 50       # (iv)\nremoved = book.pop('title')              # (v)\nprint(removed)\nprint(book)\n\nसटीक Output:\n250\nUnknown\nWings\n{'price': 300, 'author': 'Kalam'}",
+        "key_points": [
+          "book.get('author', 'Unknown') बिना dict में जोड़े 'Unknown' लौटाता है।",
+          "book['key'] = value नई key जोड़ता है या पुरानी को update करता है।",
+          "book.pop('title') key को हटाता है और उसकी value ('Wings') लौटाता है।"
+        ],
+        "game_explanations": {
+          "g1": "250 + 50 = 300.",
+          "g2": "False! get() dictionary को बदले बिना सिर्फ़ fallback value लौटाता है।",
+          "g3": "pop(key) entry को हटाता है और उसकी value ('Wings') लौटाता है।"
+        },
+        "voice_script": "चलो book dictionary पर पाँच ज़रूरी काम सीखते हैं। पहला, book['price'] से 250 print होगा। दूसरा, book.get('author', 'Unknown') से Unknown print होगा, पर ध्यान रखना यह book में author जोड़ेगा नहीं। तीसरा, book['author'] = 'Kalam' लिखकर नई key जोड़ दी। चौथा, price में 50 बढ़ाकर 300 कर दिया। जोड़ने और update करने का तरीका बिल्कुल एक ही है! पाँचवाँ, book.pop('title') से 'title' हट गया और 'Wings' बाहर आ गया। आखिर में बचा price 300 और author 'Kalam'। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>चलो book dictionary पर पाँच ज़रूरी काम सीखते हैं। <break time=\"300ms\"/> पहला, <prosody rate=\"92%\">book['price']</prosody> से 250 print होगा। दूसरा, <prosody rate=\"92%\">book.get('author', 'Unknown')</prosody> से Unknown print होगा, पर ध्यान रखना यह book में author जोड़ेगा नहीं। <break time=\"300ms\"/> तीसरा, book['author'] = 'Kalam' लिखकर नई key जोड़ दी। चौथा, price में 50 बढ़ाकर 300 कर दिया। जोड़ने और update करने का तरीका बिल्कुल एक ही है! <break time=\"300ms\"/> पाँचवाँ, <prosody rate=\"92%\">book.pop('title')</prosody> से 'title' हट गया और 'Wings' बाहर आ गया। आखिर में बचा price 300 और author 'Kalam'। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch5-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`book` dictionary par paanch clean operations: (i) `book['price']` read karo (`250`), (ii) default ke saath safe read `book.get('author', 'Unknown')` (`Unknown`), (iii) nayi key add karo `book['author'] = 'Kalam'`, (iv) key update karo `book['price'] = book['price'] + 50` (`300`), (v) `removed = book.pop('title')` `'Wings'` return karta hai aur dictionary mein `{'price': 300, 'author': 'Kalam'}` bachta hai!",
+        "missing_basics": [
+          {
+            "term": "Dict Key Add karna vs Update karna",
+            "explanation": "d[k] = v bilkul same syntax use karta hai, chahe k naya ho (add hota hai) ya pehle se ho (update/overwrite hota hai)."
+          }
+        ],
+        "real_life_example": "Shopping cart items, user profiles, aur JSON state objects update karne mein yahi exact 5 CRUD operations use hote hain.",
+        "funny_example": "Dhyan do `book.get('author', 'Unknown')` `book` mein `'author': 'Unknown'` add NAHI karta—woh sirf us print ke liye `'Unknown'` return karta hai!",
+        "exam_answer": "Code:\nbook = {'title': 'Wings', 'price': 250}\nprint(book['price'])                     # (i)\nprint(book.get('author', 'Unknown'))     # (ii)\nbook['author'] = 'Kalam'                 # (iii)\nbook['price'] = book['price'] + 50       # (iv)\nremoved = book.pop('title')              # (v)\nprint(removed)\nprint(book)\n\nExact Output:\n250\nUnknown\nWings\n{'price': 300, 'author': 'Kalam'}",
+        "key_points": [
+          "book.get('author', 'Unknown') dict mein add kiye bina 'Unknown' return karta hai.",
+          "book['key'] = value missing hone par add aur existing hone par update karta hai.",
+          "book.pop('title') key delete karta hai aur uski value ('Wings') return karta hai."
+        ],
+        "game_explanations": {
+          "g1": "250 + 50 = 300.",
+          "g2": "False! get() dictionary modify kiye bina sirf fallback value return karta hai.",
+          "g3": "pop(key) entry remove karta hai aur uski value ('Wings') return karta hai."
+        },
+        "voice_script": "Chalo book dictionary par paanch essential moves dekhte hain! Pehla, book['price'] se 250 print hoga. Doosra, book.get('author', 'Unknown') se Unknown print hoga, aur yaad rakhna yeh dict mein author add nahi karta. Teesra, book['author'] = 'Kalam' se nayi key add ho gayi. Chautha, price mein 50 add karke 300 kar diya. Add aur update ka syntax bilkul same hai! Paanchwa, book.pop('title') 'title' ko hatata hai aur 'Wings' return karta hai. Bacha price 300 aur author 'Kalam'. Samajh aaya? Nice!",
+        "ssml": "<speak>Chalo book dictionary par paanch essential moves dekhte hain! <break time=\"300ms\"/> Pehla, <prosody rate=\"92%\">book['price']</prosody> se 250 print hoga. Doosra, <prosody rate=\"92%\">book.get('author', 'Unknown')</prosody> se Unknown print hoga, aur yaad rakhna yeh dict mein author add nahi karta. <break time=\"300ms\"/> Teesra, book['author'] = 'Kalam' se nayi key add ho gayi. Chautha, price mein 50 add karke 300 kar diya. Add aur update ka syntax bilkul same hai! <break time=\"300ms\"/> Paanchwa, <prosody rate=\"92%\">book.pop('title')</prosody> 'title' ko hatata hai aur 'Wings' return karta hai. Bacha price 300 aur author 'Kalam'. Samajh aaya? Nice!</speak>",
+        "audio_file": "/audio/py-ch5-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch5-q8",
@@ -398,7 +1017,9 @@
     "topic": "Tracing Shop Stock Loop With .items() & Mutations",
     "order": 8,
     "marks": null,
-    "prerequisites": ["py-ch5-q7"],
+    "prerequisites": [
+      "py-ch5-q7"
+    ],
     "question": "Write the output and explain each dictionary operation:\nstock = {\"pen\": 40, \"book\": 12, \"bag\": 5}\nfor item, qty in stock.items():\n    if qty < 10:\n        print(item + \" : low\")\n    else:\n        print(item + \" : ok\")\nstock[\"book\"] = stock[\"book\"] - 4\nstock[\"ink\"] = 20\nstock.pop(\"bag\")\nprint(stock)\nprint(len(stock))",
     "simple_explanation": "First the loop checks each `(item, qty)` pair: `pen` (40 -> ok), `book` (12 -> ok), `bag` (5 < 10 -> low). Next three mutations run: `book` drops `12 - 4 = 8`, new key `\"ink\": 20` is added, and `\"bag\"` is popped out! Final dictionary has `3` keys: `{'pen': 40, 'book': 8, 'ink': 20}`!",
     "missing_basics": [
@@ -420,7 +1041,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "What does `len(stock)` print at the end? _____",
-        "acceptable_answers": ["3", "three"],
+        "acceptable_answers": [
+          "3",
+          "three"
+        ],
         "hint": "Keys are 'pen', 'book', 'ink'.",
         "explanation": "3 key-value pairs remain."
       },
@@ -428,7 +1052,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "What is the updated quantity of 'book' in `stock` at the end?",
-        "options": ["12", "8", "4", "20"],
+        "options": [
+          "12",
+          "8",
+          "4",
+          "20"
+        ],
         "answer_index": 1,
         "explanation": "12 - 4 = 8."
       },
@@ -443,7 +1072,84 @@
     "video_file": "",
     "video_title": "Tracing Inventory Dictionary Updates",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Stock dict iterates .items() flagging bag:low, then updates book->8, adds ink:20, pops bag, printing dict & len 3.\nVoiceover: Let's trace this inventory script! First, `for item, qty in stock.items():` checks each pair—pen (40) ok, book (12) ok, bag (5) low! Next, three dictionary updates: `book` drops 12 minus 4 to 8, new item `ink: 20` is added, and `bag` is popped out. Final dictionary: `{'pen': 40, 'book': 8, 'ink': 20}`, and `len(stock)` is 3!"
+    "video_script": "Visual: Stock dict iterates .items() flagging bag:low, then updates book->8, adds ink:20, pops bag, printing dict & len 3.\nVoiceover: Let's trace this inventory script! First, `for item, qty in stock.items():` checks each pair—pen (40) ok, book (12) ok, bag (5) low! Next, three dictionary updates: `book` drops 12 minus 4 to 8, new item `ink: 20` is added, and `bag` is popped out. Final dictionary: `{'pen': 40, 'book': 8, 'ink': 20}`, and `len(stock)` is 3!",
+    "languages": {
+      "en": {
+        "simple_explanation": "First the loop checks each `(item, qty)` pair: `pen` (40 -> ok), `book` (12 -> ok), `bag` (5 < 10 -> low). Next three mutations run: `book` drops `12 - 4 = 8`, new key `\"ink\": 20` is added, and `\"bag\"` is popped out! Final dictionary has `3` keys: `{'pen': 40, 'book': 8, 'ink': 20}`!",
+        "missing_basics": [
+          {
+            "term": "len(dictionary)",
+            "explanation": "len(stock) counts the number of key-value pairs currently in the dictionary."
+          }
+        ],
+        "real_life_example": "Inventory dashboards iterate `.items()` to flag low stock, decrement sold quantities, add new SKUs, and drop discontinued items.",
+        "funny_example": "Remember `len(stock)` counts KEYS (3 items), NOT the sum of quantities (`40 + 8 + 20`)!",
+        "exam_answer": "Exact Output:\npen : ok\nbook : ok\nbag : low\n{'pen': 40, 'book': 8, 'ink': 20}\n3\n\nOperations Explained:\n- stock.items(): Iterates over (key, value) pairs.\n- stock[\"book\"] = stock[\"book\"] - 4: Updates existing key 'book' from 12 to 8.\n- stock[\"ink\"] = 20: Inserts new key 'ink'.\n- stock.pop(\"bag\"): Removes 'bag' entry.\n- len(stock): Returns number of key-value entries (3).",
+        "key_points": [
+          "Loop prints pen : ok, book : ok, bag : low.",
+          "Updates book to 8, adds ink: 20, removes bag.",
+          "len(stock) counts entries (3), not sum of values."
+        ],
+        "game_explanations": {
+          "g1": "3 key-value pairs remain.",
+          "g2": "12 - 4 = 8.",
+          "g3": "False! The loop runs BEFORE `stock['book'] -= 4`, so `book` is still 12 during the loop."
+        },
+        "voice_script": "Let's trace this shop stock script line by line. First, the loop uses stock.items() to check each item and quantity. Pen is 40, so ok. Book is 12, so ok. Bag is 5, which is less than 10, so it prints bag : low. Next come three updates: book drops from 12 to 8, a new key 'ink' with value 20 is added, and 'bag' is removed with pop(). So the final dictionary has pen 40, book 8, and ink 20. And len(stock) counts the number of keys—that's 3, not the sum of quantities! Got it? Great!",
+        "ssml": "<speak>Let's trace this shop stock script line by line. <break time=\"300ms\"/> First, the loop uses <prosody rate=\"92%\">stock.items()</prosody> to check each item and quantity. Pen is 40, so ok. Book is 12, so ok. Bag is 5, which is less than 10, so it prints bag : low. <break time=\"300ms\"/> Next come three updates: book drops from 12 to 8, a new key 'ink' with value 20 is added, and 'bag' is removed with <prosody rate=\"92%\">pop()</prosody>. <break time=\"300ms\"/> So the final dictionary has pen 40, book 8, and ink 20. And <prosody rate=\"92%\">len(stock)</prosody> counts the number of keys, that's 3, not the sum of quantities! Got it? Great!</speak>",
+        "audio_file": "/audio/py-ch5-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "पहले loop हर `(item, qty)` जोड़ी जाँचता है: `pen` (40 -> ok), `book` (12 -> ok), `bag` (5 < 10 -> low)। इसके बाद तीन बदलाव होते हैं: `book` घटकर `12 - 4 = 8` हो जाता है, नई key `\"ink\": 20` जुड़ती है, और `\"bag\"` pop होकर हट जाता है! आखिर में `3` keys वाली dictionary बचती है: `{'pen': 40, 'book': 8, 'ink': 20}`!",
+        "missing_basics": [
+          {
+            "term": "len(dictionary)",
+            "explanation": "len(stock) dictionary में मौजूद key-value pairs की संख्या गिनता है।"
+          }
+        ],
+        "real_life_example": "Inventory dashboards `.items()` पर loop चलाकर कम stock पहचानते हैं, बिके हुए सामान की गिनती घटाते हैं, नए items जोड़ते हैं और बंद items हटाते हैं।",
+        "funny_example": "याद रखना `len(stock)` सिर्फ़ KEYS गिनता है (3 items), उनकी quantities का जोड़ (`40 + 8 + 20`) नहीं!",
+        "exam_answer": "सटीक Output:\npen : ok\nbook : ok\nbag : low\n{'pen': 40, 'book': 8, 'ink': 20}\n3\n\nOperations की व्याख्या:\n- stock.items(): (key, value) pairs पर loop चलाता है।\n- stock[\"book\"] = stock[\"book\"] - 4: 'book' को 12 से 8 पर update करता है।\n- stock[\"ink\"] = 20: नई key 'ink' जोड़ता है।\n- stock.pop(\"bag\"): 'bag' की entry हटाता है।\n- len(stock): कुल key-value entries की गिनती (3) देता है।",
+        "key_points": [
+          "Loop print करता है: pen : ok, book : ok, bag : low.",
+          "book को 8 करता है, ink: 20 जोड़ता है, और bag हटाता है।",
+          "len(stock) entries गिनता है (3), values का जोड़ नहीं।"
+        ],
+        "game_explanations": {
+          "g1": "3 key-value pairs बचे रहते हैं।",
+          "g2": "12 - 4 = 8.",
+          "g3": "False! Loop `stock['book'] -= 4` से पहले चलता है, इसलिए loop के समय `book` 12 ही है।"
+        },
+        "voice_script": "चलो इस stock वाले code को trace करते हैं। पहले stock.items() वाला loop चलता है: pen 40 है तो ok, book 12 है तो ok, और bag 5 है जो 10 से कम है, तो print होगा bag : low। इसके बाद तीन बदलाव होते हैं: book 12 से घटकर 8 हो गया, नया item ink: 20 जुड़ गया, और bag pop() से बाहर हो गया। तो आखिर में बचा pen 40, book 8, और ink 20। और len(stock) कितना होगा? 3! क्योंकि len() keys की गिनती बताता है। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>चलो इस stock वाले code को trace करते हैं। <break time=\"300ms\"/> पहले <prosody rate=\"92%\">stock.items()</prosody> वाला loop चलता है: pen 40 है तो ok, book 12 है तो ok, और bag 5 है जो 10 से कम है, तो print होगा bag : low। <break time=\"300ms\"/> इसके बाद तीन बदलाव होते हैं: book 12 से घटकर 8 हो गया, नया item ink: 20 जुड़ गया, और bag <prosody rate=\"92%\">pop()</prosody> से बाहर हो गया। <break time=\"300ms\"/> तो आखिर में बचा pen 40, book 8, और ink 20। और <prosody rate=\"92%\">len(stock)</prosody> कितना होगा? 3! क्योंकि len() keys की गिनती बताता है। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch5-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Pehle loop har `(item, qty)` pair check karta hai: `pen` (40 -> ok), `book` (12 -> ok), `bag` (5 < 10 -> low). Phir teen changes hote hain: `book` `12 - 4 = 8` ho jaata hai, nayi key `\"ink\": 20` add hoti hai, aur `\"bag\"` pop ho jaata hai! Final dictionary mein `3` keys bachti hain: `{'pen': 40, 'book': 8, 'ink': 20}`!",
+        "missing_basics": [
+          {
+            "term": "len(dictionary)",
+            "explanation": "len(stock) dictionary mein currently kitne key-value pairs hain, woh count karta hai."
+          }
+        ],
+        "real_life_example": "Inventory dashboards `.items()` par iterate karke low stock flag karte hain, sold quantities ghatate hain, naye items add karte hain aur discontinued items drop karte hain.",
+        "funny_example": "Yaad rakhna `len(stock)` KEYS count karta hai (3 items), quantities ka sum (`40 + 8 + 20`) NAHI!",
+        "exam_answer": "Exact Output:\npen : ok\nbook : ok\nbag : low\n{'pen': 40, 'book': 8, 'ink': 20}\n3\n\nOperations Explained:\n- stock.items(): (key, value) pairs par iterate karta hai.\n- stock[\"book\"] = stock[\"book\"] - 4: 'book' ko 12 se 8 par update karta hai.\n- stock[\"ink\"] = 20: nayi key 'ink' insert karta hai.\n- stock.pop(\"bag\"): 'bag' entry remove karta hai.\n- len(stock): key-value entries ka count (3) return karta hai.",
+        "key_points": [
+          "Loop print karta hai: pen : ok, book : ok, bag : low.",
+          "book ko 8 update karta hai, ink: 20 add karta hai, bag remove karta hai.",
+          "len(stock) entries count karta hai (3), values ka sum nahi."
+        ],
+        "game_explanations": {
+          "g1": "3 key-value pairs bachte hain.",
+          "g2": "12 - 4 = 8.",
+          "g3": "False! Loop `stock['book'] -= 4` se PEHLE chalta hai, toh loop ke time `book` 12 hi hai."
+        },
+        "voice_script": "Chalo is inventory script ko trace karte hain! Pehle stock.items() wala loop chalta hai—pen 40 hai toh ok, book 12 hai toh ok, aur bag 5 hai jo 10 se kam hai, toh print hoga bag : low. Ab teen updates dekho: book 12 se 8 ho gaya, nayi key ink: 20 add ho gayi, aur bag pop() se remove ho gaya. Final dictionary bacha pen 40, book 8, aur ink 20. Aur len(stock) kya hoga? 3, kyunki len() keys count karta hai! Samajh aaya? Badhiya!",
+        "ssml": "<speak>Chalo is inventory script ko trace karte hain! <break time=\"300ms\"/> Pehle <prosody rate=\"92%\">stock.items()</prosody> wala loop chalta hai: pen 40 hai toh ok, book 12 hai toh ok, aur bag 5 hai jo 10 se kam hai, toh print hoga bag : low. <break time=\"300ms\"/> Ab teen updates dekho: book 12 se 8 ho gaya, nayi key ink: 20 add ho gayi, aur bag <prosody rate=\"92%\">pop()</prosody> se remove ho gaya. <break time=\"300ms\"/> Final dictionary bacha pen 40, book 8, aur ink 20. Aur <prosody rate=\"92%\">len(stock)</prosody> kya hoga? 3, kyunki len() keys count karta hai! Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/py-ch5-q8/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch5-q9",
@@ -453,7 +1159,11 @@
     "topic": "Comparing List, Tuple, Set & Dictionary",
     "order": 9,
     "marks": null,
-    "prerequisites": ["py-ch4-q15", "py-ch5-q4", "py-ch5-q5"],
+    "prerequisites": [
+      "py-ch4-q15",
+      "py-ch5-q4",
+      "py-ch5-q5"
+    ],
     "question": "Compare a list, a tuple, a set and a dictionary in Python on the basis of brackets used, ordering, mutability, duplicates and how items are accessed. Give one example of each and one situation where each is the best choice.",
     "simple_explanation": "Pick the right Python container in 5 seconds! **List `[ ]`**: ordered, mutable, allows duplicates (great for student marks/to-do lists). **Tuple `( )`**: ordered, IMMUTABLE, allows duplicates (great for fixed `(x, y)` coordinates/records). **Set `{ }`**: unordered, mutable, NO duplicates (great for unique tags/fast membership). **Dictionary `{k: v}`**: key-value pairs, mutable, unique keys (great for fast lookup by name/ID)!",
     "missing_basics": [
@@ -477,10 +1187,22 @@
         "type": "match",
         "prompt": "Match each real-world task to the BEST Python collection",
         "pairs": [
-          { "left": "Ordered test scores that keep changing", "right": "List []" },
-          { "left": "Fixed (latitude, longitude) pair", "right": "Tuple ()" },
-          { "left": "Unique set of enrolled branch codes", "right": "Set {}" },
-          { "left": "Student roll number -> full profile lookup", "right": "Dictionary {k: v}" }
+          {
+            "left": "Ordered test scores that keep changing",
+            "right": "List []"
+          },
+          {
+            "left": "Fixed (latitude, longitude) pair",
+            "right": "Tuple ()"
+          },
+          {
+            "left": "Unique set of enrolled branch codes",
+            "right": "Set {}"
+          },
+          {
+            "left": "Student roll number -> full profile lookup",
+            "right": "Dictionary {k: v}"
+          }
         ],
         "explanation": "Matching container properties to the problem makes Python code fast and clean."
       },
@@ -495,7 +1217,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Writing `x = {}` creates an empty _____.",
-        "acceptable_answers": ["dictionary", "dict"],
+        "acceptable_answers": [
+          "dictionary",
+          "dict"
+        ],
         "hint": "Not a set!",
         "explanation": "{} creates an empty dict; use set() for an empty set."
       }
@@ -503,6 +1228,86 @@
     "video_file": "",
     "video_title": "List vs Tuple vs Set vs Dict Cheat Sheet",
     "video_duration_seconds": 45,
-    "video_script": "Visual: 4 side-by-side cards: List [ ] (ordered, mutable), Tuple ( ) (ordered, locked), Set { } (unique, unordered, empty=set()), Dict {k:v} (key lookup, empty={}).\nVoiceover: Which Python collection should you pick? List `[ ]`: ordered, editable, allows duplicates—perfect for marks or to-dos! Tuple `( )`: ordered, LOCKED immutable—perfect for fixed `(x, y)` coordinates! Set `{ }`: unordered, drops duplicates—perfect for unique tags, and empty is `set()`! Dictionary `{k: v}`: unique keys mapped to values—perfect for instant lookups, and empty is `{}`!"
+    "video_script": "Visual: 4 side-by-side cards: List [ ] (ordered, mutable), Tuple ( ) (ordered, locked), Set { } (unique, unordered, empty=set()), Dict {k:v} (key lookup, empty={}).\nVoiceover: Which Python collection should you pick? List `[ ]`: ordered, editable, allows duplicates—perfect for marks or to-dos! Tuple `( )`: ordered, LOCKED immutable—perfect for fixed `(x, y)` coordinates! Set `{ }`: unordered, drops duplicates—perfect for unique tags, and empty is `set()`! Dictionary `{k: v}`: unique keys mapped to values—perfect for instant lookups, and empty is `{}`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Pick the right Python container in 5 seconds! **List `[ ]`**: ordered, mutable, allows duplicates (great for student marks/to-do lists). **Tuple `( )`**: ordered, IMMUTABLE, allows duplicates (great for fixed `(x, y)` coordinates/records). **Set `{ }`**: unordered, mutable, NO duplicates (great for unique tags/fast membership). **Dictionary `{k: v}`**: key-value pairs, mutable, unique keys (great for fast lookup by name/ID)!",
+        "missing_basics": [
+          {
+            "term": "Empty Collection Pitfall",
+            "explanation": "[] -> empty list, () -> empty tuple, {} -> empty DICT, set() -> empty set!"
+          }
+        ],
+        "real_life_example": "Choosing `set` over `list` for unique ID checks speeds membership lookup from O(n) to O(1); choosing `dict` gives instant key-value lookup.",
+        "funny_example": "Wait—both `set` and `dict` use curly braces `{ }`! Put colons inside (`{'a': 1}` or empty `{}`) -> Dictionary! Plain values (`{1, 2}`) -> Set!",
+        "exam_answer": "Comparison Table:\n- List [1, 2]: Ordered | Mutable | Duplicates OK | Access by index [0] | Empty: []\n  Best for: Dynamic ordered sequences (e.g. marks = [78, 65, 78]).\n- Tuple (1, 2): Ordered | Immutable | Duplicates OK | Access by index [0] | Empty: ()\n  Best for: Fixed records/coordinates (e.g. point = (3, 4)).\n- Set {1, 2}: Unordered | Mutable | Unique items only | Membership (`in`) / loop | Empty: set()\n  Best for: Deduplication & set math (e.g. branches = {\"CSE\", \"ECE\", \"CSE\"}).\n- Dictionary {'a': 1}: Insertion-ordered | Mutable | Unique keys (values may repeat) | Access by key d['a'] | Empty: {}\n  Best for: Key -> value lookups (e.g. student = {\"name\": \"Asha\", \"age\": 18}).",
+        "key_points": [
+          "List []: ordered, mutable, duplicates allowed, indexed.",
+          "Tuple (): ordered, immutable, duplicates allowed, indexed.",
+          "Set {}: unordered, mutable, NO duplicates, no indexing, empty is set().",
+          "Dict {k:v}: mutable, unique keys, accessed by key, empty is {}."
+        ],
+        "game_explanations": {
+          "g1": "Matching container properties to the problem makes Python code fast and clean.",
+          "g2": "False! Keys must be unique, while values CAN repeat (e.g. {'a': 10, 'b': 10}).",
+          "g3": "{} creates an empty dict; use set() for an empty set."
+        },
+        "voice_script": "Let's compare Python's four main collections in one quick mental map! A list uses square brackets—it's ordered, editable, and allows duplicates, like a marks list. A tuple uses parentheses—it's ordered and allows duplicates too, but it's locked and immutable, great for fixed coordinates. A set uses curly braces—it's unordered and drops all duplicates, great for unique tags. And a dictionary also uses curly braces, but with key-value pairs for instant lookups! Just remember the empty trap: empty curly braces make a dictionary, while an empty set is always set(). Got it? Awesome!",
+        "ssml": "<speak>Let's compare Python's four main collections in one quick mental map! <break time=\"300ms\"/> A <prosody rate=\"92%\">list</prosody> uses square brackets: it's ordered, editable, and allows duplicates, like a marks list. <break time=\"300ms\"/> A <prosody rate=\"92%\">tuple</prosody> uses parentheses: it's ordered and allows duplicates too, but it's locked and immutable, great for fixed coordinates. <break time=\"300ms\"/> A <prosody rate=\"92%\">set</prosody> uses curly braces: it's unordered and drops all duplicates. And a <prosody rate=\"92%\">dictionary</prosody> uses key-value pairs for instant lookups! <break time=\"300ms\"/> Just remember the empty trap: empty curly braces make a dictionary, while an empty set is always <prosody rate=\"92%\">set()</prosody>. Got it? Awesome!</speak>",
+        "audio_file": "/audio/py-ch5-q9/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "5 सेकंड में सही Python collection चुनो! **List `[ ]`**: क्रमबद्ध (ordered), बदल सकती है (mutable), duplicates चलेंगे (marks/to-do lists के लिए बढ़िया)। **Tuple `( )`**: क्रमबद्ध, बदल नहीं सकती (immutable), duplicates चलेंगे (fixed `(x, y)` coordinates के लिए बढ़िया)। **Set `{ }`**: बिना क्रम, बदल सकता है, कोई duplicate नहीं (unique tags के लिए बढ़िया)। **Dictionary `{k: v}`**: key-value जोड़े, बदल सकती है, unique keys (नाम या ID से तेज़ lookup के लिए बढ़िया)!",
+        "missing_basics": [
+          {
+            "term": "खाली Collection का Trap",
+            "explanation": "[] -> खाली list, () -> खाली tuple, {} -> खाली DICT, set() -> खाली set!"
+          }
+        ],
+        "real_life_example": "Unique ID जाँचने के लिए `list` की जगह `set` लेने से lookup की रफ़्तार O(n) से O(1) हो जाती है; `dict` से तुरंत key-value lookup मिलता है।",
+        "funny_example": "अरे—`set` और `dict` दोनों `{ }` इस्तेमाल करते हैं! अंदर colon लगा हो (`{'a': 1}` या खाली `{}`) -> Dictionary! सीधे values हों (`{1, 2}`) -> Set!",
+        "exam_answer": "तुलना तालिका:\n- List [1, 2]: Ordered | Mutable | Duplicates OK | Index [0] से access | खाली: []\n- Tuple (1, 2): Ordered | Immutable | Duplicates OK | Index [0] से access | खाली: ()\n- Set {1, 2}: Unordered | Mutable | सिर्फ़ Unique items | Membership (`in`) / loop | खाली: set()\n- Dictionary {'a': 1}: Insertion-ordered | Mutable | Unique keys (values repeat हो सकती हैं) | Key d['a'] से access | खाली: {}",
+        "key_points": [
+          "List []: ordered, mutable, duplicates allowed, indexed.",
+          "Tuple (): ordered, immutable, duplicates allowed, indexed.",
+          "Set {}: unordered, mutable, NO duplicates, कोई indexing नहीं, खाली set() से बनता है।",
+          "Dict {k:v}: mutable, unique keys, key से access, खाली {} से बनता है।"
+        ],
+        "game_explanations": {
+          "g1": "काम के हिसाब से सही collection चुनने से Python code तेज़ और साफ बनता है।",
+          "g2": "False! Keys का unique होना ज़रूरी है, लेकिन values repeat हो सकती हैं (जैसे {'a': 10, 'b': 10})।",
+          "g3": "{} खाली dictionary बनाता है; खाली set के लिए set() लिखें।"
+        },
+        "voice_script": "चलो Python की चारों collections का फर्क समझते हैं! पहला है list—square brackets में, क्रम होता है, बदल सकते हो, और duplicates भी चलते हैं। दूसरा है tuple—गोल brackets में, क्रम होता है पर इसे बदल नहीं सकते, जैसे fixed coordinates। तीसरा है set—curly braces में, कोई क्रम नहीं और कोई duplicate नहीं। चौथा है dictionary—जिसमें key और value की जोड़ी होती है, तेज़ lookup के लिए। बस खाली वाला नियम याद रखना: खाली `{}` dictionary बनाता है, जबकि खाली set हमेशा `set()` से बनता है! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>चलो Python की चारों collections का फर्क समझते हैं! <break time=\"300ms\"/> पहला है <prosody rate=\"92%\">list</prosody>: square brackets में, क्रम होता है, बदल सकते हो, और duplicates भी चलते हैं। दूसरा है <prosody rate=\"92%\">tuple</prosody>: गोल brackets में, क्रम होता है पर इसे बदल नहीं सकते। <break time=\"300ms\"/> तीसरा है <prosody rate=\"92%\">set</prosody>: curly braces में, कोई क्रम नहीं और कोई duplicate नहीं। चौथा है <prosody rate=\"92%\">dictionary</prosody>: जिसमें key और value की जोड़ी होती है। <break time=\"300ms\"/> बस खाली वाला नियम याद रखना: खाली curly braces dictionary बनाते हैं, जबकि खाली set हमेशा <prosody rate=\"92%\">set()</prosody> से बनता है! समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch5-q9/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "5 seconds mein sahi Python collection chuno! **List `[ ]`**: ordered, mutable, duplicates allowed (marks/to-do lists ke liye best). **Tuple `( )`**: ordered, IMMUTABLE, duplicates allowed (fixed `(x, y)` coordinates ke liye best). **Set `{ }`**: unordered, mutable, NO duplicates (unique tags ke liye best). **Dictionary `{k: v}`**: key-value pairs, mutable, unique keys (name/ID se fast lookup ke liye best)!",
+        "missing_basics": [
+          {
+            "term": "Empty Collection Pitfall",
+            "explanation": "[] -> empty list, () -> empty tuple, {} -> empty DICT, set() -> empty set!"
+          }
+        ],
+        "real_life_example": "Unique ID checks ke liye `list` ki jagah `set` use karne se lookup O(n) se O(1) fast ho jaata hai; `dict` instant key-value lookup deta hai.",
+        "funny_example": "Wait—`set` aur `dict` dono curly braces `{ }` use karte hain! Andar colon hai (`{'a': 1}` ya empty `{}`) -> Dictionary! Plain values (`{1, 2}`) -> Set!",
+        "exam_answer": "Comparison Table:\n- List [1, 2]: Ordered | Mutable | Duplicates OK | Access by index [0] | Empty: []\n- Tuple (1, 2): Ordered | Immutable | Duplicates OK | Access by index [0] | Empty: ()\n- Set {1, 2}: Unordered | Mutable | Unique items only | Membership (`in`) / loop | Empty: set()\n- Dictionary {'a': 1}: Insertion-ordered | Mutable | Unique keys (values repeat ho sakti hain) | Access by key d['a'] | Empty: {}",
+        "key_points": [
+          "List []: ordered, mutable, duplicates allowed, indexed.",
+          "Tuple (): ordered, immutable, duplicates allowed, indexed.",
+          "Set {}: unordered, mutable, NO duplicates, no indexing, empty is set().",
+          "Dict {k:v}: mutable, unique keys, accessed by key, empty is {}."
+        ],
+        "game_explanations": {
+          "g1": "Problem ke hisaab se container match karne se Python code fast aur clean banta hai.",
+          "g2": "False! Keys unique honi chahiye, par values repeat ho sakti hain (jaise {'a': 10, 'b': 10}).",
+          "g3": "{} empty dict banata hai; empty set ke liye set() use karo."
+        },
+        "voice_script": "Chalo Python ke chaaron collections ka difference 1 minute mein pakadte hain! List square brackets mein hoti hai—ordered, editable, aur duplicates allowed. Tuple parentheses mein hota hai—ordered aur duplicates allowed, par immutable yani change nahi kar sakte. Set curly braces mein hota hai—unordered aur duplicates bilkul nahi. Aur dictionary bhi curly braces mein hoti hai, par key-value pairs ke saath fast lookup ke liye! Bas empty trap yaad rakhna: empty curly braces dictionary banate hain, aur empty set hamesha set() hota hai. Samajh aaya? Badhiya!",
+        "ssml": "<speak>Chalo Python ke chaaron collections ka difference ek minute mein pakadte hain! <break time=\"300ms\"/> <prosody rate=\"92%\">List</prosody> square brackets mein hoti hai: ordered, editable, aur duplicates allowed. <prosody rate=\"92%\">Tuple</prosody> parentheses mein hota hai: ordered aur duplicates allowed, par immutable yani change nahi kar sakte. <break time=\"300ms\"/> <prosody rate=\"92%\">Set</prosody> curly braces mein hota hai: unordered aur duplicates bilkul nahi. Aur <prosody rate=\"92%\">dictionary</prosody> key-value pairs ke saath fast lookup ke liye! <break time=\"300ms\"/> Bas empty trap yaad rakhna: empty curly braces dictionary banate hain, aur empty set hamesha <prosody rate=\"92%\">set()</prosody> hota hai. Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/py-ch5-q9/hinglish.mp3"
+      }
+    }
   }
 ]

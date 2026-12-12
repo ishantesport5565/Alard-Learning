@@ -29,7 +29,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In Python, print(\"Ha\" * 3) outputs _____.",
-        "acceptable_answers": ["HaHaHa", "\"HaHaHa\""],
+        "acceptable_answers": [
+          "HaHaHa",
+          "\"HaHaHa\""
+        ],
         "hint": "Repeats 'Ha' 3 times.",
         "explanation": "\"Ha\" * 3 evaluates to \"HaHaHa\"."
       },
@@ -44,7 +47,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "What is the data type of x = \"5\"?",
-        "options": ["int", "float", "str", "bool"],
+        "options": [
+          "int",
+          "float",
+          "str",
+          "bool"
+        ],
         "answer_index": 2,
         "explanation": "Anything inside quotes is a str."
       }
@@ -52,7 +60,84 @@
     "video_file": "",
     "video_title": "Why '5' * 2 Prints 55 in Python",
     "video_duration_seconds": 35,
-    "video_script": "Visual: '5' wearing quote sunglasses meets 2; * clones '5' into '55', while '5' + 2 flashes a red TypeError badge.\nVoiceover: Quick Python trap! What does print('5' * 2) output—10? Nope, it prints 55! Quotes make '5' a string, not a number, so multiplying by 2 glues two copies together: '55'! Careful though: '5' * 2 works, while '5' + 2 crashes with a TypeError!"
+    "video_script": "Visual: '5' wearing quote sunglasses meets 2; * clones '5' into '55', while '5' + 2 flashes a red TypeError badge.\nVoiceover: Quick Python trap! What does print('5' * 2) output—10? Nope, it prints 55! Quotes make '5' a string, not a number, so multiplying by 2 glues two copies together: '55'! Careful though: '5' * 2 works, while '5' + 2 crashes with a TypeError!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Because \"5\" is wrapped in quotes, Python treats it as text (str), NOT the number 5 (int)! Multiplying a string by an integer 2 repeats that text twice—gluing \"5\" and \"5\" into \"55\", NOT 10!",
+        "missing_basics": [
+          {
+            "term": "String * Integer vs String + Integer",
+            "explanation": "str * int repeats the string (\"5\" * 2 -> \"55\"), whereas str + int crashes with TypeError because Python won't guess between math addition and text joining."
+          }
+        ],
+        "real_life_example": "Printing separator lines like print(\"-\" * 30) in console reports uses string repetition cleanly in 1 line.",
+        "funny_example": "Telling Python \"pizza\" * 2 gives you \"pizzapizza\", not pizza squared! Quotes turn digits into plain letters!",
+        "exam_answer": "Correct Option: b) 55\n\nExplanation:\n- x = \"5\" is of type str (string), while y = 2 is of type int.\n- Applying * between a str and an int repeats the string y times.\n- Therefore \"5\" * 2 evaluates to \"55\" (printed without quotes as 55).\n- Note: \"5\" + 2 would raise a TypeError.",
+        "key_points": [
+          "Quotes make \"5\" a str, not an int.",
+          "str * int repeats the text ('5' * 2 = '55').",
+          "str + int raises TypeError unless converted with int() or str()."
+        ],
+        "game_explanations": {
+          "g1": "\"Ha\" * 3 evaluates to \"HaHaHa\".",
+          "g2": "False! Adding str + int raises TypeError in Python.",
+          "g3": "Anything inside quotes is a str."
+        },
+        "voice_script": "Let's see what happens when Python runs print of \"5\" times 2. Most people guess 10, right? Wait—\"5\" is inside quotes, so Python treats it as a string, or text, not an int number. When you multiply a string by 2, Python repeats that text twice and glues it together into \"55\". Careful though: string times int works, but \"5\" plus 2 crashes with a TypeError! Got it? Watch those quotes and you'll nail output questions!",
+        "ssml": "<speak>Let's see what happens when Python runs print of \"5\" times 2.<break time=\"300ms\"/>Most people guess 10, right? Wait—\"5\" is inside quotes, so Python treats it as a <prosody rate=\"92%\">str</prosody>, or text, not an <prosody rate=\"92%\">int</prosody> number. When you multiply a string by 2, Python repeats that text twice and glues it together into \"55\".<break time=\"300ms\"/>Careful though: string times int works, but \"5\" plus 2 crashes with a <prosody rate=\"92%\">TypeError</prosody>!<break time=\"300ms\"/>Got it? Watch those quotes and you'll nail output questions!</speak>",
+        "audio_file": "/audio/py-ch1-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "क्योंकि \"5\" quotes में लिखा है, Python इसे number 5 (int) नहीं बल्कि text (str) मानता है! किसी string को integer 2 से multiply करने पर वह text दो बार repeat हो जाता है—\"5\" और \"5\" जुड़कर \"55\" बनते हैं, 10 नहीं!",
+        "missing_basics": [
+          {
+            "term": "String * Integer vs String + Integer",
+            "explanation": "str * int से string repeat होता है (\"5\" * 2 -> \"55\"), जबकि str + int करने पर TypeError आता है क्योंकि Python यह अंदाज़ा नहीं लगाता कि math जोड़ना है या text चिपकाना है।"
+          }
+        ],
+        "real_life_example": "Console reports में print(\"-\" * 30) जैसी separator line एक ही line में print करने के लिए string repetition का इस्तेमाल होता है।",
+        "funny_example": "Python को \"pizza\" * 2 बोलने पर \"pizzapizza\" मिलता है, pizza का square नहीं! Quotes अंकों को भी सादा अक्षर बना देते हैं!",
+        "exam_answer": "सही विकल्प: b) 55\n\nव्याख्या:\n- x = \"5\" का type str (string) है, जबकि y = 2 का type int है।\n- str और int के बीच * लगाने से string y बार repeat होता है।\n- इसलिए \"5\" * 2 का मान \"55\" आता है (जो बिना quotes के 55 print होता है)।\n- ध्यान दें: \"5\" + 2 करने पर TypeError आएगा।",
+        "key_points": [
+          "Quotes की वजह से \"5\" एक str बनता है, int नहीं।",
+          "str * int text को repeat करता है ('5' * 2 = '55')।",
+          "int() या str() से बदले बिना str + int करने पर TypeError आता है।"
+        ],
+        "game_explanations": {
+          "g1": "\"Ha\" * 3 का परिणाम \"HaHaHa\" होता है।",
+          "g2": "गलत! Python में str + int करने पर TypeError आता है।",
+          "g3": "Quotes के अंदर लिखी कोई भी चीज़ str होती है।"
+        },
+        "voice_script": "देखो, जब Python में \"5\" को 2 से multiply करते हैं, तो output क्या आएगा? ज़्यादातर लोग 10 सोचते हैं, लेकिन यहाँ एक trap है! \"5\" quotes के अंदर है, इसलिए Python इसे number नहीं बल्कि string, यानी text मानता है। जब किसी string को 2 से multiply करते हैं, तो वह text दो बार repeat होकर \"55\" बन जाता है। एक बात और: \"5\" * 2 तो चलता है, पर \"5\" + 2 लिखोगे तो TypeError आ जाएगा। समझ आया? बस quotes पर ध्यान रखो, आराम से हो जाएगा!",
+        "ssml": "<speak>देखो, जब Python में \"5\" को 2 से multiply करते हैं, तो output क्या आएगा?<break time=\"300ms\"/>ज़्यादातर लोग 10 सोचते हैं, लेकिन यहाँ एक trap है! \"5\" quotes के अंदर है, इसलिए Python इसे number नहीं बल्कि <prosody rate=\"92%\">string</prosody>, यानी text मानता है। जब किसी string को 2 से multiply करते हैं, तो वह text दो बार repeat होकर \"55\" बन जाता है।<break time=\"300ms\"/>एक बात और: \"5\" * 2 तो चलता है, पर \"5\" + 2 लिखोगे तो <prosody rate=\"92%\">TypeError</prosody> आ जाएगा।<break time=\"300ms\"/>समझ आया? बस quotes पर ध्यान रखो, आराम से हो जाएगा!</speak>",
+        "audio_file": "/audio/py-ch1-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Kyunki \"5\" quotes mein band hai, Python ise number 5 (int) nahi balki text (str) maanta hai! String ko integer 2 se multiply karne par woh text do baar repeat hota hai—\"5\" aur \"5\" judkar \"55\" bante hain, 10 nahi!",
+        "missing_basics": [
+          {
+            "term": "String * Integer vs String + Integer",
+            "explanation": "str * int string ko repeat karta hai (\"5\" * 2 -> \"55\"), jabki str + int par TypeError aata hai kyunki Python math addition aur text joining ke beech guess nahi karta."
+          }
+        ],
+        "real_life_example": "Console reports mein print(\"-\" * 30) jaise separator lines 1 line mein print karne ke liye string repetition use hota hai.",
+        "funny_example": "Python ko \"pizza\" * 2 bolne par \"pizzapizza\" milta hai, pizza squared nahi! Quotes digits ko bhi plain letters bana dete hain!",
+        "exam_answer": "Correct Option: b) 55\n\nExplanation:\n- x = \"5\" ka type str (string) hai, aur y = 2 ka type int hai.\n- str aur int ke beech * lagane se string y baar repeat hota hai.\n- Isliye \"5\" * 2 se \"55\" milta hai (bina quotes ke 55 print hota hai).\n- Note: \"5\" + 2 karne par TypeError aayega.",
+        "key_points": [
+          "Quotes \"5\" ko str banate hain, int nahi.",
+          "str * int text ko repeat karta hai ('5' * 2 = '55').",
+          "int() ya str() se convert kiye bina str + int par TypeError aata hai."
+        ],
+        "game_explanations": {
+          "g1": "\"Ha\" * 3 ka result \"HaHaHa\" hota hai.",
+          "g2": "False! Python mein str + int par TypeError aata hai.",
+          "g3": "Quotes ke andar kuch bhi likha ho woh str hota hai."
+        },
+        "voice_script": "Dekho, jab Python mein \"5\" ko 2 se multiply karte hain, toh output kya aayega? Zyaadatar log 10 bolte hain, par yahan ek catch hai! \"5\" quotes ke andar hai, toh Python ise number nahi balki string, yaani text samajhta hai. String ko 2 se multiply karne par woh text do baar repeat hokar \"55\" ban jata hai. Haan, \"5\" * 2 toh chalta hai, par \"5\" + 2 likhoge toh TypeError aa jayega. Samajh aaya? Quotes par dhyan rakho, aaram se solve hoga!",
+        "ssml": "<speak>Dekho, jab Python mein \"5\" ko 2 se multiply karte hain, toh output kya aayega?<break time=\"300ms\"/>Zyaadatar log 10 bolte hain, par yahan ek catch hai! \"5\" quotes ke andar hai, toh Python ise number nahi balki <prosody rate=\"92%\">string</prosody>, yaani text samajhta hai. String ko 2 se multiply karne par woh text do baar repeat hokar \"55\" ban jata hai.<break time=\"300ms\"/>Haan, \"5\" * 2 toh chalta hai, par \"5\" + 2 likhoge toh <prosody rate=\"92%\">TypeError</prosody> aa jayega.<break time=\"300ms\"/>Samajh aaya? Quotes par dhyan rakho, aaram se solve hoga!</speak>",
+        "audio_file": "/audio/py-ch1-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch1-q2",
@@ -62,7 +147,9 @@
     "topic": "Core Types (int, float, str, bool), type() & int() Conversion",
     "order": 2,
     "marks": null,
-    "prerequisites": ["py-ch1-q1"],
+    "prerequisites": [
+      "py-ch1-q1"
+    ],
     "question": "Explain the basic data types int, float, str and bool in Python with one example each. How can you find the type of a value, and how do you convert the input \"25\" into a number?",
     "simple_explanation": "Python's 4 everyday types: `int` (whole numbers like `19`), `float` (decimals like `45.5`), `str` (text in quotes like `\"Ravi\"`), and `bool` (`True` or `False`). Call `type(value)` to inspect any variable's type, and wrap text like `\"25\"` inside `int(\"25\")` (or `float(\"25\")`) to turn it into a real number you can do math with!",
     "missing_basics": [
@@ -85,10 +172,22 @@
         "type": "match",
         "prompt": "Match each Python value to its data type",
         "pairs": [
-          { "left": "19", "right": "int" },
-          { "left": "45.5", "right": "float" },
-          { "left": "\"Ravi\"", "right": "str" },
-          { "left": "40 > 35", "right": "bool" }
+          {
+            "left": "19",
+            "right": "int"
+          },
+          {
+            "left": "45.5",
+            "right": "float"
+          },
+          {
+            "left": "\"Ravi\"",
+            "right": "str"
+          },
+          {
+            "left": "40 > 35",
+            "right": "bool"
+          }
         ],
         "explanation": "Python infers each variable's type dynamically."
       },
@@ -96,7 +195,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "To check the data type of variable x in Python, call _____(x).",
-        "acceptable_answers": ["type"],
+        "acceptable_answers": [
+          "type"
+        ],
         "hint": "Built-in inspection function.",
         "explanation": "type(x) returns x's data type."
       },
@@ -111,7 +212,84 @@
     "video_file": "",
     "video_title": "Python's 4 Basic Types & int() Conversion",
     "video_duration_seconds": 40,
-    "video_script": "Visual: 4 cards pop in—int(19), float(45.5), str('Ravi'), bool(True)—then string '25' passes through int('25') machine and adds 5 to become 30.\nVoiceover: Four core Python types! `int` for whole numbers like 19, `float` for decimals like 45.5, `str` for quoted text like 'Ravi', and `bool` for True or False. Not sure what type a variable holds? Call `type(x)`. Got user text like '25'? Wrap it in `int('25')` to turn it into real number 25 before doing math!"
+    "video_script": "Visual: 4 cards pop in—int(19), float(45.5), str('Ravi'), bool(True)—then string '25' passes through int('25') machine and adds 5 to become 30.\nVoiceover: Four core Python types! `int` for whole numbers like 19, `float` for decimals like 45.5, `str` for quoted text like 'Ravi', and `bool` for True or False. Not sure what type a variable holds? Call `type(x)`. Got user text like '25'? Wrap it in `int('25')` to turn it into real number 25 before doing math!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Python's 4 everyday types: `int` (whole numbers like `19`), `float` (decimals like `45.5`), `str` (text in quotes like `\"Ravi\"`), and `bool` (`True` or `False`). Call `type(value)` to inspect any variable's type, and wrap text like `\"25\"` inside `int(\"25\")` (or `float(\"25\")`) to turn it into a real number you can do math with!",
+        "missing_basics": [
+          {
+            "term": "input() Always Returns a str",
+            "explanation": "Even when a user types 25 at input(), Python gives you \"25\" as text—you MUST wrap it in int() or float() before adding/multiplying numbers!"
+          }
+        ],
+        "real_life_example": "E-commerce checkout converts form text like `\"25\"` quantity using `int()` before multiplying by product price (`float`).",
+        "funny_example": "Forgetting `int(input())` is why Python thinks `\"25\" + \"5\"` is `\"255\"` instead of `30`!",
+        "exam_answer": "Four Basic Types:\n1. int: Whole numbers without decimal point (e.g. age = 19 -> <class 'int'>).\n2. float: Numbers with decimal point (e.g. price = 45.5 -> <class 'float'>).\n3. str: Text inside quotes (e.g. name = \"Ravi\" -> <class 'str'>).\n4. bool: Logical True or False (e.g. passed = 40 > 35 -> True, <class 'bool'>).\n\nChecking & Converting:\n- Find type: type(x) (e.g. print(type(age))).\n- Convert \"25\" to number: n = int(\"25\") (or float(\"25\")).\n\nCode & Output:\nage = 19; price = 45.5; name = \"Ravi\"; passed = 40 > 35\nprint(type(age), type(price), type(name), type(passed))\nn = int(\"25\")\nprint(n + 5)  # Output: 30",
+        "key_points": [
+          "int (whole), float (decimal), str (text), bool (True/False).",
+          "type(val) returns the object's class (e.g. <class 'int'>).",
+          "int(\"25\") converts string digits to integer 25 (float() for decimals)."
+        ],
+        "game_explanations": {
+          "g1": "Python infers each variable's type dynamically.",
+          "g2": "type(x) returns x's data type.",
+          "g3": "False! input() ALWAYS returns a str; wrap it in int() or float() for math."
+        },
+        "voice_script": "Let's cover Python's four everyday data types! First, int is for whole numbers like 19. Second, float is for decimals like 45.5. Third, str is for text in quotes like \"Ravi\". And fourth, bool is for True or False. Want to check what type a variable holds? Just call type(x). And remember, input() always gives you text—so if you have \"25\", wrap it in int(\"25\") to turn it into the real number 25 before doing math! Got it? Practice these four types and you're set!",
+        "ssml": "<speak>Let's cover Python's four everyday data types!<break time=\"300ms\"/>First, <prosody rate=\"92%\">int</prosody> is for whole numbers like 19. Second, <prosody rate=\"92%\">float</prosody> is for decimals like 45.5. Third, <prosody rate=\"92%\">str</prosody> is for text in quotes like \"Ravi\". And fourth, <prosody rate=\"92%\">bool</prosody> is for True or False.<break time=\"300ms\"/>Want to check what type a variable holds? Just call <prosody rate=\"92%\">type(x)</prosody>. And remember, input() always gives you text—so if you have \"25\", wrap it in <prosody rate=\"92%\">int(\"25\")</prosody> to turn it into the real number 25 before doing math!<break time=\"300ms\"/>Got it? Practice these four types and you're set!</speak>",
+        "audio_file": "/audio/py-ch1-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Python के 4 रोज़मर्रा के data types: `int` (बिना दशमलव वाले पूरे अंक, जैसे `19`), `float` (दशमलव वाले अंक, जैसे `45.5`), `str` (quotes में लिखा text, जैसे `\"Ravi\"`), और `bool` (`True` या `False`). किसी variable का type देखने के लिए `type(value)` लिखो, और `\"25\"` जैसे text को असली number बनाने के लिए `int(\"25\")` (या `float(\"25\")`) में लपेटो!",
+        "missing_basics": [
+          {
+            "term": "input() Always Returns a str",
+            "explanation": "जब user input() में 25 type करता है, तब भी Python आपको \"25\" text के रूप में देता है—math करने से पहले इसे int() या float() में बदलना ज़रूरी है!"
+          }
+        ],
+        "real_life_example": "E-commerce checkout में form से मिली `\"25\"` quantity को product price (`float`) से multiply करने से पहले `int()` से बदला जाता है।",
+        "funny_example": "`int(input())` लगाना भूल जाने पर Python `\"25\" + \"5\"` को `30` नहीं बल्कि `\"255\"` बना देता है!",
+        "exam_answer": "चार मुख्य Types:\n1. int: बिना decimal वाले पूरे अंक (जैसे age = 19 -> <class 'int'>)।\n2. float: decimal वाले अंक (जैसे price = 45.5 -> <class 'float'>)।\n3. str: quotes के अंदर text (जैसे name = \"Ravi\" -> <class 'str'>)।\n4. bool: True या False मान (जैसे passed = 40 > 35 -> True, <class 'bool'>)।\n\nजाँच और रूपांतरण:\n- type पता करना: type(x) (जैसे print(type(age)))।\n- \"25\" को number बनाना: n = int(\"25\") (या float(\"25\"))।\n\nCode और Output:\nage = 19; price = 45.5; name = \"Ravi\"; passed = 40 > 35\nprint(type(age), type(price), type(name), type(passed))\nn = int(\"25\")\nprint(n + 5)  # Output: 30",
+        "key_points": [
+          "int (पूरे अंक), float (दशमलव), str (text), bool (True/False)।",
+          "type(val) से value की class मिलती है (जैसे <class 'int'>)।",
+          "int(\"25\") string अंकों को integer 25 में बदलता है (दशमलव के लिए float())।"
+        ],
+        "game_explanations": {
+          "g1": "Python हर variable का type अपने-आप पहचान लेता है।",
+          "g2": "type(x) से x का data type मिलता है।",
+          "g3": "गलत! input() हमेशा str लौटाता है; math के लिए इसे int() या float() में बदलो।"
+        },
+        "voice_script": "चलो Python के चार सबसे ज़रूरी data types समझते हैं! पहला है int, यानी पूरे अंक जैसे 19। दूसरा है float, यानी दशमलव वाले नंबर जैसे 45.5। तीसरा है str, यानी quotes में लिखा text जैसे \"Ravi\"। और चौथा है bool, मतलब True या False। अगर चेक करना हो कि किसी variable में कौन सा type है, तो type(x) call करो। और हाँ, input() हमेशा text देता है—तो \"25\" को नंबर बनाने के लिए int(\"25\") लिखना मत भूलना। समझ आया? बढ़िया, अब यह पक्का याद रहेगा!",
+        "ssml": "<speak>चलो Python के चार सबसे ज़रूरी data types समझते हैं!<break time=\"300ms\"/>पहला है <prosody rate=\"92%\">int</prosody>, यानी पूरे अंक जैसे 19। दूसरा है <prosody rate=\"92%\">float</prosody>, यानी दशमलव वाले नंबर जैसे 45.5। तीसरा है <prosody rate=\"92%\">str</prosody>, यानी quotes में लिखा text जैसे \"Ravi\"। और चौथा है <prosody rate=\"92%\">bool</prosody>, मतलब True या False।<break time=\"300ms\"/>अगर चेक करना हो कि किसी variable में कौन सा type है, तो <prosody rate=\"92%\">type(x)</prosody> call करो। और हाँ, input() हमेशा text देता है—तो \"25\" को नंबर बनाने के लिए <prosody rate=\"92%\">int(\"25\")</prosody> लिखना मत भूलना।<break time=\"300ms\"/>समझ आया? बढ़िया, अब यह पक्का याद रहेगा!</speak>",
+        "audio_file": "/audio/py-ch1-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Python ke 4 everyday types: `int` (whole numbers jaise `19`), `float` (decimals jaise `45.5`), `str` (quotes mein text jaise `\"Ravi\"`), aur `bool` (`True` ya `False`). Kisi variable ka type check karne ke liye `type(value)` call karo, aur `\"25\"` jaise text ko real number banane ke liye `int(\"25\")` (ya `float(\"25\")`) use karo!",
+        "missing_basics": [
+          {
+            "term": "input() Always Returns a str",
+            "explanation": "User input() par 25 type kare tab bhi Python \"25\" text hi deta hai—numbers add ya multiply karne se pehle int() ya float() lagana zaroori hai!"
+          }
+        ],
+        "real_life_example": "E-commerce checkout mein form se aayi `\"25\"` quantity ko product price (`float`) se multiply karne se pehle `int()` se convert karte hain.",
+        "funny_example": "`int(input())` bhoolne ki wajah se hi Python `\"25\" + \"5\"` ko `30` ke bajay `\"255\"` samajh leta hai!",
+        "exam_answer": "Four Basic Types:\n1. int: Whole numbers bina decimal ke (e.g. age = 19 -> <class 'int'>).\n2. float: Decimal wale numbers (e.g. price = 45.5 -> <class 'float'>).\n3. str: Quotes ke andar text (e.g. name = \"Ravi\" -> <class 'str'>).\n4. bool: Logical True ya False (e.g. passed = 40 > 35 -> True, <class 'bool'>).\n\nChecking & Converting:\n- Type check: type(x) (e.g. print(type(age))).\n- \"25\" ko number banana: n = int(\"25\") (ya float(\"25\")).\n\nCode & Output:\nage = 19; price = 45.5; name = \"Ravi\"; passed = 40 > 35\nprint(type(age), type(price), type(name), type(passed))\nn = int(\"25\")\nprint(n + 5)  # Output: 30",
+        "key_points": [
+          "int (whole), float (decimal), str (text), bool (True/False).",
+          "type(val) se object ki class milti hai (e.g. <class 'int'>).",
+          "int(\"25\") string digits ko integer 25 mein badalta hai (decimals ke liye float())."
+        ],
+        "game_explanations": {
+          "g1": "Python har variable ka type dynamically infer karta hai.",
+          "g2": "type(x) se x ka data type milta hai.",
+          "g3": "False! input() hamesha str return karta hai; math ke liye int() ya float() lagao."
+        },
+        "voice_script": "Chalo Python ke chaar basic data types dekhte hain! Pehla hai int, yaani whole numbers jaise 19. Doosra hai float, decimals jaise 45.5. Teesra hai str, quotes mein likha text jaise \"Ravi\". Aur chautha hai bool, yaani True ya False. Kisi variable ka type jaanna ho toh bas type(x) call karo. Aur yaad rakhna, input() hamesha text deta hai—toh \"25\" ko real number banane ke liye int(\"25\") zaroor lagana. Samajh aaya? Bahut badhiya!",
+        "ssml": "<speak>Chalo Python ke chaar basic data types dekhte hain!<break time=\"300ms\"/>Pehla hai <prosody rate=\"92%\">int</prosody>, yaani whole numbers jaise 19. Doosra hai <prosody rate=\"92%\">float</prosody>, decimals jaise 45.5. Teesra hai <prosody rate=\"92%\">str</prosody>, quotes mein likha text jaise \"Ravi\". Aur chautha hai <prosody rate=\"92%\">bool</prosody>, yaani True ya False.<break time=\"300ms\"/>Kisi variable ka type jaanna ho toh bas <prosody rate=\"92%\">type(x)</prosody> call karo. Aur yaad rakhna, input() hamesha text deta hai—toh \"25\" ko real number banane ke liye <prosody rate=\"92%\">int(\"25\")</prosody> zaroor lagana.<break time=\"300ms\"/>Samajh aaya? Bahut badhiya!</speak>",
+        "audio_file": "/audio/py-ch1-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch1-q3",
@@ -121,7 +299,9 @@
     "topic": "Floor Division (//), Modulo (%) & Power (**)",
     "order": 3,
     "marks": null,
-    "prerequisites": ["py-ch1-q2"],
+    "prerequisites": [
+      "py-ch1-q2"
+    ],
     "question": "Predict the output of the following code:\nprint(17 // 5, 17 % 5, 2 ** 3)\na) 3 2 8\nb) 3.4 2 6\nc) 3 2 6\nd) 3.4 2 8",
     "simple_explanation": "Three super-handy Python math operators! `//` is **floor division** (drops the decimal remainder: 17 / 5 = 3.4 -> `3`). `%` is **modulo** (gives ONLY the remainder: 17 = 5x3 + `2`, so `2`). `**` is **power** (2 to the 3rd power: 2 x 2 x 2 = `8`, NOT 2 x 3 = 6)!",
     "missing_basics": [
@@ -144,10 +324,22 @@
         "type": "match",
         "prompt": "Match each Python expression to its result",
         "pairs": [
-          { "left": "17 / 5", "right": "3.4" },
-          { "left": "17 // 5", "right": "3" },
-          { "left": "17 % 5", "right": "2" },
-          { "left": "2 ** 3", "right": "8" }
+          {
+            "left": "17 / 5",
+            "right": "3.4"
+          },
+          {
+            "left": "17 // 5",
+            "right": "3"
+          },
+          {
+            "left": "17 % 5",
+            "right": "2"
+          },
+          {
+            "left": "2 ** 3",
+            "right": "8"
+          }
         ],
         "explanation": "Know /, //, %, and ** cold for output questions!"
       },
@@ -155,7 +347,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "In Python, 25 % 7 evaluates to _____.",
-        "acceptable_answers": ["4", "four"],
+        "acceptable_answers": [
+          "4",
+          "four"
+        ],
         "hint": "7 x 3 = 21; remainder is 25 - 21.",
         "explanation": "25 = 7 x 3 + 4, so remainder is 4."
       },
@@ -170,7 +365,84 @@
     "video_file": "",
     "video_title": "Floor Division (//), Remainder (%) & Power (**)",
     "video_duration_seconds": 35,
-    "video_script": "Visual: 17 chocolates shared among 5 kids -> 3 each (17//5) with 2 left over (17%5); 2**3 stacks 2x2x2=8.\nVoiceover: Three Python operators you'll see in every exam! Double slash `//` is floor division—17 // 5 gives whole quotient 3 (while single slash gives 3.4). Percent `%` is remainder—17 divided by 5 leaves 2. Double star `**` is power—2**3 is 2x2x2 = 8, never 6! Output: 3 2 8!"
+    "video_script": "Visual: 17 chocolates shared among 5 kids -> 3 each (17//5) with 2 left over (17%5); 2**3 stacks 2x2x2=8.\nVoiceover: Three Python operators you'll see in every exam! Double slash `//` is floor division—17 // 5 gives whole quotient 3 (while single slash gives 3.4). Percent `%` is remainder—17 divided by 5 leaves 2. Double star `**` is power—2**3 is 2x2x2 = 8, never 6! Output: 3 2 8!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Three super-handy Python math operators! `//` is **floor division** (drops the decimal remainder: 17 / 5 = 3.4 -> `3`). `%` is **modulo** (gives ONLY the remainder: 17 = 5x3 + `2`, so `2`). `**` is **power** (2 to the 3rd power: 2 x 2 x 2 = `8`, NOT 2 x 3 = 6)!",
+        "missing_basics": [
+          {
+            "term": "/ vs //",
+            "explanation": "Single slash 17 / 5 ALWAYS returns a float (3.4) in Python 3; double slash 17 // 5 returns integer floor division (3)."
+          }
+        ],
+        "real_life_example": "Converting 125 minutes into hours and minutes uses `125 // 60` (`2` hours) and `125 % 60` (`5` minutes)!",
+        "funny_example": "Splitting 17 chocolates among 5 friends fairly? Everyone gets `17 // 5 = 3` whole chocolates, and `17 % 5 = 2` remainders stay for you!",
+        "exam_answer": "Correct Option: a) 3 2 8\n\nBreakdown:\n- 17 // 5 = 3 (floor division drops the fractional .4).\n- 17 % 5 = 2 (modulo gives remainder: 17 = 5 x 3 + 2).\n- 2 ** 3 = 8 (exponentiation: 2^3 = 2 x 2 x 2 = 8).\n- Output printed space-separated: 3 2 8.",
+        "key_points": [
+          "// gives integer quotient (floor division); / always gives float.",
+          "% gives the remainder after division.",
+          "** computes exponentiation (power), NOT multiplication."
+        ],
+        "game_explanations": {
+          "g1": "Know /, //, %, and ** cold for output questions!",
+          "g2": "25 = 7 x 3 + 4, so remainder is 4.",
+          "g3": "False! Single slash / always produces a float (5.0); 10 // 2 produces 5."
+        },
+        "voice_script": "Let's see these three Python math operators that show up in almost every exam. Double slash is floor division: 17 floor-divided by 5 drops the decimal and gives 3, whereas single slash would give 3.4. Percent is modulo, which gives only the remainder: 17 divided by 5 leaves 2. And double star is power: 2 to the power 3 is 2 times 2 times 2, which is 8, never 6! Put them together and it prints 3 2 8. Got it? You're doing great!",
+        "ssml": "<speak>Let's see these three Python math operators that show up in almost every exam.<break time=\"300ms\"/>Double slash is <prosody rate=\"92%\">floor division</prosody>: 17 floor-divided by 5 drops the decimal and gives 3, whereas single slash would give 3.4. Percent is <prosody rate=\"92%\">modulo</prosody>, which gives only the remainder: 17 divided by 5 leaves 2. And double star is <prosody rate=\"92%\">power</prosody>: 2 to the power 3 is 2 times 2 times 2, which is 8, never 6!<break time=\"300ms\"/>Put them together and it prints 3 2 8. Got it? You're doing great!</speak>",
+        "audio_file": "/audio/py-ch1-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Python के तीन बहुत काम के math operators! `//` का मतलब **floor division** है (यह दशमलव के बाद का हिस्सा हटा देता है: 17 / 5 = 3.4 -> `3`)। `%` का मतलब **modulo** है (सिर्फ शेषफल देता है: 17 = 5x3 + `2`, इसलिए `2`)। `**` का मतलब **power** है (2 की घात 3: 2 x 2 x 2 = `8`, 2 x 3 = 6 नहीं)!",
+        "missing_basics": [
+          {
+            "term": "/ vs //",
+            "explanation": "Python 3 में single slash 17 / 5 हमेशा float (3.4) देता है; double slash 17 // 5 integer floor division (3) देता है।"
+          }
+        ],
+        "real_life_example": "125 minutes को घंटों और मिनटों में बदलने के लिए `125 // 60` (`2` घंटे) और `125 % 60` (`5` मिनट) का इस्तेमाल होता है!",
+        "funny_example": "17 chocolates को 5 दोस्तों में बराबर बाँटना हो, तो सबको `17 // 5 = 3` पूरी chocolates मिलेंगी, और बचे हुए `17 % 5 = 2` आपके लिए!",
+        "exam_answer": "सही विकल्प: a) 3 2 8\n\nव्याख्या:\n- 17 // 5 = 3 (floor division .4 को हटा देता है)।\n- 17 % 5 = 2 (modulo शेषफल देता है: 17 = 5 x 3 + 2)।\n- 2 ** 3 = 8 (power: 2^3 = 2 x 2 x 2 = 8)।\n- Space से अलग होकर output print होगा: 3 2 8।",
+        "key_points": [
+          "// से पूरा भागफल (floor division) मिलता है; / हमेशा float देता है।",
+          "% से भाग देने के बाद बचा हुआ शेषफल (remainder) मिलता है।",
+          "** से घात (power) निकलती है, गुणा नहीं।"
+        ],
+        "game_explanations": {
+          "g1": "Output वाले सवालों के लिए /, //, %, और ** को अच्छे से याद रखें!",
+          "g2": "25 = 7 x 3 + 4, इसलिए शेषफल 4 है।",
+          "g3": "गलत! Single slash / हमेशा float (5.0) देता है; 10 // 2 से 5 मिलता है।"
+        },
+        "voice_script": "देखो, Python के ये तीन math operators हर exam में पूछे जाते हैं। पहला है double slash, जिसे floor division कहते हैं—17 को 5 से floor divide करने पर दशमलव हटकर 3 मिलता है, जबकि single slash 3.4 देता। दूसरा है percent, यानी modulo, जो सिर्फ शेषफल देता है—17 को 5 से भाग देने पर 2 बचता है। और तीसरा है double star, यानी power—2 की power 3 का मतलब 2 गुना 2 गुना 2 बराबर 8, 6 नहीं! तो output आएगा 3 2 8। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, Python के ये तीन math operators हर exam में पूछे जाते हैं।<break time=\"300ms\"/>पहला है double slash, जिसे <prosody rate=\"92%\">floor division</prosody> कहते हैं—17 को 5 से floor divide करने पर दशमलव हटकर 3 मिलता है, जबकि single slash 3.4 देता। दूसरा है percent, यानी <prosody rate=\"92%\">modulo</prosody>, जो सिर्फ शेषफल देता है—17 को 5 से भाग देने पर 2 बचता है। और तीसरा है double star, यानी <prosody rate=\"92%\">power</prosody>—2 की power 3 का मतलब 2 गुना 2 गुना 2 बराबर 8, 6 नहीं!<break time=\"300ms\"/>तो output आएगा 3 2 8। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch1-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Python ke teen super-handy math operators! `//` hai **floor division** (decimal part hata deta hai: 17 / 5 = 3.4 -> `3`). `%` hai **modulo** (sirf remainder deta hai: 17 = 5x3 + `2`, toh `2`). `**` hai **power** (2 ki power 3: 2 x 2 x 2 = `8`, 2 x 3 = 6 nahi)!",
+        "missing_basics": [
+          {
+            "term": "/ vs //",
+            "explanation": "Python 3 mein single slash 17 / 5 hamesha float (3.4) deta hai; double slash 17 // 5 integer floor division (3) deta hai."
+          }
+        ],
+        "real_life_example": "125 minutes ko hours aur minutes mein badalne ke liye `125 // 60` (`2` hours) aur `125 % 60` (`5` minutes) use hota hai!",
+        "funny_example": "17 chocolates ko 5 doston mein barabar baantna ho, toh sabko `17 // 5 = 3` poori chocolates milengi, aur bache hue `17 % 5 = 2` aapke paas!",
+        "exam_answer": "Correct Option: a) 3 2 8\n\nBreakdown:\n- 17 // 5 = 3 (floor division .4 ko drop karta hai).\n- 17 % 5 = 2 (modulo remainder deta hai: 17 = 5 x 3 + 2).\n- 2 ** 3 = 8 (exponentiation: 2^3 = 2 x 2 x 2 = 8).\n- Space-separated output print hoga: 3 2 8.",
+        "key_points": [
+          "// integer quotient (floor division) deta hai; / hamesha float deta hai.",
+          "% division ke baad remainder deta hai.",
+          "** power (exponentiation) nikalta hai, multiplication nahi."
+        ],
+        "game_explanations": {
+          "g1": "Output questions ke liye /, //, %, aur ** bilkul pakka kar lo!",
+          "g2": "25 = 7 x 3 + 4, toh remainder 4 hai.",
+          "g3": "False! Single slash / hamesha float (5.0) deta hai; 10 // 2 se 5 milta hai."
+        },
+        "voice_script": "Dekho, Python ke yeh teen math operators har exam mein aate hain. Double slash hai floor division: 17 ko 5 se floor divide karoge toh decimal hatkar 3 milega, jabki single slash 3.4 deta. Percent hai modulo, jo sirf remainder deta hai: 17 ko 5 se divide karne par 2 bachta hai. Aur double star hai power: 2 ki power 3 yaani 2 times 2 times 2 equals 8, 6 nahi! Toh output print hoga 3 2 8. Samajh aaya? Easy tha na!",
+        "ssml": "<speak>Dekho, Python ke yeh teen math operators har exam mein aate hain.<break time=\"300ms\"/>Double slash hai <prosody rate=\"92%\">floor division</prosody>: 17 ko 5 se floor divide karoge toh decimal hatkar 3 milega, jabki single slash 3.4 deta. Percent hai <prosody rate=\"92%\">modulo</prosody>, jo sirf remainder deta hai: 17 ko 5 se divide karne par 2 bachta hai. Aur double star hai <prosody rate=\"92%\">power</prosody>: 2 ki power 3 yaani 2 times 2 times 2 equals 8, 6 nahi!<break time=\"300ms\"/>Toh output print hoga 3 2 8. Samajh aaya? Easy tha na!</speak>",
+        "audio_file": "/audio/py-ch1-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch1-q4",
@@ -180,7 +452,9 @@
     "topic": "if / elif / else & Grade Calculator with Validation",
     "order": 4,
     "marks": null,
-    "prerequisites": ["py-ch1-q2"],
+    "prerequisites": [
+      "py-ch1-q2"
+    ],
     "question": "Explain the if, if-else and if-elif-else statements in Python. Write a program that reads marks (0 to 100) and displays grade: >=90 A, 75-89 B, 60-74 C, 40-59 D, <40 Fail, and outside 0-100 'Invalid marks'.",
     "simple_explanation": "Python runs ONLY the FIRST true branch in an `if / elif / else` chain! Always check invalid range FIRST (`if marks < 0 or marks > 100:` -> `'Invalid marks'`), then check grades top-down (`>= 90`, `>= 75`, `>= 60`, `>= 40`, `else` Fail). Because `elif` stops once a branch matches, checking `>= 75` automatically excludes `>= 90`—clean and bug-free!",
     "missing_basics": [
@@ -222,7 +496,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Every if, elif, and else header in Python must end with a _____ character.",
-        "acceptable_answers": [":", "colon"],
+        "acceptable_answers": [
+          ":",
+          "colon"
+        ],
         "hint": "Punctuation before indented block.",
         "explanation": "A colon (:) introduces an indented block in Python."
       }
@@ -230,6 +507,83 @@
     "video_file": "",
     "video_title": "if-elif-else Ordering & Input Guardrails",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Flowchart routes marks=105 to Invalid FIRST, then cascades 90+, 75+, 60+, 40+, else Fail—showing 82 landing cleanly on Grade B.\nVoiceover: Building a grade calculator with if-elif-else? Two traps to dodge! First, validate invalid marks (< 0 or > 100) AT THE VERY TOP—otherwise 105 passes >=90 and gets an A! Second, go top-down: >=90, >=75, >=60, >=40, else Fail. Because elif stops on the FIRST True branch, 82 skips >=90, matches >=75, and prints Grade B!"
+    "video_script": "Visual: Flowchart routes marks=105 to Invalid FIRST, then cascades 90+, 75+, 60+, 40+, else Fail—showing 82 landing cleanly on Grade B.\nVoiceover: Building a grade calculator with if-elif-else? Two traps to dodge! First, validate invalid marks (< 0 or > 100) AT THE VERY TOP—otherwise 105 passes >=90 and gets an A! Second, go top-down: >=90, >=75, >=60, >=40, else Fail. Because elif stops on the FIRST True branch, 82 skips >=90, matches >=75, and prints Grade B!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Python runs ONLY the FIRST true branch in an `if / elif / else` chain! Always check invalid range FIRST (`if marks < 0 or marks > 100:` -> `'Invalid marks'`), then check grades top-down (`>= 90`, `>= 75`, `>= 60`, `>= 40`, `else` Fail). Because `elif` stops once a branch matches, checking `>= 75` automatically excludes `>= 90`—clean and bug-free!",
+        "missing_basics": [
+          {
+            "term": "Order Matters in if-elif Chains",
+            "explanation": "If you put `if marks >= 40` BEFORE `elif marks >= 90`, a 95 would match `>= 40` and wrongly get Grade D! Always go highest-to-lowest (or check invalid bounds first)."
+          }
+        ],
+        "real_life_example": "Result portals, tax brackets, and discount tiers all use ordered `if-elif-else` chains with input validation at the top.",
+        "funny_example": "Checking `marks >= 90` BEFORE `marks > 100` would award `105` marks an `A` instead of `Invalid marks`—always catch cheaters (`< 0 or > 100`) on line 1!",
+        "exam_answer": "Statements:\n- if: Runs indented block only if condition is True.\n- if-else: Chooses between two mutually exclusive blocks.\n- if-elif-else: Checks multiple conditions top-to-bottom; executes ONLY the first True block.\n(Remember colon ':' at line end and 4-space indentation.)\n\nProgram:\nmarks = int(input(\"Enter marks: \"))\nif marks < 0 or marks > 100:\n    print(\"Invalid marks\")\nelif marks >= 90:\n    print(\"Grade A\")\nelif marks >= 75:\n    print(\"Grade B\")\nelif marks >= 60:\n    print(\"Grade C\")\nelif marks >= 40:\n    print(\"Grade D\")\nelse:\n    print(\"Fail\")\n\n# Sample runs: 82 -> Grade B | 35 -> Fail | 105 -> Invalid marks",
+        "key_points": [
+          "if-elif-else executes ONLY the first matching branch.",
+          "Always validate invalid bounds (< 0 or > 100) FIRST.",
+          "Order thresholds descending (>=90, >=75, >=60, >=40) so ranges don't shadow each other."
+        ],
+        "game_explanations": {
+          "g1": "105 >= 90 is True, so it would stop at Grade A instead of catching Invalid marks!",
+          "g2": "False! Python executes ONLY the FIRST True branch and skips the rest.",
+          "g3": "A colon (:) introduces an indented block in Python."
+        },
+        "voice_script": "Let's see how if, elif, and else work together in a grade calculator. Remember one golden rule: Python runs only the first branch that is True and skips the rest. So always check invalid marks—less than 0 or greater than 100—right at the top! Otherwise 105 would match greater than or equal to 90 and get Grade A. After that, go top-down: 90, 75, 60, 40, and else Fail. And don't forget the colon at the end of each header! Got it? Clean ordering keeps your logic bug-free!",
+        "ssml": "<speak>Let's see how <prosody rate=\"92%\">if, elif, and else</prosody> work together in a grade calculator.<break time=\"300ms\"/>Remember one golden rule: Python runs only the first branch that is True and skips the rest. So always check invalid marks—less than 0 or greater than 100—right at the top! Otherwise 105 would match greater than or equal to 90 and get Grade A.<break time=\"300ms\"/>After that, go top-down: 90, 75, 60, 40, and else Fail. And don't forget the <prosody rate=\"92%\">colon</prosody> at the end of each header!<break time=\"300ms\"/>Got it? Clean ordering keeps your logic bug-free!</speak>",
+        "audio_file": "/audio/py-ch1-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Python `if / elif / else` chain में सिर्फ पहली True होने वाली branch ही चलाता है! इसलिए सबसे पहले invalid range check करो (`if marks < 0 or marks > 100:` -> `'Invalid marks'`), फिर ऊपर से नीचे grades check करो (`>= 90`, `>= 75`, `>= 60`, `>= 40`, `else` Fail). क्योंकि एक branch match होते ही `elif` रुक जाता है, `>= 75` अपने-आप `>= 90` को छोड़ देता है!",
+        "missing_basics": [
+          {
+            "term": "Order Matters in if-elif Chains",
+            "explanation": "अगर आप `if marks >= 40` को `elif marks >= 90` से पहले लिख दोगे, तो 95 भी `>= 40` से match होकर गलत Grade D दे देगा! हमेशा ऊपर से नीचे क्रम रखें।"
+          }
+        ],
+        "real_life_example": "Result portals, tax brackets, और discount tiers सभी में ऊपर input validation के साथ ordered `if-elif-else` chain लगती है।",
+        "funny_example": "अगर `marks >= 90` को `marks > 100` से पहले check किया, तो `105` marks वाले को `Invalid marks` की जगह `A` ग्रेड मिल जाएगा—गलत input को पहली ही line पर पकड़ो!",
+        "exam_answer": "Statements:\n- if: Condition True होने पर ही indented block चलता है।\n- if-else: दो में से एक block चुनता है।\n- if-elif-else: ऊपर से नीचे conditions check करता है; सिर्फ पहली True branch चलती है।\n(हर line के अंत में colon ':' और 4-space indentation याद रखें।)\n\nProgram:\nmarks = int(input(\"Enter marks: \"))\nif marks < 0 or marks > 100:\n    print(\"Invalid marks\")\nelif marks >= 90:\n    print(\"Grade A\")\nelif marks >= 75:\n    print(\"Grade B\")\nelif marks >= 60:\n    print(\"Grade C\")\nelif marks >= 40:\n    print(\"Grade D\")\nelse:\n    print(\"Fail\")\n\n# Sample runs: 82 -> Grade B | 35 -> Fail | 105 -> Invalid marks",
+        "key_points": [
+          "if-elif-else में सिर्फ पहली match होने वाली branch चलती है।",
+          "हमेशा invalid bounds (< 0 या > 100) को सबसे पहले check करें।",
+          "सीमाएँ घटते क्रम में (>=90, >=75, >=60, >=40) लिखें ताकि ranges आपस में न टकराएँ।"
+        ],
+        "game_explanations": {
+          "g1": "105 >= 90 True है, इसलिए वह Invalid marks पकड़ने के बजाय Grade A पर रुक जाएगा!",
+          "g2": "गलत! Python सिर्फ पहली True branch चलाता है और बाकी को छोड़ देता है।",
+          "g3": "Python में colon (:) के बाद indented block शुरू होता है।"
+        },
+        "voice_script": "देखो, grade calculator में if, elif और else कैसे काम करते हैं। एक ज़रूरी नियम याद रखो: Python सिर्फ पहली True branch चलाता है और बाकी सब छोड़ देता है। इसलिए सबसे पहले invalid marks check करो—यानी 0 से कम या 100 से ज़्यादा। वरना 105 भी 90 से बड़ा मानकर Grade A पा जाएगा! उसके बाद ऊपर से नीचे क्रम में 90, 75, 60, 40 और अंत में else Fail लिखो। और हर header के अंत में colon लगाना मत भूलना। समझ आया? शाबाश!",
+        "ssml": "<speak>देखो, grade calculator में <prosody rate=\"92%\">if, elif और else</prosody> कैसे काम करते हैं।<break time=\"300ms\"/>एक ज़रूरी नियम याद रखो: Python सिर्फ पहली True branch चलाता है और बाकी सब छोड़ देता है। इसलिए सबसे पहले invalid marks check करो—यानी 0 से कम या 100 से ज़्यादा। वरना 105 भी 90 से बड़ा मानकर Grade A पा जाएगा!<break time=\"300ms\"/>उसके बाद ऊपर से नीचे क्रम में 90, 75, 60, 40 और अंत में else Fail लिखो। और हर header के अंत में <prosody rate=\"92%\">colon</prosody> लगाना मत भूलना।<break time=\"300ms\"/>समझ आया? शाबाश!</speak>",
+        "audio_file": "/audio/py-ch1-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Python `if / elif / else` chain mein sirf PEHLI true branch chalata hai! Hamesha invalid range PEHLE check karo (`if marks < 0 or marks > 100:` -> `'Invalid marks'`), phir grades top-down check karo (`>= 90`, `>= 75`, `>= 60`, `>= 40`, `else` Fail). Kyunki ek branch match hote hi `elif` ruk jata hai, `>= 75` apne aap `>= 90` ko exclude kar deta hai!",
+        "missing_basics": [
+          {
+            "term": "Order Matters in if-elif Chains",
+            "explanation": "Agar aap `if marks >= 40` ko `elif marks >= 90` se pehle rakh doge, toh 95 bhi `>= 40` match karke galti se Grade D de dega! Hamesha highest-to-lowest order rakho."
+          }
+        ],
+        "real_life_example": "Result portals, tax brackets, aur discount tiers sabhi top par input validation ke saath ordered `if-elif-else` chains use karte hain.",
+        "funny_example": "Agar `marks >= 90` ko `marks > 100` se pehle check kiya, toh `105` marks ko `Invalid marks` ke bajay `A` grade mil jayega—invalid input ko line 1 par hi pakdo!",
+        "exam_answer": "Statements:\n- if: Condition True hone par hi indented block chalta hai.\n- if-else: Do mutually exclusive blocks mein se ek chunta hai.\n- if-elif-else: Top-to-bottom conditions check karta hai; sirf pehli True branch chalti hai.\n(Line ke end mein colon ':' aur 4-space indentation yaad rakho.)\n\nProgram:\nmarks = int(input(\"Enter marks: \"))\nif marks < 0 or marks > 100:\n    print(\"Invalid marks\")\nelif marks >= 90:\n    print(\"Grade A\")\nelif marks >= 75:\n    print(\"Grade B\")\nelif marks >= 60:\n    print(\"Grade C\")\nelif marks >= 40:\n    print(\"Grade D\")\nelse:\n    print(\"Fail\")\n\n# Sample runs: 82 -> Grade B | 35 -> Fail | 105 -> Invalid marks",
+        "key_points": [
+          "if-elif-else sirf pehli matching branch execute karta hai.",
+          "Hamesha invalid bounds (< 0 ya > 100) PEHLE validate karo.",
+          "Thresholds descending order mein (>=90, >=75, >=60, >=40) rakho."
+        ],
+        "game_explanations": {
+          "g1": "105 >= 90 True hai, isliye woh Invalid marks pakadne ke bajay Grade A par ruk jayega!",
+          "g2": "False! Python sirf PEHLI True branch chalata hai aur baaki skip kar deta hai.",
+          "g3": "Python mein colon (:) indented block shuru karta hai."
+        },
+        "voice_script": "Dekho, grade calculator mein if, elif aur else kaise kaam karte hain. Ek golden rule yaad rakho: Python sirf pehli True branch chalata hai aur baaki skip kar deta hai. Toh sabse pehle invalid marks check karo—yaani 0 se kam ya 100 se zyada. Warna 105 bhi 90 se bada hokar Grade A le jayega! Uske baad top-down order mein 90, 75, 60, 40 aur end mein else Fail lagao. Aur har header ke end mein colon lagana mat bhoolna. Samajh aaya? Great job!",
+        "ssml": "<speak>Dekho, grade calculator mein <prosody rate=\"92%\">if, elif aur else</prosody> kaise kaam karte hain.<break time=\"300ms\"/>Ek golden rule yaad rakho: Python sirf pehli True branch chalata hai aur baaki skip kar deta hai. Toh sabse pehle invalid marks check karo—yaani 0 se kam ya 100 se zyada. Warna 105 bhi 90 se bada hokar Grade A le jayega!<break time=\"300ms\"/>Uske baad top-down order mein 90, 75, 60, 40 aur end mein else Fail lagao. Aur har header ke end mein <prosody rate=\"92%\">colon</prosody> lagana mat bhoolna.<break time=\"300ms\"/>Samajh aaya? Great job!</speak>",
+        "audio_file": "/audio/py-ch1-q4/hinglish.mp3"
+      }
+    }
   }
 ]

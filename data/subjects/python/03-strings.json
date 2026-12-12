@@ -7,7 +7,10 @@
     "topic": "Case-Sensitive String Traversal With continue",
     "order": 1,
     "marks": null,
-    "prerequisites": ["py-ch2-q6", "py-ch2-q14"],
+    "prerequisites": [
+      "py-ch2-q6",
+      "py-ch2-q14"
+    ],
     "question": "Predict the output of the following code:\nword = \"Engineering\"\ncount = 0\nfor ch in word:\n    if ch == \"e\":\n        continue\n    count = count + 1\nprint(count)\na) 8\nb) 9\nc) 11\nd) 0",
     "simple_explanation": "Python comparisons are **case-sensitive**: `'E' == 'e'` is `False`! Count the letters in `\"Engineering\"`: 11 letters total. Only the TWO lowercase `'e'`s (at index 5 and 6) match `ch == \"e\"` and get skipped—capital `'E'` at the start IS counted! `11 - 2 = 9`!",
     "missing_basics": [
@@ -29,7 +32,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "How many characters are in \"Engineering\"? _____",
-        "acceptable_answers": ["11", "eleven"],
+        "acceptable_answers": [
+          "11",
+          "eleven"
+        ],
         "hint": "Count E-n-g-i-n-e-e-r-i-n-g.",
         "explanation": "11 characters total."
       },
@@ -44,7 +50,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "What would print if the check were `if ch.lower() == \"e\":` instead?",
-        "options": ["9", "8", "11", "2"],
+        "options": [
+          "9",
+          "8",
+          "11",
+          "2"
+        ],
         "answer_index": 1,
         "explanation": "Then capital 'E' plus two 'e's (3 total) would be skipped: 11 - 3 = 8."
       }
@@ -52,7 +63,84 @@
     "video_file": "",
     "video_title": "The Case-Sensitivity Trap in 'Engineering'",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Letters E-n-g-i-n-e-e-r-i-n-g scan left to right; capital E counts green (+1), only the two lowercase e's skip, ending at 9.\nVoiceover: Quick string trap! How many times does count go up on 'Engineering' when skipping `ch == 'e'`? Careful—'Engineering' has 11 letters, with ONE capital E and TWO lowercase e's. Python is case-sensitive, so `'E' == 'e'` is False! Only the 2 lowercase e's skip: 11 minus 2 equals 9!"
+    "video_script": "Visual: Letters E-n-g-i-n-e-e-r-i-n-g scan left to right; capital E counts green (+1), only the two lowercase e's skip, ending at 9.\nVoiceover: Quick string trap! How many times does count go up on 'Engineering' when skipping `ch == 'e'`? Careful—'Engineering' has 11 letters, with ONE capital E and TWO lowercase e's. Python is case-sensitive, so `'E' == 'e'` is False! Only the 2 lowercase e's skip: 11 minus 2 equals 9!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Python comparisons are **case-sensitive**: `'E' == 'e'` is `False`! Count the letters in `\"Engineering\"`: 11 letters total. Only the TWO lowercase `'e'`s (at index 5 and 6) match `ch == \"e\"` and get skipped—capital `'E'` at the start IS counted! `11 - 2 = 9`!",
+        "missing_basics": [
+          {
+            "term": "Case Sensitivity in Python",
+            "explanation": "'E' and 'e' are different characters (ASCII 69 vs 101). Use .lower() if you want case-insensitive matching."
+          }
+        ],
+        "real_life_example": "Password validators and text parsers distinguish uppercase from lowercase unless `.lower()` or `.casefold()` is called explicitly.",
+        "funny_example": "Pick option 8 and you accidentally threw out capital `'E'` too—Python is super picky about upper vs lower case!",
+        "exam_answer": "Correct Option: b) 9\n\nWorking:\n- \"Engineering\" has 11 characters: E-n-g-i-n-e-e-r-i-n-g.\n- ch == \"e\" matches ONLY lowercase 'e' (2 occurrences), NOT uppercase 'E'.\n- Those 2 lowercase 'e's hit continue and skip count += 1.\n- Remaining characters counted: 11 - 2 = 9.",
+        "key_points": [
+          "\"Engineering\" has 11 characters total.",
+          "ch == \"e\" is case-sensitive: skips only the two lowercase 'e's (not 'E').",
+          "count = 11 - 2 = 9."
+        ],
+        "game_explanations": {
+          "g1": "11 characters total.",
+          "g2": "False! String equality is case-sensitive.",
+          "g3": "Then capital 'E' plus two 'e's (3 total) would be skipped: 11 - 3 = 8."
+        },
+        "voice_script": "Let's see a classic string trap! The word \"Engineering\" has 11 letters, and our loop skips any character equal to lowercase \"e\". Careful—Python is case-sensitive, so capital \"E\" does not equal lowercase \"e\"! That means capital \"E\" at the start gets counted, and only the two lowercase \"e\"s are skipped by continue. Eleven minus two equals 9! Got it? Always check uppercase versus lowercase!",
+        "ssml": "<speak>Let's see a classic string trap!<break time=\"300ms\"/>The word \"Engineering\" has 11 letters, and our loop skips any character equal to lowercase \"e\". Careful—Python is <prosody rate=\"92%\">case-sensitive</prosody>, so capital \"E\" does not equal lowercase \"e\"!<break time=\"300ms\"/>That means capital \"E\" at the start gets counted, and only the two lowercase \"e\"s are skipped by <prosody rate=\"92%\">continue</prosody>. Eleven minus two equals 9!<break time=\"300ms\"/>Got it? Always check uppercase versus lowercase!</speak>",
+        "audio_file": "/audio/py-ch3-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Python में तुलना **case-sensitive** होती है: `'E' == 'e'` का मान `False` होता है! `\"Engineering\"` में कुल 11 अक्षर हैं। इनमें से सिर्फ दो छोटे `'e'` (index 5 और 6 पर) `ch == \"e\"` से match होकर skip होते हैं—शुरुआत वाला बड़ा `'E'` गिना जाता है! इसलिए `11 - 2 = 9`!",
+        "missing_basics": [
+          {
+            "term": "Case Sensitivity in Python",
+            "explanation": "'E' और 'e' अलग-अलग अक्षर हैं (ASCII 69 बनाम 101)। Case-insensitive जाँच के लिए .lower() का इस्तेमाल करें।"
+          }
+        ],
+        "real_life_example": "Password validators और text parsers में जब तक `.lower()` या `.casefold()` न लगाया जाए, वे uppercase और lowercase को अलग मानते हैं।",
+        "funny_example": "अगर आपने option 8 चुना, तो आपने गलती से बड़े `'E'` को भी बाहर कर दिया—Python upper और lower case को लेकर बहुत सख्त है!",
+        "exam_answer": "सही विकल्प: b) 9\n\nव्याख्या:\n- \"Engineering\" में कुल 11 अक्षर हैं: E-n-g-i-n-e-e-r-i-n-g।\n- ch == \"e\" सिर्फ छोटे 'e' (2 बार) से match होता है, बड़े 'E' से नहीं।\n- वे दोनों छोटे 'e' continue से count += 1 को skip कर देते हैं।\n- गिने गए बाकी अक्षर: 11 - 2 = 9।",
+        "key_points": [
+          "\"Engineering\" में कुल 11 अक्षर हैं।",
+          "ch == \"e\" case-sensitive है: यह सिर्फ दो छोटे 'e' को छोड़ता है (बड़े 'E' को नहीं)।",
+          "count = 11 - 2 = 9।"
+        ],
+        "game_explanations": {
+          "g1": "कुल 11 अक्षर हैं।",
+          "g2": "गलत! String की तुलना case-sensitive होती है।",
+          "g3": "तब बड़ा 'E' और दो छोटे 'e' (कुल 3) skip होते: 11 - 3 = 8।"
+        },
+        "voice_script": "देखो, यह string का एक बढ़िया trap है! \"Engineering\" शब्द में कुल 11 अक्षर हैं, और हमारा loop छोटे \"e\" को छोड़ रहा है। ध्यान रखो, Python case-sensitive है, यानी बड़ा \"E\" और छोटा \"e\" बराबर नहीं होते! इसलिए शुरू वाला बड़ा \"E\" गिना जाएगा, और सिर्फ दो छोटे \"e\" continue से skip होंगे। 11 में से 2 गए, तो जवाब आएगा 9! समझ आया? हमेशा upper और lower case ध्यान से देखना!",
+        "ssml": "<speak>देखो, यह string का एक बढ़िया trap है!<break time=\"300ms\"/>\"Engineering\" शब्द में कुल 11 अक्षर हैं, और हमारा loop छोटे \"e\" को छोड़ रहा है। ध्यान रखो, Python <prosody rate=\"92%\">case-sensitive</prosody> है, यानी बड़ा \"E\" और छोटा \"e\" बराबर नहीं होते!<break time=\"300ms\"/>इसलिए शुरू वाला बड़ा \"E\" गिना जाएगा, और सिर्फ दो छोटे \"e\" <prosody rate=\"92%\">continue</prosody> से skip होंगे। 11 में से 2 गए, तो जवाब आएगा 9!<break time=\"300ms\"/>समझ आया? हमेशा upper और lower case ध्यान से देखना!</speak>",
+        "audio_file": "/audio/py-ch3-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Python comparisons **case-sensitive** hote hain: `'E' == 'e'` `False` hota hai! `\"Engineering\"` mein total 11 letters hain. Sirf do lowercase `'e'` (index 5 aur 6 par) `ch == \"e\"` se match hokar skip hote hain—starting ka capital `'E'` count hota hai! `11 - 2 = 9`!",
+        "missing_basics": [
+          {
+            "term": "Case Sensitivity in Python",
+            "explanation": "'E' aur 'e' alag characters hain (ASCII 69 vs 101). Case-insensitive matching ke liye .lower() use karo."
+          }
+        ],
+        "real_life_example": "Password validators aur text parsers uppercase aur lowercase ko alag maante hain jab tak `.lower()` ya `.casefold()` call na kiya jaye.",
+        "funny_example": "Agar option 8 chuna toh aapne galti se capital `'E'` ko bhi nikaal diya—Python upper vs lower case ko lekar bahut picky hai!",
+        "exam_answer": "Correct Option: b) 9\n\nWorking:\n- \"Engineering\" mein 11 characters hain: E-n-g-i-n-e-e-r-i-n-g.\n- ch == \"e\" sirf lowercase 'e' (2 baar) match karta hai, uppercase 'E' nahi.\n- Woh 2 lowercase 'e' continue hit karke count += 1 skip karte hain.\n- Baaki counted characters: 11 - 2 = 9.",
+        "key_points": [
+          "\"Engineering\" mein total 11 characters hain.",
+          "ch == \"e\" case-sensitive hai: sirf do lowercase 'e' skip hote hain ('E' nahi).",
+          "count = 11 - 2 = 9."
+        ],
+        "game_explanations": {
+          "g1": "Total 11 characters hain.",
+          "g2": "False! String equality case-sensitive hoti hai.",
+          "g3": "Tab capital 'E' aur do 'e' (total 3) skip hote: 11 - 3 = 8."
+        },
+        "voice_script": "Dekho, yeh string ka ek classic trap hai! Word \"Engineering\" mein 11 letters hain, aur loop lowercase \"e\" ko skip kar raha hai. Dhyan rakhna, Python case-sensitive hai, toh capital \"E\" aur lowercase \"e\" barabar nahi hote! Isliye starting ka capital \"E\" count hoga, aur sirf do lowercase \"e\" continue se skip honge. 11 minus 2 equals 9! Samajh aaya? Hamesha case check karo!",
+        "ssml": "<speak>Dekho, yeh string ka ek classic trap hai!<break time=\"300ms\"/>Word \"Engineering\" mein 11 letters hain, aur loop lowercase \"e\" ko skip kar raha hai. Dhyan rakhna, Python <prosody rate=\"92%\">case-sensitive</prosody> hai, toh capital \"E\" aur lowercase \"e\" barabar nahi hote!<break time=\"300ms\"/>Isliye starting ka capital \"E\" count hoga, aur sirf do lowercase \"e\" <prosody rate=\"92%\">continue</prosody> se skip honge. 11 minus 2 equals 9!<break time=\"300ms\"/>Samajh aaya? Hamesha case check karo!</speak>",
+        "audio_file": "/audio/py-ch3-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch3-q2",
@@ -62,7 +150,9 @@
     "topic": "Palindrome Check With [::-1] & Counting Upper/Lower/Digits",
     "order": 2,
     "marks": null,
-    "prerequisites": ["py-ch3-q1"],
+    "prerequisites": [
+      "py-ch3-q1"
+    ],
     "question": "Write a Python program that reads a string, checks whether it is a palindrome (ignoring upper/lower case) using slicing, and counts the uppercase letters, lowercase letters and digits in it using a for loop.",
     "simple_explanation": "Reversing ANY string in Python takes just `clean[::-1]` (step `-1` walks backwards!). To ignore case on the palindrome check (`\"Madam\"` vs `\"madaM\"`), lowercase a copy FIRST (`clean = text.lower()`) and check `clean == clean[::-1]`—while still looping over the ORIGINAL `text` with `ch.isupper()`, `ch.islower()`, and `ch.isdigit()` so uppercase letters get counted accurately!",
     "missing_basics": [
@@ -84,7 +174,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To reverse a string s using Python slicing, write s[_____].",
-        "acceptable_answers": ["::-1"],
+        "acceptable_answers": [
+          "::-1"
+        ],
         "hint": "Start:Stop:Step with step -1.",
         "explanation": "s[::-1] steps backwards from end to start."
       },
@@ -92,7 +184,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "For input \"Py3thon\", what are (Upper, Lower, Digits)?",
-        "options": ["(0, 6, 1)", "(1, 5, 1)", "(1, 6, 0)", "(2, 4, 1)"],
+        "options": [
+          "(0, 6, 1)",
+          "(1, 5, 1)",
+          "(1, 6, 0)",
+          "(2, 4, 1)"
+        ],
         "answer_index": 1,
         "explanation": "'P' is upper (1), 'ython' are lower (5), '3' is a digit (1)."
       },
@@ -107,7 +204,84 @@
     "video_file": "",
     "video_title": "Palindrome Check + Character Counter in Python",
     "video_duration_seconds": 45,
-    "video_script": "Visual: 'Madam' lowercases to 'madam', flips with [::-1] -> Palindrome! Then 'Py3thon' scans P(upper), y,t,h,o,n(lower), 3(digit).\nVoiceover: Two classic string tasks in 10 lines! To check a palindrome ignoring case, store `clean = text.lower()` and test `clean == clean[::-1]`. Why keep `text` untouched? Because next we loop `for ch in text:` using `ch.isupper()`, `ch.islower()`, and `ch.isdigit()`! For 'Py3thon', Upper=1, Lower=5, Digits=1!"
+    "video_script": "Visual: 'Madam' lowercases to 'madam', flips with [::-1] -> Palindrome! Then 'Py3thon' scans P(upper), y,t,h,o,n(lower), 3(digit).\nVoiceover: Two classic string tasks in 10 lines! To check a palindrome ignoring case, store `clean = text.lower()` and test `clean == clean[::-1]`. Why keep `text` untouched? Because next we loop `for ch in text:` using `ch.isupper()`, `ch.islower()`, and `ch.isdigit()`! For 'Py3thon', Upper=1, Lower=5, Digits=1!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Reversing ANY string in Python takes just `clean[::-1]` (step `-1` walks backwards!). To ignore case on the palindrome check (`\"Madam\"` vs `\"madaM\"`), lowercase a copy FIRST (`clean = text.lower()`) and check `clean == clean[::-1]`—while still looping over the ORIGINAL `text` with `ch.isupper()`, `ch.islower()`, and `ch.isdigit()` so uppercase letters get counted accurately!",
+        "missing_basics": [
+          {
+            "term": "String Character Checks",
+            "explanation": "ch.isupper() checks A-Z; ch.islower() checks a-z; ch.isdigit() checks 0-9."
+          }
+        ],
+        "real_life_example": "Password strength checkers loop over characters with `.isupper()`, `.islower()`, and `.isdigit()` just like this!",
+        "funny_example": "Don't lowercase `text` directly (`text = text.lower()`) before counting uppercase letters—or your Upper count will ALWAYS be 0! Keep `clean = text.lower()` separate!",
+        "exam_answer": "Program:\ntext = input(\"Enter text: \")\nclean = text.lower()\nif clean == clean[::-1]:\n    print(\"Palindrome\")\nelse:\n    print(\"Not a palindrome\")\n\nupper = lower = digits = 0\nfor ch in text:\n    if ch.isupper():\n        upper += 1\n    elif ch.islower():\n        lower += 1\n    elif ch.isdigit():\n        digits += 1\nprint(\"Upper:\", upper, \"Lower:\", lower, \"Digits:\", digits)\n\n# Sample: Madam -> Palindrome, Upper: 1 Lower: 4 Digits: 0\n# Sample: Py3thon -> Not a palindrome, Upper: 1 Lower: 5 Digits: 1",
+        "key_points": [
+          "Reverse a string with slice s[::-1].",
+          "Compare text.lower() == text.lower()[::-1] for case-insensitive palindrome check.",
+          "Keep original text intact for isupper(), islower(), isdigit() counts."
+        ],
+        "game_explanations": {
+          "g1": "s[::-1] steps backwards from end to start.",
+          "g2": "'P' is upper (1), 'ython' are lower (5), '3' is a digit (1).",
+          "g3": "False! \"Madam\"[::-1] is \"madaM\", which differs in case from \"Madam\"."
+        },
+        "voice_script": "Let's see how to check a palindrome and count characters in one clean program. First, to ignore uppercase and lowercase when checking a palindrome like \"Madam\", save a lowercase copy in clean, then compare clean to clean reversed with step minus one. Why keep the original text untouched? Because next we loop over text using isupper(), islower(), and isdigit()! If you overwrote text with lower(), your uppercase count would always be zero. Got it? Keep that copy separate and you're golden!",
+        "ssml": "<speak>Let's see how to check a palindrome and count characters in one clean program.<break time=\"300ms\"/>First, to ignore uppercase and lowercase when checking a <prosody rate=\"92%\">palindrome</prosody> like \"Madam\", save a lowercase copy in clean, then compare clean to clean reversed with step minus one.<break time=\"300ms\"/>Why keep the original text untouched? Because next we loop over text using <prosody rate=\"92%\">isupper()</prosody>, <prosody rate=\"92%\">islower()</prosody>, and <prosody rate=\"92%\">isdigit()</prosody>! If you overwrote text with lower(), your uppercase count would always be zero.<break time=\"300ms\"/>Got it? Keep that copy separate and you're golden!</speak>",
+        "audio_file": "/audio/py-ch3-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Python में किसी भी string को उलटने के लिए बस `clean[::-1]` काफी है (step `-1` पीछे की ओर चलता है!)। Palindrome check में case अनदेखा करने के लिए (`\"Madam\"` बनाम `\"madaM\"`), पहले एक lowercase copy बनाओ (`clean = text.lower()`) और `clean == clean[::-1]` जाँचो—जबकि `ch.isupper()`, `ch.islower()`, और `ch.isdigit()` के लिए असली `text` पर loop चलाओ ताकि बड़े अक्षर सही गिने जाएँ!",
+        "missing_basics": [
+          {
+            "term": "String Character Checks",
+            "explanation": "ch.isupper() A-Z जाँचता है; ch.islower() a-z जाँचता है; ch.isdigit() 0-9 जाँचता है।"
+          }
+        ],
+        "real_life_example": "Password strength checkers इसी तरह `.isupper()`, `.islower()`, और `.isdigit()` से हर अक्षर को गिनते हैं!",
+        "funny_example": "असली `text` को सीधे `text = text.lower()` मत कर देना—वरना आपके Uppercase अक्षरों की गिनती हमेशा 0 आएगी! `clean = text.lower()` अलग रखो!",
+        "exam_answer": "Program:\ntext = input(\"Enter text: \")\nclean = text.lower()\nif clean == clean[::-1]:\n    print(\"Palindrome\")\nelse:\n    print(\"Not a palindrome\")\n\nupper = lower = digits = 0\nfor ch in text:\n    if ch.isupper():\n        upper += 1\n    elif ch.islower():\n        lower += 1\n    elif ch.isdigit():\n        digits += 1\nprint(\"Upper:\", upper, \"Lower:\", lower, \"Digits:\", digits)\n\n# Sample: Madam -> Palindrome, Upper: 1 Lower: 4 Digits: 0\n# Sample: Py3thon -> Not a palindrome, Upper: 1 Lower: 5 Digits: 1",
+        "key_points": [
+          "String को उलटने के लिए slice s[::-1] का इस्तेमाल करें।",
+          "Case-insensitive palindrome के लिए text.lower() == text.lower()[::-1] की तुलना करें।",
+          "isupper(), islower(), isdigit() गिनने के लिए असली text को बिना बदले रखें।"
+        ],
+        "game_explanations": {
+          "g1": "s[::-1] अंत से शुरू तक उल्टी दिशा में चलता है।",
+          "g2": "'P' upper (1), 'ython' lower (5), और '3' digit (1) है।",
+          "g3": "गलत! \"Madam\"[::-1] \"madaM\" बनता है, जो case में \"Madam\" से अलग है।"
+        },
+        "voice_script": "देखो, एक ही program में palindrome check और character counting दोनों कैसे करते हैं। पहले \"Madam\" जैसे शब्द का palindrome check करने के लिए text की एक lowercase copy बनाओ, जैसे clean, और उसे उल्टे slice से मिलाओ। लेकिन असली text को मत बदलना! क्यों? क्योंकि आगे हमें असली text पर loop चलाकर isupper(), islower(), और isdigit() से गिनती करनी है। अगर text को ही lowercase कर दिया, तो upper हमेशा zero आएगा। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, एक ही program में <prosody rate=\"92%\">palindrome</prosody> check और character counting दोनों कैसे करते हैं।<break time=\"300ms\"/>पहले \"Madam\" जैसे शब्द का palindrome check करने के लिए text की एक lowercase copy बनाओ, जैसे clean, और उसे उल्टे slice से मिलाओ।<break time=\"300ms\"/>लेकिन असली text को मत बदलना! क्यों? क्योंकि आगे हमें असली text पर loop चलाकर <prosody rate=\"92%\">isupper()</prosody>, <prosody rate=\"92%\">islower()</prosody>, और <prosody rate=\"92%\">isdigit()</prosody> से गिनती करनी है। अगर text को ही lowercase कर दिया, तो upper हमेशा zero आएगा।<break time=\"300ms\"/>समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch3-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Python mein kisi bhi string ko reverse karne ke liye bas `clean[::-1]` lagao (step `-1` peeche chalta hai!). Palindrome check mein case ignore karne ke liye (`\"Madam\"` vs `\"madaM\"`), pehle ek lowercase copy banao (`clean = text.lower()`) aur `clean == clean[::-1]` check karo—jabki `ch.isupper()`, `ch.islower()`, aur `ch.isdigit()` ke liye original `text` par loop chalao taaki uppercase letters sahi count hon!",
+        "missing_basics": [
+          {
+            "term": "String Character Checks",
+            "explanation": "ch.isupper() A-Z check karta hai; ch.islower() a-z; ch.isdigit() 0-9."
+          }
+        ],
+        "real_life_example": "Password strength checkers bilkul aise hi `.isupper()`, `.islower()`, aur `.isdigit()` se characters loop karte hain!",
+        "funny_example": "Uppercase count karne se pehle `text = text.lower()` mat kar dena—warna Upper count hamesha 0 aayega! `clean = text.lower()` alag rakho!",
+        "exam_answer": "Program:\ntext = input(\"Enter text: \")\nclean = text.lower()\nif clean == clean[::-1]:\n    print(\"Palindrome\")\nelse:\n    print(\"Not a palindrome\")\n\nupper = lower = digits = 0\nfor ch in text:\n    if ch.isupper():\n        upper += 1\n    elif ch.islower():\n        lower += 1\n    elif ch.isdigit():\n        digits += 1\nprint(\"Upper:\", upper, \"Lower:\", lower, \"Digits:\", digits)\n\n# Sample: Madam -> Palindrome, Upper: 1 Lower: 4 Digits: 0\n# Sample: Py3thon -> Not a palindrome, Upper: 1 Lower: 5 Digits: 1",
+        "key_points": [
+          "String reverse karne ke liye slice s[::-1] use karo.",
+          "Case-insensitive palindrome check ke liye text.lower() == text.lower()[::-1] compare karo.",
+          "isupper(), islower(), isdigit() counts ke liye original text safe rakho."
+        ],
+        "game_explanations": {
+          "g1": "s[::-1] end se start tak reverse step karta hai.",
+          "g2": "'P' upper (1), 'ython' lower (5), '3' digit (1) hai.",
+          "g3": "False! \"Madam\"[::-1] \"madaM\" hai, jo case mein \"Madam\" se alag hai."
+        },
+        "voice_script": "Dekho, ek hi program mein palindrome check aur character counting kaise karte hain. Pehle \"Madam\" jaise word ka palindrome check karne ke liye text ki lowercase copy clean mein rakho, aur clean ko reverse slice se compare karo. Par original text ko mat badalna! Kyunki aage humein original text par loop karke isupper(), islower(), aur isdigit() se count nikalna hai. Agar text ko hi lower() kar diya toh upper hamesha zero aayega. Samajh aaya? Easy aur clean!",
+        "ssml": "<speak>Dekho, ek hi program mein <prosody rate=\"92%\">palindrome</prosody> check aur character counting kaise karte hain.<break time=\"300ms\"/>Pehle \"Madam\" jaise word ka palindrome check karne ke liye text ki lowercase copy clean mein rakho, aur clean ko reverse slice se compare karo.<break time=\"300ms\"/>Par original text ko mat badalna! Kyunki aage humein original text par loop karke <prosody rate=\"92%\">isupper()</prosody>, <prosody rate=\"92%\">islower()</prosody>, aur <prosody rate=\"92%\">isdigit()</prosody> se count nikalna hai. Agar text ko hi lower() kar diya toh upper hamesha zero aayega.<break time=\"300ms\"/>Samajh aaya? Easy aur clean!</speak>",
+        "audio_file": "/audio/py-ch3-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch3-q3",
@@ -117,7 +291,9 @@
     "topic": "Counting Vowels Using `in` Membership Operator",
     "order": 3,
     "marks": null,
-    "prerequisites": ["py-ch3-q1"],
+    "prerequisites": [
+      "py-ch3-q1"
+    ],
     "question": "Write a Python program that reads a string and displays the number of vowels in it, using a for loop and the membership operator.",
     "simple_explanation": "Convert the text to lowercase (`text.lower()`) so uppercase `A, E, I, O, U` match automatically! Then loop through every character `ch` and check `if ch in \"aeiou\":`—Python's `in` operator replaces 5 messy `or` comparisons with one clean expression!",
     "missing_basics": [
@@ -139,7 +315,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "How many vowels are counted in \"Programming\"? _____",
-        "acceptable_answers": ["3", "three"],
+        "acceptable_answers": [
+          "3",
+          "three"
+        ],
         "hint": "o, a, i.",
         "explanation": "Pr-o-gr-a-mm-i-ng has 3 vowels."
       },
@@ -154,7 +333,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "What does `'x' not in 'aeiou'` evaluate to?",
-        "options": ["True", "False", "0", "Error"],
+        "options": [
+          "True",
+          "False",
+          "0",
+          "Error"
+        ],
         "answer_index": 0,
         "explanation": "'x' is not in 'aeiou', so `not in` returns True."
       }
@@ -162,7 +346,84 @@
     "video_file": "",
     "video_title": "Count Vowels Cleanly With the `in` Operator",
     "video_duration_seconds": 30,
-    "video_script": "Visual: 'EDUCATION' transforms via .lower() to 'education'; vowels e, u, a, i, o light up against 'aeiou' to reach 5.\nVoiceover: Counting vowels? Skip 10 `or` statements! Lowercase the string with `text.lower()`, loop `for ch in text.lower():`, and check `if ch in 'aeiou':`! Membership operator `in` keeps your code tiny and clean—'Programming' gives 3, and 'EDUCATION' gives all 5!"
+    "video_script": "Visual: 'EDUCATION' transforms via .lower() to 'education'; vowels e, u, a, i, o light up against 'aeiou' to reach 5.\nVoiceover: Counting vowels? Skip 10 `or` statements! Lowercase the string with `text.lower()`, loop `for ch in text.lower():`, and check `if ch in 'aeiou':`! Membership operator `in` keeps your code tiny and clean—'Programming' gives 3, and 'EDUCATION' gives all 5!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Convert the text to lowercase (`text.lower()`) so uppercase `A, E, I, O, U` match automatically! Then loop through every character `ch` and check `if ch in \"aeiou\":`—Python's `in` operator replaces 5 messy `or` comparisons with one clean expression!",
+        "missing_basics": [
+          {
+            "term": "Membership Operator `in`",
+            "explanation": "x in sequence returns True if x exists inside that string, list, tuple, or set."
+          }
+        ],
+        "real_life_example": "Checking allow-lists, valid menu choices (`choice in \"yn\"`), and text analytics use `in` daily.",
+        "funny_example": "Writing `if ch == 'a' or ch == 'e' or ch == 'i' or ch == 'o' or ch == 'u' or ch == 'A'...` wears out your keyboard—`if ch in \"aeiou\":` on `.lower()` takes 18 characters!",
+        "exam_answer": "Program:\ntext = input(\"Enter a string: \")\ncount = 0\nfor ch in text.lower():\n    if ch in \"aeiou\":\n        count = count + 1\nprint(\"Vowels:\", count)\n\n# Sample runs:\n# Programming -> 3 (o, a, i)\n# EDUCATION -> 5 (e, u, a, i, o)",
+        "key_points": [
+          "Use text.lower() to count both uppercase and lowercase vowels.",
+          "Membership operator `in` tests `ch in \"aeiou\"` concisely.",
+          "Programming -> 3 vowels; EDUCATION -> 5 vowels."
+        ],
+        "game_explanations": {
+          "g1": "Pr-o-gr-a-mm-i-ng has 3 vowels.",
+          "g2": "True! All letters in \"EDUCATION\" are uppercase.",
+          "g3": "'x' is not in 'aeiou', so `not in` returns True."
+        },
+        "voice_script": "Let's see how to count vowels cleanly without writing ten \"or\" conditions. First, call text.lower() so uppercase letters like \"EDUCATION\" become lowercase automatically. Next, loop through each character and check if ch in \"aeiou\". That membership operator \"in\" keeps your code short and super readable! For \"Programming\" you get 3 vowels, and for \"EDUCATION\" you get all 5. Got it? Clean and Pythonic!",
+        "ssml": "<speak>Let's see how to count vowels cleanly without writing ten \"or\" conditions.<break time=\"300ms\"/>First, call <prosody rate=\"92%\">text.lower()</prosody> so uppercase letters like \"EDUCATION\" become lowercase automatically. Next, loop through each character and check if ch <prosody rate=\"92%\">in</prosody> \"aeiou\".<break time=\"300ms\"/>That membership operator \"in\" keeps your code short and super readable! For \"Programming\" you get 3 vowels, and for \"EDUCATION\" you get all 5.<break time=\"300ms\"/>Got it? Clean and Pythonic!</speak>",
+        "audio_file": "/audio/py-ch3-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Text को lowercase (`text.lower()`) में बदल दो ताकि बड़े `A, E, I, O, U` भी अपने-आप match हो जाएँ! फिर हर अक्षर `ch` पर loop चलाकर `if ch in \"aeiou\":` check करो—Python का `in` operator पाँच लंबे `or` comparisons को एक छोटे से expression में समेट देता है!",
+        "missing_basics": [
+          {
+            "term": "Membership Operator `in`",
+            "explanation": "अगर x किसी string, list, tuple या set के अंदर मौजूद हो, तो x in sequence True देता है।"
+          }
+        ],
+        "real_life_example": "Allow-lists, सही menu choices (`choice in \"yn\"`), और text analytics में रोज़ाना `in` का इस्तेमाल होता है।",
+        "funny_example": "`if ch == 'a' or ch == 'e' or ch == 'i'...` लिखकर keyboard घिसने से अच्छा है `.lower()` पर `if ch in \"aeiou\":` लिखना!",
+        "exam_answer": "Program:\ntext = input(\"Enter a string: \")\ncount = 0\nfor ch in text.lower():\n    if ch in \"aeiou\":\n        count = count + 1\nprint(\"Vowels:\", count)\n\n# Sample runs:\n# Programming -> 3 (o, a, i)\n# EDUCATION -> 5 (e, u, a, i, o)",
+        "key_points": [
+          "Uppercase और lowercase दोनों vowels गिनने के लिए text.lower() का उपयोग करें।",
+          "Membership operator `in` से `ch in \"aeiou\"` बहुत छोटे में जाँच हो जाती है।",
+          "Programming -> 3 vowels; EDUCATION -> 5 vowels।"
+        ],
+        "game_explanations": {
+          "g1": "Pr-o-gr-a-mm-i-ng में 3 vowels हैं।",
+          "g2": "सही! \"EDUCATION\" के सभी अक्षर uppercase में हैं।",
+          "g3": "'x' 'aeiou' में नहीं है, इसलिए `not in` True देता है।"
+        },
+        "voice_script": "देखो, बिना दस बार \"or\" लिखे vowels गिनने का सबसे आसान तरीका! पहले text.lower() लगाओ ताकि \"EDUCATION\" जैसे बड़े अक्षर भी छोटे बन जाएँ। फिर हर अक्षर ch के लिए बस इतना लिखो: if ch in \"aeiou\"। यह membership operator \"in\" आपका code बहुत छोटा और साफ रखता है। \"Programming\" में 3 vowels मिलेंगे और \"EDUCATION\" में पूरे 5। समझ आया? कितना आसान था!",
+        "ssml": "<speak>देखो, बिना दस बार \"or\" लिखे vowels गिनने का सबसे आसान तरीका!<break time=\"300ms\"/>पहले <prosody rate=\"92%\">text.lower()</prosody> लगाओ ताकि \"EDUCATION\" जैसे बड़े अक्षर भी छोटे बन जाएँ। फिर हर अक्षर ch के लिए बस इतना लिखो: if ch <prosody rate=\"92%\">in</prosody> \"aeiou\"।<break time=\"300ms\"/>यह membership operator \"in\" आपका code बहुत छोटा और साफ रखता है। \"Programming\" में 3 vowels मिलेंगे और \"EDUCATION\" में पूरे 5।<break time=\"300ms\"/>समझ आया? कितना आसान था!</speak>",
+        "audio_file": "/audio/py-ch3-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Text ko lowercase (`text.lower()`) mein convert karo taaki uppercase `A, E, I, O, U` bhi automatically match hon! Phir har character `ch` par loop karke `if ch in \"aeiou\":` check karo—Python ka `in` operator 5 messy `or` comparisons ko ek clean expression mein badal deta hai!",
+        "missing_basics": [
+          {
+            "term": "Membership Operator `in`",
+            "explanation": "x in sequence True return karta hai agar x us string, list, tuple ya set mein maujood ho."
+          }
+        ],
+        "real_life_example": "Allow-lists, valid menu choices (`choice in \"yn\"`), aur text analytics mein roz `in` use hota hai.",
+        "funny_example": "`if ch == 'a' or ch == 'e' or ch == 'i'...` likhkar keyboard ghisne se behtar hai `.lower()` par `if ch in \"aeiou\":` likhna!",
+        "exam_answer": "Program:\ntext = input(\"Enter a string: \")\ncount = 0\nfor ch in text.lower():\n    if ch in \"aeiou\":\n        count = count + 1\nprint(\"Vowels:\", count)\n\n# Sample runs:\n# Programming -> 3 (o, a, i)\n# EDUCATION -> 5 (e, u, a, i, o)",
+        "key_points": [
+          "Uppercase aur lowercase dono vowels count karne ke liye text.lower() use karo.",
+          "Membership operator `in` `ch in \"aeiou\"` ko concisely test karta hai.",
+          "Programming -> 3 vowels; EDUCATION -> 5 vowels."
+        ],
+        "game_explanations": {
+          "g1": "Pr-o-gr-a-mm-i-ng mein 3 vowels hain.",
+          "g2": "True! \"EDUCATION\" ke saare letters uppercase hain.",
+          "g3": "'x' 'aeiou' mein nahi hai, isliye `not in` True return karta hai."
+        },
+        "voice_script": "Dekho, bina das baar \"or\" likhe vowels count karne ka sabse smart tareeka! Pehle text.lower() call karo taaki \"EDUCATION\" jaise capital letters bhi small ban jayein. Phir har character ch par loop karke check karo if ch in \"aeiou\". Yeh membership operator \"in\" code ko bilkul chhota aur clean rakhta hai! \"Programming\" mein 3 vowels milenge aur \"EDUCATION\" mein 5. Samajh aaya? Bahut easy!",
+        "ssml": "<speak>Dekho, bina das baar \"or\" likhe vowels count karne ka sabse smart tareeka!<break time=\"300ms\"/>Pehle <prosody rate=\"92%\">text.lower()</prosody> call karo taaki \"EDUCATION\" jaise capital letters bhi small ban jayein. Phir har character ch par loop karke check karo if ch <prosody rate=\"92%\">in</prosody> \"aeiou\".<break time=\"300ms\"/>Yeh membership operator \"in\" code ko bilkul chhota aur clean rakhta hai! \"Programming\" mein 3 vowels milenge aur \"EDUCATION\" mein 5.<break time=\"300ms\"/>Samajh aaya? Bahut easy!</speak>",
+        "audio_file": "/audio/py-ch3-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch3-q4",
@@ -172,7 +433,9 @@
     "topic": "Positive Slicing s[1:4] & Negative Indexing s[-1]",
     "order": 4,
     "marks": null,
-    "prerequisites": ["py-ch3-q1"],
+    "prerequisites": [
+      "py-ch3-q1"
+    ],
     "question": "Predict the output of the following code:\ns = \"PYTHON\"\nprint(s[1:4], s[-1])\na) YTHO N\nb) YTH N\nc) PYT N\nd) YTH P",
     "simple_explanation": "Python indexes start at `0` (`0=P, 1=Y, 2=T, 3=H, 4=O, 5=N`) and slice `s[start:stop]` **ALWAYS excludes `stop`**! So `s[1:4]` takes indexes `1, 2, 3` -> `\"YTH\"` (index 4 `'O'` is excluded!). And negative index `s[-1]` always grabs the LAST character -> `'N'`! Output: `YTH N`.",
     "missing_basics": [
@@ -194,7 +457,11 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "For s = \"PYTHON\", what does s[-2] return? _____",
-        "acceptable_answers": ["O", "'O'", "\"O\""],
+        "acceptable_answers": [
+          "O",
+          "'O'",
+          "\"O\""
+        ],
         "hint": "Second character from the end.",
         "explanation": "s[-1] is 'N', so s[-2] is 'O'."
       },
@@ -209,7 +476,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "Which slice of \"PYTHON\" returns \"PYT\"?",
-        "options": ["s[1:3]", "s[0:3]", "s[0:2]", "s[:2]"],
+        "options": [
+          "s[1:3]",
+          "s[0:3]",
+          "s[0:2]",
+          "s[:2]"
+        ],
         "answer_index": 1,
         "explanation": "Indexes 0, 1, 2 -> s[0:3] (or s[:3])."
       }
@@ -217,7 +489,84 @@
     "video_file": "",
     "video_title": "Slicing 'PYTHON': Why s[1:4] Is 'YTH'",
     "video_duration_seconds": 30,
-    "video_script": "Visual: P-Y-T-H-O-N labeled 0..5 above and -6..-1 below; s[1:4] highlights boxes 1,2,3 (YTH) and s[-1] highlights box -1 (N).\nVoiceover: Slicing 'PYTHON' is easy once you remember start is 0 and stop is EXCLUDED! Index 0 is P, 1 is Y, 2 is T, 3 is H, 4 is O, 5 is N. So `s[1:4]` grabs indexes 1, 2, 3—'YTH', stopping before 4! And `s[-1]` always grabs the last character—'N'. Output: YTH N!"
+    "video_script": "Visual: P-Y-T-H-O-N labeled 0..5 above and -6..-1 below; s[1:4] highlights boxes 1,2,3 (YTH) and s[-1] highlights box -1 (N).\nVoiceover: Slicing 'PYTHON' is easy once you remember start is 0 and stop is EXCLUDED! Index 0 is P, 1 is Y, 2 is T, 3 is H, 4 is O, 5 is N. So `s[1:4]` grabs indexes 1, 2, 3—'YTH', stopping before 4! And `s[-1]` always grabs the last character—'N'. Output: YTH N!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Python indexes start at `0` (`0=P, 1=Y, 2=T, 3=H, 4=O, 5=N`) and slice `s[start:stop]` **ALWAYS excludes `stop`**! So `s[1:4]` takes indexes `1, 2, 3` -> `\"YTH\"` (index 4 `'O'` is excluded!). And negative index `s[-1]` always grabs the LAST character -> `'N'`! Output: `YTH N`.",
+        "missing_basics": [
+          {
+            "term": "Half-Open Slice [start:stop]",
+            "explanation": "s[1:4] includes index 1 and stops BEFORE index 4 (so length is 4 - 1 = 3 characters)."
+          }
+        ],
+        "real_life_example": "Extracting file extensions (`name[-4:]`) or area codes (`phone[0:3]`) uses slicing and negative indexing constantly.",
+        "funny_example": "Think of `s[1:4]` like `range(1, 4)`: `4` is the bouncer at the door—indexes `1, 2, 3` get in, index `4` stays outside!",
+        "exam_answer": "Correct Option: b) YTH N\n\nIndexes of \"PYTHON\":\n 0: P (-6), 1: Y (-5), 2: T (-4), 3: H (-3), 4: O (-2), 5: N (-1).\n- s[1:4] = characters at indexes 1, 2, 3 = \"YTH\".\n- s[-1] = last character = \"N\".\n- print() prints space-separated: YTH N.",
+        "key_points": [
+          "0-based indexing: P(0), Y(1), T(2), H(3), O(4), N(5).",
+          "Slice s[1:4] includes 1, 2, 3 and EXCLUDES 4 -> \"YTH\".",
+          "s[-1] always gets the last character -> \"N\"."
+        ],
+        "game_explanations": {
+          "g1": "s[-1] is 'N', so s[-2] is 'O'.",
+          "g2": "False! Length of s[1:4] is 4 - 1 = 3 characters (\"YTH\").",
+          "g3": "Indexes 0, 1, 2 -> s[0:3] (or s[:3])."
+        },
+        "voice_script": "Let's see how slicing works on the string \"PYTHON\". Remember two simple rules: indexing starts at zero, and the stop index in a slice is always excluded! In \"PYTHON\", index 1 is Y, 2 is T, 3 is H, and 4 is O. So s[1:4] grabs indexes 1, 2, and 3—giving \"YTH\", stopping right before index 4! And s[-1] always grabs the last character, which is \"N\". Put them together and it prints YTH N. Got it? Once stop-excluded clicks, slicing is super easy!",
+        "ssml": "<speak>Let's see how slicing works on the string \"PYTHON\".<break time=\"300ms\"/>Remember two simple rules: indexing starts at zero, and the <prosody rate=\"92%\">stop index</prosody> in a slice is always excluded! In \"PYTHON\", index 1 is Y, 2 is T, 3 is H, and 4 is O. So s[1:4] grabs indexes 1, 2, and 3—giving \"YTH\", stopping right before index 4!<break time=\"300ms\"/>And <prosody rate=\"92%\">s[-1]</prosody> always grabs the last character, which is \"N\". Put them together and it prints YTH N.<break time=\"300ms\"/>Got it? Once stop-excluded clicks, slicing is super easy!</speak>",
+        "audio_file": "/audio/py-ch3-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Python में index `0` से शुरू होता है (`0=P, 1=Y, 2=T, 3=H, 4=O, 5=N`) और slice `s[start:stop]` में **`stop` हमेशा बाहर रहता है**! इसलिए `s[1:4]` सिर्फ index `1, 2, 3` लेता है -> `\"YTH\"` (index 4 `'O'` शामिल नहीं होता!)। और negative index `s[-1]` हमेशा आखिरी अक्षर देता है -> `'N'`! Output: `YTH N`.",
+        "missing_basics": [
+          {
+            "term": "Half-Open Slice [start:stop]",
+            "explanation": "s[1:4] में index 1 शामिल होता है और index 4 से पहले रुक जाता है (इसलिए लंबाई 4 - 1 = 3 अक्षर होती है)।"
+          }
+        ],
+        "real_life_example": "File extensions (`name[-4:]`) या area codes (`phone[0:3]`) निकालने में slicing और negative indexing का लगातार इस्तेमाल होता है।",
+        "funny_example": "`s[1:4]` को `range(1, 4)` जैसा समझो: `4` दरवाज़े पर खड़ा guard है—index `1, 2, 3` अंदर जाते हैं, `4` बाहर ही रह जाता है!",
+        "exam_answer": "सही विकल्प: b) YTH N\n\n\"PYTHON\" के Indexes:\n 0: P (-6), 1: Y (-5), 2: T (-4), 3: H (-3), 4: O (-2), 5: N (-1)।\n- s[1:4] = index 1, 2, 3 के अक्षर = \"YTH\"।\n- s[-1] = आखिरी अक्षर = \"N\"।\n- print() space के साथ print करेगा: YTH N।",
+        "key_points": [
+          "0-based indexing: P(0), Y(1), T(2), H(3), O(4), N(5)।",
+          "Slice s[1:4] में 1, 2, 3 आते हैं और 4 बाहर रहता है -> \"YTH\"।",
+          "s[-1] हमेशा आखिरी अक्षर देता है -> \"N\"।"
+        ],
+        "game_explanations": {
+          "g1": "s[-1] 'N' है, इसलिए s[-2] 'O' है।",
+          "g2": "गलत! s[1:4] की लंबाई 4 - 1 = 3 अक्षर (\"YTH\") है।",
+          "g3": "Indexes 0, 1, 2 -> s[0:3] (या s[:3])।"
+        },
+        "voice_script": "देखो, \"PYTHON\" पर slicing कैसे काम करती है। बस दो आसान नियम याद रखो: गिनती zero से शुरू होती है, और slice में stop index हमेशा बाहर रहता है! \"PYTHON\" में index 1 पर Y है, 2 पर T, 3 पर H, और 4 पर O। तो s[1:4] सिर्फ 1, 2, और 3 लेगा—यानी \"YTH\", और 4 से पहले रुक जाएगा! और s[-1] हमेशा आखिरी अक्षर देता है, यानी \"N\"। तो output होगा YTH N। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, \"PYTHON\" पर slicing कैसे काम करती है।<break time=\"300ms\"/>बस दो आसान नियम याद रखो: गिनती zero से शुरू होती है, और slice में <prosody rate=\"92%\">stop index</prosody> हमेशा बाहर रहता है! \"PYTHON\" में index 1 पर Y है, 2 पर T, 3 पर H, और 4 पर O। तो s[1:4] सिर्फ 1, 2, और 3 लेगा—यानी \"YTH\", और 4 से पहले रुक जाएगा!<break time=\"300ms\"/>और <prosody rate=\"92%\">s[-1]</prosody> हमेशा आखिरी अक्षर देता है, यानी \"N\"। तो output होगा YTH N।<break time=\"300ms\"/>समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch3-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Python indexes `0` se start hote hain (`0=P, 1=Y, 2=T, 3=H, 4=O, 5=N`) aur slice `s[start:stop]` **HAMESHA `stop` ko exclude karta hai**! Toh `s[1:4]` indexes `1, 2, 3` leta hai -> `\"YTH\"` (index 4 `'O'` excluded hai!). Aur negative index `s[-1]` hamesha LAST character deta hai -> `'N'`! Output: `YTH N`.",
+        "missing_basics": [
+          {
+            "term": "Half-Open Slice [start:stop]",
+            "explanation": "s[1:4] index 1 ko include karta hai aur index 4 se PEHLE ruk jata hai (length = 4 - 1 = 3 characters)."
+          }
+        ],
+        "real_life_example": "File extensions (`name[-4:]`) ya area codes (`phone[0:3]`) nikalne mein slicing aur negative indexing roz use hoti hai.",
+        "funny_example": "`s[1:4]` ko `range(1, 4)` jaisa samjho: `4` gate par bouncer hai—indexes `1, 2, 3` andar jate hain, index `4` bahar reh jata hai!",
+        "exam_answer": "Correct Option: b) YTH N\n\n\"PYTHON\" ke Indexes:\n 0: P (-6), 1: Y (-5), 2: T (-4), 3: H (-3), 4: O (-2), 5: N (-1).\n- s[1:4] = indexes 1, 2, 3 ke characters = \"YTH\".\n- s[-1] = last character = \"N\".\n- print() space-separated print karta hai: YTH N.",
+        "key_points": [
+          "0-based indexing: P(0), Y(1), T(2), H(3), O(4), N(5).",
+          "Slice s[1:4] mein 1, 2, 3 aate hain aur 4 EXCLUDE hota hai -> \"YTH\".",
+          "s[-1] hamesha last character deta hai -> \"N\"."
+        ],
+        "game_explanations": {
+          "g1": "s[-1] 'N' hai, toh s[-2] 'O' hai.",
+          "g2": "False! s[1:4] ki length 4 - 1 = 3 characters (\"YTH\") hai.",
+          "g3": "Indexes 0, 1, 2 -> s[0:3] (ya s[:3])."
+        },
+        "voice_script": "Dekho, \"PYTHON\" par slicing kaise kaam karti hai. Do simple rules yaad rakho: indexing zero se start hoti hai, aur slice mein stop index hamesha excluded hota hai! \"PYTHON\" mein index 1 par Y, 2 par T, 3 par H, aur 4 par O hai. Toh s[1:4] indexes 1, 2, 3 lega—yaani \"YTH\", aur 4 se pehle ruk jayega! Aur s[-1] hamesha last character deta hai—yaani \"N\". Output aayega YTH N. Samajh aaya? Bilkul crystal clear!",
+        "ssml": "<speak>Dekho, \"PYTHON\" par slicing kaise kaam karti hai.<break time=\"300ms\"/>Do simple rules yaad rakho: indexing zero se start hoti hai, aur slice mein <prosody rate=\"92%\">stop index</prosody> hamesha excluded hota hai! \"PYTHON\" mein index 1 par Y, 2 par T, 3 par H, aur 4 par O hai. Toh s[1:4] indexes 1, 2, 3 lega—yaani \"YTH\", aur 4 se pehle ruk jayega!<break time=\"300ms\"/>Aur <prosody rate=\"92%\">s[-1]</prosody> hamesha last character deta hai—yaani \"N\". Output aayega YTH N.<break time=\"300ms\"/>Samajh aaya? Bilkul crystal clear!</speak>",
+        "audio_file": "/audio/py-ch3-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch3-q5",
@@ -227,7 +576,9 @@
     "topic": "String Immutability ('cat' -> 'bat' & TypeError)",
     "order": 5,
     "marks": null,
-    "prerequisites": ["py-ch3-q4"],
+    "prerequisites": [
+      "py-ch3-q4"
+    ],
     "question": "What is meant by 'strings are immutable' in Python? Show how the string \"cat\" can be changed to \"bat\", and state what happens if you try s[0] = \"m\".",
     "simple_explanation": "'Immutable' means once a string object is created in memory, you CANNOT edit any character inside it in place! Trying `s[0] = \"m\"` immediately crashes with `TypeError: 'str' object does not support item assignment`. Instead, build a brand-new string using slicing + concatenation (`s = \"b\" + s[1:]`) and point `s` to it!",
     "missing_basics": [
@@ -249,7 +600,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "What error does `s = \"cat\"; s[0] = \"m\"` raise in Python?",
-        "options": ["ValueError", "IndexError", "TypeError", "AttributeError"],
+        "options": [
+          "ValueError",
+          "IndexError",
+          "TypeError",
+          "AttributeError"
+        ],
         "answer_index": 2,
         "explanation": "TypeError: 'str' object does not support item assignment."
       },
@@ -257,7 +613,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "To turn s = \"cat\" into \"bat\" using slicing, write s = \"b\" + s[_____].",
-        "acceptable_answers": ["1:"],
+        "acceptable_answers": [
+          "1:"
+        ],
         "hint": "Everything from index 1 to the end ('at').",
         "explanation": "s[1:] is \"at\", so \"b\" + s[1:] is \"bat\"."
       },
@@ -272,7 +630,84 @@
     "video_file": "",
     "video_title": "Strings Are Carved in Stone (Immutable!)",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Stone tablet 'cat' cracks with TypeError on s[0]='m'; instead a new tablet 'bat' is built from 'b' + s[1:].\nVoiceover: What does 'strings are immutable' mean? Once a string is created in Python, you CANNOT change its characters in place! Try `s[0] = 'm'` on 'cat' and Python throws a TypeError! To get 'bat', build a brand-new string with slicing: `s = 'b' + s[1:]`. That glues 'b' to 'at' and points s to the new string!"
+    "video_script": "Visual: Stone tablet 'cat' cracks with TypeError on s[0]='m'; instead a new tablet 'bat' is built from 'b' + s[1:].\nVoiceover: What does 'strings are immutable' mean? Once a string is created in Python, you CANNOT change its characters in place! Try `s[0] = 'm'` on 'cat' and Python throws a TypeError! To get 'bat', build a brand-new string with slicing: `s = 'b' + s[1:]`. That glues 'b' to 'at' and points s to the new string!",
+    "languages": {
+      "en": {
+        "simple_explanation": "'Immutable' means once a string object is created in memory, you CANNOT edit any character inside it in place! Trying `s[0] = \"m\"` immediately crashes with `TypeError: 'str' object does not support item assignment`. Instead, build a brand-new string using slicing + concatenation (`s = \"b\" + s[1:]`) and point `s` to it!",
+        "missing_basics": [
+          {
+            "term": "Rebinding vs Mutating",
+            "explanation": "s = \"b\" + s[1:] does NOT edit \"cat\"; it creates a brand-new string \"bat\" and points the variable name s to the new string."
+          }
+        ],
+        "real_life_example": "Because Python strings are immutable, they can safely be used as dictionary keys and inside sets without their hash changing.",
+        "funny_example": "A Python string is carved in stone—you can't erase letter 0 of `\"cat\"`! If you want `\"bat\"`, carve a new stone `\"b\" + s[1:]`!",
+        "exam_answer": "String Immutability:\nOnce a string is created in Python, its characters cannot be altered in place.\n\nChanging \"cat\" to \"bat\":\ns = \"cat\"\ns = \"b\" + s[1:]   # creates a new string \"bat\" (\"b\" + \"at\")\nprint(s)          # Output: bat\n\nWhat happens on s[0] = \"m\":\nRaises TypeError: 'str' object does not support item assignment.",
+        "key_points": [
+          "Strings cannot be modified in place (immutable).",
+          "Create a modified version via slicing/concatenation: s = \"b\" + s[1:].",
+          "Direct item assignment s[0] = \"m\" raises TypeError."
+        ],
+        "game_explanations": {
+          "g1": "TypeError: 'str' object does not support item assignment.",
+          "g2": "s[1:] is \"at\", so \"b\" + s[1:] is \"bat\".",
+          "g3": "False! All string methods return a NEW string and leave the original string untouched."
+        },
+        "voice_script": "Let's see what \"strings are immutable\" means in Python. Once you create a string like \"cat\" in memory, you cannot change its characters in place. If you try s[0] = \"m\", Python immediately throws a TypeError! So how do you turn \"cat\" into \"bat\"? You build a brand-new string using slicing and concatenation: s = \"b\" + s[1:]. That joins \"b\" with \"at\" to make \"bat\", and points s to the new string. Got it? Strings are carved in stone, so always build a new one!",
+        "ssml": "<speak>Let's see what \"strings are <prosody rate=\"92%\">immutable</prosody>\" means in Python.<break time=\"300ms\"/>Once you create a string like \"cat\" in memory, you cannot change its characters in place. If you try s[0] = \"m\", Python immediately throws a <prosody rate=\"92%\">TypeError</prosody>!<break time=\"300ms\"/>So how do you turn \"cat\" into \"bat\"? You build a brand-new string using slicing and concatenation: s = \"b\" + s[1:]. That joins \"b\" with \"at\" to make \"bat\", and points s to the new string.<break time=\"300ms\"/>Got it? Strings are carved in stone, so always build a new one!</speak>",
+        "audio_file": "/audio/py-ch3-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "'Immutable' का मतलब है कि एक बार memory में string बन जाने के बाद, आप उसके अंदर किसी अक्षर को सीधे नहीं बदल सकते! `s[0] = \"m\"` लिखने पर तुरंत `TypeError: 'str' object does not support item assignment` आ जाएगा। इसके बजाय slicing और जोड़ने (`s = \"b\" + s[1:]`) से एक नया string बनाओ और `s` को उस पर point करो!",
+        "missing_basics": [
+          {
+            "term": "Rebinding vs Mutating",
+            "explanation": "s = \"b\" + s[1:] पुराने \"cat\" को नहीं बदलता; यह एक नया string \"bat\" बनाता है और variable s को नए string से जोड़ देता है।"
+          }
+        ],
+        "real_life_example": "Python strings immutable होने के कारण ही उन्हें dictionary keys और sets के अंदर सुरक्षित रूप से इस्तेमाल किया जा सकता है।",
+        "funny_example": "Python string पत्थर की लकीर है—आप `\"cat\"` का 0th अक्षर मिटा नहीं सकते! अगर `\"bat\"` चाहिए, तो `\"b\" + s[1:]` से नया पत्थर तराशो!",
+        "exam_answer": "String Immutability:\nPython में एक बार string बन जाने पर उसके अक्षरों को जगह पर बदला नहीं जा सकता।\n\n\"cat\" को \"bat\" में बदलना:\ns = \"cat\"\ns = \"b\" + s[1:]   # नया string \"bat\" (\"b\" + \"at\") बनता है\nprint(s)          # Output: bat\n\ns[0] = \"m\" करने पर क्या होता है:\nTypeError: 'str' object does not support item assignment आता है।",
+        "key_points": [
+          "Strings को जगह पर बदला नहीं जा सकता (immutable)।",
+          "Slicing/concatenation से नया रूप बनाएँ: s = \"b\" + s[1:]।",
+          "सीधे s[0] = \"m\" लिखने पर TypeError आता है।"
+        ],
+        "game_explanations": {
+          "g1": "TypeError: 'str' object does not support item assignment.",
+          "g2": "s[1:] \"at\" है, इसलिए \"b\" + s[1:] \"bat\" बनता है।",
+          "g3": "गलत! सभी string methods एक नया string लौटाते हैं और पुराने string को नहीं छेड़ते।"
+        },
+        "voice_script": "देखो, \"strings are immutable\" का मतलब क्या है। एक बार Python में \"cat\" जैसा string बन गया, तो आप उसके अक्षरों को वहीं पर बदल नहीं सकते। अगर आपने s[0] = \"m\" लिखने की कोशिश की, तो तुरंत TypeError आ जाएगा! तो \"cat\" को \"bat\" कैसे बनाएँ? Slicing से एक नया string बनाओ: s = \"b\" + s[1:]। यह \"b\" और \"at\" को जोड़कर नया string \"bat\" बनाता है और s को उस पर ले जाता है। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, \"strings are <prosody rate=\"92%\">immutable</prosody>\" का मतलब क्या है।<break time=\"300ms\"/>एक बार Python में \"cat\" जैसा string बन गया, तो आप उसके अक्षरों को वहीं पर बदल नहीं सकते। अगर आपने s[0] = \"m\" लिखने की कोशिश की, तो तुरंत <prosody rate=\"92%\">TypeError</prosody> आ जाएगा!<break time=\"300ms\"/>तो \"cat\" को \"bat\" कैसे बनाएँ? Slicing से एक नया string बनाओ: s = \"b\" + s[1:]। यह \"b\" और \"at\" को जोड़कर नया string \"bat\" बनाता है और s को उस पर ले जाता है।<break time=\"300ms\"/>समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch3-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "'Immutable' ka matlab hai ek baar memory mein string ban jaye toh aap uske andar koi character in-place edit NAHI kar sakte! `s[0] = \"m\"` try karne par turant `TypeError: 'str' object does not support item assignment` aata hai. Iske bajay slicing + concatenation (`s = \"b\" + s[1:]`) se ek bilkul naya string banao aur `s` ko us par point karo!",
+        "missing_basics": [
+          {
+            "term": "Rebinding vs Mutating",
+            "explanation": "s = \"b\" + s[1:] \"cat\" ko edit nahi karta; yeh ek naya string \"bat\" banata hai aur variable s ko naye string par point karta hai."
+          }
+        ],
+        "real_life_example": "Kyunki Python strings immutable hote hain, isliye unhe dictionary keys aur sets ke andar safely use kiya ja sakta hai.",
+        "funny_example": "Python string patthar par likha hai—aap `\"cat\"` ka letter 0 erase nahi kar sakte! Agar `\"bat\"` chahiye toh naya patthar `\"b\" + s[1:]` banao!",
+        "exam_answer": "String Immutability:\nPython mein ek baar string create ho jaye toh uske characters in-place alter nahi kiye ja sakte.\n\n\"cat\" ko \"bat\" banana:\ns = \"cat\"\ns = \"b\" + s[1:]   # naya string \"bat\" (\"b\" + \"at\") banta hai\nprint(s)          # Output: bat\n\ns[0] = \"m\" par kya hota hai:\nTypeError: 'str' object does not support item assignment raise hota hai.",
+        "key_points": [
+          "Strings in-place modify nahi ho sakte (immutable).",
+          "Slicing/concatenation se modified version banao: s = \"b\" + s[1:].",
+          "Direct item assignment s[0] = \"m\" TypeError raise karta hai."
+        ],
+        "game_explanations": {
+          "g1": "TypeError: 'str' object does not support item assignment.",
+          "g2": "s[1:] \"at\" hai, toh \"b\" + s[1:] \"bat\" hai.",
+          "g3": "False! Saare string methods ek NAYA string return karte hain aur original ko touch nahi karte."
+        },
+        "voice_script": "Dekho, \"strings are immutable\" ka matlab kya hota hai. Ek baar Python mein \"cat\" jaisa string ban gaya, toh aap uske characters ko in-place badal nahi sakte! Agar aap s[0] = \"m\" try karoge toh turant TypeError aayega. Toh \"cat\" ko \"bat\" kaise banayein? Slicing se ek naya string banao: s = \"b\" + s[1:]. Yeh \"b\" aur \"at\" ko jodkar \"bat\" banata hai aur s ko us par point karta hai. Samajh aaya? Bilkul simple!",
+        "ssml": "<speak>Dekho, \"strings are <prosody rate=\"92%\">immutable</prosody>\" ka matlab kya hota hai.<break time=\"300ms\"/>Ek baar Python mein \"cat\" jaisa string ban gaya, toh aap uske characters ko in-place badal nahi sakte! Agar aap s[0] = \"m\" try karoge toh turant <prosody rate=\"92%\">TypeError</prosody> aayega.<break time=\"300ms\"/>Toh \"cat\" ko \"bat\" kaise banayein? Slicing se ek naya string banao: s = \"b\" + s[1:]. Yeh \"b\" aur \"at\" ko jodkar \"bat\" banata hai aur s ko us par point karta hai.<break time=\"300ms\"/>Samajh aaya? Bilkul simple!</speak>",
+        "audio_file": "/audio/py-ch3-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch3-q6",
@@ -282,7 +717,9 @@
     "topic": "7 Essential String Methods (strip, upper, lower, replace, split, find, count)",
     "order": 6,
     "marks": null,
-    "prerequisites": ["py-ch3-q5"],
+    "prerequisites": [
+      "py-ch3-q5"
+    ],
     "question": "Explain strip(), upper(), lower(), replace(), split(), find() and count(). Write the output of a program applying each of them to \" Hello Python World \".",
     "simple_explanation": "Master these 7 string methods: `strip()` trims leading/trailing spaces (`\"Hello Python World\"`), `upper()`/`lower()` change case, `replace(a, b)` swaps text, `split()` chops a sentence at whitespace into a **list of words** (`['Hello', 'Python', 'World']`), `find(sub)` gives the starting index of `sub` (or `-1` if missing!), and `count(sub)` counts non-overlapping matches (`\"o\"` appears `3` times)!",
     "missing_basics": [
@@ -306,10 +743,22 @@
         "type": "match",
         "prompt": "Match each method on t = \"Hello Python World\" to its return value",
         "pairs": [
-          { "left": "t.split()", "right": "['Hello', 'Python', 'World']" },
-          { "left": "t.find('Python')", "right": "6" },
-          { "left": "t.count('o')", "right": "3" },
-          { "left": "t.replace('World', 'Lab')", "right": "'Hello Python Lab'" }
+          {
+            "left": "t.split()",
+            "right": "['Hello', 'Python', 'World']"
+          },
+          {
+            "left": "t.find('Python')",
+            "right": "6"
+          },
+          {
+            "left": "t.count('o')",
+            "right": "3"
+          },
+          {
+            "left": "t.replace('World', 'Lab')",
+            "right": "'Hello Python Lab'"
+          }
         ],
         "explanation": "All string methods return new values without mutating t."
       },
@@ -317,7 +766,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "What does \"Hello\".find(\"z\") return when the substring is NOT found? _____",
-        "acceptable_answers": ["-1"],
+        "acceptable_answers": [
+          "-1"
+        ],
         "hint": "Safe integer indicator (not an error).",
         "explanation": "find() returns -1 when not found."
       },
@@ -332,6 +783,86 @@
     "video_file": "",
     "video_title": "7 Must-Know Python String Methods",
     "video_duration_seconds": 45,
-    "video_script": "Visual: ' Hello Python World ' trims edges with strip(), transforms via upper/lower/replace, splits into 3-word list, finds 'Python' at 6, and counts 3 'o's.\nVoiceover: Seven string methods that solve 90% of Python text tasks! `strip()` trims outer spaces. `upper()` and `lower()` switch case. `replace()` swaps words. `split()` chops text into a list of words! `find('Python')` gives starting index 6—or -1 if missing. And `count('o')` counts 3 o's in 'Hello Python World'!"
+    "video_script": "Visual: ' Hello Python World ' trims edges with strip(), transforms via upper/lower/replace, splits into 3-word list, finds 'Python' at 6, and counts 3 'o's.\nVoiceover: Seven string methods that solve 90% of Python text tasks! `strip()` trims outer spaces. `upper()` and `lower()` switch case. `replace()` swaps words. `split()` chops text into a list of words! `find('Python')` gives starting index 6—or -1 if missing. And `count('o')` counts 3 o's in 'Hello Python World'!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Master these 7 string methods: `strip()` trims leading/trailing spaces (`\"Hello Python World\"`), `upper()`/`lower()` change case, `replace(a, b)` swaps text, `split()` chops a sentence at whitespace into a **list of words** (`['Hello', 'Python', 'World']`), `find(sub)` gives the starting index of `sub` (or `-1` if missing!), and `count(sub)` counts non-overlapping matches (`\"o\"` appears `3` times)!",
+        "missing_basics": [
+          {
+            "term": "find() Returns -1 vs index() Raising ValueError",
+            "explanation": "find() safely returns -1 if a substring isn't found; index() crashes with ValueError."
+          }
+        ],
+        "real_life_example": "Cleaning messy CSV/form inputs uses `.strip().lower().split()` constantly.",
+        "funny_example": "Remember `\" Hello Python World \".strip()` does NOT mutate the string—if you don't save `t = text.strip()`, the original `text` still has both spaces!",
+        "exam_answer": "Methods:\n- strip(): Removes leading & trailing whitespace.\n- upper() / lower(): Returns uppercase / lowercase copy.\n- replace(old, new): Replaces occurrences of old with new.\n- split(): Splits string into a list of words (by whitespace by default).\n- find(sub): Returns first index of sub (or -1 if not found).\n- count(sub): Counts occurrences of sub.\n\nProgram Output on t = \" Hello Python World \".strip():\nHello Python World\nHELLO PYTHON WORLD\nhello python world\nHello Python Lab\n['Hello', 'Python', 'World']\n6\n3\n(Note: 'Python' starts at index 6 in \"Hello Python World\", and 'o' appears 3 times.)",
+        "key_points": [
+          "strip() trims outer spaces only (not spaces between words).",
+          "split() returns a Python list of substrings.",
+          "find(\"Python\") returns index 6 (returns -1 when missing).",
+          "count(\"o\") returns 3 in \"Hello Python World\"."
+        ],
+        "game_explanations": {
+          "g1": "All string methods return new values without mutating t.",
+          "g2": "find() returns -1 when not found.",
+          "g3": "False! strip() only removes leading and trailing spaces, leaving 'a b'."
+        },
+        "voice_script": "Let's see seven must-know string methods on \" Hello Python World \". First, strip() trims only the outer spaces, not spaces between words. upper() and lower() change the case, and replace() swaps words like \"World\" for \"Lab\". Next, split() chops the sentence into a list of three words. find(\"Python\") returns index 6—and if a word is missing, find() safely returns minus 1 instead of crashing! Finally, count(\"o\") counts 3 o's. Got it? Master these seven and you'll handle almost any text task!",
+        "ssml": "<speak>Let's see seven must-know string methods on \" Hello Python World \".<break time=\"300ms\"/>First, <prosody rate=\"92%\">strip()</prosody> trims only the outer spaces, not spaces between words. <prosody rate=\"92%\">upper()</prosody> and <prosody rate=\"92%\">lower()</prosody> change the case, and <prosody rate=\"92%\">replace()</prosody> swaps words like \"World\" for \"Lab\".<break time=\"300ms\"/>Next, <prosody rate=\"92%\">split()</prosody> chops the sentence into a list of three words. <prosody rate=\"92%\">find(\"Python\")</prosody> returns index 6—and if a word is missing, find() safely returns minus 1 instead of crashing! Finally, <prosody rate=\"92%\">count(\"o\")</prosody> counts 3 o's.<break time=\"300ms\"/>Got it? Master these seven and you'll handle almost any text task!</speak>",
+        "audio_file": "/audio/py-ch3-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "इन 7 string methods पर महारत हासिल करें: `strip()` आगे-पीछे के spaces हटाता है (`\"Hello Python World\"`), `upper()`/`lower()` case बदलते हैं, `replace(a, b)` text बदलता है, `split()` वाक्य को whitespace से काटकर **list of words** बनाता है (`['Hello', 'Python', 'World']`), `find(sub)` `sub` का शुरुआती index देता है (या न मिलने पर `-1`!), और `count(sub)` गिनती करता है (`\"o\"` `3` बार आया है)!",
+        "missing_basics": [
+          {
+            "term": "find() Returns -1 vs index() Raising ValueError",
+            "explanation": "Substring न मिलने पर find() सुरक्षित रूप से -1 देता है; जबकि index() ValueError के साथ crash हो जाता है।"
+          }
+        ],
+        "real_life_example": "गंदे CSV या form inputs को साफ करने के लिए `.strip().lower().split()` का लगातार इस्तेमाल होता है।",
+        "funny_example": "याद रखें `\" Hello Python World \".strip()` असली string को नहीं बदलता—अगर आपने `t = text.strip()` save नहीं किया, तो `text` में दोनों spaces बने रहेंगे!",
+        "exam_answer": "Methods:\n- strip(): आगे और पीछे का whitespace हटाता है।\n- upper() / lower(): uppercase / lowercase copy देता है।\n- replace(old, new): old को new से बदलता है।\n- split(): string को शब्दों की list में तोड़ता है।\n- find(sub): sub का पहला index देता है (न मिलने पर -1)।\n- count(sub): sub कितनी बार आया, यह गिनता है।\n\nt = \" Hello Python World \".strip() पर Program Output:\nHello Python World\nHELLO PYTHON WORLD\nhello python world\nHello Python Lab\n['Hello', 'Python', 'World']\n6\n3\n(नोट: \"Hello Python World\" में 'Python' index 6 से शुरू होता है, और 'o' 3 बार आता है।)",
+        "key_points": [
+          "strip() सिर्फ बाहर के spaces हटाता है (शब्दों के बीच के नहीं)।",
+          "split() substrings की एक Python list लौटाता है।",
+          "find(\"Python\") index 6 देता है (न मिलने पर -1 देता है)।",
+          "\"Hello Python World\" में count(\"o\") 3 देता है।"
+        ],
+        "game_explanations": {
+          "g1": "सभी string methods बिना t को बदले नए मान लौटाते हैं।",
+          "g2": "न मिलने पर find() -1 लौटाता है।",
+          "g3": "गलत! strip() सिर्फ आगे और पीछे के spaces हटाता है, 'a b' बीच में वैसा ही रहता है।"
+        },
+        "voice_script": "देखो, ये सात string methods हर Python learner को आने चाहिए। पहले strip() सिर्फ बाहर के spaces हटाता है, शब्दों के बीच के नहीं। upper() और lower() case बदलते हैं, और replace() \"World\" को \"Lab\" से बदल देता है। फिर split() पूरे वाक्य को तीन शब्दों की list में तोड़ता है। find(\"Python\") index 6 देता है—और न मिलने पर crash होने के बजाय minus 1 देता है! आखिर में count(\"o\") गिनकर 3 बताता है। समझ आया? बढ़िया!",
+        "ssml": "<speak>देखो, ये सात string methods हर Python learner को आने चाहिए।<break time=\"300ms\"/>पहले <prosody rate=\"92%\">strip()</prosody> सिर्फ बाहर के spaces हटाता है, शब्दों के बीच के नहीं। <prosody rate=\"92%\">upper()</prosody> और <prosody rate=\"92%\">lower()</prosody> case बदलते हैं, और <prosody rate=\"92%\">replace()</prosody> \"World\" को \"Lab\" से बदल देता है।<break time=\"300ms\"/>फिर <prosody rate=\"92%\">split()</prosody> पूरे वाक्य को तीन शब्दों की list में तोड़ता है। <prosody rate=\"92%\">find(\"Python\")</prosody> index 6 देता है—और न मिलने पर crash होने के बजाय minus 1 देता है! आखिर में <prosody rate=\"92%\">count(\"o\")</prosody> गिनकर 3 बताता है।<break time=\"300ms\"/>समझ आया? बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch3-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Yeh 7 string methods master karo: `strip()` leading/trailing spaces hatata hai (`\"Hello Python World\"`), `upper()`/`lower()` case badalte hain, `replace(a, b)` text swap karta hai, `split()` sentence ko whitespace par kaat kar **list of words** banata hai (`['Hello', 'Python', 'World']`), `find(sub)` `sub` ka starting index deta hai (ya `-1` agar missing ho!), aur `count(sub)` matches ginta hai (`\"o\"` `3` baar aata hai)!",
+        "missing_basics": [
+          {
+            "term": "find() Returns -1 vs index() Raising ValueError",
+            "explanation": "Substring na milne par find() safely -1 return karta hai; index() ValueError ke saath crash kar jata hai."
+          }
+        ],
+        "real_life_example": "Messy CSV ya form inputs clean karne ke liye `.strip().lower().split()` roz use hota hai.",
+        "funny_example": "Yaad rakho `\" Hello Python World \".strip()` string ko mutate nahi karta—agar `t = text.strip()` save nahi kiya toh original `text` mein spaces rahenge!",
+        "exam_answer": "Methods:\n- strip(): Leading aur trailing whitespace hatata hai.\n- upper() / lower(): Uppercase / lowercase copy return karta hai.\n- replace(old, new): old ko new se replace karta hai.\n- split(): String ko words ki list mein split karta hai.\n- find(sub): sub ka first index return karta hai (na mile toh -1).\n- count(sub): sub ki occurrences count karta hai.\n\nt = \" Hello Python World \".strip() par Output:\nHello Python World\nHELLO PYTHON WORLD\nhello python world\nHello Python Lab\n['Hello', 'Python', 'World']\n6\n3\n(Note: \"Hello Python World\" mein 'Python' index 6 par start hota hai, aur 'o' 3 baar aata hai.)",
+        "key_points": [
+          "strip() sirf outer spaces trim karta hai (words ke beech ke nahi).",
+          "split() substrings ki ek Python list return karta hai.",
+          "find(\"Python\") index 6 return karta hai (missing hone par -1).",
+          "\"Hello Python World\" mein count(\"o\") 3 return karta hai."
+        ],
+        "game_explanations": {
+          "g1": "Saare string methods t ko mutate kiye bina nayi values return karte hain.",
+          "g2": "Na milne par find() -1 return karta hai.",
+          "g3": "False! strip() sirf leading aur trailing spaces hatata hai, 'a b' waisa hi rehta hai."
+        },
+        "voice_script": "Dekho, yeh saat string methods Python ke har text task mein kaam aate hain. Pehle strip() sirf bahar ke spaces hatata hai, words ke beech ke nahi. upper() aur lower() case badalte hain, aur replace() \"World\" ko \"Lab\" se swap karta hai. Phir split() sentence ko teen words ki list mein todta hai. find(\"Python\") index 6 deta hai—aur word na mile toh crash hone ke bajay minus 1 deta hai! Aur count(\"o\") 3 o's ginta hai. Samajh aaya? Super useful hai!",
+        "ssml": "<speak>Dekho, yeh saat string methods Python ke har text task mein kaam aate hain.<break time=\"300ms\"/>Pehle <prosody rate=\"92%\">strip()</prosody> sirf bahar ke spaces hatata hai, words ke beech ke nahi. <prosody rate=\"92%\">upper()</prosody> aur <prosody rate=\"92%\">lower()</prosody> case badalte hain, aur <prosody rate=\"92%\">replace()</prosody> \"World\" ko \"Lab\" se swap karta hai.<break time=\"300ms\"/>Phir <prosody rate=\"92%\">split()</prosody> sentence ko teen words ki list mein todta hai. <prosody rate=\"92%\">find(\"Python\")</prosody> index 6 deta hai—aur word na mile toh crash hone ke bajay minus 1 deta hai! Aur <prosody rate=\"92%\">count(\"o\")</prosody> 3 o's ginta hai.<break time=\"300ms\"/>Samajh aaya? Super useful hai!</speak>",
+        "audio_file": "/audio/py-ch3-q6/hinglish.mp3"
+      }
+    }
   }
 ]

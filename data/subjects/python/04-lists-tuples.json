@@ -7,7 +7,9 @@
     "topic": "Step Slicing nums[1::2]",
     "order": 1,
     "marks": null,
-    "prerequisites": ["py-ch3-q4"],
+    "prerequisites": [
+      "py-ch3-q4"
+    ],
     "question": "Predict the output of the following code:\nnums = [9, 7, 5, 3, 1, -1]\nprint(nums[1::2])\na) [9, 5, 1]\nb) [7, 3, -1]\nc) [7, 5, 3]\nd) [-1, 3, 7]",
     "simple_explanation": "In `nums[start:stop:step]`, leaving `stop` empty means 'go all the way to the end!' Starting at index `1` (`7`) and jumping by step `2` picks indexes `1, 3, 5` -> `[7, 3, -1]`!",
     "missing_basics": [
@@ -29,7 +31,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "For nums = [9, 7, 5, 3, 1, -1], what does nums[::2] return? _____",
-        "acceptable_answers": ["[9, 5, 1]", "[9,5,1]"],
+        "acceptable_answers": [
+          "[9, 5, 1]",
+          "[9,5,1]"
+        ],
         "hint": "Starts at index 0 with step 2.",
         "explanation": "Indexes 0, 2, 4 give [9, 5, 1]."
       },
@@ -44,7 +49,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "Which indexes are selected by nums[1::2] on a 6-element list?",
-        "options": ["0, 2, 4", "1, 2, 3", "1, 3, 5", "5, 3, 1"],
+        "options": [
+          "0, 2, 4",
+          "1, 2, 3",
+          "1, 3, 5",
+          "5, 3, 1"
+        ],
         "answer_index": 2,
         "explanation": "Starts at 1 and adds 2 each step: 1, 3, 5."
       }
@@ -52,7 +62,84 @@
     "video_file": "",
     "video_title": "Step Slicing nums[1::2] Explained",
     "video_duration_seconds": 30,
-    "video_script": "Visual: List [9, 7, 5, 3, 1, -1] indexed 0..5; frog hops from index 1 -> 3 -> 5 collecting [7, 3, -1].\nVoiceover: What does `nums[1::2]` do? Format is `start : stop : step`! Start at index 1 (that's 7), leave stop blank to run all the way to the end, and hop by step 2! You land on indexes 1, 3, and 5: [7, 3, -1]!"
+    "video_script": "Visual: List [9, 7, 5, 3, 1, -1] indexed 0..5; frog hops from index 1 -> 3 -> 5 collecting [7, 3, -1].\nVoiceover: What does `nums[1::2]` do? Format is `start : stop : step`! Start at index 1 (that's 7), leave stop blank to run all the way to the end, and hop by step 2! You land on indexes 1, 3, and 5: [7, 3, -1]!",
+    "languages": {
+      "en": {
+        "simple_explanation": "In `nums[start:stop:step]`, leaving `stop` empty means 'go all the way to the end!' Starting at index `1` (`7`) and jumping by step `2` picks indexes `1, 3, 5` -> `[7, 3, -1]`!",
+        "missing_basics": [
+          {
+            "term": "Three-Part Slice [start:stop:step]",
+            "explanation": "start defaults to 0 (or end if negative step); empty stop goes through the end; step=2 takes every 2nd item."
+          }
+        ],
+        "real_life_example": "Grabbing every alternate sample from sensor time-series data (`samples[::2]`) uses step slicing in 1 line.",
+        "funny_example": "Think of `[1::2]` as hopping on every second stepping stone starting at stone #1 (`7`)—you land on `7`, skip `5`, land on `3`, skip `1`, land on `-1`!",
+        "exam_answer": "Correct Option: b) [7, 3, -1]\n\nWorking:\n- Indexes: 0->9, 1->7, 2->5, 3->3, 4->1, 5->-1.\n- Start = 1 (value 7), Stop = end of list, Step = 2.\n- Selected indexes: 1, 3, 5 -> [7, 3, -1].",
+        "key_points": [
+          "Syntax: list[start:stop:step].",
+          "Blank stop goes all the way through the last element.",
+          "nums[1::2] visits indexes 1, 3, 5 -> [7, 3, -1]."
+        ],
+        "game_explanations": {
+          "g1": "Indexes 0, 2, 4 give [9, 5, 1].",
+          "g2": "False! Blank stop includes up to the end of the list, so -1 (index 5) IS included.",
+          "g3": "Starts at 1 and adds 2 each step: 1, 3, 5."
+        },
+        "voice_script": "Let's see how step slicing works in nums[1::2]. The format is start, colon, stop, colon, step. Here we start at index 1, which is 7. Leaving the stop slot blank means go all the way through the very end of the list! And step 2 means jump by two indexes each time: index 1 gives 7, index 3 gives 3, and index 5 gives minus 1. So it prints [7, 3, -1]. Got it? Blank stop always includes the last element!",
+        "ssml": "<speak>Let's see how <prosody rate=\"92%\">step slicing</prosody> works in nums[1::2].<break time=\"300ms\"/>The format is start, colon, stop, colon, step. Here we start at index 1, which is 7. Leaving the <prosody rate=\"92%\">stop slot</prosody> blank means go all the way through the very end of the list!<break time=\"300ms\"/>And step 2 means jump by two indexes each time: index 1 gives 7, index 3 gives 3, and index 5 gives minus 1. So it prints [7, 3, -1].<break time=\"300ms\"/>Got it? Blank stop always includes the last element!</speak>",
+        "audio_file": "/audio/py-ch4-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`nums[start:stop:step]` में `stop` खाली छोड़ने का मतलब है 'आखिर तक जाओ!' Index `1` (`7`) से शुरू करके step `2` से कूदने पर index `1, 3, 5` मिलते हैं -> `[7, 3, -1]`!",
+        "missing_basics": [
+          {
+            "term": "Three-Part Slice [start:stop:step]",
+            "explanation": "start default रूप से 0 होता है; खाली stop अंत तक जाता है; step=2 हर दूसरा item लेता है।"
+          }
+        ],
+        "real_life_example": "Sensor time-series data से हर दूसरा sample निकालने (`samples[::2]`) में एक ही line में step slicing काम आती है।",
+        "funny_example": "`[1::2]` को पत्थर नंबर 1 (`7`) से हर दूसरे पत्थर पर कूदने जैसा समझो—`7` पर उतरे, `5` छोड़ा, `3` पर उतरे, `1` छोड़ा, `-1` पर उतरे!",
+        "exam_answer": "सही विकल्प: b) [7, 3, -1]\n\nव्याख्या:\n- Indexes: 0->9, 1->7, 2->5, 3->3, 4->1, 5->-1।\n- Start = 1 (मान 7), Stop = list के अंत तक, Step = 2।\n- चुने गए indexes: 1, 3, 5 -> [7, 3, -1]।",
+        "key_points": [
+          "Syntax: list[start:stop:step]।",
+          "खाली stop आखिरी element तक पूरा चलता है।",
+          "nums[1::2] index 1, 3, 5 लेता है -> [7, 3, -1]।"
+        ],
+        "game_explanations": {
+          "g1": "Indexes 0, 2, 4 से [9, 5, 1] मिलता है।",
+          "g2": "गलत! खाली stop list के अंत तक जाता है, इसलिए -1 (index 5) शामिल होता है।",
+          "g3": "1 से शुरू होकर हर कदम 2 जोड़ता है: 1, 3, 5।"
+        },
+        "voice_script": "देखो, nums[1::2] में step slicing कैसे काम करती है। इसका रूप है start, colon, stop, colon, step। यहाँ हम index 1 यानी 7 से शुरू करते हैं। बीच में stop को खाली छोड़ने का मतलब है कि list के बिल्कुल अंत तक जाओ! और step 2 का मतलब हर बार दो कदम कूदना है: index 1 से 7, index 3 से 3, और index 5 से minus 1। तो जवाब आएगा [7, 3, -1]। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, nums[1::2] में <prosody rate=\"92%\">step slicing</prosody> कैसे काम करती है।<break time=\"300ms\"/>इसका रूप है start, colon, stop, colon, step। यहाँ हम index 1 यानी 7 से शुरू करते हैं। बीच में <prosody rate=\"92%\">stop</prosody> को खाली छोड़ने का मतलब है कि list के बिल्कुल अंत तक जाओ!<break time=\"300ms\"/>और step 2 का मतलब हर बार दो कदम कूदना है: index 1 से 7, index 3 से 3, और index 5 से minus 1। तो जवाब आएगा [7, 3, -1]।<break time=\"300ms\"/>समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch4-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`nums[start:stop:step]` mein `stop` blank chhodne ka matlab hai 'aakhir tak jao!' Index `1` (`7`) se start karke step `2` se jump karne par indexes `1, 3, 5` milte hain -> `[7, 3, -1]`!",
+        "missing_basics": [
+          {
+            "term": "Three-Part Slice [start:stop:step]",
+            "explanation": "start default 0 hota hai; blank stop end tak jata hai; step=2 har doosra item leta hai."
+          }
+        ],
+        "real_life_example": "Sensor time-series data se har alternate sample lena (`samples[::2]`) 1 line mein step slicing se hota hai.",
+        "funny_example": "`[1::2]` ko stone #1 (`7`) se har doosre patthar par hop karne jaisa samjho—`7` par land, `5` skip, `3` par land, `1` skip, `-1` par land!",
+        "exam_answer": "Correct Option: b) [7, 3, -1]\n\nWorking:\n- Indexes: 0->9, 1->7, 2->5, 3->3, 4->1, 5->-1.\n- Start = 1 (value 7), Stop = list ka end, Step = 2.\n- Selected indexes: 1, 3, 5 -> [7, 3, -1].",
+        "key_points": [
+          "Syntax: list[start:stop:step].",
+          "Blank stop last element tak poora jata hai.",
+          "nums[1::2] indexes 1, 3, 5 visit karta hai -> [7, 3, -1]."
+        ],
+        "game_explanations": {
+          "g1": "Indexes 0, 2, 4 se [9, 5, 1] milta hai.",
+          "g2": "False! Blank stop list ke end tak include karta hai, toh -1 (index 5) included hai.",
+          "g3": "1 se start karke har step par 2 add hota hai: 1, 3, 5."
+        },
+        "voice_script": "Dekho, nums[1::2] mein step slicing kaise kaam karti hai. Format hai start, colon, stop, colon, step. Yahan start index 1 hai, yaani 7. Stop ko blank chhodne ka matlab hai list ke bilkul end tak jao! Aur step 2 matlab har baar do kadam jump karo: index 1 se 7, index 3 se 3, aur index 5 se minus 1. Output aayega [7, 3, -1]. Samajh aaya? Easy tha na!",
+        "ssml": "<speak>Dekho, nums[1::2] mein <prosody rate=\"92%\">step slicing</prosody> kaise kaam karti hai.<break time=\"300ms\"/>Format hai start, colon, stop, colon, step. Yahan start index 1 hai, yaani 7. <prosody rate=\"92%\">Stop</prosody> ko blank chhodne ka matlab hai list ke bilkul end tak jao!<break time=\"300ms\"/>Aur step 2 matlab har baar do kadam jump karo: index 1 se 7, index 3 se 3, aur index 5 se minus 1. Output aayega [7, 3, -1].<break time=\"300ms\"/>Samajh aaya? Easy tha na!</speak>",
+        "audio_file": "/audio/py-ch4-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch4-q2",
@@ -62,7 +149,9 @@
     "topic": "Negative Slice Bounds letters[-5:-1:2]",
     "order": 2,
     "marks": null,
-    "prerequisites": ["py-ch4-q1"],
+    "prerequisites": [
+      "py-ch4-q1"
+    ],
     "question": "Predict the output of the following code:\nletters = ['p', 'q', 'r', 's', 't', 'u', 'v']\nprint(letters[-5:-1:2])\na) ['r', 's', 't', 'u']\nb) ['r', 't']\nc) ['q', 's', 'u']\nd) ['s', 'u']",
     "simple_explanation": "Convert negative indexes to positive first so you never guess! There are 7 letters (`0..6`). `-5` is `7 - 5 = index 2` (`'r'`), and `-1` is `7 - 1 = index 6` (`'v'`, **EXCLUDED** as the stop!). So `letters[2:6:2]` picks indexes `2` (`'r'`) and `4` (`'t'`)—and stops before `6`! Answer: `['r', 't']`!",
     "missing_basics": [
@@ -84,7 +173,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In a 7-element list, negative index -5 equals positive index _____.",
-        "acceptable_answers": ["2", "two"],
+        "acceptable_answers": [
+          "2",
+          "two"
+        ],
         "hint": "7 - 5.",
         "explanation": "7 + (-5) = 2."
       },
@@ -99,7 +191,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "Which index comes immediately after 2 when step = 2?",
-        "options": ["3", "4", "5", "6"],
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
         "answer_index": 1,
         "explanation": "2 + 2 = 4 ('t')."
       }
@@ -107,7 +204,84 @@
     "video_file": "",
     "video_title": "Negative Slices Without Guessing",
     "video_duration_seconds": 35,
-    "video_script": "Visual: 7 boxes p..v show both 0..6 and -7..-1; -5 converts to 2, -1 converts to 6 (excluded), and step 2 grabs 2 ('r') and 4 ('t').\nVoiceover: Negative slice bounds like `letters[-5:-1:2]` look confusing until you add the list length (7)! Minus 5 plus 7 is index 2 ('r'). Minus 1 plus 7 is index 6 ('v')—and remember, stop is EXCLUDED! So it's just `letters[2:6:2]`: grab 2 ('r'), jump by 2 to 4 ('t'), stop before 6! Output: ['r', 't']!"
+    "video_script": "Visual: 7 boxes p..v show both 0..6 and -7..-1; -5 converts to 2, -1 converts to 6 (excluded), and step 2 grabs 2 ('r') and 4 ('t').\nVoiceover: Negative slice bounds like `letters[-5:-1:2]` look confusing until you add the list length (7)! Minus 5 plus 7 is index 2 ('r'). Minus 1 plus 7 is index 6 ('v')—and remember, stop is EXCLUDED! So it's just `letters[2:6:2]`: grab 2 ('r'), jump by 2 to 4 ('t'), stop before 6! Output: ['r', 't']!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Convert negative indexes to positive first so you never guess! There are 7 letters (`0..6`). `-5` is `7 - 5 = index 2` (`'r'`), and `-1` is `7 - 1 = index 6` (`'v'`, **EXCLUDED** as the stop!). So `letters[2:6:2]` picks indexes `2` (`'r'`) and `4` (`'t'`)—and stops before `6`! Answer: `['r', 't']`!",
+        "missing_basics": [
+          {
+            "term": "Converting Negative Index to Positive",
+            "explanation": "In a list of length L, negative index -k equals positive index L - k (e.g. L = 7: -5 -> 2, -1 -> 6)."
+          }
+        ],
+        "real_life_example": "Trimming the last item while sampling recent log entries (`logs[-5:-1:2]`) uses negative slice bounds.",
+        "funny_example": "Don't try slicing backwards in your head—add `len(letters)` (`7`) to every negative number first and it becomes crystal-clear `[2:6:2]`!",
+        "exam_answer": "Correct Option: b) ['r', 't']\n\nWorking (len = 7):\n- -5 corresponds to index 7 - 5 = 2 ('r').\n- -1 corresponds to index 7 - 1 = 6 ('v'), which is excluded as the stop index.\n- Slice becomes letters[2:6:2] -> indexes 2 ('r') and 4 ('t').\n- Output: ['r', 't'].",
+        "key_points": [
+          "Convert negative bounds by adding len(list): -5 -> 2, -1 -> 6.",
+          "Stop index (-1 / 6) is always excluded.",
+          "Indexes 2 and 4 with step 2 give ['r', 't']."
+        ],
+        "game_explanations": {
+          "g1": "7 + (-5) = 2.",
+          "g2": "False! The stop bound -1 is excluded; step 2 after index 4 would land on 6 (-1), which is outside [2:6).",
+          "g3": "2 + 2 = 4 ('t')."
+        },
+        "voice_script": "Let's see how to solve negative slice bounds without guessing! Whenever you see negative numbers like letters[-5:-1:2], just add the list length—which is 7—to both bounds first. Minus 5 plus 7 is index 2, which is 'r'. Minus 1 plus 7 is index 6, which is 'v'—and remember, stop is always excluded! So it turns into letters[2:6:2]. Grab index 2 ('r'), step by 2 to index 4 ('t'), and stop before 6! Answer: ['r', 't']. Got it? Converting to positive makes it effortless!",
+        "ssml": "<speak>Let's see how to solve <prosody rate=\"92%\">negative slice bounds</prosody> without guessing!<break time=\"300ms\"/>Whenever you see negative numbers like letters[-5:-1:2], just add the list length—which is 7—to both bounds first. Minus 5 plus 7 is index 2, which is 'r'. Minus 1 plus 7 is index 6, which is 'v'—and remember, <prosody rate=\"92%\">stop is always excluded</prosody>!<break time=\"300ms\"/>So it turns into letters[2:6:2]. Grab index 2 ('r'), step by 2 to index 4 ('t'), and stop before 6! Answer: ['r', 't'].<break time=\"300ms\"/>Got it? Converting to positive makes it effortless!</speak>",
+        "audio_file": "/audio/py-ch4-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "अंदाज़ा लगाने से बचने के लिए पहले negative indexes को positive बना लो! कुल 7 अक्षर हैं (`0..6`)। `-5` का मतलब `7 - 5 = index 2` (`'r'`), और `-1` का मतलब `7 - 1 = index 6` (`'v'`, जो stop होने के कारण **बाहर** रहेगा!)। तो `letters[2:6:2]` index `2` (`'r'`) और `4` (`'t'`) लेता है—और `6` से पहले रुक जाता है! उत्तर: `['r', 't']`!",
+        "missing_basics": [
+          {
+            "term": "Converting Negative Index to Positive",
+            "explanation": "L लंबाई की list में negative index -k बराबर होता है positive index L - k के (जैसे L = 7: -5 -> 2, -1 -> 6)।"
+          }
+        ],
+        "real_life_example": "हाल के log entries को आखिरी item छोड़कर sample करने (`logs[-5:-1:2]`) में negative slice bounds लगते हैं।",
+        "funny_example": "मन में उलटी गिनती मत करो—पहले हर negative संख्या में `len(letters)` (`7`) जोड़ दो, तो साफ-साफ `[2:6:2]` दिखने लगेगा!",
+        "exam_answer": "सही विकल्प: b) ['r', 't']\n\nव्याख्या (len = 7):\n- -5 का मतलब index 7 - 5 = 2 ('r')।\n- -1 का मतलब index 7 - 1 = 6 ('v'), जो stop index होने से बाहर रहता है।\n- Slice बना letters[2:6:2] -> index 2 ('r') और 4 ('t')।\n- Output: ['r', 't']।",
+        "key_points": [
+          "len(list) जोड़कर negative bounds बदलें: -5 -> 2, -1 -> 6।",
+          "Stop index (-1 / 6) हमेशा बाहर रहता है।",
+          "Step 2 के साथ index 2 और 4 से ['r', 't'] मिलता है।"
+        ],
+        "game_explanations": {
+          "g1": "7 + (-5) = 2।",
+          "g2": "गलत! Stop सीमा -1 बाहर रहती है; index 4 के बाद step 2 6 (-1) पर जाता, जो [2:6) के बाहर है।",
+          "g3": "2 + 2 = 4 ('t')।"
+        },
+        "voice_script": "देखो, negative slice bounds को बिना अंदाज़े के कैसे हल करते हैं! जब भी letters[-5:-1:2] जैसा slice दिखे, तो पहले दोनों में list की लंबाई यानी 7 जोड़ दो। Minus 5 जमा 7 हुआ index 2 ('r')। Minus 1 जमा 7 हुआ index 6 ('v')—और याद रखो, stop हमेशा बाहर रहता है! तो यह बन गया letters[2:6:2]। Index 2 ('r') लो, 2 कदम बढ़कर index 4 ('t') लो, और 6 से पहले रुक जाओ! जवाब: ['r', 't']। समझ आया? बहुत आसान!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">negative slice bounds</prosody> को बिना अंदाज़े के कैसे हल करते हैं!<break time=\"300ms\"/>जब भी letters[-5:-1:2] जैसा slice दिखे, तो पहले दोनों में list की लंबाई यानी 7 जोड़ दो। Minus 5 जमा 7 हुआ index 2 ('r')। Minus 1 जमा 7 हुआ index 6 ('v')—और याद रखो, <prosody rate=\"92%\">stop हमेशा बाहर रहता है</prosody>!<break time=\"300ms\"/>तो यह बन गया letters[2:6:2]। Index 2 ('r') लो, 2 कदम बढ़कर index 4 ('t') लो, और 6 से पहले रुक जाओ! जवाब: ['r', 't']।<break time=\"300ms\"/>समझ आया? बहुत आसान!</speak>",
+        "audio_file": "/audio/py-ch4-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Guess karne se bachne ke liye pehle negative indexes ko positive mein convert karo! 7 letters hain (`0..6`). `-5` hai `7 - 5 = index 2` (`'r'`), aur `-1` hai `7 - 1 = index 6` (`'v'`, stop hone ki wajah se **EXCLUDED**!). Toh `letters[2:6:2]` indexes `2` (`'r'`) aur `4` (`'t'`) leta hai—aur `6` se pehle ruk jata hai! Answer: `['r', 't']`!",
+        "missing_basics": [
+          {
+            "term": "Converting Negative Index to Positive",
+            "explanation": "Length L wali list mein negative index -k positive index L - k ke barabar hota hai (e.g. L = 7: -5 -> 2, -1 -> 6)."
+          }
+        ],
+        "real_life_example": "Last item trim karke recent log entries sample karna (`logs[-5:-1:2]`) negative slice bounds use karta hai.",
+        "funny_example": "Dimaag mein backwards slicing mat karo—pehle har negative number mein `len(letters)` (`7`) add karo aur seedha `[2:6:2]` dikh jayega!",
+        "exam_answer": "Correct Option: b) ['r', 't']\n\nWorking (len = 7):\n- -5 matlab index 7 - 5 = 2 ('r').\n- -1 matlab index 7 - 1 = 6 ('v'), jo stop index hone se excluded hai.\n- Slice bana letters[2:6:2] -> indexes 2 ('r') aur 4 ('t').\n- Output: ['r', 't'].",
+        "key_points": [
+          "len(list) add karke negative bounds convert karo: -5 -> 2, -1 -> 6.",
+          "Stop index (-1 / 6) hamesha excluded hota hai.",
+          "Step 2 ke saath indexes 2 aur 4 se ['r', 't'] milta hai."
+        ],
+        "game_explanations": {
+          "g1": "7 + (-5) = 2.",
+          "g2": "False! Stop bound -1 excluded hai; index 4 ke baad step 2 6 (-1) par jata jo [2:6) ke bahar hai.",
+          "g3": "2 + 2 = 4 ('t')."
+        },
+        "voice_script": "Dekho, negative slice bounds ko bina guess kiye kaise solve karte hain! Jab bhi letters[-5:-1:2] jaisa slice aaye, pehle dono bounds mein list ki length yaani 7 add kar do. Minus 5 plus 7 hua index 2 ('r'). Minus 1 plus 7 hua index 6 ('v')—aur yaad rakho, stop hamesha excluded hota hai! Toh yeh ban gaya letters[2:6:2]. Index 2 ('r') lo, step 2 se index 4 ('t') lo, aur 6 se pehle ruk jao! Answer: ['r', 't']. Samajh aaya? Bilkul clear!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">negative slice bounds</prosody> ko bina guess kiye kaise solve karte hain!<break time=\"300ms\"/>Jab bhi letters[-5:-1:2] jaisa slice aaye, pehle dono bounds mein list ki length yaani 7 add kar do. Minus 5 plus 7 hua index 2 ('r'). Minus 1 plus 7 hua index 6 ('v')—aur yaad rakho, <prosody rate=\"92%\">stop hamesha excluded hota hai</prosody>!<break time=\"300ms\"/>Toh yeh ban gaya letters[2:6:2]. Index 2 ('r') lo, step 2 se index 4 ('t') lo, aur 6 se pehle ruk jao! Answer: ['r', 't'].<break time=\"300ms\"/>Samajh aaya? Bilkul clear!</speak>",
+        "audio_file": "/audio/py-ch4-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch4-q3",
@@ -117,7 +291,9 @@
     "topic": "Reverse Slicing With Negative Step list_a[4:1:-1]",
     "order": 3,
     "marks": null,
-    "prerequisites": ["py-ch4-q2"],
+    "prerequisites": [
+      "py-ch4-q2"
+    ],
     "question": "Predict the output of the following code:\nlist_a = [3, 6, 9, 12, 15, 18]\nprint(list_a[4:1:-1])\na) [15, 12, 9, 6]\nb) [15, 12, 9]\nc) [6, 9, 12]\nd) []",
     "simple_explanation": "A negative step `-1` walks **BACKWARDS**! Start at index `4` (`15`), step backward (`4 -> 3 -> 2`: `15, 12, 9`), and ALWAYS stop BEFORE `stop` index `1` (`6` is excluded!). Result: `[15, 12, 9]`!",
     "missing_basics": [
@@ -139,7 +315,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "What does `list_a[1:4:-1]` return on `[3, 6, 9, 12, 15, 18]`?",
-        "options": ["[6, 9, 12]", "[12, 9, 6]", "[]", "Error"],
+        "options": [
+          "[6, 9, 12]",
+          "[12, 9, 6]",
+          "[]",
+          "Error"
+        ],
         "answer_index": 2,
         "explanation": "Going backwards (-1) from index 1 can never reach index 4, so it returns empty list []."
       },
@@ -147,7 +328,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "In list_a[4:1:-1], index _____ (value 6) is excluded because it is the stop bound.",
-        "acceptable_answers": ["1", "one"],
+        "acceptable_answers": [
+          "1",
+          "one"
+        ],
         "hint": "Middle number in 4:1:-1.",
         "explanation": "Stop index 1 is always excluded."
       },
@@ -162,7 +346,84 @@
     "video_file": "",
     "video_title": "Walking Backwards With Negative Step [4:1:-1]",
     "video_duration_seconds": 30,
-    "video_script": "Visual: [3, 6, 9, 12, 15, 18] walks backwards from index 4 (15) -> 3 (12) -> 2 (9), stopping before index 1 (6).\nVoiceover: Negative step `-1` walks backwards! Start at index 4 (that's 15), step down to index 3 (12), step down to index 2 (9), and stop BEFORE index 1 (6)—remember, stop is ALWAYS excluded even in reverse! Output: [15, 12, 9]!"
+    "video_script": "Visual: [3, 6, 9, 12, 15, 18] walks backwards from index 4 (15) -> 3 (12) -> 2 (9), stopping before index 1 (6).\nVoiceover: Negative step `-1` walks backwards! Start at index 4 (that's 15), step down to index 3 (12), step down to index 2 (9), and stop BEFORE index 1 (6)—remember, stop is ALWAYS excluded even in reverse! Output: [15, 12, 9]!",
+    "languages": {
+      "en": {
+        "simple_explanation": "A negative step `-1` walks **BACKWARDS**! Start at index `4` (`15`), step backward (`4 -> 3 -> 2`: `15, 12, 9`), and ALWAYS stop BEFORE `stop` index `1` (`6` is excluded!). Result: `[15, 12, 9]`!",
+        "missing_basics": [
+          {
+            "term": "Direction Must Match Step Sign",
+            "explanation": "With step -1, start MUST be to the right of stop (4 > 1) to collect elements; list_a[1:4:-1] would return []!"
+          }
+        ],
+        "real_life_example": "Reading a slice of recent transactions in reverse chronological order uses `tx[end:start:-1]`.",
+        "funny_example": "Remember `stop` is STILL a bouncer even when walking backwards—starting at index 4 and walking down toward 1 kicks out index 1 (`6`), leaving `[15, 12, 9]`!",
+        "exam_answer": "Correct Option: b) [15, 12, 9]\n\nWorking:\n- Indexes: 0->3, 1->6, 2->9, 3->12, 4->15, 5->18.\n- Start = 4 (15), Stop = 1 (6, excluded), Step = -1 (backwards).\n- Visited indexes: 4, 3, 2 -> [15, 12, 9].",
+        "key_points": [
+          "Negative step -1 moves right-to-left (4 -> 3 -> 2).",
+          "Stop index 1 (value 6) is still excluded.",
+          "Output is [15, 12, 9]."
+        ],
+        "game_explanations": {
+          "g1": "Going backwards (-1) from index 1 can never reach index 4, so it returns empty list [].",
+          "g2": "Stop index 1 is always excluded.",
+          "g3": "False! Stop is ALWAYS excluded regardless of step sign."
+        },
+        "voice_script": "Let's see how reverse slicing works with a negative step! In list_a[4:1:-1], the step is minus 1, which means walk backwards from right to left. Start at index 4, which is 15. Step back to index 3 (12), then index 2 (9), and stop right before index 1 (6)—because even when walking backwards, the stop index is always excluded! So you get [15, 12, 9]. Got it? Always check that start is to the right of stop when step is negative!",
+        "ssml": "<speak>Let's see how <prosody rate=\"92%\">reverse slicing</prosody> works with a negative step!<break time=\"300ms\"/>In list_a[4:1:-1], the step is minus 1, which means walk backwards from right to left. Start at index 4, which is 15. Step back to index 3 (12), then index 2 (9), and stop right before index 1 (6)—because even when walking backwards, the <prosody rate=\"92%\">stop index</prosody> is always excluded!<break time=\"300ms\"/>So you get [15, 12, 9].<break time=\"300ms\"/>Got it? Always check that start is to the right of stop when step is negative!</speak>",
+        "audio_file": "/audio/py-ch4-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Negative step `-1` **उलटी दिशा** में चलता है! Index `4` (`15`) से शुरू करो, पीछे चलो (`4 -> 3 -> 2`: `15, 12, 9`), और हमेशा `stop` index `1` (`6` बाहर रहता है!) से पहले रुक जाओ! परिणाम: `[15, 12, 9]`!",
+        "missing_basics": [
+          {
+            "term": "Direction Must Match Step Sign",
+            "explanation": "Step -1 के साथ, elements पाने के लिए start को stop के दाएँ (4 > 1) होना ज़रूरी है; list_a[1:4:-1] खाली [] देगा!"
+          }
+        ],
+        "real_life_example": "हाल के लेनदेन को उलटे क्रम में पढ़ने के लिए `tx[end:start:-1]` का उपयोग होता है।",
+        "funny_example": "याद रखें कि उलटे चलते समय भी `stop` दरवाज़े का guard ही रहता है—index 4 से 1 की ओर चलने पर index 1 (`6`) बाहर रह जाता है और `[15, 12, 9]` मिलता है!",
+        "exam_answer": "सही विकल्प: b) [15, 12, 9]\n\nव्याख्या:\n- Indexes: 0->3, 1->6, 2->9, 3->12, 4->15, 5->18।\n- Start = 4 (15), Stop = 1 (6, बाहर), Step = -1 (पीछे की ओर)।\n- चुने गए indexes: 4, 3, 2 -> [15, 12, 9]।",
+        "key_points": [
+          "Negative step -1 दाएँ से बाएँ चलता है (4 -> 3 -> 2)।",
+          "Stop index 1 (मान 6) अभी भी बाहर रहता है।",
+          "Output [15, 12, 9] है।"
+        ],
+        "game_explanations": {
+          "g1": "Index 1 से पीछे (-1) जाने पर कभी index 4 नहीं मिल सकता, इसलिए खाली list [] मिलती है।",
+          "g2": "Stop index 1 हमेशा बाहर रहता है।",
+          "g3": "गलत! Step का चिह्न कुछ भी हो, stop हमेशा बाहर रहता है।"
+        },
+        "voice_script": "देखो, negative step के साथ reverse slicing कैसे चलती है! list_a[4:1:-1] में step minus 1 है, यानी दाएँ से बाएँ उलटा चलो। Index 4 यानी 15 से शुरू करो। फिर पीछे index 3 (12), फिर index 2 (9), और index 1 (6) से पहले रुक जाओ—क्योंकि उलटे चलते समय भी stop index हमेशा बाहर रहता है! तो जवाब आएगा [15, 12, 9]। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, negative step के साथ <prosody rate=\"92%\">reverse slicing</prosody> कैसे चलती है!<break time=\"300ms\"/>list_a[4:1:-1] में step minus 1 है, यानी दाएँ से बाएँ उलटा चलो। Index 4 यानी 15 से शुरू करो। फिर पीछे index 3 (12), फिर index 2 (9), और index 1 (6) से पहले रुक जाओ—क्योंकि उलटे चलते समय भी <prosody rate=\"92%\">stop index</prosody> हमेशा बाहर रहता है!<break time=\"300ms\"/>तो जवाब आएगा [15, 12, 9]।<break time=\"300ms\"/>समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch4-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Negative step `-1` **BACKWARDS** chalta hai! Index `4` (`15`) se start karo, peeche chalo (`4 -> 3 -> 2`: `15, 12, 9`), aur HAMESHA `stop` index `1` (`6` excluded hai!) se pehle ruk jao! Result: `[15, 12, 9]`!",
+        "missing_basics": [
+          {
+            "term": "Direction Must Match Step Sign",
+            "explanation": "Step -1 ke saath, elements collect karne ke liye start stop ke right mein hona chahiye (4 > 1); list_a[1:4:-1] [] return karega!"
+          }
+        ],
+        "real_life_example": "Recent transactions ko reverse chronological order mein padhne ke liye `tx[end:start:-1]` use hota hai.",
+        "funny_example": "Yaad rakho `stop` peeche chalte waqt bhi bouncer hi rehta hai—index 4 se 1 ki taraf chalne par index 1 (`6`) bahar reh jata hai, aur `[15, 12, 9]` milta hai!",
+        "exam_answer": "Correct Option: b) [15, 12, 9]\n\nWorking:\n- Indexes: 0->3, 1->6, 2->9, 3->12, 4->15, 5->18.\n- Start = 4 (15), Stop = 1 (6, excluded), Step = -1 (backwards).\n- Visited indexes: 4, 3, 2 -> [15, 12, 9].",
+        "key_points": [
+          "Negative step -1 right-to-left chalta hai (4 -> 3 -> 2).",
+          "Stop index 1 (value 6) abhi bhi excluded hai.",
+          "Output [15, 12, 9] hai."
+        ],
+        "game_explanations": {
+          "g1": "Index 1 se peeche (-1) jaane par kabhi index 4 nahi mil sakta, toh empty list [] aati hai.",
+          "g2": "Stop index 1 hamesha excluded hota hai.",
+          "g3": "False! Step sign kuch bhi ho, stop HAMESHA excluded hota hai."
+        },
+        "voice_script": "Dekho, negative step ke saath reverse slicing kaise chalti hai! list_a[4:1:-1] mein step minus 1 hai, matlab right se left peeche chalo. Start index 4 yaani 15 se karo. Peeche aao index 3 (12), phir index 2 (9), aur index 1 (6) se pehle ruk jao—kyunki peeche chalte waqt bhi stop index hamesha excluded hota hai! Toh output aayega [15, 12, 9]. Samajh aaya? Super easy!",
+        "ssml": "<speak>Dekho, negative step ke saath <prosody rate=\"92%\">reverse slicing</prosody> kaise chalti hai!<break time=\"300ms\"/>list_a[4:1:-1] mein step minus 1 hai, matlab right se left peeche chalo. Start index 4 yaani 15 se karo. Peeche aao index 3 (12), phir index 2 (9), aur index 1 (6) se pehle ruk jao—kyunki peeche chalte waqt bhi <prosody rate=\"92%\">stop index</prosody> hamesha excluded hota hai!<break time=\"300ms\"/>Toh output aayega [15, 12, 9].<break time=\"300ms\"/>Samajh aaya? Super easy!</speak>",
+        "audio_file": "/audio/py-ch4-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch4-q4",
@@ -172,7 +433,9 @@
     "topic": "5 List Slicing & Indexing Exercises on marks",
     "order": 4,
     "marks": null,
-    "prerequisites": ["py-ch4-q3"],
+    "prerequisites": [
+      "py-ch4-q3"
+    ],
     "question": "Given marks = [42, 67, 15, 88, 23, 71, 30], using indexing and slicing only, write one statement each to display:\n(i) 15, 88, 23;\n(ii) the last three marks;\n(iii) all marks in reverse order;\n(iv) the third mark from the end;\n(v) every third mark starting from the second mark.\nWrite the output of each.",
     "simple_explanation": "Five fast slicing wins on `marks` (length 7): (i) `marks[2:5]` (`15, 88, 23`—stop at 5!), (ii) `marks[-3:]` (`[23, 71, 30]`), (iii) `marks[::-1]` (full reverse), (iv) `marks[-3]` (single item `23`—notice no colon, so it's an int, NOT a list!), (v) `marks[1::3]` (index `1` = `67`, plus 3 = index `4` = `23`)!",
     "missing_basics": [
@@ -196,10 +459,22 @@
         "type": "match",
         "prompt": "Match each slice/index on marks = [42, 67, 15, 88, 23, 71, 30] to its output",
         "pairs": [
-          { "left": "marks[2:5]", "right": "[15, 88, 23]" },
-          { "left": "marks[-3:]", "right": "[23, 71, 30]" },
-          { "left": "marks[-3]", "right": "23" },
-          { "left": "marks[1::3]", "right": "[67, 23]" }
+          {
+            "left": "marks[2:5]",
+            "right": "[15, 88, 23]"
+          },
+          {
+            "left": "marks[-3:]",
+            "right": "[23, 71, 30]"
+          },
+          {
+            "left": "marks[-3]",
+            "right": "23"
+          },
+          {
+            "left": "marks[1::3]",
+            "right": "[67, 23]"
+          }
         ],
         "explanation": "Each slice maps cleanly by start, stop, and step."
       },
@@ -207,7 +482,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "To get the LAST 3 items of any list `marks`, write marks[_____].",
-        "acceptable_answers": ["-3:"],
+        "acceptable_answers": [
+          "-3:"
+        ],
         "hint": "Start at -3 and leave stop empty.",
         "explanation": "marks[-3:] slices the last three elements."
       },
@@ -222,7 +499,87 @@
     "video_file": "",
     "video_title": "5 Everyday Python List Slices Mastered",
     "video_duration_seconds": 45,
-    "video_script": "Visual: [42, 67, 15, 88, 23, 71, 30] highlights each of the 5 slices live.\nVoiceover: Five list slices every Python coder should know by heart! Middle three items 15, 88, 23? `marks[2:5]`. Last three marks? `marks[-3:]`. Whole list reversed? `marks[::-1]`. Just the single 3rd mark from the end? `marks[-3]`—no colon gives 23! And every 3rd mark starting from the SECOND mark? Second mark is index 1, so `marks[1::3]` gives [67, 23]!"
+    "video_script": "Visual: [42, 67, 15, 88, 23, 71, 30] highlights each of the 5 slices live.\nVoiceover: Five list slices every Python coder should know by heart! Middle three items 15, 88, 23? `marks[2:5]`. Last three marks? `marks[-3:]`. Whole list reversed? `marks[::-1]`. Just the single 3rd mark from the end? `marks[-3]`—no colon gives 23! And every 3rd mark starting from the SECOND mark? Second mark is index 1, so `marks[1::3]` gives [67, 23]!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Five fast slicing wins on `marks` (length 7): (i) `marks[2:5]` (`15, 88, 23`—stop at 5!), (ii) `marks[-3:]` (`[23, 71, 30]`), (iii) `marks[::-1]` (full reverse), (iv) `marks[-3]` (single item `23`—notice no colon, so it's an int, NOT a list!), (v) `marks[1::3]` (index `1` = `67`, plus 3 = index `4` = `23`)!",
+        "missing_basics": [
+          {
+            "term": "Indexing vs Slicing Return Type",
+            "explanation": "marks[-3] returns a single element (23); marks[-3:-2] returns a 1-element list ([23])."
+          }
+        ],
+        "real_life_example": "Extracting top/bottom N scores (`scores[-3:]`) or reversing leaderboards (`scores[::-1]`) takes one slice expression.",
+        "funny_example": "'Every third mark starting from the second mark' trips people up: 'second mark' is index **1** (not 2!), and step **3** jumps 1 -> 4 (`[67, 23]`)!",
+        "exam_answer": "marks = [42, 67, 15, 88, 23, 71, 30]\n(i) print(marks[2:5])   -> [15, 88, 23]\n(ii) print(marks[-3:])  -> [23, 71, 30]\n(iii) print(marks[::-1]) -> [30, 71, 23, 88, 15, 67, 42]\n(iv) print(marks[-3])   -> 23\n(v) print(marks[1::3])  -> [67, 23]",
+        "key_points": [
+          "marks[2:5] gets indexes 2, 3, 4.",
+          "marks[-3:] gets last 3 elements; marks[-3] gets the single 3rd-from-end element.",
+          "marks[::-1] reverses any list.",
+          "'Starting from the second mark' means index 1 -> marks[1::3]."
+        ],
+        "game_explanations": {
+          "g1": "Each slice maps cleanly by start, stop, and step.",
+          "g2": "marks[-3:] slices the last three elements.",
+          "g3": "False! Index 1 is the SECOND element (67); index 0 is 42."
+        },
+        "voice_script": "Let's master five everyday list slices on marks! First, middle three items 15, 88, 23: that's marks[2:5]. Second, the last three marks: marks[-3:]. Third, the entire list in reverse: marks[::-1]. Fourth, just the single third mark from the end: marks[-3], with no colon, which returns the integer 23 instead of a list! Fifth, every third mark starting from the second mark: remember the second mark is index 1, not 2—so marks[1::3] gives [67, 23]. Got it? Practice these five and slicing becomes second nature!",
+        "ssml": "<speak>Let's master five everyday <prosody rate=\"92%\">list slices</prosody> on marks!<break time=\"300ms\"/>First, middle three items 15, 88, 23: that's marks[2:5]. Second, the last three marks: marks[-3:]. Third, the entire list in reverse: marks[::-1].<break time=\"300ms\"/>Fourth, just the single third mark from the end: <prosody rate=\"92%\">marks[-3]</prosody>, with no colon, which returns the integer 23 instead of a list! Fifth, every third mark starting from the second mark: remember the second mark is <prosody rate=\"92%\">index 1</prosody>, not 2—so marks[1::3] gives [67, 23].<break time=\"300ms\"/>Got it? Practice these five and slicing becomes second nature!</speak>",
+        "audio_file": "/audio/py-ch4-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`marks` (लंबाई 7) पर पाँच तेज़ slicing उदाहरण: (i) `marks[2:5]` (`15, 88, 23`—5 पर रुको!), (ii) `marks[-3:]` (`[23, 71, 30]`), (iii) `marks[::-1]` (पूरा उलटा), (iv) `marks[-3]` (अकेला item `23`—colon नहीं है, इसलिए यह int है, list नहीं!), (v) `marks[1::3]` (index `1` = `67`, जमा 3 = index `4` = `23`)!",
+        "missing_basics": [
+          {
+            "term": "Indexing vs Slicing Return Type",
+            "explanation": "marks[-3] एक अकेला element (23) देता है; marks[-3:-2] एक-element की list ([23]) देता है।"
+          }
+        ],
+        "real_life_example": "Top/bottom N scores (`scores[-3:]`) निकालना या leaderboards उलटना (`scores[::-1]`) एक ही slice expression से हो जाता है।",
+        "funny_example": "'दूसरे mark से शुरू करके हर तीसरा mark' लोगों को उलझा देता है: 'दूसरा mark' index **1** है (2 नहीं!), और step **3** 1 से 4 पर कूदता है (`[67, 23]`)!",
+        "exam_answer": "marks = [42, 67, 15, 88, 23, 71, 30]\n(i) print(marks[2:5])   -> [15, 88, 23]\n(ii) print(marks[-3:])  -> [23, 71, 30]\n(iii) print(marks[::-1]) -> [30, 71, 23, 88, 15, 67, 42]\n(iv) print(marks[-3])   -> 23\n(v) print(marks[1::3])  -> [67, 23]",
+        "key_points": [
+          "marks[2:5] से index 2, 3, 4 मिलते हैं।",
+          "marks[-3:] से आखिरी 3 elements; marks[-3] से अंत से तीसरा अकेला element मिलता है।",
+          "marks[::-1] किसी भी list को उलट देता है।",
+          "'दूसरे mark से शुरू' का मतलब index 1 -> marks[1::3] है।"
+        ],
+        "game_explanations": {
+          "g1": "हर slice start, stop और step के हिसाब से बिल्कुल सही जुड़ता है।",
+          "g2": "marks[-3:] आखिरी तीन elements को slice करता है।",
+          "g3": "गलत! Index 1 दूसरा element (67) है; index 0 पर 42 है।"
+        },
+        "voice_script": "देखो, marks पर ये पाँच रोज़मर्रा के list slices पक्के कर लो! पहला, बीच के तीन नंबर 15, 88, 23: marks[2:5]। दूसरा, आखिरी तीन नंबर: marks[-3:]। तीसरा, पूरी list उलटी: marks[::-1]। चौथा, अंत से तीसरा अकेला नंबर: marks[-3], बिना colon के, जिससे list नहीं बल्कि 23 मिलेगा! पाँचवाँ, दूसरे नंबर से शुरू करके हर तीसरा: याद रखो दूसरा नंबर index 1 होता है, 2 नहीं—इसलिए marks[1::3] से [67, 23] आएगा। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, marks पर ये पाँच रोज़मर्रा के <prosody rate=\"92%\">list slices</prosody> पक्के कर लो!<break time=\"300ms\"/>पहला, बीच के तीन नंबर 15, 88, 23: marks[2:5]। दूसरा, आखिरी तीन नंबर: marks[-3:]। तीसरा, पूरी list उलटी: marks[::-1]।<break time=\"300ms\"/>चौथा, अंत से तीसरा अकेला नंबर: <prosody rate=\"92%\">marks[-3]</prosody>, बिना colon के, जिससे list नहीं बल्कि 23 मिलेगा! पाँचवाँ, दूसरे नंबर से शुरू करके हर तीसरा: याद रखो दूसरा नंबर <prosody rate=\"92%\">index 1</prosody> होता है, 2 नहीं—इसलिए marks[1::3] से [67, 23] आएगा।<break time=\"300ms\"/>समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch4-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`marks` (length 7) par paanch fast slicing wins: (i) `marks[2:5]` (`15, 88, 23`—5 par stop!), (ii) `marks[-3:]` (`[23, 71, 30]`), (iii) `marks[::-1]` (full reverse), (iv) `marks[-3]` (single item `23`—colon nahi hai, toh int hai, list NAHI!), (v) `marks[1::3]` (index `1` = `67`, plus 3 = index `4` = `23`)!",
+        "missing_basics": [
+          {
+            "term": "Indexing vs Slicing Return Type",
+            "explanation": "marks[-3] single element (23) deta hai; marks[-3:-2] 1-element list ([23]) deta hai."
+          }
+        ],
+        "real_life_example": "Top/bottom N scores (`scores[-3:]`) nikalna ya leaderboards reverse karna (`scores[::-1]`) ek slice expression mein ho jata hai.",
+        "funny_example": "'Second mark se start karke every third mark' logon ko confuse karta hai: 'second mark' index **1** hai (2 nahi!), aur step **3** 1 -> 4 jump karta hai (`[67, 23]`)!",
+        "exam_answer": "marks = [42, 67, 15, 88, 23, 71, 30]\n(i) print(marks[2:5])   -> [15, 88, 23]\n(ii) print(marks[-3:])  -> [23, 71, 30]\n(iii) print(marks[::-1]) -> [30, 71, 23, 88, 15, 67, 42]\n(iv) print(marks[-3])   -> 23\n(v) print(marks[1::3])  -> [67, 23]",
+        "key_points": [
+          "marks[2:5] indexes 2, 3, 4 leta hai.",
+          "marks[-3:] last 3 elements leta hai; marks[-3] single 3rd-from-end element deta hai.",
+          "marks[::-1] kisi bhi list ko reverse karta hai.",
+          "'Second mark se start' matlab index 1 -> marks[1::3]."
+        ],
+        "game_explanations": {
+          "g1": "Har slice start, stop aur step ke hisaab se cleanly map hota hai.",
+          "g2": "marks[-3:] last three elements slice karta hai.",
+          "g3": "False! Index 1 SECOND element (67) hai; index 0 par 42 hai."
+        },
+        "voice_script": "Dekho, marks par yeh paanch everyday list slices master kar lo! Pehla, middle three items 15, 88, 23: marks[2:5]. Doosra, last three marks: marks[-3:]. Teesra, poori list reverse: marks[::-1]. Chautha, end se third single mark: marks[-3], bina colon ke, jo list nahi balki int 23 deta hai! Paanchva, second mark se start karke har third mark: yaad rakho second mark index 1 hota hai, 2 nahi—toh marks[1::3] se [67, 23] aayega. Samajh aaya? Bahut sahi!",
+        "ssml": "<speak>Dekho, marks par yeh paanch everyday <prosody rate=\"92%\">list slices</prosody> master kar lo!<break time=\"300ms\"/>Pehla, middle three items 15, 88, 23: marks[2:5]. Doosra, last three marks: marks[-3:]. Teesra, poori list reverse: marks[::-1].<break time=\"300ms\"/>Chautha, end se third single mark: <prosody rate=\"92%\">marks[-3]</prosody>, bina colon ke, jo list nahi balki int 23 deta hai! Paanchva, second mark se start karke har third mark: yaad rakho second mark <prosody rate=\"92%\">index 1</prosody> hota hai, 2 nahi—toh marks[1::3] se [67, 23] aayega.<break time=\"300ms\"/>Samajh aaya? Bahut sahi!</speak>",
+        "audio_file": "/audio/py-ch4-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch4-q5",
@@ -232,7 +589,9 @@
     "topic": "List Comprehensions (Squares, Uppercase, Lengths)",
     "order": 5,
     "marks": null,
-    "prerequisites": ["py-ch4-q1"],
+    "prerequisites": [
+      "py-ch4-q1"
+    ],
     "question": "What is a list comprehension? Write list comprehensions to:\n(i) get squares of numbers greater than 4 from [2, 4, 6, 8, 10];\n(ii) convert [\"red\", \"blue\", \"pink\"] to uppercase;\n(iii) get the length of each of those words.\nWrite the output.",
     "simple_explanation": "A list comprehension is a crisp one-line recipe to build a new list: `[expression for item in sequence if condition]`! Read it left to right: 'What to put in the new list (`n * n`), where items come from (`for n in nums`), and optional filter (`if n > 4`)!'",
     "missing_basics": [
@@ -254,7 +613,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "Complete the list comprehension for squares > 4: [n * n for n in nums _____ n > 4].",
-        "acceptable_answers": ["if"],
+        "acceptable_answers": [
+          "if"
+        ],
         "hint": "Filter keyword.",
         "explanation": "The optional filter clause uses `if` at the end."
       },
@@ -262,7 +623,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "What does `[len(w) for w in [\"red\", \"blue\", \"pink\"]]` evaluate to?",
-        "options": ["[3, 4, 4]", "['3', '4', '4']", "11", "[3, 5, 4]"],
+        "options": [
+          "[3, 4, 4]",
+          "['3', '4', '4']",
+          "11",
+          "[3, 5, 4]"
+        ],
         "answer_index": 0,
         "explanation": "'red'->3, 'blue'->4, 'pink'->4."
       },
@@ -277,7 +643,84 @@
     "video_file": "",
     "video_title": "Python List Comprehensions in 40 Seconds",
     "video_duration_seconds": 40,
-    "video_script": "Visual: 4-line for-loop shrinks into `[n*n for n in nums if n > 4]` outputting [36, 64, 100], plus .upper() and len() examples.\nVoiceover: Turn 4-line loops into 1 clean line with list comprehensions! Pattern: `[what_you_want for item in list if filter]`. Squares of numbers > 4 from [2,4,6,8,10]? `[n*n for n in nums if n > 4]` -> [36, 64, 100]. Uppercase words? `[w.upper() for w in words]`. Word lengths? `[len(w) for w in words]` -> [3, 4, 4]. Clean and Pythonic!"
+    "video_script": "Visual: 4-line for-loop shrinks into `[n*n for n in nums if n > 4]` outputting [36, 64, 100], plus .upper() and len() examples.\nVoiceover: Turn 4-line loops into 1 clean line with list comprehensions! Pattern: `[what_you_want for item in list if filter]`. Squares of numbers > 4 from [2,4,6,8,10]? `[n*n for n in nums if n > 4]` -> [36, 64, 100]. Uppercase words? `[w.upper() for w in words]`. Word lengths? `[len(w) for w in words]` -> [3, 4, 4]. Clean and Pythonic!",
+    "languages": {
+      "en": {
+        "simple_explanation": "A list comprehension is a crisp one-line recipe to build a new list: `[expression for item in sequence if condition]`! Read it left to right: 'What to put in the new list (`n * n`), where items come from (`for n in nums`), and optional filter (`if n > 4`)!'",
+        "missing_basics": [
+          {
+            "term": "Strict > 4 vs >= 4",
+            "explanation": "From [2, 4, 6, 8, 10], 'greater than 4' skips 4 and keeps 6, 8, 10 -> squares [36, 64, 100]."
+          }
+        ],
+        "real_life_example": "Data cleaning in Python/Pandas uses list comprehensions like `[row.strip().lower() for row in lines if row]` constantly.",
+        "funny_example": "Writing 5 lines (`res = []`, `for n in nums:`, `if n > 4:`, `res.append(n*n)`) when `[n * n for n in nums if n > 4]` fits in 1 clean line is like walking around the block to enter your own front door!",
+        "exam_answer": "Definition:\nA concise one-line syntax to create a new list by transforming and optionally filtering items from an iterable: [expr for item in iterable if condition].\n\nCode & Output:\nnums = [2, 4, 6, 8, 10]\nwords = [\"red\", \"blue\", \"pink\"]\n\n(i)   [n * n for n in nums if n > 4]  -> [36, 64, 100]\n(ii)  [w.upper() for w in words]       -> ['RED', 'BLUE', 'PINK']\n(iii) [len(w) for w in words]          -> [3, 4, 4]",
+        "key_points": [
+          "Syntax: [expression for item in iterable if condition].",
+          "Filter `if n > 4` excludes 2 and 4 -> [36, 64, 100].",
+          "Transforms: [w.upper() for w in words] and [len(w) for w in words]."
+        ],
+        "game_explanations": {
+          "g1": "The optional filter clause uses `if` at the end.",
+          "g2": "'red'->3, 'blue'->4, 'pink'->4.",
+          "g3": "False! List comprehensions always build and return a NEW list."
+        },
+        "voice_script": "Let's see how a list comprehension turns a four-line loop into one clean line! The pattern is: square brackets, what you want to put in the new list, for item in sequence, and an optional if filter at the end. For squares of numbers greater than 4 in [2, 4, 6, 8, 10], write [n * n for n in nums if n > 4]—that skips 2 and 4 and gives [36, 64, 100]. For uppercase words, write [w.upper() for w in words], and for lengths, [len(w) for w in words] gives [3, 4, 4]. Got it? Clean, fast, and Pythonic!",
+        "ssml": "<speak>Let's see how a <prosody rate=\"92%\">list comprehension</prosody> turns a four-line loop into one clean line!<break time=\"300ms\"/>The pattern is: square brackets, what you want to put in the new list, for item in sequence, and an optional <prosody rate=\"92%\">if filter</prosody> at the end.<break time=\"300ms\"/>For squares of numbers greater than 4 in [2, 4, 6, 8, 10], write [n * n for n in nums if n greater than 4]—that skips 2 and 4 and gives [36, 64, 100]. For uppercase words, write [w.upper() for w in words], and for lengths, [len(w) for w in words] gives [3, 4, 4].<break time=\"300ms\"/>Got it? Clean, fast, and Pythonic!</speak>",
+        "audio_file": "/audio/py-ch4-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "List comprehension एक नई list बनाने का छोटा one-line तरीका है: `[expression for item in sequence if condition]`! इसे बाएँ से दाएँ पढ़ो: 'नई list में क्या डालना है (`n * n`), items कहाँ से आएँगे (`for n in nums`), और ज़रूरत हो तो filter (`if n > 4`)!'",
+        "missing_basics": [
+          {
+            "term": "Strict > 4 vs >= 4",
+            "explanation": "[2, 4, 6, 8, 10] में '4 से बड़ा' 4 को छोड़कर 6, 8, 10 लेता है -> वर्ग [36, 64, 100]।"
+          }
+        ],
+        "real_life_example": "Python/Pandas में data सफाई के लिए `[row.strip().lower() for row in lines if row]` जैसे list comprehensions लगातार काम आते हैं।",
+        "funny_example": "जब `[n * n for n in nums if n > 4]` एक साफ line में आ जाता है, तो उसके लिए 5 lines लिखना अपने ही घर के दरवाज़े में जाने के लिए पूरे मोहल्ले का चक्कर लगाने जैसा है!",
+        "exam_answer": "परिभाषा:\nकिसी iterable के items को बदलकर और चाहें तो filter करके एक line में नई list बनाने का तरीका: [expr for item in iterable if condition]।\n\nCode और Output:\nnums = [2, 4, 6, 8, 10]\nwords = [\"red\", \"blue\", \"pink\"]\n\n(i)   [n * n for n in nums if n > 4]  -> [36, 64, 100]\n(ii)  [w.upper() for w in words]       -> ['RED', 'BLUE', 'PINK']\n(iii) [len(w) for w in words]          -> [3, 4, 4]",
+        "key_points": [
+          "Syntax: [expression for item in iterable if condition]।",
+          "Filter `if n > 4` 2 और 4 को बाहर रखता है -> [36, 64, 100]।",
+          "बदलाव: [w.upper() for w in words] और [len(w) for w in words]।"
+        ],
+        "game_explanations": {
+          "g1": "अंत में filter के लिए `if` का उपयोग होता है।",
+          "g2": "'red'->3, 'blue'->4, 'pink'->4।",
+          "g3": "गलत! List comprehensions हमेशा एक नई list बनाते हैं, पुरानी list को नहीं बदलते।"
+        },
+        "voice_script": "देखो, list comprehension चार lines के loop को एक साफ line में कैसे बदल देता है! इसका ढाँचा है: square brackets, फिर नई list में क्या चाहिए, फिर for item in sequence, और अंत में चाहें तो if filter। जैसे [2, 4, 6, 8, 10] में 4 से बड़े नंबरों के squares के लिए लिखो [n * n for n in nums if n > 4]—यह 2 और 4 को छोड़कर [36, 64, 100] देगा। ऐसे ही w.upper() से बड़े अक्षर और len(w) से [3, 4, 4] लंबाई मिल जाएगी। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">list comprehension</prosody> चार lines के loop को एक साफ line में कैसे बदल देता है!<break time=\"300ms\"/>इसका ढाँचा है: square brackets, फिर नई list में क्या चाहिए, फिर for item in sequence, और अंत में चाहें तो <prosody rate=\"92%\">if filter</prosody>।<break time=\"300ms\"/>जैसे [2, 4, 6, 8, 10] में 4 से बड़े नंबरों के squares के लिए लिखो [n * n for n in nums if n 4 से बड़ा]—यह 2 और 4 को छोड़कर [36, 64, 100] देगा। ऐसे ही w.upper() से बड़े अक्षर और len(w) से [3, 4, 4] लंबाई मिल जाएगी।<break time=\"300ms\"/>समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch4-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "List comprehension ek crisp one-line recipe hai nayi list banane ke liye: `[expression for item in sequence if condition]`! Left se right padho: 'Nayi list mein kya daalna hai (`n * n`), items kahan se aate hain (`for n in nums`), aur optional filter (`if n > 4`)!'",
+        "missing_basics": [
+          {
+            "term": "Strict > 4 vs >= 4",
+            "explanation": "[2, 4, 6, 8, 10] mein '4 se bada' 4 ko skip karke 6, 8, 10 rakhta hai -> squares [36, 64, 100]."
+          }
+        ],
+        "real_life_example": "Python/Pandas mein data cleaning ke liye `[row.strip().lower() for row in lines if row]` jaise list comprehensions roz use hote hain.",
+        "funny_example": "Jab `[n * n for n in nums if n > 4]` 1 clean line mein fit hota hai, tab 5 lines likhna apne hi front door mein jaane ke liye poore block ka chakkar lagane jaisa hai!",
+        "exam_answer": "Definition:\nEk concise one-line syntax jo iterable ke items ko transform aur optionally filter karke nayi list banata hai: [expr for item in iterable if condition].\n\nCode & Output:\nnums = [2, 4, 6, 8, 10]\nwords = [\"red\", \"blue\", \"pink\"]\n\n(i)   [n * n for n in nums if n > 4]  -> [36, 64, 100]\n(ii)  [w.upper() for w in words]       -> ['RED', 'BLUE', 'PINK']\n(iii) [len(w) for w in words]          -> [3, 4, 4]",
+        "key_points": [
+          "Syntax: [expression for item in iterable if condition].",
+          "Filter `if n > 4` 2 aur 4 ko exclude karta hai -> [36, 64, 100].",
+          "Transforms: [w.upper() for w in words] aur [len(w) for w in words]."
+        ],
+        "game_explanations": {
+          "g1": "Optional filter clause end mein `if` use karta hai.",
+          "g2": "'red'->3, 'blue'->4, 'pink'->4.",
+          "g3": "False! List comprehensions hamesha ek NAYI list banakar return karte hain."
+        },
+        "voice_script": "Dekho, list comprehension 4-line loop ko ek clean line mein kaise badal deta hai! Pattern simple hai: square brackets, nayi list mein kya chahiye, for item in sequence, aur end mein optional if filter. [2, 4, 6, 8, 10] se 4 se bade numbers ke squares ke liye likho [n * n for n in nums if n > 4]—yeh 2 aur 4 skip karke [36, 64, 100] dega. Waise hi w.upper() se uppercase words aur len(w) se [3, 4, 4] mil jayega. Samajh aaya? Ekdum Pythonic!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">list comprehension</prosody> 4-line loop ko ek clean line mein kaise badal deta hai!<break time=\"300ms\"/>Pattern simple hai: square brackets, nayi list mein kya chahiye, for item in sequence, aur end mein optional <prosody rate=\"92%\">if filter</prosody>.<break time=\"300ms\"/>[2, 4, 6, 8, 10] se 4 se bade numbers ke squares ke liye likho [n * n for n in nums if n greater than 4]—yeh 2 aur 4 skip karke [36, 64, 100] dega. Waise hi w.upper() se uppercase words aur len(w) se [3, 4, 4] mil jayega.<break time=\"300ms\"/>Samajh aaya? Ekdum Pythonic!</speak>",
+        "audio_file": "/audio/py-ch4-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch4-q6",
@@ -287,7 +730,9 @@
     "topic": "append, insert, extend, remove & pop Trace",
     "order": 6,
     "marks": null,
-    "prerequisites": ["py-ch4-q1"],
+    "prerequisites": [
+      "py-ch4-q1"
+    ],
     "question": "Starting with list_a = [8, 2, 6], trace these statements sequentially, write the list after each, the value returned by pop(2), and explain each method:\nlist_a.append(5)\nlist_a.insert(0, 1)\nlist_a.extend([6, 4])\nlist_a.remove(6)\nremoved = list_a.pop(2)",
     "simple_explanation": "Know what EVERY list mutation method does! `append(5)` adds ONE item at the end (`[8,2,6,5]`). `insert(0, 1)` drops `1` at index 0 (`[1,8,2,6,5]`). `extend([6, 4])` unpacks and adds EACH item at the end (`[1,8,2,6,5,6,4]`). `remove(6)` deletes ONLY the **FIRST** `6` by VALUE (`[1,8,2,5,6,4]`)! `pop(2)` deletes by **INDEX** (index 2 = `2`) AND returns that deleted value (`2`)!",
     "missing_basics": [
@@ -311,10 +756,22 @@
         "type": "match",
         "prompt": "Match each list method to its exact behaviour",
         "pairs": [
-          { "left": "append([6, 4])", "right": "Adds [6, 4] as one nested element" },
-          { "left": "extend([6, 4])", "right": "Adds 6 and 4 as separate elements" },
-          { "left": "remove(6)", "right": "Deletes first occurrence of value 6" },
-          { "left": "pop(2)", "right": "Deletes & returns element at index 2" }
+          {
+            "left": "append([6, 4])",
+            "right": "Adds [6, 4] as one nested element"
+          },
+          {
+            "left": "extend([6, 4])",
+            "right": "Adds 6 and 4 as separate elements"
+          },
+          {
+            "left": "remove(6)",
+            "right": "Deletes first occurrence of value 6"
+          },
+          {
+            "left": "pop(2)",
+            "right": "Deletes & returns element at index 2"
+          }
         ],
         "explanation": "Four essential mutating list methods."
       },
@@ -322,7 +779,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "After `list_a.remove(6)` on `[1, 8, 2, 6, 5, 6, 4]`, how many 6s remain in `list_a`? _____",
-        "acceptable_answers": ["1", "one"],
+        "acceptable_answers": [
+          "1",
+          "one"
+        ],
         "hint": "remove() only deletes the FIRST match.",
         "explanation": "Only the first 6 (at index 3) is removed; the second 6 stays."
       },
@@ -337,7 +797,87 @@
     "video_file": "",
     "video_title": "append vs extend & remove vs pop",
     "video_duration_seconds": 50,
-    "video_script": "Visual: [8, 2, 6] animates through append(5), insert(0,1), extend([6,4]), remove(6) erasing only the first 6, and pop(2) handing back 2.\nVoiceover: Five list methods in 45 seconds! Start with [8, 2, 6]. `append(5)` tacks 5 at the end. `insert(0, 1)` puts 1 at index 0. `extend([6, 4])` unpacks 6 and 4 individually (unlike append!). Now watch the pair of erasers: `remove(6)` deletes by VALUE—and ONLY the FIRST 6! `pop(2)` deletes by INDEX (index 2 is 2) AND returns 2! Final list: [1, 8, 5, 6, 4]!"
+    "video_script": "Visual: [8, 2, 6] animates through append(5), insert(0,1), extend([6,4]), remove(6) erasing only the first 6, and pop(2) handing back 2.\nVoiceover: Five list methods in 45 seconds! Start with [8, 2, 6]. `append(5)` tacks 5 at the end. `insert(0, 1)` puts 1 at index 0. `extend([6, 4])` unpacks 6 and 4 individually (unlike append!). Now watch the pair of erasers: `remove(6)` deletes by VALUE—and ONLY the FIRST 6! `pop(2)` deletes by INDEX (index 2 is 2) AND returns 2! Final list: [1, 8, 5, 6, 4]!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Know what EVERY list mutation method does! `append(5)` adds ONE item at the end (`[8,2,6,5]`). `insert(0, 1)` drops `1` at index 0 (`[1,8,2,6,5]`). `extend([6, 4])` unpacks and adds EACH item at the end (`[1,8,2,6,5,6,4]`). `remove(6)` deletes ONLY the **FIRST** `6` by VALUE (`[1,8,2,5,6,4]`)! `pop(2)` deletes by **INDEX** (index 2 = `2`) AND returns that deleted value (`2`)!",
+        "missing_basics": [
+          {
+            "term": "append([6,4]) vs extend([6,4]) & remove() vs pop()",
+            "explanation": "append([6,4]) nests a sublist [[6,4]]; extend([6,4]) adds 6 and 4 individually. remove(val) removes FIRST matching value (returns None); pop(idx) removes by index and RETURNS the item."
+          }
+        ],
+        "real_life_example": "Queues, stacks, and cart edits rely on `append()`, `pop()`, and `remove()`.",
+        "funny_example": "`remove(6)` deletes ONLY the FIRST `6` it finds (leaving the second `6` untouched!), while `pop(2)` deletes whoever stands at index 2 and hands it back to you!",
+        "exam_answer": "Step-by-step List & Explanations:\n1. list_a.append(5) -> [8, 2, 6, 5] (adds single item 5 to end).\n2. list_a.insert(0, 1) -> [1, 8, 2, 6, 5] (inserts 1 at index 0, shifting right).\n3. list_a.extend([6, 4]) -> [1, 8, 2, 6, 5, 6, 4] (appends each element of iterable [6, 4]).\n4. list_a.remove(6) -> [1, 8, 2, 5, 6, 4] (removes FIRST occurrence of value 6).\n5. removed = list_a.pop(2) -> list_a is [1, 8, 5, 6, 4], and removed = 2 (removes & returns item at index 2).",
+        "key_points": [
+          "append(x) adds one item; extend(seq) unpacks all items from seq.",
+          "insert(idx, val) inserts at a chosen index.",
+          "remove(val) deletes ONLY the FIRST matching value (returns None).",
+          "pop(idx) deletes by index AND returns the removed item (here 2)."
+        ],
+        "game_explanations": {
+          "g1": "Four essential mutating list methods.",
+          "g2": "Only the first 6 (at index 3) is removed; the second 6 stays.",
+          "g3": "False! remove() returns None; only pop() returns the removed item."
+        },
+        "voice_script": "Let's trace five essential list methods starting from [8, 2, 6]. First, append(5) adds 5 at the end. Second, insert(0, 1) places 1 at index 0. Third, extend([6, 4]) unpacks 6 and 4 individually at the end—unlike append, which would nest a sublist! Fourth, remove(6) deletes by value, and only the first 6 it finds, leaving the second 6 untouched! Fifth, pop(2) deletes by index—index 2 is 2—and hands that 2 back to you! Got it? Know append versus extend and remove versus pop cold!",
+        "ssml": "<speak>Let's trace five essential <prosody rate=\"92%\">list methods</prosody> starting from [8, 2, 6].<break time=\"300ms\"/>First, <prosody rate=\"92%\">append(5)</prosody> adds 5 at the end. Second, <prosody rate=\"92%\">insert(0, 1)</prosody> places 1 at index 0. Third, <prosody rate=\"92%\">extend([6, 4])</prosody> unpacks 6 and 4 individually at the end—unlike append, which would nest a sublist!<break time=\"300ms\"/>Fourth, <prosody rate=\"92%\">remove(6)</prosody> deletes by value, and only the first 6 it finds, leaving the second 6 untouched! Fifth, <prosody rate=\"92%\">pop(2)</prosody> deletes by index—index 2 is 2—and hands that 2 back to you!<break time=\"300ms\"/>Got it? Know append versus extend and remove versus pop cold!</speak>",
+        "audio_file": "/audio/py-ch4-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "हर list mutation method का काम समझो! `append(5)` अंत में एक item जोड़ता है (`[8,2,6,5]`)। `insert(0, 1)` index 0 पर `1` डालता है (`[1,8,2,6,5]`)। `extend([6, 4])` हर item को अलग-अलग अंत में जोड़ता है (`[1,8,2,6,5,6,4]`)। `remove(6)` मान देखकर सिर्फ **पहला** `6` हटाता है (`[1,8,2,5,6,4]`)! `pop(2)` **INDEX** से हटाता है (index 2 = `2`) और हटाई गई value (`2`) वापस लौटाता है!",
+        "missing_basics": [
+          {
+            "term": "append([6,4]) vs extend([6,4]) & remove() vs pop()",
+            "explanation": "append([6,4]) एक nested sublist [[6,4]] जोड़ता है; extend([6,4]) 6 और 4 को अलग-अलग जोड़ता है। remove(val) पहला matching मान हटाता है (None देता है); pop(idx) index से हटाकर वह item लौटाता है।"
+          }
+        ],
+        "real_life_example": "Queues, stacks, और cart edits में `append()`, `pop()`, और `remove()` का उपयोग होता है।",
+        "funny_example": "`remove(6)` सिर्फ पहला `6` हटाता है (दूसरे `6` को छूता भी नहीं!), जबकि `pop(2)` index 2 पर खड़े item को हटाकर आपके हाथ में दे देता है!",
+        "exam_answer": "हर step के बाद List और व्याख्या:\n1. list_a.append(5) -> [8, 2, 6, 5] (अंत में एक item 5 जोड़ता है)।\n2. list_a.insert(0, 1) -> [1, 8, 2, 6, 5] (index 0 पर 1 डालता है)।\n3. list_a.extend([6, 4]) -> [1, 8, 2, 6, 5, 6, 4] ([6, 4] के हर तत्व को अलग जोड़ता है)।\n4. list_a.remove(6) -> [1, 8, 2, 5, 6, 4] (मान 6 की पहली उपस्थिति हटाता है)।\n5. removed = list_a.pop(2) -> list_a [1, 8, 5, 6, 4] बनती है, और removed = 2 (index 2 का item हटाकर लौटाता है)।",
+        "key_points": [
+          "append(x) एक item जोड़ता है; extend(seq) seq के सभी items खोलकर जोड़ता है।",
+          "insert(idx, val) चुने हुए index पर डालता है।",
+          "remove(val) सिर्फ पहला matching मान हटाता है (None लौटाता है)।",
+          "pop(idx) index से हटाता है और हटाया गया item वापस देता है (यहाँ 2)।"
+        ],
+        "game_explanations": {
+          "g1": "List को बदलने वाले चार मुख्य methods।",
+          "g2": "सिर्फ पहला 6 (index 3 पर) हटता है; दूसरा 6 बना रहता है।",
+          "g3": "गलत! remove() None लौटाता है; सिर्फ pop() हटाया गया item लौटाता है।"
+        },
+        "voice_script": "देखो, [8, 2, 6] से शुरू करके पाँच ज़रूरी list methods समझते हैं। पहले append(5) अंत में 5 जोड़ता है। दूसरा insert(0, 1) index 0 पर 1 रखता है। तीसरा extend([6, 4]) अंत में 6 और 4 को अलग-अलग जोड़ता है—append की तरह sublist नहीं बनाता! चौथा remove(6) value से सिर्फ पहला 6 हटाता है, दूसरा 6 वहीं रहता है। पाँचवाँ pop(2) index 2 वाले 2 को हटाकर आपको वापस लौटाता है! समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, [8, 2, 6] से शुरू करके पाँच ज़रूरी <prosody rate=\"92%\">list methods</prosody> समझते हैं।<break time=\"300ms\"/>पहले <prosody rate=\"92%\">append(5)</prosody> अंत में 5 जोड़ता है। दूसरा <prosody rate=\"92%\">insert(0, 1)</prosody> index 0 पर 1 रखता है। तीसरा <prosody rate=\"92%\">extend([6, 4])</prosody> अंत में 6 और 4 को अलग-अलग जोड़ता है—append की तरह sublist नहीं बनाता!<break time=\"300ms\"/>चौथा <prosody rate=\"92%\">remove(6)</prosody> value से सिर्फ पहला 6 हटाता है, दूसरा 6 वहीं रहता है। पाँचवाँ <prosody rate=\"92%\">pop(2)</prosody> index 2 वाले 2 को हटाकर आपको वापस लौटाता है!<break time=\"300ms\"/>समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch4-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Har list mutation method ka kaam samjho! `append(5)` end mein EK item add karta hai (`[8,2,6,5]`). `insert(0, 1)` index 0 par `1` dalta hai (`[1,8,2,6,5]`). `extend([6, 4])` unpack karke HAR item end mein add karta hai (`[1,8,2,6,5,6,4]`). `remove(6)` VALUE se sirf **PEHLA** `6` delete karta hai (`[1,8,2,5,6,4]`)! `pop(2)` **INDEX** se delete karta hai (index 2 = `2`) aur woh value (`2`) return bhi karta hai!",
+        "missing_basics": [
+          {
+            "term": "append([6,4]) vs extend([6,4]) & remove() vs pop()",
+            "explanation": "append([6,4]) nested sublist [[6,4]] dalta hai; extend([6,4]) 6 aur 4 alag-alag add karta hai. remove(val) PEHLA match hatata hai (None deta hai); pop(idx) index se hatakar item RETURN karta hai."
+          }
+        ],
+        "real_life_example": "Queues, stacks, aur cart edits mein `append()`, `pop()`, aur `remove()` use hote hain.",
+        "funny_example": "`remove(6)` sirf PEHLA `6` delete karta hai (doosra `6` wahin rehta hai!), jabki `pop(2)` index 2 par khade item ko delete karke aapko wapas pakda deta hai!",
+        "exam_answer": "Step-by-step List & Explanations:\n1. list_a.append(5) -> [8, 2, 6, 5] (end mein single item 5 add karta hai).\n2. list_a.insert(0, 1) -> [1, 8, 2, 6, 5] (index 0 par 1 insert karta hai).\n3. list_a.extend([6, 4]) -> [1, 8, 2, 6, 5, 6, 4] ([6, 4] ke har element ko alag append karta hai).\n4. list_a.remove(6) -> [1, 8, 2, 5, 6, 4] (value 6 ka PEHLA occurrence hatata hai).\n5. removed = list_a.pop(2) -> list_a [1, 8, 5, 6, 4] banti hai, aur removed = 2 (index 2 ka item hatakar return karta hai).",
+        "key_points": [
+          "append(x) ek item add karta hai; extend(seq) seq ke saare items unpack karta hai.",
+          "insert(idx, val) chosen index par insert karta hai.",
+          "remove(val) sirf PEHLA matching value delete karta hai (None return karta hai).",
+          "pop(idx) index se delete karta hai AUR removed item return karta hai (yahan 2)."
+        ],
+        "game_explanations": {
+          "g1": "Chaar essential mutating list methods.",
+          "g2": "Sirf pehla 6 (index 3 par) remove hota hai; doosra 6 rehta hai.",
+          "g3": "False! remove() None return karta hai; sirf pop() removed item return karta hai."
+        },
+        "voice_script": "Dekho, [8, 2, 6] se start karke paanch zaroori list methods samajhte hain. Pehla, append(5) end mein 5 add karta hai. Doosra, insert(0, 1) index 0 par 1 rakhta hai. Teesra, extend([6, 4]) 6 aur 4 ko alag-alag add karta hai—append ki tarah sublist nahi banata! Chautha, remove(6) value se sirf pehla 6 hatata hai, doosra 6 safe rehta hai. Paanchva, pop(2) index 2 wale 2 ko hatakar aapko return karta hai! Samajh aaya? Bilkul solid!",
+        "ssml": "<speak>Dekho, [8, 2, 6] se start karke paanch zaroori <prosody rate=\"92%\">list methods</prosody> samajhte hain.<break time=\"300ms\"/>Pehla, <prosody rate=\"92%\">append(5)</prosody> end mein 5 add karta hai. Doosra, <prosody rate=\"92%\">insert(0, 1)</prosody> index 0 par 1 rakhta hai. Teesra, <prosody rate=\"92%\">extend([6, 4])</prosody> 6 aur 4 ko alag-alag add karta hai—append ki tarah sublist nahi banata!<break time=\"300ms\"/>Chautha, <prosody rate=\"92%\">remove(6)</prosody> value se sirf pehla 6 hatata hai, doosra 6 safe rehta hai. Paanchva, <prosody rate=\"92%\">pop(2)</prosody> index 2 wale 2 ko hatakar aapko return karta hai!<break time=\"300ms\"/>Samajh aaya? Bilkul solid!</speak>",
+        "audio_file": "/audio/py-ch4-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch4-q7",
@@ -347,7 +887,9 @@
     "topic": "Removing Duplicates While Preserving Order",
     "order": 7,
     "marks": null,
-    "prerequisites": ["py-ch4-q6"],
+    "prerequisites": [
+      "py-ch4-q6"
+    ],
     "question": "Write a Python program that reads space-separated integers in one line, removes repeated values while keeping the order of their first appearance, and displays the new list and how many duplicate values were removed. Show output for `5 3 5 1 3 5 8`.",
     "simple_explanation": "Why NOT just convert to `set(numbers)`? Because sets destroy the original order! Instead, start an empty `unique = []` list, loop `for x in numbers:`, and append `x` ONLY `if x not in unique:`! Then count removed duplicates with `len(numbers) - len(unique)`. On `5 3 5 1 3 5 8`, you get `[5, 3, 1, 8]` and `3` duplicates removed!",
     "missing_basics": [
@@ -382,7 +924,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "For input `5 3 5 1 3 5 8`, how many duplicate values are removed? _____",
-        "acceptable_answers": ["3", "three"],
+        "acceptable_answers": [
+          "3",
+          "three"
+        ],
         "hint": "7 total minus 4 unique.",
         "explanation": "7 - 4 = 3 duplicates removed."
       },
@@ -397,7 +942,84 @@
     "video_file": "",
     "video_title": "Deduplicate a List Without Losing Order",
     "video_duration_seconds": 35,
-    "video_script": "Visual: [5, 3, 5, 1, 3, 5, 8] streams left-to-right into `unique`: 5 enters, 3 enters, second 5 blocked, 1 enters, 3 blocked, 5 blocked, 8 enters -> [5, 3, 1, 8] (3 removed).\nVoiceover: Want to remove duplicates from a list WITHOUT scrambling the order? Skip `set()`—sets are unordered! Build a fresh `unique = []` list, loop through `numbers`, and append `x` only `if x not in unique:`! On `5 3 5 1 3 5 8`, `unique` becomes `[5, 3, 1, 8]`, and `len(numbers) - len(unique)` gives 3 duplicates removed!"
+    "video_script": "Visual: [5, 3, 5, 1, 3, 5, 8] streams left-to-right into `unique`: 5 enters, 3 enters, second 5 blocked, 1 enters, 3 blocked, 5 blocked, 8 enters -> [5, 3, 1, 8] (3 removed).\nVoiceover: Want to remove duplicates from a list WITHOUT scrambling the order? Skip `set()`—sets are unordered! Build a fresh `unique = []` list, loop through `numbers`, and append `x` only `if x not in unique:`! On `5 3 5 1 3 5 8`, `unique` becomes `[5, 3, 1, 8]`, and `len(numbers) - len(unique)` gives 3 duplicates removed!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Why NOT just convert to `set(numbers)`? Because sets destroy the original order! Instead, start an empty `unique = []` list, loop `for x in numbers:`, and append `x` ONLY `if x not in unique:`! Then count removed duplicates with `len(numbers) - len(unique)`. On `5 3 5 1 3 5 8`, you get `[5, 3, 1, 8]` and `3` duplicates removed!",
+        "missing_basics": [
+          {
+            "term": "Reading Space-Separated Integers",
+            "explanation": "[int(x) for x in input().split()] splits the line on spaces and turns every token into an int."
+          }
+        ],
+        "real_life_example": "Deduplicating recent search history or notification logs while keeping most-recent order uses this exact pattern.",
+        "funny_example": "Using `list(set(numbers))` scrambles `[5, 3, 1, 8]` into random order—your teacher specifically asked to KEEP first-appearance order!",
+        "exam_answer": "Program:\nnumbers = [int(x) for x in input().split()]\nunique = []\nfor x in numbers:\n    if x not in unique:\n        unique.append(x)\nprint(unique)\nprint(\"Duplicates removed:\", len(numbers) - len(unique))\n\n# Output for 5 3 5 1 3 5 8:\n# [5, 3, 1, 8]\n# Duplicates removed: 3",
+        "key_points": [
+          "Parse one-line integers with [int(x) for x in input().split()].",
+          "Preserve order using `if x not in unique: unique.append(x)` (not set(), which is unordered).",
+          "Duplicates removed = len(numbers) - len(unique) = 7 - 4 = 3."
+        ],
+        "game_explanations": {
+          "g1": "Sets do not preserve insertion order.",
+          "g2": "7 - 4 = 3 duplicates removed.",
+          "g3": "True! That's why we convert each token with int(x)."
+        },
+        "voice_script": "Let's see how to remove duplicates from a list while keeping the exact order of first appearance. First, don't use set(), because sets are unordered and scramble your list! Instead, create an empty list called unique. Loop through every number x in numbers, and append x only if x is not in unique. For 5 3 5 1 3 5 8, unique becomes [5, 3, 1, 8]. And how many duplicates were removed? Just subtract len(unique) from len(numbers): 7 minus 4 equals 3! Got it? Simple and order-safe!",
+        "ssml": "<speak>Let's see how to remove duplicates from a list while keeping the exact <prosody rate=\"92%\">order of first appearance</prosody>.<break time=\"300ms\"/>First, don't use <prosody rate=\"92%\">set()</prosody>, because sets are unordered and scramble your list! Instead, create an empty list called unique. Loop through every number x in numbers, and append x only if x is not in unique.<break time=\"300ms\"/>For 5 3 5 1 3 5 8, unique becomes [5, 3, 1, 8]. And how many duplicates were removed? Just subtract len(unique) from len(numbers): 7 minus 4 equals 3!<break time=\"300ms\"/>Got it? Simple and order-safe!</speak>",
+        "audio_file": "/audio/py-ch4-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "सीधे `set(numbers)` में क्यों न बदलें? क्योंकि sets मूल क्रम (order) को बिगाड़ देते हैं! इसके बजाय एक खाली `unique = []` list बनाओ, `for x in numbers:` चलाओ, और `x` को तभी जोड़ो जब `if x not in unique:` हो! फिर हटाए गए duplicates गिनने के लिए `len(numbers) - len(unique)` निकालो। `5 3 5 1 3 5 8` पर `[5, 3, 1, 8]` और `3` duplicates हटते हैं!",
+        "missing_basics": [
+          {
+            "term": "Reading Space-Separated Integers",
+            "explanation": "[int(x) for x in input().split()] एक line को spaces पर तोड़कर हर हिस्से को int बनाता है।"
+          }
+        ],
+        "real_life_example": "हाल की search history या notification logs से duplicates हटाकर सही क्रम बनाए रखने के लिए यही तरीका लगता है।",
+        "funny_example": "`list(set(numbers))` लगाने पर `[5, 3, 1, 8]` का क्रम बिखर जाता है—सवाल में साफ कहा गया है कि पहली बार आने का क्रम बनाए रखना है!",
+        "exam_answer": "Program:\nnumbers = [int(x) for x in input().split()]\nunique = []\nfor x in numbers:\n    if x not in unique:\n        unique.append(x)\nprint(unique)\nprint(\"Duplicates removed:\", len(numbers) - len(unique))\n\n# 5 3 5 1 3 5 8 के लिए Output:\n# [5, 3, 1, 8]\n# Duplicates removed: 3",
+        "key_points": [
+          "एक line के integers को [int(x) for x in input().split()] से पढ़ें।",
+          "क्रम बनाए रखने के लिए `if x not in unique: unique.append(x)` लगाएँ (set() नहीं, जो unordered होता है)।",
+          "हटाए गए duplicates = len(numbers) - len(unique) = 7 - 4 = 3।"
+        ],
+        "game_explanations": {
+          "g1": "Sets में insertion order सुरक्षित नहीं रहता।",
+          "g2": "7 - 4 = 3 duplicates हटाए गए।",
+          "g3": "सही! इसलिए हम हर शब्द को int(x) से बदलते हैं।"
+        },
+        "voice_script": "देखो, list से duplicates हटाते समय उसका असली क्रम कैसे बचाए रखें। सबसे पहले, यहाँ set() मत लगाना, क्योंकि set क्रम को बिगाड़ देता है! इसके बजाय एक खाली list unique बनाओ। फिर numbers के हर नंबर x पर loop चलाकर उसे तभी जोड़ो जब वह पहले से unique में न हो। 5 3 5 1 3 5 8 के लिए unique बनेगा [5, 3, 1, 8]। और कितने duplicates हटे? len(numbers) में से len(unique) घटा दो: 7 में से 4 गए, यानी 3! समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, list से duplicates हटाते समय उसका <prosody rate=\"92%\">असली क्रम</prosody> कैसे बचाए रखें।<break time=\"300ms\"/>सबसे पहले, यहाँ <prosody rate=\"92%\">set()</prosody> मत लगाना, क्योंकि set क्रम को बिगाड़ देता है! इसके बजाय एक खाली list unique बनाओ। फिर numbers के हर नंबर x पर loop चलाकर उसे तभी जोड़ो जब वह पहले से unique में न हो।<break time=\"300ms\"/>5 3 5 1 3 5 8 के लिए unique बनेगा [5, 3, 1, 8]। और कितने duplicates हटे? len(numbers) में से len(unique) घटा दो: 7 में से 4 गए, यानी 3!<break time=\"300ms\"/>समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch4-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Seedha `set(numbers)` kyun nahi? Kyunki sets original order tod dete hain! Iske bajay ek empty `unique = []` list lo, `for x in numbers:` chalao, aur `x` ko sirf tab append karo `if x not in unique:`! Phir removed duplicates count karne ke liye `len(numbers) - len(unique)` nikalo. `5 3 5 1 3 5 8` par `[5, 3, 1, 8]` aur `3` duplicates removed milte hain!",
+        "missing_basics": [
+          {
+            "term": "Reading Space-Separated Integers",
+            "explanation": "[int(x) for x in input().split()] line ko spaces par split karke har token ko int mein convert karta hai."
+          }
+        ],
+        "real_life_example": "Recent search history ya notification logs ko deduplicate karte hue order maintain karne ke liye yehi pattern use hota hai.",
+        "funny_example": "`list(set(numbers))` `[5, 3, 1, 8]` ka order scramble kar deta hai—question mein specifically first-appearance order rakhne ko kaha gaya hai!",
+        "exam_answer": "Program:\nnumbers = [int(x) for x in input().split()]\nunique = []\nfor x in numbers:\n    if x not in unique:\n        unique.append(x)\nprint(unique)\nprint(\"Duplicates removed:\", len(numbers) - len(unique))\n\n# Output for 5 3 5 1 3 5 8:\n# [5, 3, 1, 8]\n# Duplicates removed: 3",
+        "key_points": [
+          "One-line integers ko [int(x) for x in input().split()] se parse karo.",
+          "Order preserve karne ke liye `if x not in unique: unique.append(x)` use karo (set() nahi).",
+          "Duplicates removed = len(numbers) - len(unique) = 7 - 4 = 3."
+        ],
+        "game_explanations": {
+          "g1": "Sets insertion order preserve nahi karte.",
+          "g2": "7 - 4 = 3 duplicates removed.",
+          "g3": "True! Isliye hum har token ko int(x) se convert karte hain."
+        },
+        "voice_script": "Dekho, list se duplicates hatate waqt original order kaise bachayein. Sabse pehle, set() mat lagana kyunki sets unordered hote hain aur order bigaad dete hain! Iske bajay ek empty list unique banao. numbers ke har x par loop karo aur x ko sirf tab append karo jab x unique mein na ho. 5 3 5 1 3 5 8 par unique banega [5, 3, 1, 8]. Aur kitne duplicates hate? len(numbers) minus len(unique): 7 minus 4 equals 3! Samajh aaya? Clean aur order-safe!",
+        "ssml": "<speak>Dekho, list se duplicates hatate waqt <prosody rate=\"92%\">original order</prosody> kaise bachayein.<break time=\"300ms\"/>Sabse pehle, <prosody rate=\"92%\">set()</prosody> mat lagana kyunki sets unordered hote hain aur order bigaad dete hain! Iske bajay ek empty list unique banao. numbers ke har x par loop karo aur x ko sirf tab append karo jab x unique mein na ho.<break time=\"300ms\"/>5 3 5 1 3 5 8 par unique banega [5, 3, 1, 8]. Aur kitne duplicates hate? len(numbers) minus len(unique): 7 minus 4 equals 3!<break time=\"300ms\"/>Samajh aaya? Clean aur order-safe!</speak>",
+        "audio_file": "/audio/py-ch4-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch4-q8",
@@ -407,7 +1029,9 @@
     "topic": "Concatenation, Repetition, Indexing, tuple() & Membership",
     "order": 8,
     "marks": null,
-    "prerequisites": ["py-ch4-q1"],
+    "prerequisites": [
+      "py-ch4-q1"
+    ],
     "question": "Write the output and name the operation used in each:\nlist_a = [4, 5]\nlist_b = [\"x\", \"y\", \"z\"]\nprint(list_b + list_a)\nprint(list_a * 3)\nprint(list_b[-2])\ntuple_b = tuple(list_b)\nprint(tuple_b)\nprint(\"w\" in tuple_b)",
     "simple_explanation": "Five bread-and-butter sequence operations: `+` glues `list_b` then `list_a` (**concatenation** -> `['x', 'y', 'z', 4, 5]`), `* 3` repeats `list_a` (**repetition** -> `[4, 5, 4, 5, 4, 5]`), `[-2]` grabs second-from-end (**negative indexing** -> `'y'`), `tuple()` converts list to tuple (**type conversion** -> `('x', 'y', 'z')`), and `in` checks membership -> `False`!",
     "missing_basics": [
@@ -430,10 +1054,22 @@
         "type": "match",
         "prompt": "Match each Python expression to its operation name",
         "pairs": [
-          { "left": "list_b + list_a", "right": "Concatenation" },
-          { "left": "list_a * 3", "right": "Repetition" },
-          { "left": "tuple(list_b)", "right": "Type conversion" },
-          { "left": "\"w\" in tuple_b", "right": "Membership test" }
+          {
+            "left": "list_b + list_a",
+            "right": "Concatenation"
+          },
+          {
+            "left": "list_a * 3",
+            "right": "Repetition"
+          },
+          {
+            "left": "tuple(list_b)",
+            "right": "Type conversion"
+          },
+          {
+            "left": "\"w\" in tuple_b",
+            "right": "Membership test"
+          }
         ],
         "explanation": "Core sequence operations shared by lists and tuples."
       },
@@ -441,7 +1077,11 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "What does `['x', 'y', 'z'][-2]` print? _____",
-        "acceptable_answers": ["y", "'y'", "\"y\""],
+        "acceptable_answers": [
+          "y",
+          "'y'",
+          "\"y\""
+        ],
         "hint": "2nd element from the end.",
         "explanation": "-1 is 'z', so -2 is 'y'."
       },
@@ -456,7 +1096,84 @@
     "video_file": "",
     "video_title": "5 Core List & Tuple Operations in 35s",
     "video_duration_seconds": 35,
-    "video_script": "Visual: 5 lines execute sequentially printing ['x','y','z',4,5], [4,5,4,5,4,5], 'y', ('x','y','z'), and False.\nVoiceover: Five fast Python sequence operations! Plus `+` concatenates lists in order. Star `* 3` repeats `[4, 5]` three times—not multiplying the numbers! Index `[-2]` grabs second from the end (`'y'`). `tuple(list_b)` converts the square-bracket list into a parentheses tuple. And `'w' in tuple_b` checks membership and returns False!"
+    "video_script": "Visual: 5 lines execute sequentially printing ['x','y','z',4,5], [4,5,4,5,4,5], 'y', ('x','y','z'), and False.\nVoiceover: Five fast Python sequence operations! Plus `+` concatenates lists in order. Star `* 3` repeats `[4, 5]` three times—not multiplying the numbers! Index `[-2]` grabs second from the end (`'y'`). `tuple(list_b)` converts the square-bracket list into a parentheses tuple. And `'w' in tuple_b` checks membership and returns False!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Five bread-and-butter sequence operations: `+` glues `list_b` then `list_a` (**concatenation** -> `['x', 'y', 'z', 4, 5]`), `* 3` repeats `list_a` (**repetition** -> `[4, 5, 4, 5, 4, 5]`), `[-2]` grabs second-from-end (**negative indexing** -> `'y'`), `tuple()` converts list to tuple (**type conversion** -> `('x', 'y', 'z')`), and `in` checks membership -> `False`!",
+        "missing_basics": [
+          {
+            "term": "Type Conversion list <-> tuple",
+            "explanation": "tuple(my_list) returns an immutable tuple with the same items; list(my_tuple) converts back to a mutable list."
+          }
+        ],
+        "real_life_example": "Combining static config lists, repeating placeholders (`[0] * n`), and locking lists with `tuple()` are daily Python idioms.",
+        "funny_example": "Watch the order in `list_b + list_a`: `'x', 'y', 'z'` comes FIRST and `4, 5` comes SECOND—`+` never sorts or mixes!",
+        "exam_answer": "Exact Output & Operation Names:\n1. ['x', 'y', 'z', 4, 5]      (List concatenation +)\n2. [4, 5, 4, 5, 4, 5]        (List repetition *)\n3. y                         (Negative indexing [-2])\n4. ('x', 'y', 'z')           (Type conversion list -> tuple)\n5. False                     (Membership test `in`)",
+        "key_points": [
+          "+ concatenates two lists in order; * repeats a list.",
+          "Negative index -2 gets the second-last item ('y').",
+          "tuple(list_b) converts a list into a tuple; `in` returns bool."
+        ],
+        "game_explanations": {
+          "g1": "Core sequence operations shared by lists and tuples.",
+          "g2": "-1 is 'z', so -2 is 'y'.",
+          "g3": "False! * on a Python list repeats elements: [4, 5, 4, 5, 4, 5]."
+        },
+        "voice_script": "Let's see five core sequence operations in Python! First, plus is concatenation—list_b plus list_a glues them in exact order: ['x', 'y', 'z', 4, 5]. Second, star 3 is repetition—it repeats [4, 5] three times, it doesn't multiply the numbers! Third, index minus 2 is negative indexing, grabbing the second-to-last item, 'y'. Fourth, tuple(list_b) is type conversion, turning the list into a tuple. Fifth, \"w\" in tuple_b is a membership test, returning False. Got it? Five essentials in one go!",
+        "ssml": "<speak>Let's see five core <prosody rate=\"92%\">sequence operations</prosody> in Python!<break time=\"300ms\"/>First, plus is <prosody rate=\"92%\">concatenation</prosody>—list_b plus list_a glues them in exact order: ['x', 'y', 'z', 4, 5]. Second, star 3 is <prosody rate=\"92%\">repetition</prosody>—it repeats [4, 5] three times, it doesn't multiply the numbers!<break time=\"300ms\"/>Third, index minus 2 is negative indexing, grabbing the second-to-last item, 'y'. Fourth, tuple(list_b) is type conversion, turning the list into a tuple. Fifth, \"w\" in tuple_b is a membership test, returning False.<break time=\"300ms\"/>Got it? Five essentials in one go!</speak>",
+        "audio_file": "/audio/py-ch4-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "पाँच बुनियादी sequence operations: `+` पहले `list_b` और फिर `list_a` को जोड़ता है (**concatenation** -> `['x', 'y', 'z', 4, 5]`), `* 3` `list_a` को दोहराता है (**repetition** -> `[4, 5, 4, 5, 4, 5]`), `[-2]` अंत से दूसरा item लाता है (**negative indexing** -> `'y'`), `tuple()` list को tuple बनाता है (**type conversion** -> `('x', 'y', 'z')`), और `in` सदस्यता जाँचता है -> `False`!",
+        "missing_basics": [
+          {
+            "term": "Type Conversion list <-> tuple",
+            "explanation": "tuple(my_list) उन्हीं items के साथ एक immutable tuple बनाता है; list(my_tuple) वापस एक mutable list में बदल देता है।"
+          }
+        ],
+        "real_life_example": "Config lists को जोड़ने, `[0] * n` जैसे placeholders बनाने, और `tuple()` से list को lock करने में ये रोज़ काम आते हैं।",
+        "funny_example": "`list_b + list_a` में क्रम ध्यान से देखें: `'x', 'y', 'z'` पहले आते हैं और `4, 5` बाद में—`+` कभी sort या mix नहीं करता!",
+        "exam_answer": "Exact Output और Operation के नाम:\n1. ['x', 'y', 'z', 4, 5]      (List concatenation +)\n2. [4, 5, 4, 5, 4, 5]        (List repetition *)\n3. y                         (Negative indexing [-2])\n4. ('x', 'y', 'z')           (Type conversion list -> tuple)\n5. False                     (Membership test `in`)",
+        "key_points": [
+          "+ दो lists को क्रम में जोड़ता है; * list को दोहराता है।",
+          "Negative index -2 अंत से दूसरा item ('y') देता है।",
+          "tuple(list_b) list को tuple में बदलता है; `in` bool देता है।"
+        ],
+        "game_explanations": {
+          "g1": "Lists और tuples दोनों में इस्तेमाल होने वाले मुख्य sequence operations।",
+          "g2": "-1 'z' है, इसलिए -2 'y' है।",
+          "g3": "गलत! Python list पर * लगाने से तत्व दोहराए जाते हैं: [4, 5, 4, 5, 4, 5]।"
+        },
+        "voice_script": "देखो, Python के पाँच बुनियादी sequence operations समझते हैं! पहला: plus यानी concatenation—list_b और list_a को ठीक उसी क्रम में जोड़ता है। दूसरा: star 3 यानी repetition—यह [4, 5] को तीन बार दोहराता है, नंबरों को गुणा नहीं करता! तीसरा: [-2] यानी negative indexing, जो अंत से दूसरा अक्षर 'y' देता है। चौथा: tuple(list_b) यानी type conversion, जो list को tuple बनाता है। पाँचवाँ: \"w\" in tuple_b membership test है, जो False देगा। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, Python के पाँच बुनियादी <prosody rate=\"92%\">sequence operations</prosody> समझते हैं!<break time=\"300ms\"/>पहला: plus यानी <prosody rate=\"92%\">concatenation</prosody>—list_b और list_a को ठीक उसी क्रम में जोड़ता है। दूसरा: star 3 यानी <prosody rate=\"92%\">repetition</prosody>—यह [4, 5] को तीन बार दोहराता है, नंबरों को गुणा नहीं करता!<break time=\"300ms\"/>तीसरा: [-2] यानी negative indexing, जो अंत से दूसरा अक्षर 'y' देता है। चौथा: tuple(list_b) यानी type conversion, जो list को tuple बनाता है। पाँचवाँ: \"w\" in tuple_b membership test है, जो False देगा।<break time=\"300ms\"/>समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch4-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Paanch basic sequence operations: `+` `list_b` aur `list_a` ko order mein jodta hai (**concatenation** -> `['x', 'y', 'z', 4, 5]`), `* 3` `list_a` ko repeat karta hai (**repetition** -> `[4, 5, 4, 5, 4, 5]`), `[-2]` end se second item nikalta hai (**negative indexing** -> `'y'`), `tuple()` list ko tuple banata hai (**type conversion** -> `('x', 'y', 'z')`), aur `in` membership check karta hai -> `False`!",
+        "missing_basics": [
+          {
+            "term": "Type Conversion list <-> tuple",
+            "explanation": "tuple(my_list) same items ke saath immutable tuple return karta hai; list(my_tuple) wapas mutable list mein convert karta hai."
+          }
+        ],
+        "real_life_example": "Config lists combine karne, placeholders repeat karne (`[0] * n`), aur `tuple()` se lists lock karne mein yeh roz use hote hain.",
+        "funny_example": "`list_b + list_a` mein order dhyan se dekho: `'x', 'y', 'z'` PEHLE aate hain aur `4, 5` BAAD mein—`+` kabhi sort ya mix nahi karta!",
+        "exam_answer": "Exact Output & Operation Names:\n1. ['x', 'y', 'z', 4, 5]      (List concatenation +)\n2. [4, 5, 4, 5, 4, 5]        (List repetition *)\n3. y                         (Negative indexing [-2])\n4. ('x', 'y', 'z')           (Type conversion list -> tuple)\n5. False                     (Membership test `in`)",
+        "key_points": [
+          "+ do lists ko order mein concatenate karta hai; * list ko repeat karta hai.",
+          "Negative index -2 second-last item ('y') deta hai.",
+          "tuple(list_b) list ko tuple mein convert karta hai; `in` bool return karta hai."
+        ],
+        "game_explanations": {
+          "g1": "Lists aur tuples dono ke core sequence operations.",
+          "g2": "-1 'z' hai, toh -2 'y' hai.",
+          "g3": "False! Python list par * elements ko repeat karta hai: [4, 5, 4, 5, 4, 5]."
+        },
+        "voice_script": "Dekho, Python ke paanch core sequence operations! Pehla, plus yaani concatenation—list_b plus list_a dono ko exact order mein jodta hai. Doosra, star 3 yaani repetition—yeh [4, 5] ko teen baar repeat karta hai, numbers multiply nahi karta! Teesra, [-2] negative indexing hai, jo second-last item 'y' deta hai. Chautha, tuple(list_b) type conversion hai, jo list ko tuple banata hai. Paanchva, \"w\" in tuple_b membership test hai, jo False return karega. Samajh aaya? Ekdum clear!",
+        "ssml": "<speak>Dekho, Python ke paanch core <prosody rate=\"92%\">sequence operations</prosody>!<break time=\"300ms\"/>Pehla, plus yaani <prosody rate=\"92%\">concatenation</prosody>—list_b plus list_a dono ko exact order mein jodta hai. Doosra, star 3 yaani <prosody rate=\"92%\">repetition</prosody>—yeh [4, 5] ko teen baar repeat karta hai, numbers multiply nahi karta!<break time=\"300ms\"/>Teesra, [-2] negative indexing hai, jo second-last item 'y' deta hai. Chautha, tuple(list_b) type conversion hai, jo list ko tuple banata hai. Paanchva, \"w\" in tuple_b membership test hai, jo False return karega.<break time=\"300ms\"/>Samajh aaya? Ekdum clear!</speak>",
+        "audio_file": "/audio/py-ch4-q8/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch4-q9",
@@ -466,7 +1183,9 @@
     "topic": "sorted(..., reverse=True), max() & min() Without Mutating Original",
     "order": 9,
     "marks": null,
-    "prerequisites": ["py-ch4-q7"],
+    "prerequisites": [
+      "py-ch4-q7"
+    ],
     "question": "Write a Python program that reads space-separated integers into a list and displays the original list (unchanged), the list in descending order, and the sum of the largest and smallest values. Show output for `12 5 30 8`.",
     "simple_explanation": "Remember: `numbers.sort()` mutates the original list in place, so the original order would be LOST! Use `sorted(numbers, reverse=True)` instead—it leaves `numbers` untouched and returns a brand-new descending list (`[30, 12, 8, 5]`). Then `max(numbers) + min(numbers)` gives `30 + 5 = 35`!",
     "missing_basics": [
@@ -501,7 +1220,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "For `12 5 30 8`, max(numbers) + min(numbers) = _____.",
-        "acceptable_answers": ["35"],
+        "acceptable_answers": [
+          "35"
+        ],
         "hint": "30 + 5.",
         "explanation": "30 + 5 = 35."
       },
@@ -516,7 +1237,84 @@
     "video_file": "",
     "video_title": "sorted() vs .sort() + Max/Min Sum",
     "video_duration_seconds": 35,
-    "video_script": "Visual: [12, 5, 30, 8] stays intact on line 1 while sorted(..., reverse=True) creates [30, 12, 8, 5], and max+min sums 30+5=35.\nVoiceover: Want to print a list sorted descending AND keep the original list unchanged? Never call `.sort()`—`.sort()` scrambles the original in place and returns `None`! Call `sorted(numbers, reverse=True)` instead to get `[30, 12, 8, 5]` while keeping `[12, 5, 30, 8]` safe. And `max(numbers) + min(numbers)` gives 30 + 5 = 35!"
+    "video_script": "Visual: [12, 5, 30, 8] stays intact on line 1 while sorted(..., reverse=True) creates [30, 12, 8, 5], and max+min sums 30+5=35.\nVoiceover: Want to print a list sorted descending AND keep the original list unchanged? Never call `.sort()`—`.sort()` scrambles the original in place and returns `None`! Call `sorted(numbers, reverse=True)` instead to get `[30, 12, 8, 5]` while keeping `[12, 5, 30, 8]` safe. And `max(numbers) + min(numbers)` gives 30 + 5 = 35!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Remember: `numbers.sort()` mutates the original list in place, so the original order would be LOST! Use `sorted(numbers, reverse=True)` instead—it leaves `numbers` untouched and returns a brand-new descending list (`[30, 12, 8, 5]`). Then `max(numbers) + min(numbers)` gives `30 + 5 = 35`!",
+        "missing_basics": [
+          {
+            "term": "sort() vs sorted()",
+            "explanation": "list.sort() changes the list in place and returns None! sorted(list) leaves the original list unchanged and returns a new sorted list."
+          }
+        ],
+        "real_life_example": "Leaderboards display descending high scores (`sorted(scores, reverse=True)`) without overwriting raw submission order.",
+        "funny_example": "Calling `print(numbers.sort())` is a classic Python heartbreak—it destroys your original list AND prints `None`!",
+        "exam_answer": "Program:\nnumbers = [int(x) for x in input().split()]\nprint(\"Original:\", numbers)\nprint(\"Descending:\", sorted(numbers, reverse=True))\nprint(\"Largest + smallest:\", max(numbers) + min(numbers))\n\n# Output for 12 5 30 8:\n# Original: [12, 5, 30, 8]\n# Descending: [30, 12, 8, 5]\n# Largest + smallest: 35",
+        "key_points": [
+          "Use sorted(numbers, reverse=True) to keep the original list unchanged.",
+          "max(numbers) + min(numbers) computes 30 + 5 = 35.",
+          "Do NOT use numbers.sort() when you must display the original list unchanged."
+        ],
+        "game_explanations": {
+          "g1": "sorted() returns a new sorted list and preserves the original.",
+          "g2": "30 + 5 = 35.",
+          "g3": "False! list.sort() returns None; sorted() returns a new sorted list."
+        },
+        "voice_script": "Let's see a super important distinction: sort() versus sorted(). When you need to print the original list unchanged AND show it in descending order, never call numbers.sort()! Why? Because .sort() mutates the list in place and returns None. Instead, call sorted(numbers, reverse=True), which leaves your original [12, 5, 30, 8] safe and returns a brand-new list [30, 12, 8, 5]. Then max(numbers) plus min(numbers) gives 30 plus 5, which is 35. Got it? Use sorted() whenever you want the original preserved!",
+        "ssml": "<speak>Let's see a super important distinction: <prosody rate=\"92%\">sort() versus sorted()</prosody>.<break time=\"300ms\"/>When you need to print the original list unchanged AND show it in descending order, never call numbers.sort()! Why? Because .sort() mutates the list in place and returns None.<break time=\"300ms\"/>Instead, call <prosody rate=\"92%\">sorted(numbers, reverse=True)</prosody>, which leaves your original [12, 5, 30, 8] safe and returns a brand-new list [30, 12, 8, 5]. Then max(numbers) plus min(numbers) gives 30 plus 5, which is 35.<break time=\"300ms\"/>Got it? Use sorted() whenever you want the original preserved!</speak>",
+        "audio_file": "/audio/py-ch4-q9/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "याद रखो: `numbers.sort()` असली list को वहीं बदल देता है, जिससे पुराना क्रम खो जाता है! इसके बजाय `sorted(numbers, reverse=True)` लगाओ—यह `numbers` को बिना छुए एक नई घटते क्रम वाली list (`[30, 12, 8, 5]`) लौटाता है। फिर `max(numbers) + min(numbers)` से `30 + 5 = 35` मिलता है!",
+        "missing_basics": [
+          {
+            "term": "sort() vs sorted()",
+            "explanation": "list.sort() list को जगह पर बदलता है और None लौटाता है! sorted(list) असली list को बिना बदले एक नई sorted list देता है।"
+          }
+        ],
+        "real_life_example": "Leaderboards में असली submission क्रम को खराब किए बिना उच्च स्कोर दिखाने के लिए `sorted(scores, reverse=True)` लगता है।",
+        "funny_example": "`print(numbers.sort())` लिखना Python की एक आम गलती है—यह आपकी असली list को बिगाड़ता है और `None` print करता है!",
+        "exam_answer": "Program:\nnumbers = [int(x) for x in input().split()]\nprint(\"Original:\", numbers)\nprint(\"Descending:\", sorted(numbers, reverse=True))\nprint(\"Largest + smallest:\", max(numbers) + min(numbers))\n\n# 12 5 30 8 के लिए Output:\n# Original: [12, 5, 30, 8]\n# Descending: [30, 12, 8, 5]\n# Largest + smallest: 35",
+        "key_points": [
+          "असली list को सुरक्षित रखने के लिए sorted(numbers, reverse=True) का उपयोग करें।",
+          "max(numbers) + min(numbers) से 30 + 5 = 35 मिलता है।",
+          "जब असली list बिना बदले दिखानी हो तो numbers.sort() न लगाएँ।"
+        ],
+        "game_explanations": {
+          "g1": "sorted() एक नई sorted list देता है और असली list को सुरक्षित रखता है।",
+          "g2": "30 + 5 = 35।",
+          "g3": "गलत! list.sort() None लौटाता है; sorted() नई sorted list देता है।"
+        },
+        "voice_script": "देखो, sort() और sorted() के बीच का यह फर्क बहुत ज़रूरी है। जब आपको असली list को बिना बदले दिखाना हो और घटते क्रम में भी print करना हो, तो कभी numbers.sort() मत लगाना! क्योंकि .sort() असली list को बदल देता है और None लौटाता है। इसके बजाय sorted(numbers, reverse=True) लिखो—इससे [12, 5, 30, 8] सुरक्षित रहेगा और नई list [30, 12, 8, 5] मिलेगी। फिर max जमा min से 30 जमा 5 बराबर 35 आएगा। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">sort() और sorted()</prosody> के बीच का यह फर्क बहुत ज़रूरी है।<break time=\"300ms\"/>जब आपको असली list को बिना बदले दिखाना हो और घटते क्रम में भी print करना हो, तो कभी numbers.sort() मत लगाना! क्योंकि .sort() असली list को बदल देता है और None लौटाता है।<break time=\"300ms\"/>इसके बजाय <prosody rate=\"92%\">sorted(numbers, reverse=True)</prosody> लिखो—इससे [12, 5, 30, 8] सुरक्षित रहेगा और नई list [30, 12, 8, 5] मिलेगी। फिर max जमा min से 30 जमा 5 बराबर 35 आएगा।<break time=\"300ms\"/>समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch4-q9/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Yaad rakho: `numbers.sort()` original list ko in-place mutate karta hai, toh original order LOST ho jayega! Iske bajay `sorted(numbers, reverse=True)` use karo—yeh `numbers` ko untouched rakhta hai aur ek nayi descending list (`[30, 12, 8, 5]`) return karta hai. Phir `max(numbers) + min(numbers)` se `30 + 5 = 35` milta hai!",
+        "missing_basics": [
+          {
+            "term": "sort() vs sorted()",
+            "explanation": "list.sort() list ko in-place change karta hai aur None return karta hai! sorted(list) original ko unchanged rakhkar nayi sorted list return karta hai."
+          }
+        ],
+        "real_life_example": "Leaderboards raw submission order overwrite kiye bina descending high scores (`sorted(scores, reverse=True)`) dikhate hain.",
+        "funny_example": "`print(numbers.sort())` call karna ek classic Python heartbreak hai—yeh original list bhi destroy karta hai AUR `None` print karta hai!",
+        "exam_answer": "Program:\nnumbers = [int(x) for x in input().split()]\nprint(\"Original:\", numbers)\nprint(\"Descending:\", sorted(numbers, reverse=True))\nprint(\"Largest + smallest:\", max(numbers) + min(numbers))\n\n# Output for 12 5 30 8:\n# Original: [12, 5, 30, 8]\n# Descending: [30, 12, 8, 5]\n# Largest + smallest: 35",
+        "key_points": [
+          "Original list unchanged rakhne ke liye sorted(numbers, reverse=True) use karo.",
+          "max(numbers) + min(numbers) 30 + 5 = 35 deta hai.",
+          "Jab original list unchanged dikhani ho toh numbers.sort() mat lagao."
+        ],
+        "game_explanations": {
+          "g1": "sorted() nayi sorted list return karta hai aur original ko preserve karta hai.",
+          "g2": "30 + 5 = 35.",
+          "g3": "False! list.sort() None return karta hai; sorted() nayi sorted list deta hai."
+        },
+        "voice_script": "Dekho, sort() aur sorted() ka yeh difference bahut important hai! Jab aapko original list unchanged dikhani ho aur descending order mein bhi print karni ho, toh kabhi numbers.sort() mat lagana! Kyunki .sort() original list ko mutate kar deta hai aur None return karta hai. Iske bajay sorted(numbers, reverse=True) lagao—is-se [12, 5, 30, 8] safe rahega aur nayi list [30, 12, 8, 5] milegi. Aur max plus min se 30 plus 5 equals 35 aayega. Samajh aaya? Ekdum solid!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">sort() aur sorted()</prosody> ka yeh difference bahut important hai!<break time=\"300ms\"/>Jab aapko original list unchanged dikhani ho aur descending order mein bhi print karni ho, toh kabhi numbers.sort() mat lagana! Kyunki .sort() original list ko mutate kar deta hai aur None return karta hai.<break time=\"300ms\"/>Iske bajay <prosody rate=\"92%\">sorted(numbers, reverse=True)</prosody> lagao—is-se [12, 5, 30, 8] safe rahega aur nayi list [30, 12, 8, 5] milegi. Aur max plus min se 30 plus 5 equals 35 aayega.<break time=\"300ms\"/>Samajh aaya? Ekdum solid!</speak>",
+        "audio_file": "/audio/py-ch4-q9/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch4-q10",
@@ -526,7 +1324,9 @@
     "topic": "Aliasing (backup = marks) vs Slicing Copy (safe = marks[:])",
     "order": 10,
     "marks": null,
-    "prerequisites": ["py-ch4-q6"],
+    "prerequisites": [
+      "py-ch4-q6"
+    ],
     "question": "Write the output and explain why `backup` follows every change made to `marks`, while `safe` does not:\nmarks = [10, 20]\nbackup = marks\nsafe = marks[:]\nmarks.append(30)\nbackup[0] = 99\nprint(marks)\nprint(backup)\nprint(safe)",
     "simple_explanation": "In Python, `backup = marks` does **NOT** copy the list—it just sticks a second name tag `backup` onto the **exact same list object** in memory (aliasing)! So changing `marks` or `backup` edits that shared list (`[99, 20, 30]`). Meanwhile `safe = marks[:]` (or `marks.copy()`) builds a **brand-new independent list** (`[10, 20]`), completely untouched!",
     "missing_basics": [
@@ -548,7 +1348,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "After `a = [1, 2]; b = a; b.append(3)`, what is `a`?",
-        "options": ["[1, 2]", "[1, 2, 3]", "[3]", "Error"],
+        "options": [
+          "[1, 2]",
+          "[1, 2, 3]",
+          "[3]",
+          "Error"
+        ],
         "answer_index": 1,
         "explanation": "b is an alias for the same list object as a, so a becomes [1, 2, 3]."
       },
@@ -563,7 +1368,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Besides `marks[:]`, which list method also creates an independent shallow copy? marks._____()",
-        "acceptable_answers": ["copy"],
+        "acceptable_answers": [
+          "copy"
+        ],
         "hint": "Literally 'copy'.",
         "explanation": "marks.copy() creates a new shallow copy."
       }
@@ -571,7 +1378,84 @@
     "video_file": "",
     "video_title": "Aliasing vs Copying (Why backup Changed Too!)",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Both labels `marks` and `backup` point arrows to one memory box [10, 20] -> [99, 20, 30], while `safe = marks[:]` points to its own separate box [10, 20].\nVoiceover: Big Python gotcha! Does `backup = marks` copy your list? NO! Both names point to the EXACT same list object in memory! Append 30 to `marks`, set `backup[0] = 99`, and BOTH print `[99, 20, 30]`. How do you make a real separate backup? Slice it with `safe = marks[:]` or `marks.copy()`—`safe` stays untouched at `[10, 20]`!"
+    "video_script": "Visual: Both labels `marks` and `backup` point arrows to one memory box [10, 20] -> [99, 20, 30], while `safe = marks[:]` points to its own separate box [10, 20].\nVoiceover: Big Python gotcha! Does `backup = marks` copy your list? NO! Both names point to the EXACT same list object in memory! Append 30 to `marks`, set `backup[0] = 99`, and BOTH print `[99, 20, 30]`. How do you make a real separate backup? Slice it with `safe = marks[:]` or `marks.copy()`—`safe` stays untouched at `[10, 20]`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "In Python, `backup = marks` does **NOT** copy the list—it just sticks a second name tag `backup` onto the **exact same list object** in memory (aliasing)! So changing `marks` or `backup` edits that shared list (`[99, 20, 30]`). Meanwhile `safe = marks[:]` (or `marks.copy()`) builds a **brand-new independent list** (`[10, 20]`), completely untouched!",
+        "missing_basics": [
+          {
+            "term": "Aliasing vs Shallow Copy",
+            "explanation": "b = a creates an alias (a is b -> True). b = a[:] or b = a.copy() creates a separate list object (a is b -> False)."
+          }
+        ],
+        "real_life_example": "Passing a list into a helper function and modifying it without `.copy()` is a super common source of surprise bugs in Python!",
+        "funny_example": "`backup = marks` is like giving two nicknames ('marks' and 'backup') to the SAME notebook—scribble `99` in 'backup', and 'marks' has `99` too! `marks[:]` buys a photocopied second notebook!",
+        "exam_answer": "Exact Output:\n[99, 20, 30]\n[99, 20, 30]\n[10, 20]\n\nExplanation:\n- backup = marks creates an alias: both variables reference the exact same list object in memory, so marks.append(30) and backup[0] = 99 mutate that shared list.\n- safe = marks[:] creates a new, independent copy of the list, so later changes to marks/backup do not affect safe.",
+        "key_points": [
+          "backup = marks creates an alias pointing to the same list object.",
+          "safe = marks[:] (or marks.copy()) creates a separate list copy.",
+          "marks and backup print [99, 20, 30]; safe stays [10, 20]."
+        ],
+        "game_explanations": {
+          "g1": "b is an alias for the same list object as a, so a becomes [1, 2, 3].",
+          "g2": "True! Full slicing [:] creates a new list object.",
+          "g3": "marks.copy() creates a new shallow copy."
+        },
+        "voice_script": "Let's see one of Python's biggest gotchas: aliasing versus copying! When you write backup = marks, Python does not copy the list. Both names point to the exact same list object in memory! So when you append 30 to marks and set backup[0] to 99, both marks and backup print [99, 20, 30]. How do you make a real independent copy? Use full slicing, safe = marks[:], or marks.copy(). That creates a separate list, so safe stays untouched at [10, 20]! Got it? Always copy before mutating!",
+        "ssml": "<speak>Let's see one of Python's biggest gotchas: <prosody rate=\"92%\">aliasing versus copying</prosody>!<break time=\"300ms\"/>When you write backup = marks, Python does not copy the list. Both names point to the exact same list object in memory! So when you append 30 to marks and set backup[0] to 99, both marks and backup print [99, 20, 30].<break time=\"300ms\"/>How do you make a real independent copy? Use full slicing, <prosody rate=\"92%\">safe = marks[:]</prosody>, or marks.copy(). That creates a separate list, so safe stays untouched at [10, 20]!<break time=\"300ms\"/>Got it? Always copy before mutating!</speak>",
+        "audio_file": "/audio/py-ch4-q10/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Python में `backup = marks` list की copy **नहीं** बनाता—यह बस memory में मौजूद **उसी एक list object** पर `backup` नाम का एक दूसरा tag चिपका देता है (aliasing)! इसलिए `marks` या `backup` में बदलाव उसी साझा list को बदलता है (`[99, 20, 30]`)। वहीं `safe = marks[:]` (या `marks.copy()`) एक **बिल्कुल नई स्वतंत्र list** बनाता है (`[10, 20]`), जिस पर कोई असर नहीं पड़ता!",
+        "missing_basics": [
+          {
+            "term": "Aliasing vs Shallow Copy",
+            "explanation": "b = a एक alias बनाता है (a is b -> True)। b = a[:] या b = a.copy() एक अलग list object बनाता है (a is b -> False)।"
+          }
+        ],
+        "real_life_example": "किसी helper function में list भेजकर बिना `.copy()` किए उसे बदल देना Python में अचानक आने वाले bugs का बहुत आम कारण है!",
+        "funny_example": "`backup = marks` एक ही कॉपी को दो नाम ('marks' और 'backup') देने जैसा है—'backup' में `99` लिखोगे तो 'marks' में भी `99` दिखेगा! `marks[:]` उसकी फोटोकॉपी बना देता है!",
+        "exam_answer": "Exact Output:\n[99, 20, 30]\n[99, 20, 30]\n[10, 20]\n\nव्याख्या:\n- backup = marks एक alias बनाता है: दोनों variables memory में एक ही list object को दिखाते हैं, इसलिए marks.append(30) और backup[0] = 99 उसी साझा list को बदलते हैं।\n- safe = marks[:] list की एक नई स्वतंत्र copy बनाता है, इसलिए marks/backup के बदलाव safe को नहीं बदलते।",
+        "key_points": [
+          "backup = marks एक alias बनाता है जो उसी list object को दिखाता है।",
+          "safe = marks[:] (या marks.copy()) एक अलग list copy बनाता है।",
+          "marks और backup [99, 20, 30] print करते हैं; safe [10, 20] बना रहता है।"
+        ],
+        "game_explanations": {
+          "g1": "b, a के ही list object का alias है, इसलिए a [1, 2, 3] बन जाता है।",
+          "g2": "सही! Full slicing [:] एक नया list object बनाती है।",
+          "g3": "marks.copy() एक नई shallow copy बनाता है।"
+        },
+        "voice_script": "देखो, Python की एक बहुत बड़ी बारीकी समझो: aliasing बनाम copying! जब आप backup = marks लिखते हो, तो list की copy नहीं बनती। दोनों नाम memory में बिल्कुल एक ही list को दिखाते हैं! इसलिए marks में 30 जोड़ने और backup[0] को 99 करने पर दोनों [99, 20, 30] दिखाते हैं। असली अलग copy बनाने के लिए safe = marks[:] या marks.copy() लिखो। इससे safe अलग रहता है और [10, 20] ही print करता है! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, Python की एक बहुत बड़ी बारीकी समझो: <prosody rate=\"92%\">aliasing बनाम copying</prosody>!<break time=\"300ms\"/>जब आप backup = marks लिखते हो, तो list की copy नहीं बनती। दोनों नाम memory में बिल्कुल एक ही list को दिखाते हैं! इसलिए marks में 30 जोड़ने और backup[0] को 99 करने पर दोनों [99, 20, 30] दिखाते हैं।<break time=\"300ms\"/>असली अलग copy बनाने के लिए <prosody rate=\"92%\">safe = marks[:]</prosody> या marks.copy() लिखो। इससे safe अलग रहता है और [10, 20] ही print करता है!<break time=\"300ms\"/>समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch4-q10/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Python mein `backup = marks` list ki copy **NAHI** banata—yeh bas memory mein **usi exact same list object** par `backup` naam ka doosra tag chipka deta hai (aliasing)! Toh `marks` ya `backup` change karne par wahi shared list edit hoti hai (`[99, 20, 30]`). Jabki `safe = marks[:]` (ya `marks.copy()`) ek **nayi independent list** banata hai (`[10, 20]`), bilkul untouched!",
+        "missing_basics": [
+          {
+            "term": "Aliasing vs Shallow Copy",
+            "explanation": "b = a alias banata hai (a is b -> True). b = a[:] ya b = a.copy() alag list object banata hai (a is b -> False)."
+          }
+        ],
+        "real_life_example": "Helper function mein list pass karke bina `.copy()` ke modify karna Python mein surprise bugs ka bahut common source hai!",
+        "funny_example": "`backup = marks` ek hi notebook ko do nicknames ('marks' aur 'backup') dene jaisa hai—'backup' mein `99` likho toh 'marks' mein bhi `99` aa jayega! `marks[:]` ek photocopied second notebook kharidta hai!",
+        "exam_answer": "Exact Output:\n[99, 20, 30]\n[99, 20, 30]\n[10, 20]\n\nExplanation:\n- backup = marks alias banata hai: dono variables memory mein same list object ko reference karte hain, toh marks.append(30) aur backup[0] = 99 usi shared list ko mutate karte hain.\n- safe = marks[:] list ki nayi independent copy banata hai, toh marks/backup ke changes safe ko affect nahi karte.",
+        "key_points": [
+          "backup = marks same list object par point karne wala alias banata hai.",
+          "safe = marks[:] (ya marks.copy()) alag list copy banata hai.",
+          "marks aur backup [99, 20, 30] print karte hain; safe [10, 20] rehta hai."
+        ],
+        "game_explanations": {
+          "g1": "b, a ke same list object ka alias hai, toh a [1, 2, 3] ban jata hai.",
+          "g2": "True! Full slicing [:] naya list object banata hai.",
+          "g3": "marks.copy() nayi shallow copy banata hai."
+        },
+        "voice_script": "Dekho, Python ka ek bahut bada gotcha: aliasing versus copying! Jab aap backup = marks likhte ho, toh list copy nahi hoti. Dono names memory mein exact same list object ko point karte hain! Toh marks mein 30 append karne aur backup[0] = 99 karne par dono [99, 20, 30] print karte hain. Real alag copy banane ke liye safe = marks[:] ya marks.copy() use karo—safe untouched [10, 20] rahega! Samajh aaya? Hamesha dhyan rakhna!",
+        "ssml": "<speak>Dekho, Python ka ek bahut bada gotcha: <prosody rate=\"92%\">aliasing versus copying</prosody>!<break time=\"300ms\"/>Jab aap backup = marks likhte ho, toh list copy nahi hoti. Dono names memory mein exact same list object ko point karte hain! Toh marks mein 30 append karne aur backup[0] = 99 karne par dono [99, 20, 30] print karte hain.<break time=\"300ms\"/>Real alag copy banane ke liye <prosody rate=\"92%\">safe = marks[:]</prosody> ya marks.copy() use karo—safe untouched [10, 20] rahega!<break time=\"300ms\"/>Samajh aaya? Hamesha dhyan rakhna!</speak>",
+        "audio_file": "/audio/py-ch4-q10/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch4-q11",
@@ -581,7 +1465,9 @@
     "topic": "Rebinding (a = a * 2) Breaking an Alias",
     "order": 11,
     "marks": null,
-    "prerequisites": ["py-ch4-q10"],
+    "prerequisites": [
+      "py-ch4-q10"
+    ],
     "question": "Write the output and explain why `a` and `b` stop sharing changes after line 3:\na = [5, 6]\nb = a\na = a * 2\nprint(a)\nprint(b)\nb.append(7)\nprint(a)\nprint(b)",
     "simple_explanation": "At `b = a`, both point to `[5, 6]`. Then `a = a * 2` builds a **BRAND-NEW list** `[5, 6, 5, 6]` and moves label `a` onto that new list—while `b` stays pointing at the original `[5, 6]`! From that line on, `a` and `b` are completely separate objects, so `b.append(7)` ONLY changes `b` (`[5, 6, 7]`)!",
     "missing_basics": [
@@ -616,7 +1502,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "What is the final line printed by `print(b)` after `b.append(7)`? _____",
-        "acceptable_answers": ["[5, 6, 7]", "[5,6,7]"],
+        "acceptable_answers": [
+          "[5, 6, 7]",
+          "[5,6,7]"
+        ],
         "hint": "Appends 7 to [5, 6].",
         "explanation": "b becomes [5, 6, 7]."
       },
@@ -631,7 +1520,84 @@
     "video_file": "",
     "video_title": "When Rebinding Breaks an Alias (a = a * 2)",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Arrows a and b point to [5, 6]; on `a = a * 2`, arrow `a` moves to a brand-new box [5, 6, 5, 6] while `b` stays on [5, 6] and appends 7.\nVoiceover: Watch `a` and `b` break up in 30 seconds! Both `a` and `b` start pointing to `[5, 6]`. Then line 3 runs `a = a * 2`—that builds a brand-new list `[5, 6, 5, 6]` and moves `a`'s arrow onto it, while `b` stays behind on `[5, 6]`! So when `b.append(7)` runs, ONLY `b` becomes `[5, 6, 7]`, and `a` stays `[5, 6, 5, 6]`!"
+    "video_script": "Visual: Arrows a and b point to [5, 6]; on `a = a * 2`, arrow `a` moves to a brand-new box [5, 6, 5, 6] while `b` stays on [5, 6] and appends 7.\nVoiceover: Watch `a` and `b` break up in 30 seconds! Both `a` and `b` start pointing to `[5, 6]`. Then line 3 runs `a = a * 2`—that builds a brand-new list `[5, 6, 5, 6]` and moves `a`'s arrow onto it, while `b` stays behind on `[5, 6]`! So when `b.append(7)` runs, ONLY `b` becomes `[5, 6, 7]`, and `a` stays `[5, 6, 5, 6]`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "At `b = a`, both point to `[5, 6]`. Then `a = a * 2` builds a **BRAND-NEW list** `[5, 6, 5, 6]` and moves label `a` onto that new list—while `b` stays pointing at the original `[5, 6]`! From that line on, `a` and `b` are completely separate objects, so `b.append(7)` ONLY changes `b` (`[5, 6, 7]`)!",
+        "missing_basics": [
+          {
+            "term": "a = a * 2 vs a *= 2",
+            "explanation": "Careful! `a = a * 2` creates a NEW list and rebinds `a`, breaking the alias with `b`. By contrast, `a *= 2` mutates `a` IN PLACE, keeping the alias!"
+          }
+        ],
+        "real_life_example": "Understanding rebinding (`=`) vs in-place mutation (`.append()`, `*=`) explains why some operations affect aliased references and others don't.",
+        "funny_example": "`b = a` means two roommates sharing one apartment `[5, 6]`. `a = a * 2` means `a` packed up and moved into a bigger new apartment `[5, 6, 5, 6]`, leaving `b` alone in `[5, 6]`!",
+        "exam_answer": "Exact Output:\n[5, 6, 5, 6]\n[5, 6]\n[5, 6, 5, 6]\n[5, 6, 7]\n\nExplanation:\n- Initially a and b refer to the same list [5, 6].\n- Line 3 (`a = a * 2`) creates a NEW list [5, 6, 5, 6] and rebinds variable `a` to it.\n- `b` still references the original [5, 6], so `a` and `b` no longer share the same object.\n- Therefore `b.append(7)` changes only `b` to [5, 6, 7], leaving `a` as [5, 6, 5, 6].",
+        "key_points": [
+          "a = a * 2 constructs a new list and rebinds `a` (breaking the alias with `b`).",
+          "b remains pointing to the original [5, 6].",
+          "b.append(7) modifies only `b` -> [5, 6, 7], while `a` stays [5, 6, 5, 6]."
+        ],
+        "game_explanations": {
+          "g1": "Rebinding `a` to a new object leaves `b` pointing to the old [5, 6].",
+          "g2": "b becomes [5, 6, 7].",
+          "g3": "False! a and b point to different list objects after line 3."
+        },
+        "voice_script": "Let's see how rebinding breaks an alias! At b = a, both a and b point to [5, 6]. Then line 3 runs a = a * 2. That creates a brand-new list [5, 6, 5, 6] and moves the label a onto that new object, while b stays pointing at the original [5, 6]! Because they no longer share the same list, when b.append(7) runs, only b becomes [5, 6, 7], and a stays [5, 6, 5, 6]. Got it? Rebinding with equals separates them!",
+        "ssml": "<speak>Let's see how <prosody rate=\"92%\">rebinding</prosody> breaks an alias!<break time=\"300ms\"/>At b = a, both a and b point to [5, 6]. Then line 3 runs a = a * 2. That creates a brand-new list [5, 6, 5, 6] and moves the label a onto that new object, while b stays pointing at the original [5, 6]!<break time=\"300ms\"/>Because they no longer share the same list, when b.append(7) runs, only b becomes [5, 6, 7], and a stays [5, 6, 5, 6].<break time=\"300ms\"/>Got it? Rebinding with equals separates them!</speak>",
+        "audio_file": "/audio/py-ch4-q11/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`b = a` पर दोनों `[5, 6]` को दिखाते हैं। फिर `a = a * 2` एक **बिल्कुल नई list** `[5, 6, 5, 6]` बनाता है और `a` को उस नई list पर ले जाता है—जबकि `b` पुरानी `[5, 6]` पर ही रहता है! उस line के बाद `a` और `b` अलग-अलग objects हैं, इसलिए `b.append(7)` सिर्फ `b` को बदलता है (`[5, 6, 7]`)!",
+        "missing_basics": [
+          {
+            "term": "a = a * 2 vs a *= 2",
+            "explanation": "ध्यान रहे! `a = a * 2` नई list बनाकर `a` को rebind करता है और `b` से alias तोड़ देता है। वहीं `a *= 2` जगह पर बदलता है और alias बना रहता है!"
+          }
+        ],
+        "real_life_example": "Rebinding (`=`) और in-place mutation (`.append()`, `*=`) का अंतर समझने से पता चलता है कि कब दो variables एक-दूसरे को प्रभावित करते हैं।",
+        "funny_example": "`b = a` का मतलब दो roommates का एक ही कमरे `[5, 6]` में रहना है। `a = a * 2` का मतलब `a` अपना सामान बाँधकर नए बड़े कमरे `[5, 6, 5, 6]` में चला गया, और `b` `[5, 6]` में अकेला रह गया!",
+        "exam_answer": "Exact Output:\n[5, 6, 5, 6]\n[5, 6]\n[5, 6, 5, 6]\n[5, 6, 7]\n\nव्याख्या:\n- शुरू में a और b एक ही list [5, 6] को दिखाते हैं।\n- Line 3 (`a = a * 2`) एक नई list [5, 6, 5, 6] बनाती है और `a` को उससे जोड़ती है।\n- `b` अभी भी पुरानी [5, 6] पर है, इसलिए दोनों अलग हो जाते हैं।\n- इसलिए `b.append(7)` सिर्फ `b` को [5, 6, 7] बनाता है, `a` [5, 6, 5, 6] ही रहता है।",
+        "key_points": [
+          "a = a * 2 नई list बनाकर `a` को rebind करता है (जिससे `b` के साथ alias टूट जाता है)।",
+          "b पुरानी [5, 6] पर ही बना रहता है।",
+          "b.append(7) सिर्फ `b` को बदलता है -> [5, 6, 7], जबकि `a` [5, 6, 5, 6] रहता है।"
+        ],
+        "game_explanations": {
+          "g1": "`a` को नए object पर rebind करने से `b` पुरानी [5, 6] पर ही रह जाता है।",
+          "g2": "b [5, 6, 7] बन जाता है।",
+          "g3": "गलत! Line 3 के बाद a और b अलग-अलग list objects को दिखाते हैं।"
+        },
+        "voice_script": "देखो, rebinding से दो variables का रिश्ता कैसे टूटता है! b = a पर a और b दोनों [5, 6] को दिखाते हैं। फिर तीसरी line में a = a * 2 चलता है। यह एक बिल्कुल नई list [5, 6, 5, 6] बनाकर a को उस पर ले जाता है, जबकि b पुरानी [5, 6] पर ही रह जाता है! अब दोनों अलग हो गए, इसलिए b.append(7) चलाने पर सिर्फ b [5, 6, 7] बनता है, और a [5, 6, 5, 6] ही रहता है। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">rebinding</prosody> से दो variables का रिश्ता कैसे टूटता है!<break time=\"300ms\"/>b = a पर a और b दोनों [5, 6] को दिखाते हैं। फिर तीसरी line में a = a * 2 चलता है। यह एक बिल्कुल नई list [5, 6, 5, 6] बनाकर a को उस पर ले जाता है, जबकि b पुरानी [5, 6] पर ही रह जाता है!<break time=\"300ms\"/>अब दोनों अलग हो गए, इसलिए b.append(7) चलाने पर सिर्फ b [5, 6, 7] बनता है, और a [5, 6, 5, 6] ही रहता है।<break time=\"300ms\"/>समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch4-q11/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`b = a` par dono `[5, 6]` par point karte hain. Phir `a = a * 2` ek **BRAND-NEW list** `[5, 6, 5, 6]` banata hai aur label `a` ko us nayi list par move kar deta hai—jabki `b` original `[5, 6]` par hi rehta hai! Us line ke baad `a` aur `b` alag objects hain, toh `b.append(7)` SIRF `b` ko change karta hai (`[5, 6, 7]`)!",
+        "missing_basics": [
+          {
+            "term": "a = a * 2 vs a *= 2",
+            "explanation": "Careful! `a = a * 2` NAYI list banakar `a` ko rebind karta hai, jisse `b` ke saath alias toot jata hai. Jabki `a *= 2` IN PLACE mutate karta hai aur alias bana rehta hai!"
+          }
+        ],
+        "real_life_example": "Rebinding (`=`) vs in-place mutation (`.append()`, `*=`) samajhne se pata chalta hai ki kaunse operations aliased references ko affect karte hain.",
+        "funny_example": "`b = a` matlab do roommates ek hi apartment `[5, 6]` mein. `a = a * 2` matlab `a` apna saaman pack karke naye bade apartment `[5, 6, 5, 6]` mein shift ho gaya, aur `b` `[5, 6]` mein akela reh gaya!",
+        "exam_answer": "Exact Output:\n[5, 6, 5, 6]\n[5, 6]\n[5, 6, 5, 6]\n[5, 6, 7]\n\nExplanation:\n- Shuru mein a aur b same list [5, 6] ko refer karte hain.\n- Line 3 (`a = a * 2`) ek NAYI list [5, 6, 5, 6] banati hai aur variable `a` ko us par rebind karti hai.\n- `b` abhi bhi original [5, 6] par hai, toh dono alag ho jate hain.\n- Isliye `b.append(7)` sirf `b` ko [5, 6, 7] banata hai, `a` [5, 6, 5, 6] rehta hai.",
+        "key_points": [
+          "a = a * 2 nayi list banakar `a` ko rebind karta hai (b ke saath alias toot jata hai).",
+          "b original [5, 6] par point karta rehta hai.",
+          "b.append(7) sirf `b` ko modify karta hai -> [5, 6, 7], jabki `a` [5, 6, 5, 6] rehta hai."
+        ],
+        "game_explanations": {
+          "g1": "`a` ko naye object par rebind karne se `b` purane [5, 6] par hi reh jata hai.",
+          "g2": "b [5, 6, 7] ban jata hai.",
+          "g3": "False! Line 3 ke baad a aur b alag list objects par point karte hain."
+        },
+        "voice_script": "Dekho, rebinding alias ko kaise todti hai! b = a par dono a aur b [5, 6] par point karte hain. Phir line 3 par a = a * 2 chalta hai. Yeh ek brand-new list [5, 6, 5, 6] banakar a ko us par move kar deta hai, jabki b original [5, 6] par hi rehta hai! Ab dono alag objects hain, toh b.append(7) sirf b ko [5, 6, 7] banata hai aur a [5, 6, 5, 6] hi rehta hai. Samajh aaya? Ekdum crystal clear!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">rebinding</prosody> alias ko kaise todti hai!<break time=\"300ms\"/>b = a par dono a aur b [5, 6] par point karte hain. Phir line 3 par a = a * 2 chalta hai. Yeh ek brand-new list [5, 6, 5, 6] banakar a ko us par move kar deta hai, jabki b original [5, 6] par hi rehta hai!<break time=\"300ms\"/>Ab dono alag objects hain, toh b.append(7) sirf b ko [5, 6, 7] banata hai aur a [5, 6, 5, 6] hi rehta hai.<break time=\"300ms\"/>Samajh aaya? Ekdum crystal clear!</speak>",
+        "audio_file": "/audio/py-ch4-q11/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch4-q12",
@@ -641,7 +1607,9 @@
     "topic": "Tuple Unpacking Mismatch (ValueError)",
     "order": 12,
     "marks": null,
-    "prerequisites": ["py-ch4-q8"],
+    "prerequisites": [
+      "py-ch4-q8"
+    ],
     "question": "What happens when the following code is executed?\ntuple_a = (1, 2, 3)\nx, y = tuple_a\na) TypeError\nb) ValueError\nc) IndexError\nd) No error",
     "simple_explanation": "Unpacking tries to deal 3 values `(1, 2, 3)` into ONLY 2 variables `x, y`! Python refuses to guess what to drop and raises **`ValueError: too many values to unpack (expected 2)`**! (It's `ValueError`, NOT `TypeError` or `IndexError`!)",
     "missing_basics": [
@@ -663,7 +1631,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which exception does `a, b, c, d = (1, 2, 3)` (too few values) raise?",
-        "options": ["TypeError", "ValueError", "IndexError", "KeyError"],
+        "options": [
+          "TypeError",
+          "ValueError",
+          "IndexError",
+          "KeyError"
+        ],
         "answer_index": 1,
         "explanation": "Both too many and too few values during unpacking raise ValueError."
       },
@@ -678,7 +1651,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "How many variables are needed on the left to unpack (10, 20, 30, 40) without `*`? _____",
-        "acceptable_answers": ["4", "four"],
+        "acceptable_answers": [
+          "4",
+          "four"
+        ],
         "hint": "Match the number of elements.",
         "explanation": "4 elements require 4 variables."
       }
@@ -686,7 +1662,84 @@
     "video_file": "",
     "video_title": "Tuple Unpacking Mismatch = ValueError",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Tuple (1, 2, 3) tries pouring 3 values into 2 boxes (x, y); 3rd value overflows with ValueError.\nVoiceover: Trying to unpack 3 items `(1, 2, 3)` into just 2 variables `x, y`? Python won't guess which item to throw away! It immediately raises `ValueError: too many values to unpack`—not TypeError, not IndexError, ALWAYS ValueError! Match variable counts 1-to-1!"
+    "video_script": "Visual: Tuple (1, 2, 3) tries pouring 3 values into 2 boxes (x, y); 3rd value overflows with ValueError.\nVoiceover: Trying to unpack 3 items `(1, 2, 3)` into just 2 variables `x, y`? Python won't guess which item to throw away! It immediately raises `ValueError: too many values to unpack`—not TypeError, not IndexError, ALWAYS ValueError! Match variable counts 1-to-1!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Unpacking tries to deal 3 values `(1, 2, 3)` into ONLY 2 variables `x, y`! Python refuses to guess what to drop and raises **`ValueError: too many values to unpack (expected 2)`**! (It's `ValueError`, NOT `TypeError` or `IndexError`!)",
+        "missing_basics": [
+          {
+            "term": "Exact Unpacking Match (or Starred *rest)",
+            "explanation": "x, y, z = (1, 2, 3) needs 3 variables for 3 items (or x, *y = (1, 2, 3) puts [2, 3] into y)."
+          }
+        ],
+        "real_life_example": "Unpacking function return values like `lat, lon = get_coords()` catches bugs fast with `ValueError` if the tuple length changes.",
+        "funny_example": "Trying to squeeze 3 passengers into 2 seats (`x, y = (1, 2, 3)`) makes Python yell `ValueError: too many values to unpack`!",
+        "exam_answer": "Correct Option: b) ValueError\n\nExplanation:\n- tuple_a contains 3 elements, while only 2 target variables (x, y) are provided on the left.\n- Python raises `ValueError: too many values to unpack (expected 2)`.",
+        "key_points": [
+          "Unpacking requires the number of variables to match the tuple length.",
+          "Mismatch raises ValueError (not TypeError or IndexError).",
+          "x, y, z = tuple_a succeeds; x, y = tuple_a raises ValueError."
+        ],
+        "game_explanations": {
+          "g1": "Both too many and too few values during unpacking raise ValueError.",
+          "g2": "False! Python raises ValueError instead of silently dropping values.",
+          "g3": "4 elements require 4 variables."
+        },
+        "voice_script": "Let's see what happens when you try to unpack three values (1, 2, 3) into just two variables x and y. Python won't guess which value to throw away! Instead, it immediately raises a ValueError: too many values to unpack. Remember the exact error name—it's ValueError, not TypeError and not IndexError! Got it? Match your variable count to the tuple length one-to-one!",
+        "ssml": "<speak>Let's see what happens when you try to unpack three values (1, 2, 3) into just two variables x and y.<break time=\"300ms\"/>Python won't guess which value to throw away! Instead, it immediately raises a <prosody rate=\"92%\">ValueError</prosody>: too many values to unpack.<break time=\"300ms\"/>Remember the exact error name—it's ValueError, not TypeError and not IndexError!<break time=\"300ms\"/>Got it? Match your variable count to the tuple length one-to-one!</speak>",
+        "audio_file": "/audio/py-ch4-q12/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Unpacking 3 मानों `(1, 2, 3)` को सिर्फ 2 variables `x, y` में बाँटने की कोशिश करती है! Python अंदाज़ा लगाकर किसी मान को छोड़ता नहीं है, बल्कि **`ValueError: too many values to unpack (expected 2)`** देता है! (यह `ValueError` है, `TypeError` या `IndexError` नहीं!)",
+        "missing_basics": [
+          {
+            "term": "Exact Unpacking Match (or Starred *rest)",
+            "explanation": "x, y, z = (1, 2, 3) में 3 items के लिए 3 variables चाहिए (या x, *y = (1, 2, 3) से [2, 3] y में जाता है)।"
+          }
+        ],
+        "real_life_example": "`lat, lon = get_coords()` जैसे function return values को unpack करते समय लंबाई बदलने पर `ValueError` तुरंत गलती पकड़ लेता है।",
+        "funny_example": "2 सीटों में 3 सवारियाँ बिठाने (`x, y = (1, 2, 3)`) की कोशिश पर Python चिल्लाता है: `ValueError: too many values to unpack`!",
+        "exam_answer": "सही विकल्प: b) ValueError\n\nव्याख्या:\n- tuple_a में 3 तत्व हैं, जबकि बाईं ओर सिर्फ 2 variables (x, y) दिए गए हैं।\n- Python `ValueError: too many values to unpack (expected 2)` देता है।",
+        "key_points": [
+          "Unpacking के लिए variables की संख्या tuple की लंबाई के बराबर होनी चाहिए।",
+          "संख्या न मिलने पर ValueError आता है (TypeError या IndexError नहीं)।",
+          "x, y, z = tuple_a सही चलता है; x, y = tuple_a से ValueError आता है।"
+        ],
+        "game_explanations": {
+          "g1": "Unpacking में ज़्यादा या कम मान दोनों ही स्थितियों में ValueError आता है।",
+          "g2": "गलत! Python चुपचाप मान छोड़ने के बजाय ValueError देता है।",
+          "g3": "4 तत्वों के लिए 4 variables चाहिए।"
+        },
+        "voice_script": "देखो, जब आप तीन मानों (1, 2, 3) को सिर्फ दो variables x और y में unpack करने की कोशिश करते हो, तो क्या होता है। Python खुद से किसी नंबर को छोड़ेगा नहीं! वह तुरंत ValueError देगा: too many values to unpack। Error का सही नाम याद रखो—यह ValueError है, TypeError या IndexError नहीं! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, जब आप तीन मानों (1, 2, 3) को सिर्फ दो variables x और y में unpack करने की कोशिश करते हो, तो क्या होता है।<break time=\"300ms\"/>Python खुद से किसी नंबर को छोड़ेगा नहीं! वह तुरंत <prosody rate=\"92%\">ValueError</prosody> देगा: too many values to unpack।<break time=\"300ms\"/>Error का सही नाम याद रखो—यह ValueError है, TypeError या IndexError नहीं!<break time=\"300ms\"/>समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch4-q12/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Unpacking 3 values `(1, 2, 3)` ko SIRF 2 variables `x, y` mein daalne ki koshish karti hai! Python guess nahi karta ki kya drop kare, aur **`ValueError: too many values to unpack (expected 2)`** raise karta hai! (Yeh `ValueError` hai, `TypeError` ya `IndexError` NAHI!)",
+        "missing_basics": [
+          {
+            "term": "Exact Unpacking Match (or Starred *rest)",
+            "explanation": "x, y, z = (1, 2, 3) mein 3 items ke liye 3 variables chahiye (ya x, *y = (1, 2, 3) se [2, 3] y mein jata hai)."
+          }
+        ],
+        "real_life_example": "`lat, lon = get_coords()` jaise function return values unpack karte waqt agar tuple length badle toh `ValueError` turant bug pakad leta hai.",
+        "funny_example": "2 seats mein 3 passengers bithane (`x, y = (1, 2, 3)`) par Python chillata hai `ValueError: too many values to unpack`!",
+        "exam_answer": "Correct Option: b) ValueError\n\nExplanation:\n- tuple_a mein 3 elements hain, jabki left side par sirf 2 target variables (x, y) diye gaye hain.\n- Python `ValueError: too many values to unpack (expected 2)` raise karta hai.",
+        "key_points": [
+          "Unpacking ke liye variables ki count tuple length se match honi chahiye.",
+          "Mismatch par ValueError aata hai (TypeError ya IndexError nahi).",
+          "x, y, z = tuple_a succeed hota hai; x, y = tuple_a ValueError raise karta hai."
+        ],
+        "game_explanations": {
+          "g1": "Unpacking mein too many aur too few dono values par ValueError aata hai.",
+          "g2": "False! Python silently values drop karne ke bajay ValueError raise karta hai.",
+          "g3": "4 elements ke liye 4 variables chahiye."
+        },
+        "voice_script": "Dekho, jab aap teen values (1, 2, 3) ko sirf do variables x aur y mein unpack karte ho toh kya hota hai. Python khud se kisi value ko drop nahi karta! Woh turant ValueError raise karta hai: too many values to unpack. Exact error name yaad rakhna—yeh ValueError hai, TypeError ya IndexError nahi! Samajh aaya? Easy hai!",
+        "ssml": "<speak>Dekho, jab aap teen values (1, 2, 3) ko sirf do variables x aur y mein unpack karte ho toh kya hota hai.<break time=\"300ms\"/>Python khud se kisi value ko drop nahi karta! Woh turant <prosody rate=\"92%\">ValueError</prosody> raise karta hai: too many values to unpack.<break time=\"300ms\"/>Exact error name yaad rakhna—yeh ValueError hai, TypeError ya IndexError nahi!<break time=\"300ms\"/>Samajh aaya? Easy hai!</speak>",
+        "audio_file": "/audio/py-ch4-q12/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch4-q13",
@@ -696,7 +1749,9 @@
     "topic": "Single-Element Tuple Syntax (5,)",
     "order": 13,
     "marks": null,
-    "prerequisites": ["py-ch4-q8"],
+    "prerequisites": [
+      "py-ch4-q8"
+    ],
     "question": "Which of the following creates a tuple with a single item?\na) (5)\nb) (5,)\nc) [5]\nd) {5}",
     "simple_explanation": "Parentheses around `(5)` just act like regular math brackets—so `(5)` is ONLY an `int` (`5`)! It is the **trailing comma** `,` that actually makes a tuple in Python! So `(5,)` creates a 1-item tuple!",
     "missing_basics": [
@@ -719,10 +1774,22 @@
         "type": "match",
         "prompt": "Match each Python literal to its actual data type",
         "pairs": [
-          { "left": "(5)", "right": "int" },
-          { "left": "(5,)", "right": "tuple" },
-          { "left": "[5]", "right": "list" },
-          { "left": "{5}", "right": "set" }
+          {
+            "left": "(5)",
+            "right": "int"
+          },
+          {
+            "left": "(5,)",
+            "right": "tuple"
+          },
+          {
+            "left": "[5]",
+            "right": "list"
+          },
+          {
+            "left": "{5}",
+            "right": "set"
+          }
         ],
         "explanation": "Notice the trailing comma makes all the difference for a 1-item tuple!"
       },
@@ -737,7 +1804,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "To make `x = (\"hi\")` a 1-item tuple instead of a string, add a trailing _____: `(\"hi\",)`.",
-        "acceptable_answers": ["comma", ","],
+        "acceptable_answers": [
+          "comma",
+          ","
+        ],
         "hint": "Punctuation after \"hi\".",
         "explanation": "The trailing comma makes it a tuple."
       }
@@ -745,7 +1815,84 @@
     "video_file": "",
     "video_title": "The Famous (5,) Single-Item Tuple Comma",
     "video_duration_seconds": 30,
-    "video_script": "Visual: (5) shows <class 'int'>, [5] shows list, {5} shows set, and adding a tiny comma (5,) flips type to <class 'tuple'>.\nVoiceover: Pop quiz: what is `(5)` in Python? NOT a tuple—it's just the integer 5 in math brackets! To make a 1-item tuple, it's the comma that counts, not the parentheses: write `(5,)`! And remember: `[5]` is a list, `{5}` is a set!"
+    "video_script": "Visual: (5) shows <class 'int'>, [5] shows list, {5} shows set, and adding a tiny comma (5,) flips type to <class 'tuple'>.\nVoiceover: Pop quiz: what is `(5)` in Python? NOT a tuple—it's just the integer 5 in math brackets! To make a 1-item tuple, it's the comma that counts, not the parentheses: write `(5,)`! And remember: `[5]` is a list, `{5}` is a set!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Parentheses around `(5)` just act like regular math brackets—so `(5)` is ONLY an `int` (`5`)! It is the **trailing comma** `,` that actually makes a tuple in Python! So `(5,)` creates a 1-item tuple!",
+        "missing_basics": [
+          {
+            "term": "Bracket Types in Python",
+            "explanation": "(5) = int 5; (5,) = tuple; [5] = list; {5} = set; {} = empty dict."
+          }
+        ],
+        "real_life_example": "Passing a 1-element parameter tuple to SQLite/MySQL queries (`cursor.execute(sql, (user_id,))`) REQUIRES that trailing comma `(user_id,)`!",
+        "funny_example": "The single-element tuple comma `(5,)` is famous for breaking database queries—forget the comma and Python sees plain `(5)` and crashes!",
+        "exam_answer": "Correct Option: b) (5,)\n\nTypes of each option:\n- a) (5)  -> <class 'int'> (parentheses act as grouping)\n- b) (5,) -> <class 'tuple'> (trailing comma creates a 1-element tuple)\n- c) [5]  -> <class 'list'>\n- d) {5}  -> <class 'set'>",
+        "key_points": [
+          "A trailing comma is mandatory for a 1-element tuple: (5,).",
+          "(5) without a comma is just integer 5.",
+          "[5] is a list; {5} is a set."
+        ],
+        "game_explanations": {
+          "g1": "Notice the trailing comma makes all the difference for a 1-item tuple!",
+          "g2": "False! type((5)) returns <class 'int'>.",
+          "g3": "The trailing comma makes it a tuple."
+        },
+        "voice_script": "Let's see a classic Python quiz question: which one creates a single-item tuple? Careful—(5) without a comma is NOT a tuple! Python treats those parentheses like math grouping, so (5) is just the integer 5. It's the trailing comma that makes a tuple, so (5,) is the one-item tuple! Meanwhile, [5] is a list, and {5} is a set. Got it? Never forget that trailing comma!",
+        "ssml": "<speak>Let's see a classic Python quiz question: which one creates a <prosody rate=\"92%\">single-item tuple</prosody>?<break time=\"300ms\"/>Careful—(5) without a comma is NOT a tuple! Python treats those parentheses like math grouping, so (5) is just the integer 5. It's the <prosody rate=\"92%\">trailing comma</prosody> that makes a tuple, so (5,) is the one-item tuple!<break time=\"300ms\"/>Meanwhile, [5] is a list, and {5} is a set.<break time=\"300ms\"/>Got it? Never forget that trailing comma!</speak>",
+        "audio_file": "/audio/py-ch4-q13/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`(5)` के चारों ओर लगे कोष्ठक सिर्फ सामान्य math brackets की तरह काम करते हैं—इसलिए `(5)` सिर्फ एक `int` (`5`) है! Python में असल में **आखिरी comma** `,` ही tuple बनाता है! इसलिए `(5,)` एक 1-item वाला tuple बनाता है!",
+        "missing_basics": [
+          {
+            "term": "Bracket Types in Python",
+            "explanation": "(5) = int 5; (5,) = tuple; [5] = list; {5} = set; {} = खाली dict।"
+          }
+        ],
+        "real_life_example": "SQLite/MySQL queries में 1-element parameter tuple भेजते समय (`cursor.execute(sql, (user_id,))`) वह आखिरी comma `(user_id,)` लगाना ज़रूरी होता है!",
+        "funny_example": "Single-element tuple का comma `(5,)` database queries तोड़ने के लिए मशहूर है—comma भूलते ही Python इसे सादा `(5)` समझकर crash हो जाता है!",
+        "exam_answer": "सही विकल्प: b) (5,)\n\nहर विकल्प का Type:\n- a) (5)  -> <class 'int'> (कोष्ठक सिर्फ grouping के लिए हैं)\n- b) (5,) -> <class 'tuple'> (आखिरी comma 1-element tuple बनाता है)\n- c) [5]  -> <class 'list'>\n- d) {5}  -> <class 'set'>",
+        "key_points": [
+          "1-element tuple के लिए आखिरी comma अनिवार्य है: (5,)।",
+          "बिना comma के (5) सिर्फ integer 5 है।",
+          "[5] एक list है; {5} एक set है।"
+        ],
+        "game_explanations": {
+          "g1": "ध्यान दें, 1-item tuple के लिए आखिरी comma ही सारा फर्क लाता है!",
+          "g2": "गलत! type((5)) से <class 'int'> मिलता है।",
+          "g3": "आखिरी comma ही इसे tuple बनाता है।"
+        },
+        "voice_script": "देखो, यह Python का एक बहुत मशहूर सवाल है: इनमें से कौन सा एक-item वाला tuple बनाता है? ध्यान रहे—बिना comma वाला (5) tuple नहीं है! Python उसे सिर्फ math के bracket वाला integer 5 मानता है। असल में tuple बनाने का काम आखिरी comma करता है, इसलिए (5,) ही सही जवाब है! वहीं [5] एक list है और {5} एक set है। समझ आया? वह छोटा सा comma मत भूलना!",
+        "ssml": "<speak>देखो, यह Python का एक बहुत मशहूर सवाल है: इनमें से कौन सा <prosody rate=\"92%\">एक-item वाला tuple</prosody> बनाता है?<break time=\"300ms\"/>ध्यान रहे—बिना comma वाला (5) tuple नहीं है! Python उसे सिर्फ math के bracket वाला integer 5 मानता है। असल में tuple बनाने का काम <prosody rate=\"92%\">आखिरी comma</prosody> करता है, इसलिए (5,) ही सही जवाब है!<break time=\"300ms\"/>वहीं [5] एक list है और {5} एक set है।<break time=\"300ms\"/>समझ आया? वह छोटा सा comma मत भूलना!</speak>",
+        "audio_file": "/audio/py-ch4-q13/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`(5)` ke around parentheses sirf regular math brackets ki tarah kaam karte hain—toh `(5)` SIRF ek `int` (`5`) hai! Python mein actually **trailing comma** `,` hi tuple banata hai! Isliye `(5,)` ek 1-item tuple banata hai!",
+        "missing_basics": [
+          {
+            "term": "Bracket Types in Python",
+            "explanation": "(5) = int 5; (5,) = tuple; [5] = list; {5} = set; {} = empty dict."
+          }
+        ],
+        "real_life_example": "SQLite/MySQL queries mein 1-element parameter tuple pass karne ke liye (`cursor.execute(sql, (user_id,))`) trailing comma `(user_id,)` REQUIRED hota hai!",
+        "funny_example": "Single-element tuple comma `(5,)` database queries todne ke liye famous hai—comma bhoolo aur Python plain `(5)` dekhkar crash kar deta hai!",
+        "exam_answer": "Correct Option: b) (5,)\n\nHar option ka type:\n- a) (5)  -> <class 'int'> (parentheses grouping ke liye hain)\n- b) (5,) -> <class 'tuple'> (trailing comma 1-element tuple banata hai)\n- c) [5]  -> <class 'list'>\n- d) {5}  -> <class 'set'>",
+        "key_points": [
+          "1-element tuple ke liye trailing comma mandatory hai: (5,).",
+          "Bina comma ke (5) sirf integer 5 hai.",
+          "[5] ek list hai; {5} ek set hai."
+        ],
+        "game_explanations": {
+          "g1": "Dhyan do, 1-item tuple ke liye trailing comma hi saara difference banata hai!",
+          "g2": "False! type((5)) <class 'int'> return karta hai.",
+          "g3": "Trailing comma hi ise tuple banata hai."
+        },
+        "voice_script": "Dekho, ek classic Python quiz question: inmein se kaunsa single-item tuple banata hai? Careful—bina comma wala (5) tuple NAHI hai! Python un parentheses ko math grouping samajhta hai, toh (5) sirf integer 5 hai. Tuple banane ka kaam trailing comma karta hai, isliye (5,) hi 1-item tuple hai! Jabki [5] list hai aur {5} set hai. Samajh aaya? Trailing comma kabhi mat bhoolna!",
+        "ssml": "<speak>Dekho, ek classic Python quiz question: inmein se kaunsa <prosody rate=\"92%\">single-item tuple</prosody> banata hai?<break time=\"300ms\"/>Careful—bina comma wala (5) tuple NAHI hai! Python un parentheses ko math grouping samajhta hai, toh (5) sirf integer 5 hai. Tuple banane ka kaam <prosody rate=\"92%\">trailing comma</prosody> karta hai, isliye (5,) hi 1-item tuple hai!<break time=\"300ms\"/>Jabki [5] list hai aur {5} set hai.<break time=\"300ms\"/>Samajh aaya? Trailing comma kabhi mat bhoolna!</speak>",
+        "audio_file": "/audio/py-ch4-q13/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch4-q14",
@@ -755,7 +1902,9 @@
     "topic": "Tuple Packing Without Parentheses (b = 10,)",
     "order": 14,
     "marks": null,
-    "prerequisites": ["py-ch4-q13"],
+    "prerequisites": [
+      "py-ch4-q13"
+    ],
     "question": "Predict the output of the following code:\nb = 10,\nprint(type(b))\na) <class 'int'>\nb) <class 'tuple'>\nc) <class 'list'>\nd) Error",
     "simple_explanation": "Because Python creates tuples using **commas** (parentheses are optional!), writing `b = 10,` packs `10` into a 1-element tuple `(10,)`! So `type(b)` prints `<class 'tuple'>`!",
     "missing_basics": [
@@ -777,7 +1926,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "What is `type(1, 2)`? Wait: what is `type(x)` after `x = 1, 2`?",
-        "options": ["<class 'int'>", "<class 'tuple'>", "<class 'list'>", "SyntaxError"],
+        "options": [
+          "<class 'int'>",
+          "<class 'tuple'>",
+          "<class 'list'>",
+          "SyntaxError"
+        ],
         "answer_index": 1,
         "explanation": "x = 1, 2 packs 1 and 2 into the tuple (1, 2)."
       },
@@ -792,7 +1946,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "After `b = 10,`, what is `len(b)`? _____",
-        "acceptable_answers": ["1", "one"],
+        "acceptable_answers": [
+          "1",
+          "one"
+        ],
         "hint": "How many elements are in (10,)?",
         "explanation": "(10,) has 1 element."
       }
@@ -800,7 +1957,84 @@
     "video_file": "",
     "video_title": "Commas Make Tuples: Why b = 10, Is a Tuple",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Line `b = 10,` highlights the trailing comma morphing into `(10,)` with badge `<class 'tuple'>`.\nVoiceover: Look closely at `b = 10,`—there's a tiny comma after 10! In Python, commas make tuples, even without parentheses! So `b = 10,` packs 10 into `(10,)`, and `type(b)` prints `<class 'tuple'>`! Cool for `return a, b`, sneaky bug if you leave a stray comma by mistake!"
+    "video_script": "Visual: Line `b = 10,` highlights the trailing comma morphing into `(10,)` with badge `<class 'tuple'>`.\nVoiceover: Look closely at `b = 10,`—there's a tiny comma after 10! In Python, commas make tuples, even without parentheses! So `b = 10,` packs 10 into `(10,)`, and `type(b)` prints `<class 'tuple'>`! Cool for `return a, b`, sneaky bug if you leave a stray comma by mistake!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Because Python creates tuples using **commas** (parentheses are optional!), writing `b = 10,` packs `10` into a 1-element tuple `(10,)`! So `type(b)` prints `<class 'tuple'>`!",
+        "missing_basics": [
+          {
+            "term": "Accidental Trailing Comma Bug",
+            "explanation": "Leaving a stray trailing comma at the end of a line like `x = 10,` silently turns `x` into a tuple instead of an int!"
+          }
+        ],
+        "real_life_example": "Returning multiple values like `return total, count` in Python doesn't even need parentheses—the comma automatically packs them into a tuple!",
+        "funny_example": "One stray comma on `price = 99,` turns your integer into `(99,)`—and then `price + 1` crashes later leaving you staring at the screen for 20 minutes!",
+        "exam_answer": "Correct Option: b) <class 'tuple'>\n\nExplanation:\n- In Python, commas (not parentheses) define a tuple.\n- `b = 10,` packs the single value 10 into the tuple `(10,)`.\n- Hence `type(b)` outputs `<class 'tuple'>`.",
+        "key_points": [
+          "Commas alone create tuples (parentheses are optional in packing).",
+          "b = 10, equals (10,), whose type is <class 'tuple'>.",
+          "Watch out for accidental trailing commas on assignments!"
+        ],
+        "game_explanations": {
+          "g1": "x = 1, 2 packs 1 and 2 into the tuple (1, 2).",
+          "g2": "False! Commas create tuples (e.g. b = 10, or a = 1, 2, 3), though parentheses are needed for empty () or nested/clear expressions.",
+          "g3": "(10,) has 1 element."
+        },
+        "voice_script": "Let's see a sneaky one-line Python puzzle: b = 10, with a tiny comma at the end! Because commas—not parentheses—create tuples in Python, that trailing comma packs 10 into a single-item tuple (10,). So type(b) prints class tuple! That's super handy when returning multiple values like return a, b, though an accidental trailing comma on a normal variable can be a tricky bug. Got it? Watch out for stray commas!",
+        "ssml": "<speak>Let's see a sneaky one-line Python puzzle: b = 10, with a tiny comma at the end!<break time=\"300ms\"/>Because <prosody rate=\"92%\">commas</prosody>—not parentheses—create tuples in Python, that trailing comma packs 10 into a single-item tuple (10,). So type(b) prints <prosody rate=\"92%\">class tuple</prosody>!<break time=\"300ms\"/>That's super handy when returning multiple values like return a, b, though an accidental trailing comma on a normal variable can be a tricky bug.<break time=\"300ms\"/>Got it? Watch out for stray commas!</speak>",
+        "audio_file": "/audio/py-ch4-q14/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "क्योंकि Python में tuples **commas** से बनते हैं (कोष्ठक वैकल्पिक हैं!), `b = 10,` लिखने पर `10` एक 1-element tuple `(10,)` में pack हो जाता है! इसलिए `type(b)` `<class 'tuple'>` print करता है!",
+        "missing_basics": [
+          {
+            "term": "Accidental Trailing Comma Bug",
+            "explanation": "Line के अंत में `x = 10,` जैसा भटका हुआ comma छोड़ देने से `x` चुपचाप int के बजाय tuple बन जाता है!"
+          }
+        ],
+        "real_life_example": "Python में `return total, count` लिखकर एक साथ कई मान लौटाने के लिए कोष्ठक की ज़रूरत नहीं पड़ती—comma उन्हें अपने-आप tuple बना देता है!",
+        "funny_example": "`price = 99,` के अंत में गलती से लगा एक comma आपके integer को `(99,)` बना देता है—और फिर आगे `price + 1` crash हो जाता है!",
+        "exam_answer": "सही विकल्प: b) <class 'tuple'>\n\nव्याख्या:\n- Python में कोष्ठक नहीं, बल्कि commas tuple बनाते हैं।\n- `b = 10,` अकेले मान 10 को tuple `(10,)` में pack कर देता है।\n- इसलिए `type(b)` का output `<class 'tuple'>` आता है।",
+        "key_points": [
+          "सिर्फ commas ही tuples बनाते हैं (packing में कोष्ठक वैकल्पिक हैं)।",
+          "b = 10, बराबर है (10,) के, जिसका type <class 'tuple'> है।",
+          "Assignments के अंत में गलती से लगने वाले comma से सावधान रहें!"
+        ],
+        "game_explanations": {
+          "g1": "x = 1, 2 से 1 और 2 tuple (1, 2) में pack हो जाते हैं।",
+          "g2": "गलत! Commas ही tuples बनाते हैं (जैसे b = 10, या a = 1, 2, 3), हालांकि खाली () के लिए कोष्ठक ज़रूरी हैं।",
+          "g3": "(10,) में 1 तत्व है।"
+        },
+        "voice_script": "देखो, यह एक लाइन की मज़ेदार पहेली है: b = 10, जहाँ 10 के ठीक बाद एक छोटा सा comma है! क्योंकि Python में कोष्ठक नहीं बल्कि commas tuple बनाते हैं, वह आखिरी comma 10 को एक-item वाले tuple (10,) में pack कर देता है। इसलिए type(b) class tuple print करेगा! यह return a, b जैसे कामों में बहुत उपयोगी है, बस गलती से किसी variable के पीछे comma मत छोड़ देना। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, यह एक लाइन की मज़ेदार पहेली है: b = 10, जहाँ 10 के ठीक बाद एक छोटा सा comma है!<break time=\"300ms\"/>क्योंकि Python में कोष्ठक नहीं बल्कि <prosody rate=\"92%\">commas</prosody> tuple बनाते हैं, वह आखिरी comma 10 को एक-item वाले tuple (10,) में pack कर देता है। इसलिए type(b) <prosody rate=\"92%\">class tuple</prosody> print करेगा!<break time=\"300ms\"/>यह return a, b जैसे कामों में बहुत उपयोगी है, बस गलती से किसी variable के पीछे comma मत छोड़ देना।<break time=\"300ms\"/>समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch4-q14/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Kyunki Python **commas** use karke tuples banata hai (parentheses optional hain!), `b = 10,` likhne par `10` ek 1-element tuple `(10,)` mein pack ho jata hai! Toh `type(b)` `<class 'tuple'>` print karta hai!",
+        "missing_basics": [
+          {
+            "term": "Accidental Trailing Comma Bug",
+            "explanation": "Line ke end mein `x = 10,` jaisa stray comma chhod dene par `x` silently int ke bajay tuple ban jata hai!"
+          }
+        ],
+        "real_life_example": "Python mein `return total, count` jaise multiple values return karne ke liye parentheses ki zaroorat nahi—comma automatically unhe tuple mein pack kar deta hai!",
+        "funny_example": "`price = 99,` par ek stray comma aapke integer ko `(99,)` bana deta hai—aur phir `price + 1` baad mein crash ho jata hai!",
+        "exam_answer": "Correct Option: b) <class 'tuple'>\n\nExplanation:\n- Python mein commas (parentheses nahi) tuple define karte hain.\n- `b = 10,` single value 10 ko tuple `(10,)` mein pack karta hai.\n- Isliye `type(b)` `<class 'tuple'>` output karta hai.",
+        "key_points": [
+          "Sirf commas hi tuples banate hain (packing mein parentheses optional hain).",
+          "b = 10, equal hai (10,) ke, jiska type <class 'tuple'> hai.",
+          "Assignments par accidental trailing commas se bachkar raho!"
+        ],
+        "game_explanations": {
+          "g1": "x = 1, 2 1 aur 2 ko tuple (1, 2) mein pack karta hai.",
+          "g2": "False! Commas tuples banate hain (e.g. b = 10, ya a = 1, 2, 3), halanki empty () ke liye parentheses chahiye.",
+          "g3": "(10,) mein 1 element hai."
+        },
+        "voice_script": "Dekho, ek sneaky one-line Python puzzle: b = 10, end mein ek chhote se comma ke saath! Kyunki Python mein parentheses nahi balki commas tuple banate hain, woh trailing comma 10 ko ek single-item tuple (10,) mein pack kar deta hai. Toh type(b) class tuple print karega! return a, b mein yeh bahut cool hai, bas galti se kisi normal variable par comma mat chhod dena. Samajh aaya? Ekdum clear!",
+        "ssml": "<speak>Dekho, ek sneaky one-line Python puzzle: b = 10, end mein ek chhote se comma ke saath!<break time=\"300ms\"/>Kyunki Python mein parentheses nahi balki <prosody rate=\"92%\">commas</prosody> tuple banate hain, woh trailing comma 10 ko ek single-item tuple (10,) mein pack kar deta hai. Toh type(b) <prosody rate=\"92%\">class tuple</prosody> print karega!<break time=\"300ms\"/>return a, b mein yeh bahut cool hai, bas galti se kisi normal variable par comma mat chhod dena.<break time=\"300ms\"/>Samajh aaya? Ekdum clear!</speak>",
+        "audio_file": "/audio/py-ch4-q14/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch4-q15",
@@ -810,7 +2044,10 @@
     "topic": "Tuple Creation, Immutability, Packing & Unpacking",
     "order": 15,
     "marks": null,
-    "prerequisites": ["py-ch4-q12", "py-ch4-q14"],
+    "prerequisites": [
+      "py-ch4-q12",
+      "py-ch4-q14"
+    ],
     "question": "Explain how a tuple is created, including a tuple with a single item. Explain tuple immutability, packing and unpacking with an example. What error occurs when the number of variables does not match the number of items?",
     "simple_explanation": "Create a tuple with parentheses `(5, 'Six', 2, 8.2)`, or a trailing comma for 1 item `(1,)`. Tuples are **immutable**—you can't edit elements (`t[0] = 9` raises `TypeError`). **Packing** bundles values together (`t = 1, 2, 3`); **unpacking** splits them back into variables (`a, b, c = ('R', 'e', 'd')`); and a count mismatch raises **`ValueError`**!",
     "missing_basics": [
@@ -834,9 +2071,18 @@
         "type": "match",
         "prompt": "Match each tuple error to what triggers it",
         "pairs": [
-          { "left": "t[0] = 99", "right": "TypeError (immutable)" },
-          { "left": "x, y = (1, 2, 3)", "right": "ValueError (unpacking mismatch)" },
-          { "left": "t.append(4)", "right": "AttributeError (no append on tuple)" }
+          {
+            "left": "t[0] = 99",
+            "right": "TypeError (immutable)"
+          },
+          {
+            "left": "x, y = (1, 2, 3)",
+            "right": "ValueError (unpacking mismatch)"
+          },
+          {
+            "left": "t.append(4)",
+            "right": "AttributeError (no append on tuple)"
+          }
         ],
         "explanation": "Three distinct errors every Python student should recognize."
       },
@@ -851,7 +2097,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Putting `1, 2, 3` into a single tuple `t = 1, 2, 3` is called tuple _____.",
-        "acceptable_answers": ["packing"],
+        "acceptable_answers": [
+          "packing"
+        ],
         "hint": "Opposite of unpacking.",
         "explanation": "Grouping values into a tuple is called packing."
       }
@@ -859,7 +2107,87 @@
     "video_file": "",
     "video_title": "Tuples Complete: Creation, Packing, Unpacking & Errors",
     "video_duration_seconds": 45,
-    "video_script": "Visual: (1,) created -> TypeError on t[0]=99 -> packing `1, 2, 3` -> unpacking `s_1, s_2, s_3 = ('R','e','d')` -> ValueError on mismatch.\nVoiceover: Everything about Python tuples in 40 seconds! Create with parentheses, and remember a 1-item tuple MUST have a comma: `(1,)`. Tuples are immutable—try `t[0] = 99` and get a `TypeError`. Packing bundles values like `1, 2, 3` into `(1, 2, 3)`. Unpacking splits `('R', 'e', 'd')` into `s_1, s_2, s_3`—and if the counts don't match, you get a `ValueError`!"
+    "video_script": "Visual: (1,) created -> TypeError on t[0]=99 -> packing `1, 2, 3` -> unpacking `s_1, s_2, s_3 = ('R','e','d')` -> ValueError on mismatch.\nVoiceover: Everything about Python tuples in 40 seconds! Create with parentheses, and remember a 1-item tuple MUST have a comma: `(1,)`. Tuples are immutable—try `t[0] = 99` and get a `TypeError`. Packing bundles values like `1, 2, 3` into `(1, 2, 3)`. Unpacking splits `('R', 'e', 'd')` into `s_1, s_2, s_3`—and if the counts don't match, you get a `ValueError`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Create a tuple with parentheses `(5, 'Six', 2, 8.2)`, or a trailing comma for 1 item `(1,)`. Tuples are **immutable**—you can't edit elements (`t[0] = 9` raises `TypeError`). **Packing** bundles values together (`t = 1, 2, 3`); **unpacking** splits them back into variables (`a, b, c = ('R', 'e', 'd')`); and a count mismatch raises **`ValueError`**!",
+        "missing_basics": [
+          {
+            "term": "Why Use Tuples Instead of Lists?",
+            "explanation": "Tuples protect fixed data (coordinates, RGB colors, DB records) from accidental edits, use slightly less memory, and can be dictionary keys!"
+          }
+        ],
+        "real_life_example": "Swapping two variables `a, b = b, a` in Python literally packs `(b, a)` into a tuple and unpacks it into `a, b` in one line!",
+        "funny_example": "Lists are erasable whiteboards; tuples are laminated cards—once packed, `t[0] = 99` gets rejected with `TypeError`!",
+        "exam_answer": "1. Creation:\n   - Multi-item: t = (5, \"Six\", 2, 8.2)\n   - Single-item: single = (1,)  # trailing comma required; type is <class 'tuple'>\n2. Immutability:\n   Items cannot be changed in place. Trying t[0] = 99 raises:\n   TypeError: 'tuple' object does not support item assignment.\n3. Packing & Unpacking:\n   - Packing: packed = 1, 2, 3  -> (1, 2, 3)\n   - Unpacking: s_1, s_2, s_3 = ('R', 'e', 'd') -> s_1 = 'R', s_2 = 'e', s_3 = 'd'\n4. Mismatch Error:\n   If variable count != tuple length, Python raises ValueError.",
+        "key_points": [
+          "Single-item tuple needs a trailing comma: (1,).",
+          "Tuples are immutable -> item assignment raises TypeError.",
+          "Packing bundles values into a tuple; unpacking assigns them to variables.",
+          "Variable count mismatch on unpacking raises ValueError."
+        ],
+        "game_explanations": {
+          "g1": "Three distinct errors every Python student should recognize.",
+          "g2": "True! Each variable receives the matching tuple element.",
+          "g3": "Grouping values into a tuple is called packing."
+        },
+        "voice_script": "Let's wrap up everything you need to know about tuples! Create multi-item tuples with parentheses, and for a single-item tuple always include a trailing comma like (1,). Tuples are immutable—if you try t[0] = 99, Python raises a TypeError. Packing means bundling values together like 1, 2, 3 into a tuple. Unpacking splits them back out into variables like s_1, s_2, s_3 = ('R', 'e', 'd'). And if the variable count doesn't match the tuple length, you get a ValueError! Got it? Know TypeError versus ValueError and you're golden!",
+        "ssml": "<speak>Let's wrap up everything you need to know about <prosody rate=\"92%\">tuples</prosody>!<break time=\"300ms\"/>Create multi-item tuples with parentheses, and for a single-item tuple always include a trailing comma like (1,). Tuples are <prosody rate=\"92%\">immutable</prosody>—if you try t[0] = 99, Python raises a TypeError.<break time=\"300ms\"/>Packing means bundling values together like 1, 2, 3 into a tuple. Unpacking splits them back out into variables like s_1, s_2, s_3 = ('R', 'e', 'd'). And if the variable count doesn't match the tuple length, you get a <prosody rate=\"92%\">ValueError</prosody>!<break time=\"300ms\"/>Got it? Know TypeError versus ValueError and you're golden!</speak>",
+        "audio_file": "/audio/py-ch4-q15/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "कोष्ठक से `(5, 'Six', 2, 8.2)` जैसा tuple बनाएँ, या 1 item के लिए आखिरी comma `(1,)` लगाएँ। Tuples **immutable** होते हैं—आप elements बदल नहीं सकते (`t[0] = 9` पर `TypeError` आता है)। **Packing** मानों को एक साथ बाँधती है (`t = 1, 2, 3`); **unpacking** उन्हें वापस variables में बाँटती है (`a, b, c = ('R', 'e', 'd')`); और गिनती न मिलने पर **`ValueError`** आता है!",
+        "missing_basics": [
+          {
+            "term": "Why Use Tuples Instead of Lists?",
+            "explanation": "Tuples तय data (coordinates, RGB colors, DB records) को गलती से बदलने से बचाते हैं, थोड़ी कम memory लेते हैं, और dictionary keys बन सकते हैं!"
+          }
+        ],
+        "real_life_example": "Python में `a, b = b, a` से दो variables swap करना असल में `(b, a)` को tuple में pack करके `a, b` में unpack करना ही है!",
+        "funny_example": "Lists मिटाने योग्य whiteboard हैं; tuples laminated cards हैं—एक बार pack होने पर `t[0] = 99` करने पर `TypeError` मिल जाता है!",
+        "exam_answer": "1. निर्माण:\n   - Multi-item: t = (5, \"Six\", 2, 8.2)\n   - Single-item: single = (1,)  # आखिरी comma ज़रूरी; type <class 'tuple'>\n2. Immutability:\n   Items को जगह पर बदला नहीं जा सकता। t[0] = 99 करने पर:\n   TypeError: 'tuple' object does not support item assignment आता है।\n3. Packing और Unpacking:\n   - Packing: packed = 1, 2, 3  -> (1, 2, 3)\n   - Unpacking: s_1, s_2, s_3 = ('R', 'e', 'd') -> s_1 = 'R', s_2 = 'e', s_3 = 'd'\n4. Mismatch Error:\n   अगर variables की संख्या != tuple की लंबाई, तो ValueError आता है।",
+        "key_points": [
+          "Single-item tuple में आखिरी comma ज़रूरी है: (1,)।",
+          "Tuples immutable हैं -> item assignment पर TypeError आता है।",
+          "Packing मानों को tuple में जोड़ती है; unpacking उन्हें variables में बाँटती है।",
+          "Unpacking में गिनती न मिलने पर ValueError आता है।"
+        ],
+        "game_explanations": {
+          "g1": "तीन अलग-अलग errors जिन्हें हर Python छात्र को पहचानना चाहिए।",
+          "g2": "सही! हर variable को उससे मिलता हुआ tuple element मिल जाता है।",
+          "g3": "मानों को एक tuple में समेटने को packing कहते हैं।"
+        },
+        "voice_script": "देखो, tuples की पूरी कहानी एक साथ समझ लो! एक से ज़्यादा items के लिए कोष्ठक लगाओ, और एक-item वाले tuple के लिए आखिरी comma ज़रूर लगाओ जैसे (1,)। Tuples immutable होते हैं—अगर t[0] = 99 लिखोगे तो TypeError आएगा। Packing का मतलब कई मानों को एक tuple में बाँधना है, जैसे 1, 2, 3। Unpacking उन्हें वापस अलग variables में बाँटती है। और अगर गिनती बराबर न हो, तो ValueError आता है! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">tuples</prosody> की पूरी कहानी एक साथ समझ लो!<break time=\"300ms\"/>एक से ज़्यादा items के लिए कोष्ठक लगाओ, और एक-item वाले tuple के लिए आखिरी comma ज़रूर लगाओ जैसे (1,)। Tuples <prosody rate=\"92%\">immutable</prosody> होते हैं—अगर t[0] = 99 लिखोगे तो TypeError आएगा।<break time=\"300ms\"/>Packing का मतलब कई मानों को एक tuple में बाँधना है, जैसे 1, 2, 3। Unpacking उन्हें वापस अलग variables में बाँटती है। और अगर गिनती बराबर न हो, तो <prosody rate=\"92%\">ValueError</prosody> आता है!<break time=\"300ms\"/>समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch4-q15/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Parentheses `(5, 'Six', 2, 8.2)` se tuple banao, ya 1 item ke liye trailing comma `(1,)` lagao. Tuples **immutable** hain—elements edit nahi kar sakte (`t[0] = 9` par `TypeError` aata hai). **Packing** values ko bundle karti hai (`t = 1, 2, 3`); **unpacking** unhe variables mein split karti hai (`a, b, c = ('R', 'e', 'd')`); aur count mismatch par **`ValueError`** aata hai!",
+        "missing_basics": [
+          {
+            "term": "Why Use Tuples Instead of Lists?",
+            "explanation": "Tuples fixed data (coordinates, RGB colors, DB records) ko accidental edits se bachate hain, thodi kam memory lete hain, aur dictionary keys ban sakte hain!"
+          }
+        ],
+        "real_life_example": "Python mein `a, b = b, a` se do variables swap karna literally `(b, a)` ko tuple mein pack karke `a, b` mein unpack karna hai!",
+        "funny_example": "Lists erasable whiteboards hain; tuples laminated cards hain—ek baar pack hone par `t[0] = 99` `TypeError` se reject ho jata hai!",
+        "exam_answer": "1. Creation:\n   - Multi-item: t = (5, \"Six\", 2, 8.2)\n   - Single-item: single = (1,)  # trailing comma required; type <class 'tuple'>\n2. Immutability:\n   Items in-place change nahi ho sakte. t[0] = 99 try karne par:\n   TypeError: 'tuple' object does not support item assignment.\n3. Packing & Unpacking:\n   - Packing: packed = 1, 2, 3  -> (1, 2, 3)\n   - Unpacking: s_1, s_2, s_3 = ('R', 'e', 'd') -> s_1 = 'R', s_2 = 'e', s_3 = 'd'\n4. Mismatch Error:\n   Agar variable count != tuple length, Python ValueError raise karta hai.",
+        "key_points": [
+          "Single-item tuple ke liye trailing comma chahiye: (1,).",
+          "Tuples immutable hain -> item assignment TypeError raise karta hai.",
+          "Packing values ko tuple mein bundle karti hai; unpacking unhe variables mein assign karti hai.",
+          "Unpacking par variable count mismatch ValueError raise karta hai."
+        ],
+        "game_explanations": {
+          "g1": "Teen distinct errors jo har Python student ko pehchanne chahiye.",
+          "g2": "True! Har variable ko matching tuple element milta hai.",
+          "g3": "Values ko ek tuple mein group karne ko packing kehte hain."
+        },
+        "voice_script": "Dekho, tuples ka poora concept ek saath samajh lo! Multi-item tuples parentheses se banao, aur single-item tuple mein trailing comma zaroor lagao jaise (1,). Tuples immutable hain—agar t[0] = 99 karoge toh TypeError aayega. Packing matlab values ko tuple mein bundle karna, jaise 1, 2, 3. Unpacking unhe wapas variables mein split karti hai. Aur agar variable count tuple length se match na kare toh ValueError aata hai! Samajh aaya? Ekdum solid!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">tuples</prosody> ka poora concept ek saath samajh lo!<break time=\"300ms\"/>Multi-item tuples parentheses se banao, aur single-item tuple mein trailing comma zaroor lagao jaise (1,). Tuples <prosody rate=\"92%\">immutable</prosody> hain—agar t[0] = 99 karoge toh TypeError aayega.<break time=\"300ms\"/>Packing matlab values ko tuple mein bundle karna, jaise 1, 2, 3. Unpacking unhe wapas variables mein split karti hai. Aur agar variable count tuple length se match na kare toh <prosody rate=\"92%\">ValueError</prosody> aata hai!<break time=\"300ms\"/>Samajh aaya? Ekdum solid!</speak>",
+        "audio_file": "/audio/py-ch4-q15/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch4-q16",
@@ -869,7 +2197,9 @@
     "topic": "Tuple Methods (count, index), Slicing & AttributeError on append",
     "order": 16,
     "marks": null,
-    "prerequisites": ["py-ch4-q15"],
+    "prerequisites": [
+      "py-ch4-q15"
+    ],
     "question": "Write the output and explain why the last statement fails (name the error):\ncolors = (\"red\", \"green\", \"blue\", \"green\")\nfirst, second, third, fourth = colors\nprint(third)\nprint(colors[-2:])\nprint(colors.count(\"green\"))\nprint(colors.index(\"blue\"))\ncolors.append(\"pink\")",
     "simple_explanation": "Line by line: unpacking puts `'blue'` in `third`. `colors[-2:]` slices the last 2 items -> `('blue', 'green')` (still a tuple!). `.count('green')` finds `2` occurrences. `.index('blue')` finds first index `2`. Finally `colors.append('pink')` crashes with **`AttributeError`**—because tuples are immutable, they don't even HAVE an `.append()` method!",
     "missing_basics": [
@@ -891,7 +2221,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Which exact exception is raised by `colors.append(\"pink\")`?",
-        "options": ["TypeError", "ValueError", "AttributeError", "IndexError"],
+        "options": [
+          "TypeError",
+          "ValueError",
+          "AttributeError",
+          "IndexError"
+        ],
         "answer_index": 2,
         "explanation": "Tuples have no .append() attribute, so AttributeError is raised."
       },
@@ -899,7 +2234,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "On `colors = (\"red\", \"green\", \"blue\", \"green\")`, what does `colors.index(\"blue\")` print? _____",
-        "acceptable_answers": ["2", "two"],
+        "acceptable_answers": [
+          "2",
+          "two"
+        ],
         "hint": "0=red, 1=green, 2=blue.",
         "explanation": "'blue' sits at index 2."
       },
@@ -914,6 +2252,83 @@
     "video_file": "",
     "video_title": "Tuple Methods + Why .append() Raises AttributeError",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Trace prints 'blue', ('blue','green'), 2, 2, then colors.append('pink') flashes AttributeError.\nVoiceover: Let's trace this tuple program! Unpacking gives `third = 'blue'`. Slicing `colors[-2:]` gives a tuple `('blue', 'green')`. Two read-only methods work on tuples: `.count('green')` prints 2, and `.index('blue')` prints 2. Last line: `colors.append('pink')`! Remember: tuples are immutable so Python didn't even give them an append button—it crashes with `AttributeError`!"
+    "video_script": "Visual: Trace prints 'blue', ('blue','green'), 2, 2, then colors.append('pink') flashes AttributeError.\nVoiceover: Let's trace this tuple program! Unpacking gives `third = 'blue'`. Slicing `colors[-2:]` gives a tuple `('blue', 'green')`. Two read-only methods work on tuples: `.count('green')` prints 2, and `.index('blue')` prints 2. Last line: `colors.append('pink')`! Remember: tuples are immutable so Python didn't even give them an append button—it crashes with `AttributeError`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Line by line: unpacking puts `'blue'` in `third`. `colors[-2:]` slices the last 2 items -> `('blue', 'green')` (still a tuple!). `.count('green')` finds `2` occurrences. `.index('blue')` finds first index `2`. Finally `colors.append('pink')` crashes with **`AttributeError`**—because tuples are immutable, they don't even HAVE an `.append()` method!",
+        "missing_basics": [
+          {
+            "term": "Only 2 Tuple Methods: count() and index()",
+            "explanation": "Tuples only support read-only methods count() and index(). Mutating list methods (append, remove, sort, reverse) don't exist on tuples, raising AttributeError."
+          }
+        ],
+        "real_life_example": "Knowing `AttributeError` vs `TypeError` helps you debug immediately when you accidentally pass a tuple where a list was expected.",
+        "funny_example": "Calling `colors.append('pink')` on a tuple doesn't say 'can't modify' (`TypeError`)—it says `AttributeError: 'tuple' object has no attribute 'append'` because Python didn't even give tuples an append button!",
+        "exam_answer": "Exact Output:\nblue\n('blue', 'green')\n2\n2\nAttributeError: 'tuple' object has no attribute 'append'\n\nWhy the last statement fails:\nTuples are immutable and therefore do not have mutating methods like append(). Calling colors.append(\"pink\") raises AttributeError.",
+        "key_points": [
+          "Unpacking assigns third = 'blue'; colors[-2:] = ('blue', 'green').",
+          "colors.count('green') = 2; colors.index('blue') = 2.",
+          "colors.append('pink') raises AttributeError (tuples have no append method)."
+        ],
+        "game_explanations": {
+          "g1": "Tuples have no .append() attribute, so AttributeError is raised.",
+          "g2": "'blue' sits at index 2.",
+          "g3": "False! Slicing a tuple returns a new tuple: ('blue', 'green')."
+        },
+        "voice_script": "Let's trace this tuple program line by line! First, unpacking puts 'blue' into third. Next, slicing colors[-2:] returns the last two items as a tuple: ('blue', 'green'). Then we use the only two methods tuples support: count('green') prints 2, and index('blue') prints 2. Finally, colors.append('pink')! Watch the exact error: tuples don't even have an append method, so Python raises an AttributeError, not a TypeError! Got it? Read-only methods work, mutating methods don't exist!",
+        "ssml": "<speak>Let's trace this tuple program line by line!<break time=\"300ms\"/>First, unpacking puts 'blue' into third. Next, slicing colors[-2:] returns the last two items as a tuple: ('blue', 'green'). Then we use the only two methods tuples support: <prosody rate=\"92%\">count('green')</prosody> prints 2, and <prosody rate=\"92%\">index('blue')</prosody> prints 2.<break time=\"300ms\"/>Finally, colors.append('pink')! Watch the exact error: tuples don't even have an append method, so Python raises an <prosody rate=\"92%\">AttributeError</prosody>, not a TypeError!<break time=\"300ms\"/>Got it? Read-only methods work, mutating methods don't exist!</speak>",
+        "audio_file": "/audio/py-ch4-q16/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Line-by-line: unpacking से `third` में `'blue'` आता है। `colors[-2:]` आखिरी 2 items का नया tuple `('blue', 'green')` देता है। `.count('green')` `2` बताता है। `.index('blue')` पहला index `2` बताता है। आखिर में `colors.append('pink')` **`AttributeError`** से crash होता है—क्योंकि tuples immutable हैं, उनमें `.append()` method होता ही नहीं!",
+        "missing_basics": [
+          {
+            "term": "Only 2 Tuple Methods: count() and index()",
+            "explanation": "Tuples सिर्फ read-only methods count() और index() का समर्थन करते हैं। List को बदलने वाले methods (append, remove, sort, reverse) tuples में नहीं होते और AttributeError देते हैं।"
+          }
+        ],
+        "real_life_example": "जब गलती से list की जगह tuple चला जाए, तो `AttributeError` और `TypeError` की पहचान तुरंत समस्या पकड़ने में मदद करती है।",
+        "funny_example": "Tuple पर `colors.append('pink')` चलाने पर यह 'बदल नहीं सकते' (`TypeError`) नहीं कहता—बल्कि `AttributeError: 'tuple' object has no attribute 'append'` कहता है क्योंकि Python ने tuples को append बटन दिया ही नहीं!",
+        "exam_answer": "Exact Output:\nblue\n('blue', 'green')\n2\n2\nAttributeError: 'tuple' object has no attribute 'append'\n\nआखिरी statement क्यों fail होता है:\nTuples immutable होते हैं, इसलिए उनमें append() जैसे बदलाव करने वाले methods नहीं होते। colors.append(\"pink\") चलाने पर AttributeError आता है।",
+        "key_points": [
+          "Unpacking से third = 'blue'; colors[-2:] = ('blue', 'green') मिलता है।",
+          "colors.count('green') = 2; colors.index('blue') = 2।",
+          "colors.append('pink') पर AttributeError आता है (tuples में append method नहीं होता)।"
+        ],
+        "game_explanations": {
+          "g1": "Tuples में .append() attribute नहीं होता, इसलिए AttributeError आता है।",
+          "g2": "'blue' index 2 पर है।",
+          "g3": "गलत! Tuple को slice करने पर एक नया tuple ही मिलता है: ('blue', 'green')।"
+        },
+        "voice_script": "देखो, इस tuple program को एक-एक line समझते हैं! पहले unpacking से third में 'blue' आता है। फिर colors[-2:] से आखिरी दो items का एक tuple ('blue', 'green') मिलता है। इसके बाद tuples के दो ही methods चलते हैं: count('green') 2 देता है और index('blue') भी 2 देता है। आखिर में colors.append('pink')! ध्यान रहे, tuples में append नाम का method होता ही नहीं, इसलिए TypeError नहीं बल्कि AttributeError आएगा! समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, इस tuple program को एक-एक line समझते हैं!<break time=\"300ms\"/>पहले unpacking से third में 'blue' आता है। फिर colors[-2:] से आखिरी दो items का एक tuple ('blue', 'green') मिलता है। इसके बाद tuples के दो ही methods चलते हैं: <prosody rate=\"92%\">count('green')</prosody> 2 देता है और <prosody rate=\"92%\">index('blue')</prosody> भी 2 देता है।<break time=\"300ms\"/>आखिर में colors.append('pink')! ध्यान रहे, tuples में append नाम का method होता ही नहीं, इसलिए TypeError नहीं बल्कि <prosody rate=\"92%\">AttributeError</prosody> आएगा!<break time=\"300ms\"/>समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch4-q16/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Line by line: unpacking `third` mein `'blue'` rakhta hai. `colors[-2:]` last 2 items slice karke `('blue', 'green')` deta hai (abhi bhi tuple!). `.count('green')` `2` deta hai. `.index('blue')` first index `2` deta hai. Finally `colors.append('pink')` **`AttributeError`** se crash hota hai—kyunki tuples immutable hain, unke paas `.append()` method hota hi NAHI!",
+        "missing_basics": [
+          {
+            "term": "Only 2 Tuple Methods: count() and index()",
+            "explanation": "Tuples sirf read-only methods count() aur index() support karte hain. Mutating list methods (append, remove, sort, reverse) tuples par exist nahi karte, aur AttributeError raise karte hain."
+          }
+        ],
+        "real_life_example": "`AttributeError` vs `TypeError` pata hone se aap turant debug kar sakte ho jab galti se list ki jagah tuple pass ho jaye.",
+        "funny_example": "Tuple par `colors.append('pink')` call karne par woh 'modify nahi kar sakte' (`TypeError`) nahi bolta—woh `AttributeError: 'tuple' object has no attribute 'append'` bolta hai kyunki Python ne tuples ko append button diya hi nahi!",
+        "exam_answer": "Exact Output:\nblue\n('blue', 'green')\n2\n2\nAttributeError: 'tuple' object has no attribute 'append'\n\nLast statement kyun fail hota hai:\nTuples immutable hain isliye unmein append() jaise mutating methods nahi hote. colors.append(\"pink\") AttributeError raise karta hai.",
+        "key_points": [
+          "Unpacking third = 'blue' assign karta hai; colors[-2:] = ('blue', 'green').",
+          "colors.count('green') = 2; colors.index('blue') = 2.",
+          "colors.append('pink') AttributeError raise karta hai (tuples mein append method nahi hota)."
+        ],
+        "game_explanations": {
+          "g1": "Tuples mein .append() attribute nahi hota, toh AttributeError raise hota hai.",
+          "g2": "'blue' index 2 par hai.",
+          "g3": "False! Tuple slice karne par naya tuple hi milta hai: ('blue', 'green')."
+        },
+        "voice_script": "Dekho, is tuple program ko line by line trace karte hain! Unpacking se third = 'blue' milta hai. Slicing colors[-2:] se tuple ('blue', 'green') milta hai. Tuples par sirf do read-only methods chalte hain: count('green') 2 deta hai, aur index('blue') 2 deta hai. Last line: colors.append('pink')! Yaad rakho, tuples ke paas append method hota hi nahi hai, isliye TypeError nahi balki AttributeError aayega! Samajh aaya? Ekdum perfect!",
+        "ssml": "<speak>Dekho, is tuple program ko line by line trace karte hain!<break time=\"300ms\"/>Unpacking se third = 'blue' milta hai. Slicing colors[-2:] se tuple ('blue', 'green') milta hai. Tuples par sirf do read-only methods chalte hain: <prosody rate=\"92%\">count('green')</prosody> 2 deta hai, aur <prosody rate=\"92%\">index('blue')</prosody> 2 deta hai.<break time=\"300ms\"/>Last line: colors.append('pink')! Yaad rakho, tuples ke paas append method hota hi nahi hai, isliye TypeError nahi balki <prosody rate=\"92%\">AttributeError</prosody> aayega!<break time=\"300ms\"/>Samajh aaya? Ekdum perfect!</speak>",
+        "audio_file": "/audio/py-ch4-q16/hinglish.mp3"
+      }
+    }
   }
 ]

@@ -7,7 +7,9 @@
     "topic": "Tracing a while Loop Step by Step",
     "order": 1,
     "marks": null,
-    "prerequisites": ["py-ch1-q4"],
+    "prerequisites": [
+      "py-ch1-q4"
+    ],
     "question": "What value is printed when this while loop finishes?\nn = 5\ntotal = 0\nwhile n > 1:\n    total = total + n\n    n = n - 2\nprint(total)\na) 9\nb) 8\nc) 5\nd) 15",
     "simple_explanation": "Trace each pass in a tiny table! Start: `n = 5, total = 0`. Pass 1: `5 > 1` is True -> `total = 0 + 5 = 5`, `n = 3`. Pass 2: `3 > 1` is True -> `total = 5 + 3 = 8`, `n = 1`. Check `1 > 1` -> False! Loop ends and prints `8`!",
     "missing_basics": [
@@ -29,7 +31,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "When the while loop exits, the final value of n is _____.",
-        "acceptable_answers": ["1", "one"],
+        "acceptable_answers": [
+          "1",
+          "one"
+        ],
         "hint": "3 - 2 = ?",
         "explanation": "n goes 5 -> 3 -> 1, failing n > 1."
       },
@@ -44,7 +49,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "How many times does the while loop body run?",
-        "options": ["1 time", "2 times", "3 times", "5 times"],
+        "options": [
+          "1 time",
+          "2 times",
+          "3 times",
+          "5 times"
+        ],
         "answer_index": 1,
         "explanation": "It runs twice: once for n=5 and once for n=3."
       }
@@ -52,7 +62,84 @@
     "video_file": "",
     "video_title": "Trace Any while Loop With a 2-Column Table",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Trace table updates n and total row by row: (5,0) -> (3,5) -> (1,8) -> False, print 8.\nVoiceover: Never guess while-loop output in your head—make a quick 2-column trace table! Start: n=5, total=0. Is 5 > 1? Yes: total becomes 5, n becomes 3. Is 3 > 1? Yes: total becomes 5+3=8, n becomes 1. Is 1 > 1? False! Loop stops and prints 8!"
+    "video_script": "Visual: Trace table updates n and total row by row: (5,0) -> (3,5) -> (1,8) -> False, print 8.\nVoiceover: Never guess while-loop output in your head—make a quick 2-column trace table! Start: n=5, total=0. Is 5 > 1? Yes: total becomes 5, n becomes 3. Is 3 > 1? Yes: total becomes 5+3=8, n becomes 1. Is 1 > 1? False! Loop stops and prints 8!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Trace each pass in a tiny table! Start: `n = 5, total = 0`. Pass 1: `5 > 1` is True -> `total = 0 + 5 = 5`, `n = 3`. Pass 2: `3 > 1` is True -> `total = 5 + 3 = 8`, `n = 1`. Check `1 > 1` -> False! Loop ends and prints `8`!",
+        "missing_basics": [
+          {
+            "term": "Loop Trace Table",
+            "explanation": "Write columns for every variable (n, total) and update them line-by-line after each iteration so you never guess in your head."
+          }
+        ],
+        "real_life_example": "Tracing state variables step-by-step is how developers debug countdown timers and retry loops.",
+        "funny_example": "Students get `9` when they accidentally include `n = 1`—check the strict `>`! `1 > 1` is False, so `n = 1` stays out!",
+        "exam_answer": "Correct Option: b) 8\n\nTrace:\n- Initial: n = 5, total = 0\n- Iteration 1 (5 > 1 True): total = 0 + 5 = 5, n = 3\n- Iteration 2 (3 > 1 True): total = 5 + 3 = 8, n = 1\n- Check (1 > 1 False): Loop exits.\n- print(total) outputs 8.",
+        "key_points": [
+          "Trace every iteration in a table (n, total).",
+          "Condition n > 1 is strictly greater than 1 (stops when n == 1).",
+          "Final total = 5 + 3 = 8."
+        ],
+        "game_explanations": {
+          "g1": "n goes 5 -> 3 -> 1, failing n > 1.",
+          "g2": "True! 5 + 3 + 1 = 9.",
+          "g3": "It runs twice: once for n=5 and once for n=3."
+        },
+        "voice_script": "Let's see how to trace a while loop without guessing in your head. Make a quick two-column trace table for n and total. Start with n equals 5 and total equals 0. Pass one: is 5 greater than 1? Yes! So total becomes 5 and n drops to 3. Pass two: is 3 greater than 1? Yes! So total becomes 5 plus 3, which is 8, and n drops to 1. Now check: is 1 greater than 1? False! The loop stops right there and prints 8. Got it? A quick table saves you from off-by-one traps every time!",
+        "ssml": "<speak>Let's see how to trace a <prosody rate=\"92%\">while loop</prosody> without guessing in your head.<break time=\"300ms\"/>Make a quick two-column <prosody rate=\"92%\">trace table</prosody> for n and total. Start with n equals 5 and total equals 0. Pass one: is 5 greater than 1? Yes! So total becomes 5 and n drops to 3.<break time=\"300ms\"/>Pass two: is 3 greater than 1? Yes! So total becomes 5 plus 3, which is 8, and n drops to 1. Now check: is 1 greater than 1? False! The loop stops right there and prints 8.<break time=\"300ms\"/>Got it? A quick table saves you from off-by-one traps every time!</speak>",
+        "audio_file": "/audio/py-ch2-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "हर pass को एक छोटी table में trace करो! शुरुआत: `n = 5, total = 0`। Pass 1: `5 > 1` True है -> `total = 0 + 5 = 5`, `n = 3`। Pass 2: `3 > 1` True है -> `total = 5 + 3 = 8`, `n = 1`। जाँच `1 > 1` -> False! Loop यहीं रुकता है और `8` print होता है!",
+        "missing_basics": [
+          {
+            "term": "Loop Trace Table",
+            "explanation": "हर variable (n, total) के लिए column बनाओ और हर iteration के बाद line-by-line उन्हें update करो ताकि मन में अंदाज़ा न लगाना पड़े।"
+          }
+        ],
+        "real_life_example": "Countdown timers और retry loops को debug करने के लिए developers इसी तरह state variables को step-by-step trace करते हैं।",
+        "funny_example": "कई students गलती से `n = 1` को भी जोड़कर `9` लिख देते हैं—ध्यान से strict `>` देखो! `1 > 1` False होता है, इसलिए `n = 1` बाहर रह जाता है!",
+        "exam_answer": "सही विकल्प: b) 8\n\nTrace:\n- शुरुआत: n = 5, total = 0\n- Iteration 1 (5 > 1 True): total = 0 + 5 = 5, n = 3\n- Iteration 2 (3 > 1 True): total = 5 + 3 = 8, n = 1\n- जाँच (1 > 1 False): Loop बाहर निकलता है।\n- print(total) 8 print करता है।",
+        "key_points": [
+          "हर iteration को एक table (n, total) में trace करें।",
+          "शर्त n > 1 का मतलब 1 से बड़ा है (n == 1 पर रुक जाता है)।",
+          "अंतिम total = 5 + 3 = 8।"
+        ],
+        "game_explanations": {
+          "g1": "n 5 -> 3 -> 1 पर जाता है, और 1 पर n > 1 गलत हो जाता है।",
+          "g2": "सही! 5 + 3 + 1 = 9।",
+          "g3": "यह दो बार चलता है: एक बार n=5 के लिए और एक बार n=3 के लिए।"
+        },
+        "voice_script": "देखो, while loop का output मन में अंदाज़े से मत निकालो, एक छोटी दो-column की trace table बनाओ! शुरुआत में n है 5 और total है 0। पहले pass में: क्या 5, 1 से बड़ा है? हाँ! तो total बना 5 और n घटकर हुआ 3। दूसरे pass में: क्या 3, 1 से बड़ा है? हाँ! तो total बना 5 जमा 3 यानी 8, और n घटकर हुआ 1। अब क्या 1, 1 से बड़ा है? नहीं, False! Loop यहीं रुक जाएगा और 8 print होगा। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">while loop</prosody> का output मन में अंदाज़े से मत निकालो, एक छोटी दो-column की <prosody rate=\"92%\">trace table</prosody> बनाओ!<break time=\"300ms\"/>शुरुआत में n है 5 और total है 0। पहले pass में: क्या 5, 1 से बड़ा है? हाँ! तो total बना 5 और n घटकर हुआ 3।<break time=\"300ms\"/>दूसरे pass में: क्या 3, 1 से बड़ा है? हाँ! तो total बना 5 जमा 3 यानी 8, और n घटकर हुआ 1। अब क्या 1, 1 से बड़ा है? नहीं, False! Loop यहीं रुक जाएगा और 8 print होगा।<break time=\"300ms\"/>समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch2-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Har pass ko ek chhoti table mein trace karo! Start: `n = 5, total = 0`. Pass 1: `5 > 1` True -> `total = 0 + 5 = 5`, `n = 3`. Pass 2: `3 > 1` True -> `total = 5 + 3 = 8`, `n = 1`. Check `1 > 1` -> False! Loop end hota hai aur `8` print hota hai!",
+        "missing_basics": [
+          {
+            "term": "Loop Trace Table",
+            "explanation": "Har variable (n, total) ke liye columns banao aur har iteration ke baad line-by-line update karo taaki dimaag mein guess na karna pade."
+          }
+        ],
+        "real_life_example": "Countdown timers aur retry loops debug karne ke liye developers aise hi state variables ko step-by-step trace karte hain.",
+        "funny_example": "Students ko `9` tab milta hai jab woh galti se `n = 1` ko bhi include kar lete hain—strict `>` dekho! `1 > 1` False hai, toh `n = 1` bahar rehta hai!",
+        "exam_answer": "Correct Option: b) 8\n\nTrace:\n- Initial: n = 5, total = 0\n- Iteration 1 (5 > 1 True): total = 0 + 5 = 5, n = 3\n- Iteration 2 (3 > 1 True): total = 5 + 3 = 8, n = 1\n- Check (1 > 1 False): Loop exit hota hai.\n- print(total) 8 output karta hai.",
+        "key_points": [
+          "Har iteration ko ek table (n, total) mein trace karo.",
+          "Condition n > 1 strictly 1 se bada hai (n == 1 par rukta hai).",
+          "Final total = 5 + 3 = 8."
+        ],
+        "game_explanations": {
+          "g1": "n 5 -> 3 -> 1 jata hai, jahan n > 1 fail hota hai.",
+          "g2": "True! 5 + 3 + 1 = 9.",
+          "g3": "Yeh do baar chalta hai: ek baar n=5 par aur ek baar n=3 par."
+        },
+        "voice_script": "Dekho, while loop ko kabhi dimaag mein guess mat karo—ek chhoti two-column trace table banao n aur total ke liye. Start mein n hai 5 aur total hai 0. Pass one: kya 5, 1 se bada hai? Haan! Toh total bana 5 aur n hua 3. Pass two: kya 3, 1 se bada hai? Haan! Toh total bana 5 plus 3 equals 8, aur n hua 1. Ab check karo: kya 1, 1 se bada hai? False! Loop yahin rukta hai aur 8 print hota hai. Samajh aaya? Super easy!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">while loop</prosody> ko kabhi dimaag mein guess mat karo—ek chhoti two-column <prosody rate=\"92%\">trace table</prosody> banao n aur total ke liye.<break time=\"300ms\"/>Start mein n hai 5 aur total hai 0. Pass one: kya 5, 1 se bada hai? Haan! Toh total bana 5 aur n hua 3.<break time=\"300ms\"/>Pass two: kya 3, 1 se bada hai? Haan! Toh total bana 5 plus 3 equals 8, aur n hua 1. Ab check karo: kya 1, 1 se bada hai? False! Loop yahin rukta hai aur 8 print hota hai.<break time=\"300ms\"/>Samajh aaya? Super easy!</speak>",
+        "audio_file": "/audio/py-ch2-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch2-q2",
@@ -62,7 +149,9 @@
     "topic": "Early Exit With break in a Stock Loop",
     "order": 2,
     "marks": null,
-    "prerequisites": ["py-ch2-q1"],
+    "prerequisites": [
+      "py-ch2-q1"
+    ],
     "question": "Six items are removed from a stock of 20 in every pass until the stock drops below 5. What does the program print?\nstock = 20\nwhile stock > 0:\n    stock -= 6\n    if stock < 5:\n        break\nprint(stock)\na) 2\nb) 8\nc) -4\nd) 0",
     "simple_explanation": "Trace `stock` minus 6 each pass: `20 -> 14` (14 < 5? No). `14 -> 8` (8 < 5? No). `8 -> 2` (2 < 5? YES -> `break`!). The loop stops right at `2`, so `print(stock)` prints `2`!",
     "missing_basics": [
@@ -84,7 +173,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "Without the `if stock < 5: break` check, what negative value would `stock` reach right before `while stock > 0:` stops? _____",
-        "acceptable_answers": ["-4"],
+        "acceptable_answers": [
+          "-4"
+        ],
         "hint": "2 - 6 = ?",
         "explanation": "At stock = 2 (> 0), one more -= 6 gives -4."
       },
@@ -99,7 +190,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "How many times does stock -= 6 run before break triggers?",
-        "options": ["1", "2", "3", "4"],
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
         "answer_index": 2,
         "explanation": "20 -> 14 (1), -> 8 (2), -> 2 (3, then break)."
       }
@@ -107,7 +203,84 @@
     "video_file": "",
     "video_title": "Early Stop With break (20 -> 14 -> 8 -> 2)",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Stock crate counter drops 20 -> 14 -> 8 -> 2; red threshold <5 lights up and triggers `break` before hitting -4.\nVoiceover: Watch `stock` drop by 6 each pass from 20: 20 minus 6 is 14, minus 6 is 8, minus 6 is 2! At 2, `stock < 5` turns True and `break` stops the loop immediately. Output: 2!"
+    "video_script": "Visual: Stock crate counter drops 20 -> 14 -> 8 -> 2; red threshold <5 lights up and triggers `break` before hitting -4.\nVoiceover: Watch `stock` drop by 6 each pass from 20: 20 minus 6 is 14, minus 6 is 8, minus 6 is 2! At 2, `stock < 5` turns True and `break` stops the loop immediately. Output: 2!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Trace `stock` minus 6 each pass: `20 -> 14` (14 < 5? No). `14 -> 8` (8 < 5? No). `8 -> 2` (2 < 5? YES -> `break`!). The loop stops right at `2`, so `print(stock)` prints `2`!",
+        "missing_basics": [
+          {
+            "term": "stock -= 6 Shorthand",
+            "explanation": "stock -= 6 means stock = stock - 6."
+          }
+        ],
+        "real_life_example": "Warehouse reorder alerts check inventory after every batch dispatch and `break` / trigger restock once units drop below a safety threshold.",
+        "funny_example": "Without `if stock < 5: break`, the next pass would do `2 - 6 = -4` and pretend you owe the shelf 4 invisible items!",
+        "exam_answer": "Correct Option: a) 2\n\nTrace:\n- Pass 1: stock = 20 - 6 = 14 (not < 5)\n- Pass 2: stock = 14 - 6 = 8 (not < 5)\n- Pass 3: stock = 8 - 6 = 2 (2 < 5 is True -> break exits loop)\n- print(stock) outputs 2.",
+        "key_points": [
+          "stock -= 6 subtracts 6 on each pass: 20 -> 14 -> 8 -> 2.",
+          "At stock = 2, stock < 5 triggers break immediately.",
+          "print(stock) runs after the loop and prints 2."
+        ],
+        "game_explanations": {
+          "g1": "At stock = 2 (> 0), one more -= 6 gives -4.",
+          "g2": "True! Execution jumps straight to the line after the loop.",
+          "g3": "20 -> 14 (1), -> 8 (2), -> 2 (3, then break)."
+        },
+        "voice_script": "Let's trace how break stops this stock loop early! We start with stock equal to 20, and each pass subtracts 6. Pass one: 20 minus 6 is 14—not less than 5. Pass two: 14 minus 6 is 8—still not less than 5. Pass three: 8 minus 6 is 2! Now 2 is less than 5, so break triggers and exits the loop immediately, before stock can ever drop to minus 4. So print(stock) outputs 2. Got it? Tracing each subtraction keeps it crystal clear!",
+        "ssml": "<speak>Let's trace how <prosody rate=\"92%\">break</prosody> stops this stock loop early!<break time=\"300ms\"/>We start with stock equal to 20, and each pass subtracts 6. Pass one: 20 minus 6 is 14—not less than 5. Pass two: 14 minus 6 is 8—still not less than 5.<break time=\"300ms\"/>Pass three: 8 minus 6 is 2! Now 2 is less than 5, so break triggers and exits the loop immediately, before stock can ever drop to minus 4. So print(stock) outputs 2.<break time=\"300ms\"/>Got it? Tracing each subtraction keeps it crystal clear!</speak>",
+        "audio_file": "/audio/py-ch2-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "हर pass में `stock` में से 6 घटाओ: `20 -> 14` (क्या 14 < 5? नहीं)। `14 -> 8` (क्या 8 < 5? नहीं)। `8 -> 2` (क्या 2 < 5? हाँ -> `break`!)। Loop ठीक `2` पर रुक जाता है, इसलिए `print(stock)` `2` print करता है!",
+        "missing_basics": [
+          {
+            "term": "stock -= 6 Shorthand",
+            "explanation": "stock -= 6 का मतलब stock = stock - 6 होता है।"
+          }
+        ],
+        "real_life_example": "Warehouse reorder alerts हर batch के बाद stock जाँचते हैं और संख्या सीमा से नीचे जाते ही `break` / restock चालू कर देते हैं।",
+        "funny_example": "अगर `if stock < 5: break` न होता, तो अगला pass `2 - 6 = -4` कर देता, मानो अलमारी पर 4 अदृश्य सामान उधार हों!",
+        "exam_answer": "सही विकल्प: a) 2\n\nTrace:\n- Pass 1: stock = 20 - 6 = 14 (5 से कम नहीं)\n- Pass 2: stock = 14 - 6 = 8 (5 से कम नहीं)\n- Pass 3: stock = 8 - 6 = 2 (2 < 5 True है -> break loop से बाहर निकालता है)\n- print(stock) 2 print करता है।",
+        "key_points": [
+          "stock -= 6 हर pass में 6 घटाता है: 20 -> 14 -> 8 -> 2।",
+          "stock = 2 पर, stock < 5 तुरंत break चला देता है।",
+          "Loop के बाद print(stock) चलता है और 2 print करता है।"
+        ],
+        "game_explanations": {
+          "g1": "stock = 2 (> 0) पर एक बार और -= 6 चलने से -4 आ जाता।",
+          "g2": "सही! Execution सीधे loop के बाद वाली line पर चला जाता है।",
+          "g3": "20 -> 14 (1), -> 8 (2), -> 2 (3, फिर break)।"
+        },
+        "voice_script": "देखो, इस stock वाले loop को break कैसे जल्दी रोक देता है! शुरू में stock 20 है और हर बार 6 घटता है। पहला pass: 20 में से 6 गए 14, जो 5 से कम नहीं है। दूसरा pass: 14 में से 6 गए 8, अभी भी 5 से कम नहीं। तीसरा pass: 8 में से 6 गए 2! अब 2, 5 से कम है, तो break तुरंत loop को रोक देता है—वरना अगली बार minus 4 हो जाता! तो print(stock) का जवाब होगा 2। समझ आया? बढ़िया!",
+        "ssml": "<speak>देखो, इस stock वाले loop को <prosody rate=\"92%\">break</prosody> कैसे जल्दी रोक देता है!<break time=\"300ms\"/>शुरू में stock 20 है और हर बार 6 घटता है। पहला pass: 20 में से 6 गए 14, जो 5 से कम नहीं है। दूसरा pass: 14 में से 6 गए 8, अभी भी 5 से कम नहीं।<break time=\"300ms\"/>तीसरा pass: 8 में से 6 गए 2! अब 2, 5 से कम है, तो break तुरंत loop को रोक देता है—वरना अगली बार minus 4 हो जाता! तो print(stock) का जवाब होगा 2।<break time=\"300ms\"/>समझ आया? बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch2-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Har pass mein `stock` mein se 6 ghatao: `20 -> 14` (14 < 5? Nahi). `14 -> 8` (8 < 5? Nahi). `8 -> 2` (2 < 5? HAAN -> `break`!). Loop seedha `2` par ruk jata hai, toh `print(stock)` `2` print karta hai!",
+        "missing_basics": [
+          {
+            "term": "stock -= 6 Shorthand",
+            "explanation": "stock -= 6 ka matlab hai stock = stock - 6."
+          }
+        ],
+        "real_life_example": "Warehouse reorder alerts har batch dispatch ke baad inventory check karte hain aur safety threshold se niche jate hi `break` / restock trigger karte hain.",
+        "funny_example": "Agar `if stock < 5: break` na hota toh agla pass `2 - 6 = -4` kar deta aur dikhata ki aap shelf par 4 invisible items udhaar hain!",
+        "exam_answer": "Correct Option: a) 2\n\nTrace:\n- Pass 1: stock = 20 - 6 = 14 (not < 5)\n- Pass 2: stock = 14 - 6 = 8 (not < 5)\n- Pass 3: stock = 8 - 6 = 2 (2 < 5 True -> break loop exit karta hai)\n- print(stock) 2 output karta hai.",
+        "key_points": [
+          "stock -= 6 har pass par 6 ghatata hai: 20 -> 14 -> 8 -> 2.",
+          "stock = 2 par, stock < 5 turant break trigger karta hai.",
+          "print(stock) loop ke baad chalta hai aur 2 print karta hai."
+        ],
+        "game_explanations": {
+          "g1": "stock = 2 (> 0) par ek aur -= 6 karne se -4 aa jata.",
+          "g2": "True! Execution seedha loop ke baad wali line par jump karta hai.",
+          "g3": "20 -> 14 (1), -> 8 (2), -> 2 (3, phir break)."
+        },
+        "voice_script": "Dekho, is stock loop ko break kaise jaldi rok deta hai! Start mein stock 20 hai aur har pass mein 6 ghatta hai. Pass one: 20 minus 6 equals 14, 5 se kam nahi. Pass two: 14 minus 6 equals 8, abhi bhi 5 se kam nahi. Pass three: 8 minus 6 equals 2! Ab 2, 5 se kam hai, toh break turant loop ko exit kar deta hai—minus 4 tak jaane hi nahi deta! Toh print(stock) 2 output karega. Samajh aaya? Easy hai na!",
+        "ssml": "<speak>Dekho, is stock loop ko <prosody rate=\"92%\">break</prosody> kaise jaldi rok deta hai!<break time=\"300ms\"/>Start mein stock 20 hai aur har pass mein 6 ghatta hai. Pass one: 20 minus 6 equals 14, 5 se kam nahi. Pass two: 14 minus 6 equals 8, abhi bhi 5 se kam nahi.<break time=\"300ms\"/>Pass three: 8 minus 6 equals 2! Ab 2, 5 se kam hai, toh break turant loop ko exit kar deta hai—minus 4 tak jaane hi nahi deta! Toh print(stock) 2 output karega.<break time=\"300ms\"/>Samajh aaya? Easy hai na!</speak>",
+        "audio_file": "/audio/py-ch2-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch2-q3",
@@ -117,7 +290,10 @@
     "topic": "Sum of Digits & Reverse a Number Using while (% and //)",
     "order": 3,
     "marks": null,
-    "prerequisites": ["py-ch1-q3", "py-ch2-q1"],
+    "prerequisites": [
+      "py-ch1-q3",
+      "py-ch2-q1"
+    ],
     "question": "Write a Python program that reads a positive integer and uses a while loop to display the sum of its digits and the number in reverse. Trace the loop for the input 1234.",
     "simple_explanation": "Two magic operations peel ANY integer digit-by-digit from right to left! `digit = num % 10` grabs the LAST digit, and `num = num // 10` chops that last digit off! Add `digit` to `digit_sum`, and shift `reverse` left by multiplying by 10 (`reverse = reverse * 10 + digit`). On `1234`, digits peel off as 4, 3, 2, 1 -> sum `10`, reverse `4321`!",
     "missing_basics": [
@@ -140,7 +316,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To grab the last digit of num = 1234 in Python, compute num % _____.",
-        "acceptable_answers": ["10"],
+        "acceptable_answers": [
+          "10"
+        ],
         "hint": "Base-10 modulo.",
         "explanation": "1234 % 10 = 4."
       },
@@ -148,7 +326,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "After Pass 2 on input 1234 (digits 4 and 3 processed), what are `reverse` and `num`?",
-        "options": ["reverse = 34, num = 12", "reverse = 43, num = 12", "reverse = 43, num = 123", "reverse = 7, num = 12"],
+        "options": [
+          "reverse = 34, num = 12",
+          "reverse = 43, num = 12",
+          "reverse = 43, num = 123",
+          "reverse = 7, num = 12"
+        ],
         "answer_index": 1,
         "explanation": "4*10 + 3 = 43, and 123 // 10 = 12."
       },
@@ -163,7 +346,87 @@
     "video_file": "",
     "video_title": "Peel & Reverse Any Number With % 10 and // 10",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Number 1234 peels 4 -> 3 -> 2 -> 1 into reverse 4321 and sum 10 across 4 passes.\nVoiceover: Need to sum digits and reverse an integer without turning it into text? Two operators do it all: `% 10` grabs the last digit, and `// 10` chops it off! Start with 1234: 1234 % 10 gives 4, add to sum, build reverse with `reverse * 10 + digit`, then 1234 // 10 drops to 123. Repeat until 0—sum is 10, reverse is 4321!"
+    "video_script": "Visual: Number 1234 peels 4 -> 3 -> 2 -> 1 into reverse 4321 and sum 10 across 4 passes.\nVoiceover: Need to sum digits and reverse an integer without turning it into text? Two operators do it all: `% 10` grabs the last digit, and `// 10` chops it off! Start with 1234: 1234 % 10 gives 4, add to sum, build reverse with `reverse * 10 + digit`, then 1234 // 10 drops to 123. Repeat until 0—sum is 10, reverse is 4321!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Two magic operations peel ANY integer digit-by-digit from right to left! `digit = num % 10` grabs the LAST digit, and `num = num // 10` chops that last digit off! Add `digit` to `digit_sum`, and shift `reverse` left by multiplying by 10 (`reverse = reverse * 10 + digit`). On `1234`, digits peel off as 4, 3, 2, 1 -> sum `10`, reverse `4321`!",
+        "missing_basics": [
+          {
+            "term": "Why reverse * 10 + digit?",
+            "explanation": "Multiplying by 10 shifts existing digits left (4 -> 40, +3 -> 43 -> 430 + 2 -> 432 -> 4321)."
+          }
+        ],
+        "real_life_example": "Checksum validation (like credit card Luhn checks) and palindrome-number checks peel digits with `% 10` and `// 10`.",
+        "funny_example": "Think of `1234` as a stack of 4 coins: `% 10` peeks at the bottom coin (`4`), `reverse * 10 + digit` stacks it into a new pile, and `// 10` slides the old coin out!",
+        "exam_answer": "Program:\nnum = int(input(\"Enter a positive integer: \"))\ndigit_sum = 0\nreverse = 0\nwhile num > 0:\n    digit = num % 10\n    digit_sum = digit_sum + digit\n    reverse = reverse * 10 + digit\n    num = num // 10\nprint(\"Sum of digits:\", digit_sum)\nprint(\"Reverse:\", reverse)\n\nTrace for num = 1234:\n- Pass 1: digit = 4, digit_sum = 4, reverse = 4, num = 123\n- Pass 2: digit = 3, digit_sum = 7, reverse = 43, num = 12\n- Pass 3: digit = 2, digit_sum = 9, reverse = 432, num = 1\n- Pass 4: digit = 1, digit_sum = 10, reverse = 4321, num = 0 -> loop stops.\nOutput: Sum of digits: 10, Reverse: 4321.",
+        "key_points": [
+          "num % 10 extracts the rightmost digit.",
+          "num //= 10 removes the rightmost digit until num becomes 0.",
+          "reverse = reverse * 10 + digit builds the reversed integer.",
+          "For 1234: Sum = 10, Reverse = 4321."
+        ],
+        "game_explanations": {
+          "g1": "1234 % 10 = 4.",
+          "g2": "4*10 + 3 = 43, and 123 // 10 = 12.",
+          "g3": "False! Single slash / produces floats (123.4), breaking digit extraction."
+        },
+        "voice_script": "Let's see a super neat trick to sum digits and reverse a number without turning it into a string. Two operators do all the work: modulo 10 grabs the last digit, and floor division by 10 chops it off! Let's trace 1234. Pass one peels 4, so sum is 4, reverse is 4, and num becomes 123. Next, peel 3: reverse becomes 4 times 10 plus 3, which is 43! Keep going for 2 and 1 until num hits 0. You end up with sum 10 and reverse 4321. Got it? Those two operators are pure gold!",
+        "ssml": "<speak>Let's see a super neat trick to sum digits and reverse a number without turning it into a string.<break time=\"300ms\"/>Two operators do all the work: <prosody rate=\"92%\">modulo 10</prosody> grabs the last digit, and <prosody rate=\"92%\">floor division by 10</prosody> chops it off!<break time=\"300ms\"/>Let's trace 1234. Pass one peels 4, so sum is 4, reverse is 4, and num becomes 123. Next, peel 3: reverse becomes 4 times 10 plus 3, which is 43! Keep going for 2 and 1 until num hits 0. You end up with sum 10 and reverse 4321.<break time=\"300ms\"/>Got it? Those two operators are pure gold!</speak>",
+        "audio_file": "/audio/py-ch2-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "दो जादुई operations किसी भी integer के अंकों को दाएँ से बाएँ एक-एक करके अलग करते हैं! `digit = num % 10` आखिरी अंक निकालता है, और `num = num // 10` उस आखिरी अंक को हटा देता है! `digit` को `digit_sum` में जोड़ो, और `reverse` को 10 से गुणा करके नया अंक जोड़ो (`reverse = reverse * 10 + digit`)। `1234` पर अंक 4, 3, 2, 1 निकलते हैं -> योग `10`, उलटा `4321`!",
+        "missing_basics": [
+          {
+            "term": "Why reverse * 10 + digit?",
+            "explanation": "10 से गुणा करने पर पुराने अंक बाएँ खिसक जाते हैं (4 -> 40, +3 -> 43 -> 430 + 2 -> 432 -> 4321)।"
+          }
+        ],
+        "real_life_example": "Checksum जाँच और palindrome-number जाँच में `% 10` और `// 10` से अंक निकाले जाते हैं।",
+        "funny_example": "`1234` को 4 सिक्कों की ढेरी समझो: `% 10` नीचे का सिक्का (`4`) देखता है, `reverse * 10 + digit` उसे नई ढेरी में रखता है, और `// 10` पुराना सिक्का हटा देता है!",
+        "exam_answer": "Program:\nnum = int(input(\"Enter a positive integer: \"))\ndigit_sum = 0\nreverse = 0\nwhile num > 0:\n    digit = num % 10\n    digit_sum = digit_sum + digit\n    reverse = reverse * 10 + digit\n    num = num // 10\nprint(\"Sum of digits:\", digit_sum)\nprint(\"Reverse:\", reverse)\n\n1234 के लिए Trace:\n- Pass 1: digit = 4, digit_sum = 4, reverse = 4, num = 123\n- Pass 2: digit = 3, digit_sum = 7, reverse = 43, num = 12\n- Pass 3: digit = 2, digit_sum = 9, reverse = 432, num = 1\n- Pass 4: digit = 1, digit_sum = 10, reverse = 4321, num = 0 -> loop रुकता है।\nOutput: Sum of digits: 10, Reverse: 4321।",
+        "key_points": [
+          "num % 10 सबसे दायाँ अंक निकालता है।",
+          "num //= 10 सबसे दायाँ अंक हटाता है जब तक num 0 न हो जाए।",
+          "reverse = reverse * 10 + digit उलटा integer बनाता है।",
+          "1234 के लिए: Sum = 10, Reverse = 4321।"
+        ],
+        "game_explanations": {
+          "g1": "1234 % 10 = 4।",
+          "g2": "4*10 + 3 = 43, और 123 // 10 = 12।",
+          "g3": "गलत! Single slash / से float (123.4) मिलता है, जिससे अंक अलग करना बिगड़ जाता है।"
+        },
+        "voice_script": "देखो, बिना number को string बनाए उसके अंकों का योग और उलटा निकालने का कमाल का तरीका! बस दो operators सारा काम करते हैं: modulo 10 आखिरी अंक निकालता है, और floor division by 10 उसे काट देता है। चलो 1234 पर चलाकर देखते हैं: पहले pass में 4 निकला, तो sum 4, reverse 4, और num बचा 123। फिर 3 निकला: reverse बना 4 गुना 10 जमा 3 यानी 43! ऐसे ही 2 और 1 तक चलो, आखिर में sum 10 और reverse 4321 मिलेगा। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, बिना number को string बनाए उसके अंकों का योग और उलटा निकालने का कमाल का तरीका!<break time=\"300ms\"/>बस दो operators सारा काम करते हैं: <prosody rate=\"92%\">modulo 10</prosody> आखिरी अंक निकालता है, और <prosody rate=\"92%\">floor division by 10</prosody> उसे काट देता है।<break time=\"300ms\"/>चलो 1234 पर चलाकर देखते हैं: पहले pass में 4 निकला, तो sum 4, reverse 4, और num बचा 123। फिर 3 निकला: reverse बना 4 गुना 10 जमा 3 यानी 43! ऐसे ही 2 और 1 तक चलो, आखिर में sum 10 और reverse 4321 मिलेगा।<break time=\"300ms\"/>समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch2-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Do magic operations kisi bhi integer ko right-to-left digit-by-digit peel karte hain! `digit = num % 10` LAST digit nikalta hai, aur `num = num // 10` us last digit ko kaat deta hai! `digit` ko `digit_sum` mein jodo, aur `reverse` ko 10 se multiply karke shift karo (`reverse = reverse * 10 + digit`). `1234` par digits 4, 3, 2, 1 nikalte hain -> sum `10`, reverse `4321`!",
+        "missing_basics": [
+          {
+            "term": "Why reverse * 10 + digit?",
+            "explanation": "10 se multiply karne par existing digits left shift ho jate hain (4 -> 40, +3 -> 43 -> 430 + 2 -> 432 -> 4321)."
+          }
+        ],
+        "real_life_example": "Checksum validation aur palindrome-number checks mein `% 10` aur `// 10` se digits peel kiye jate hain.",
+        "funny_example": "`1234` ko 4 coins ka stack samjho: `% 10` bottom coin (`4`) dekhta hai, `reverse * 10 + digit` use nayi pile mein rakhta hai, aur `// 10` purana coin hata deta hai!",
+        "exam_answer": "Program:\nnum = int(input(\"Enter a positive integer: \"))\ndigit_sum = 0\nreverse = 0\nwhile num > 0:\n    digit = num % 10\n    digit_sum = digit_sum + digit\n    reverse = reverse * 10 + digit\n    num = num // 10\nprint(\"Sum of digits:\", digit_sum)\nprint(\"Reverse:\", reverse)\n\nTrace for num = 1234:\n- Pass 1: digit = 4, digit_sum = 4, reverse = 4, num = 123\n- Pass 2: digit = 3, digit_sum = 7, reverse = 43, num = 12\n- Pass 3: digit = 2, digit_sum = 9, reverse = 432, num = 1\n- Pass 4: digit = 1, digit_sum = 10, reverse = 4321, num = 0 -> loop stops.\nOutput: Sum of digits: 10, Reverse: 4321.",
+        "key_points": [
+          "num % 10 rightmost digit nikalta hai.",
+          "num //= 10 rightmost digit hatata hai jab tak num 0 na ho.",
+          "reverse = reverse * 10 + digit reversed integer banata hai.",
+          "1234 ke liye: Sum = 10, Reverse = 4321."
+        ],
+        "game_explanations": {
+          "g1": "1234 % 10 = 4.",
+          "g2": "4*10 + 3 = 43, aur 123 // 10 = 12.",
+          "g3": "False! Single slash / float (123.4) deta hai, jisse digit extraction toot jata hai."
+        },
+        "voice_script": "Dekho, bina number ko string banaye uske digits ka sum aur reverse nikalne ki zabardast trick! Do operators saara kaam karte hain: modulo 10 last digit nikalta hai, aur floor division by 10 use hata deta hai! 1234 par trace karte hain: pass one mein 4 nikla, toh sum 4, reverse 4, aur num bacha 123. Phir 3 nikla: reverse bana 4 times 10 plus 3 equals 43! Aise hi 2 aur 1 tak chalo, end mein sum 10 aur reverse 4321 milega. Samajh aaya? Bahut sahi!",
+        "ssml": "<speak>Dekho, bina number ko string banaye uske digits ka sum aur reverse nikalne ki zabardast trick!<break time=\"300ms\"/>Do operators saara kaam karte hain: <prosody rate=\"92%\">modulo 10</prosody> last digit nikalta hai, aur <prosody rate=\"92%\">floor division by 10</prosody> use hata deta hai!<break time=\"300ms\"/>1234 par trace karte hain: pass one mein 4 nikla, toh sum 4, reverse 4, aur num bacha 123. Phir 3 nikla: reverse bana 4 times 10 plus 3 equals 43! Aise hi 2 aur 1 tak chalo, end mein sum 10 aur reverse 4321 milega.<break time=\"300ms\"/>Samajh aaya? Bahut sahi!</speak>",
+        "audio_file": "/audio/py-ch2-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch2-q4",
@@ -173,7 +436,9 @@
     "topic": "Sum 1 to n & Factorial of n Using while",
     "order": 4,
     "marks": null,
-    "prerequisites": ["py-ch2-q1"],
+    "prerequisites": [
+      "py-ch2-q1"
+    ],
     "question": "Write a Python program that reads a positive integer n and uses a while loop to display the sum of the numbers from 1 to n and the factorial of n.",
     "simple_explanation": "Two accumulators in one loop! Start `total = 0` (identity for addition!) and `fact = 1` (identity for multiplication—NEVER start factorial at 0 or everything turns to 0!). Loop `i` from `1` up to `n`, updating `total += i` and `fact *= i`. For `n = 5`, sum is `15` and factorial is `120`!",
     "missing_basics": [
@@ -208,7 +473,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "For n = 5, Sum of 1..5 is 15 and Factorial (5!) is _____.",
-        "acceptable_answers": ["120"],
+        "acceptable_answers": [
+          "120"
+        ],
         "hint": "1 * 2 * 3 * 4 * 5.",
         "explanation": "5! = 120."
       },
@@ -223,7 +490,84 @@
     "video_file": "",
     "video_title": "Sum 1..n & Factorial in One while Loop",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Counter i walks 1->2->3->4->5 updating total (0->15) and fact (1->120); shows fact=0 bug stuck at 0.\nVoiceover: Compute both Sum 1 to n AND Factorial in one clean while loop! Start total at 0, start fact at 1—never 0, or multiplying by 0 keeps everything 0! Loop while i <= n, adding i to total, multiplying i into fact, and bumping i += 1. For n = 5, you get Sum 15 and Factorial 120!"
+    "video_script": "Visual: Counter i walks 1->2->3->4->5 updating total (0->15) and fact (1->120); shows fact=0 bug stuck at 0.\nVoiceover: Compute both Sum 1 to n AND Factorial in one clean while loop! Start total at 0, start fact at 1—never 0, or multiplying by 0 keeps everything 0! Loop while i <= n, adding i to total, multiplying i into fact, and bumping i += 1. For n = 5, you get Sum 15 and Factorial 120!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Two accumulators in one loop! Start `total = 0` (identity for addition!) and `fact = 1` (identity for multiplication—NEVER start factorial at 0 or everything turns to 0!). Loop `i` from `1` up to `n`, updating `total += i` and `fact *= i`. For `n = 5`, sum is `15` and factorial is `120`!",
+        "missing_basics": [
+          {
+            "term": "Why fact Starts at 1, Not 0",
+            "explanation": "0 multiplied by anything stays 0! Always initialize product accumulators to 1 and sum accumulators to 0."
+          }
+        ],
+        "real_life_example": "Computing running totals and combinatorics (permutations/probabilities) uses accumulators initialized to 0 (sums) and 1 (products).",
+        "funny_example": "Starting `fact = 0` is the #1 beginner bug—your loop runs 100% smoothly and proudly prints `Factorial: 0` for every number!",
+        "exam_answer": "Program:\nn = int(input(\"Enter a positive integer: \"))\ntotal = 0\nfact = 1\ni = 1\nwhile i <= n:\n    total += i\n    fact *= i\n    i += 1\nprint(\"Sum:\", total)\nprint(\"Factorial:\", fact)\n\n# Sample output for n = 5:\n# Sum: 15\n# Factorial: 120",
+        "key_points": [
+          "Initialize total = 0 (additive identity) and fact = 1 (multiplicative identity).",
+          "Loop while i <= n and increment i += 1 on every pass.",
+          "For n = 5: Sum = 15, Factorial = 120."
+        ],
+        "game_explanations": {
+          "g1": "0 * i is always 0!",
+          "g2": "5! = 120.",
+          "g3": "True! i stays 1 forever, so 1 <= n never becomes False."
+        },
+        "voice_script": "Let's see how to compute both the sum from 1 to n and the factorial in a single while loop. Start total at 0, and start fact at 1. Never start fact at 0, because anything times 0 stays 0! Then loop while i is less than or equal to n: add i to total, multiply i into fact, and don't forget i plus equals 1 so you avoid an infinite loop. For n equals 5, you get sum 15 and factorial 120. Got it? Keep those initial values straight and you're set!",
+        "ssml": "<speak>Let's see how to compute both the sum from 1 to n and the <prosody rate=\"92%\">factorial</prosody> in a single while loop.<break time=\"300ms\"/>Start total at 0, and start fact at 1. Never start fact at 0, because anything times 0 stays 0!<break time=\"300ms\"/>Then loop while i is less than or equal to n: add i to total, multiply i into fact, and don't forget <prosody rate=\"92%\">i += 1</prosody> so you avoid an infinite loop. For n equals 5, you get sum 15 and factorial 120.<break time=\"300ms\"/>Got it? Keep those initial values straight and you're set!</speak>",
+        "audio_file": "/audio/py-ch2-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "एक ही loop में दो accumulators! `total = 0` से शुरू करो (जोड़ने के लिए) और `fact = 1` से शुरू करो (गुणा करने के लिए—कभी भी factorial को 0 से शुरू मत करना वरना सब कुछ 0 बन जाएगा!)। `i` को `1` से `n` तक चलाओ, और `total += i` तथा `fact *= i` अपडेट करो। `n = 5` के लिए योग `15` और factorial `120` आएगा!",
+        "missing_basics": [
+          {
+            "term": "Why fact Starts at 1, Not 0",
+            "explanation": "0 को किसी से भी गुणा करने पर 0 ही रहता है! इसलिए गुणा वाले accumulators हमेशा 1 से और जोड़ वाले 0 से शुरू करें।"
+          }
+        ],
+        "real_life_example": "Running totals और combinatorics में sums को 0 और products को 1 से initialize किया जाता है।",
+        "funny_example": "`fact = 0` से शुरू करना सबसे आम beginner गलती है—loop बिल्कुल सही चलता है और हर नंबर का `Factorial: 0` print कर देता है!",
+        "exam_answer": "Program:\nn = int(input(\"Enter a positive integer: \"))\ntotal = 0\nfact = 1\ni = 1\nwhile i <= n:\n    total += i\n    fact *= i\n    i += 1\nprint(\"Sum:\", total)\nprint(\"Factorial:\", fact)\n\n# n = 5 के लिए output:\n# Sum: 15\n# Factorial: 120",
+        "key_points": [
+          "total = 0 और fact = 1 से शुरुआत करें।",
+          "while i <= n तक loop चलाएँ और हर pass में i += 1 बढ़ाएँ।",
+          "n = 5 के लिए: Sum = 15, Factorial = 120।"
+        ],
+        "game_explanations": {
+          "g1": "0 * i हमेशा 0 ही होता है!",
+          "g2": "5! = 120।",
+          "g3": "सही! i हमेशा 1 रहेगा, इसलिए 1 <= n कभी False नहीं होगा।"
+        },
+        "voice_script": "देखो, एक ही while loop में 1 से n तक का जोड़ और factorial दोनों कैसे निकालते हैं। शुरुआत में total को 0 रखो, और fact को 1 रखो। fact को कभी 0 मत रखना, वरना किसी भी नंबर से गुणा होकर सब 0 हो जाएगा! फिर जब तक i, n से छोटा या बराबर है, total में i जोड़ो, fact में i गुणा करो, और i += 1 लिखना मत भूलना वरना infinite loop बन जाएगा। n बराबर 5 पर sum 15 और factorial 120 आएगा। समझ आया? बढ़िया!",
+        "ssml": "<speak>देखो, एक ही while loop में 1 से n तक का जोड़ और <prosody rate=\"92%\">factorial</prosody> दोनों कैसे निकालते हैं।<break time=\"300ms\"/>शुरुआत में total को 0 रखो, और fact को 1 रखो। fact को कभी 0 मत रखना, वरना किसी भी नंबर से गुणा होकर सब 0 हो जाएगा!<break time=\"300ms\"/>फिर जब तक i, n से छोटा या बराबर है, total में i जोड़ो, fact में i गुणा करो, और <prosody rate=\"92%\">i += 1</prosody> लिखना मत भूलना वरना infinite loop बन जाएगा। n बराबर 5 पर sum 15 और factorial 120 आएगा।<break time=\"300ms\"/>समझ आया? बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch2-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Ek hi loop mein do accumulators! `total = 0` se start karo (addition ke liye) aur `fact = 1` se start karo (multiplication ke liye—kabhi factorial 0 se start mat karna warna sab 0 ho jayega!). `i` ko `1` se `n` tak chalao, `total += i` aur `fact *= i` update karo. `n = 5` ke liye sum `15` aur factorial `120` aata hai!",
+        "missing_basics": [
+          {
+            "term": "Why fact Starts at 1, Not 0",
+            "explanation": "0 ko kisi se bhi multiply karo toh 0 hi rehta hai! Product accumulators hamesha 1 se aur sum accumulators 0 se initialize karo."
+          }
+        ],
+        "real_life_example": "Running totals aur combinatorics mein sums ko 0 aur products ko 1 se initialize karte hain.",
+        "funny_example": "`fact = 0` se start karna #1 beginner bug hai—loop bina error ke chalta hai aur har number ka `Factorial: 0` print kar deta hai!",
+        "exam_answer": "Program:\nn = int(input(\"Enter a positive integer: \"))\ntotal = 0\nfact = 1\ni = 1\nwhile i <= n:\n    total += i\n    fact *= i\n    i += 1\nprint(\"Sum:\", total)\nprint(\"Factorial:\", fact)\n\n# Sample output for n = 5:\n# Sum: 15\n# Factorial: 120",
+        "key_points": [
+          "total = 0 aur fact = 1 initialize karo.",
+          "while i <= n loop chalao aur har pass mein i += 1 badhao.",
+          "n = 5 ke liye: Sum = 15, Factorial = 120."
+        ],
+        "game_explanations": {
+          "g1": "0 * i hamesha 0 hota hai!",
+          "g2": "5! = 120.",
+          "g3": "True! i hamesha 1 rahega, toh 1 <= n kabhi False nahi hoga."
+        },
+        "voice_script": "Dekho, ek hi while loop mein 1 se n tak ka sum aur factorial dono kaise nikalte hain. Start mein total ko 0 rakho aur fact ko 1. Fact ko kabhi 0 mat rakhna, warna multiply hokar sab 0 ho jayega! Phir while i <= n chalao: total mein i add karo, fact mein i multiply karo, aur i += 1 zaroor likho warna infinite loop ban jayega. n equals 5 par sum 15 aur factorial 120 milega. Samajh aaya? Easy hai!",
+        "ssml": "<speak>Dekho, ek hi while loop mein 1 se n tak ka sum aur <prosody rate=\"92%\">factorial</prosody> dono kaise nikalte hain.<break time=\"300ms\"/>Start mein total ko 0 rakho aur fact ko 1. Fact ko kabhi 0 mat rakhna, warna multiply hokar sab 0 ho jayega!<break time=\"300ms\"/>Phir while i less than or equal to n chalao: total mein i add karo, fact mein i multiply karo, aur <prosody rate=\"92%\">i += 1</prosody> zaroor likho warna infinite loop ban jayega. n equals 5 par sum 15 aur factorial 120 milega.<break time=\"300ms\"/>Samajh aaya? Easy hai!</speak>",
+        "audio_file": "/audio/py-ch2-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch2-q5",
@@ -233,7 +577,9 @@
     "topic": "How while Works & 3 Common while-Loop Mistakes",
     "order": 5,
     "marks": null,
-    "prerequisites": ["py-ch2-q4"],
+    "prerequisites": [
+      "py-ch2-q4"
+    ],
     "question": "Explain the while loop with its working. Describe any three common mistakes made while writing a while loop, with an example for each.",
     "simple_explanation": "A `while` loop repeats a block as long as its condition is True—checking the condition BEFORE every single pass: (1) initialize counter, (2) check condition, (3) run body & update variable, (4) repeat until False. Three classic traps: forgetting to initialize the variable (`NameError`), freezing the boolean check before the loop (`condition = (counter < 3)` stays True forever!), and forgetting to update the counter inside the loop (infinite loop!).",
     "missing_basics": [
@@ -257,9 +603,18 @@
         "type": "match",
         "prompt": "Match each while-loop bug to what happens",
         "pairs": [
-          { "left": "Using counter before assigning it", "right": "NameError" },
-          { "left": "Forgetting counter += 1 inside loop", "right": "Infinite loop" },
-          { "left": "cond = (x < 3); while cond:", "right": "Infinite loop (condition never re-evaluated)" }
+          {
+            "left": "Using counter before assigning it",
+            "right": "NameError"
+          },
+          {
+            "left": "Forgetting counter += 1 inside loop",
+            "right": "Infinite loop"
+          },
+          {
+            "left": "cond = (x < 3); while cond:",
+            "right": "Infinite loop (condition never re-evaluated)"
+          }
         ],
         "explanation": "Always initialize before, check dynamically in while, and update inside."
       },
@@ -274,7 +629,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Forgetting to initialize a counter before `while counter < 3:` raises a _____.",
-        "acceptable_answers": ["NameError"],
+        "acceptable_answers": [
+          "NameError"
+        ],
         "hint": "Python cannot find the variable name.",
         "explanation": "NameError: name 'counter' is not defined."
       }
@@ -282,7 +639,87 @@
     "video_file": "",
     "video_title": "3 Classic while-Loop Bugs to Avoid",
     "video_duration_seconds": 45,
-    "video_script": "Visual: 4-step while flowchart, then 3 red bug cards: missing init (NameError), frozen boolean `cond=(c<3)`, and missing `i+=1` infinite loop.\nVoiceover: How does a while loop work? Four steps: initialize, check condition, run body and update, repeat! Watch out for 3 rookie bugs: Bug 1—skipping initialization causes a NameError. Bug 2—saving `cond = (c < 3)` before the loop freezes True forever! Bug 3—forgetting `c += 1` inside spins an infinite loop. Check all three!"
+    "video_script": "Visual: 4-step while flowchart, then 3 red bug cards: missing init (NameError), frozen boolean `cond=(c<3)`, and missing `i+=1` infinite loop.\nVoiceover: How does a while loop work? Four steps: initialize, check condition, run body and update, repeat! Watch out for 3 rookie bugs: Bug 1—skipping initialization causes a NameError. Bug 2—saving `cond = (c < 3)` before the loop freezes True forever! Bug 3—forgetting `c += 1` inside spins an infinite loop. Check all three!",
+    "languages": {
+      "en": {
+        "simple_explanation": "A `while` loop repeats a block as long as its condition is True—checking the condition BEFORE every single pass: (1) initialize counter, (2) check condition, (3) run body & update variable, (4) repeat until False. Three classic traps: forgetting to initialize the variable (`NameError`), freezing the boolean check before the loop (`condition = (counter < 3)` stays True forever!), and forgetting to update the counter inside the loop (infinite loop!).",
+        "missing_basics": [
+          {
+            "term": "Pre-Test Loop",
+            "explanation": "Because while checks its condition BEFORE entering the body, if the condition starts False, the body executes 0 times."
+          }
+        ],
+        "real_life_example": "Game loops and server pollers use `while` loops—and accidentally skipping the update step is a real cause of frozen UI hangs!",
+        "funny_example": "Writing `cond = (x < 3)` ONCE outside `while cond:` is like taking a photo of a green traffic light and driving through intersections forever looking at the photo!",
+        "exam_answer": "How while works:\n1. Initialise loop control variable(s).\n2. Evaluate the condition before each iteration.\n3. If True, execute body and update variable; repeat step 2.\n4. If False, exit loop.\nExample: i = 4; while i <= 6: print(i); i += 1 -> prints 4, 5, 6 (or starting at n+1).\n\nThree Common Mistakes:\n1. Missing initialisation:\n   while counter < 3: print(counter) -> NameError: name 'counter' is not defined.\n2. Precomputed / frozen condition:\n   counter = 0; cond = (counter < 3); while cond: counter += 1 -> Infinite loop (cond never updates!).\n3. Forgetting to update loop variable:\n   i = 0; while i < 3: print(\"Hi\") -> Infinite loop printing Hi forever (missing i += 1).",
+        "key_points": [
+          "while checks condition BEFORE each pass (runs 0 times if initially False).",
+          "Mistake 1: Missing initialization -> NameError.",
+          "Mistake 2: Freezing condition in a boolean before the loop -> infinite loop.",
+          "Mistake 3: Not updating the loop counter inside the body -> infinite loop."
+        ],
+        "game_explanations": {
+          "g1": "Always initialize before, check dynamically in while, and update inside.",
+          "g2": "False! while is a pre-test loop, so it runs 0 times if initially False.",
+          "g3": "NameError: name 'counter' is not defined."
+        },
+        "voice_script": "Let's see how a while loop works and three classic mistakes to avoid. A while loop has four steps: initialize your counter, check the condition before each pass, run the body and update the counter, and repeat until the condition is False. Now watch out for three traps. First, forgetting to initialize the counter gives a NameError. Second, saving the condition in a variable before the loop freezes it as True forever—infinite loop! Third, forgetting to update the counter inside the loop also spins forever. Got it? Check all three and your while loops will stay clean!",
+        "ssml": "<speak>Let's see how a <prosody rate=\"92%\">while loop</prosody> works and three classic mistakes to avoid.<break time=\"300ms\"/>A while loop has four steps: initialize your counter, check the condition before each pass, run the body and update the counter, and repeat until the condition is False.<break time=\"300ms\"/>Now watch out for three traps. First, forgetting to initialize the counter gives a <prosody rate=\"92%\">NameError</prosody>. Second, saving the condition in a variable before the loop freezes it as True forever—infinite loop! Third, forgetting to update the counter inside the loop also spins forever.<break time=\"300ms\"/>Got it? Check all three and your while loops will stay clean!</speak>",
+        "audio_file": "/audio/py-ch2-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`while` loop तब तक चलता है जब तक उसकी condition True रहती है—हर pass से पहले condition जाँचकर: (1) counter शुरू करो, (2) condition जाँचो, (3) body चलाओ और variable बदलो, (4) False होने तक दोहराओ। तीन आम गलतियाँ: variable initialize करना भूलना (`NameError`), loop से पहले ही boolean condition जमा देना (`condition = (counter < 3)` हमेशा True रहता है!), और loop के अंदर counter न बढ़ाना (infinite loop!)।",
+        "missing_basics": [
+          {
+            "term": "Pre-Test Loop",
+            "explanation": "चूँकि while body में जाने से पहले condition जाँचता है, अगर शुरुआत में ही condition False हो तो body 0 बार चलती है।"
+          }
+        ],
+        "real_life_example": "Game loops और server pollers `while` loops का उपयोग करते हैं—और update step छूट जाने पर UI सचमुच अटक जाता है!",
+        "funny_example": "`while cond:` के बाहर एक बार `cond = (x < 3)` लिख देना वैसा ही है जैसे हरी traffic light की फोटो खींचकर उसी फोटो को देखते हुए हर चौराहे से निकल जाना!",
+        "exam_answer": "while कैसे काम करता है:\n1. Loop control variable को initialise करें।\n2. हर iteration से पहले condition जाँचें।\n3. True होने पर body चलाएँ और variable update करें; चरण 2 दोहराएँ।\n4. False होने पर loop से बाहर निकलें।\nउदाहरण: i = 4; while i <= 6: print(i); i += 1 -> 4, 5, 6 print होता है।\n\nतीन आम गलतियाँ:\n1. Initialisation भूलना:\n   while counter < 3: print(counter) -> NameError: name 'counter' is not defined।\n2. Loop से पहले condition freeze करना:\n   counter = 0; cond = (counter < 3); while cond: counter += 1 -> Infinite loop (cond कभी नहीं बदलता!)।\n3. Loop variable update न करना:\n   i = 0; while i < 3: print(\"Hi\") -> Infinite loop (i += 1 गायब है)।",
+        "key_points": [
+          "while हर pass से पहले condition जाँचता है (शुरू में False हो तो 0 बार चलता है)।",
+          "गलती 1: Initialization भूलना -> NameError।",
+          "गलती 2: Loop से पहले boolean में condition freeze करना -> infinite loop।",
+          "गलती 3: Body के अंदर counter update न करना -> infinite loop।"
+        ],
+        "game_explanations": {
+          "g1": "हमेशा पहले initialize करें, while में condition लिखें, और अंदर update करें।",
+          "g2": "गलत! while एक pre-test loop है, इसलिए शुरू में False होने पर 0 बार चलता है।",
+          "g3": "NameError: name 'counter' is not defined।"
+        },
+        "voice_script": "देखो, while loop कैसे काम करता है और कौन सी तीन गलतियों से बचना चाहिए। इसके चार कदम हैं: पहले counter शुरू करो, हर pass से पहले condition जाँचो, body चलाकर counter बदलो, और False होने तक दोहराओ। अब तीन बड़ी गलतियाँ सुनो। पहली: counter को पहले बनाना भूल जाओगे तो NameError आएगा। दूसरी: condition को loop से पहले एक variable में जमा दोगे तो वह हमेशा True रहेगा—infinite loop! तीसरी: loop के अंदर counter बढ़ाना भूल गए तो भी infinite loop बनेगा। समझ आया? इन तीनों का ध्यान रखना!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">while loop</prosody> कैसे काम करता है और कौन सी तीन गलतियों से बचना चाहिए।<break time=\"300ms\"/>इसके चार कदम हैं: पहले counter शुरू करो, हर pass से पहले condition जाँचो, body चलाकर counter बदलो, और False होने तक दोहराओ।<break time=\"300ms\"/>अब तीन बड़ी गलतियाँ सुनो। पहली: counter को पहले बनाना भूल जाओगे तो <prosody rate=\"92%\">NameError</prosody> आएगा। दूसरी: condition को loop से पहले एक variable में जमा दोगे तो वह हमेशा True रहेगा—infinite loop! तीसरी: loop के अंदर counter बढ़ाना भूल गए तो भी infinite loop बनेगा।<break time=\"300ms\"/>समझ आया? इन तीनों का ध्यान रखना!</speak>",
+        "audio_file": "/audio/py-ch2-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`while` loop tab tak repeat hota hai jab tak uski condition True rehti hai—har pass se PEHLE condition check karke: (1) counter initialize karo, (2) condition check karo, (3) body chalao aur variable update karo, (4) False hone tak repeat karo. Teen classic traps: variable initialize karna bhoolna (`NameError`), loop se pehle boolean condition freeze karna (`condition = (counter < 3)` hamesha True rehta hai!), aur loop ke andar counter update na karna (infinite loop!).",
+        "missing_basics": [
+          {
+            "term": "Pre-Test Loop",
+            "explanation": "Kyunki while body mein jaane se pehle condition check karta hai, agar condition start mein hi False ho toh body 0 baar chalti hai."
+          }
+        ],
+        "real_life_example": "Game loops aur server pollers `while` loops use karte hain—aur galti se update step skip hone par UI hang ho jata hai!",
+        "funny_example": "`while cond:` ke bahar ek baar `cond = (x < 3)` likhna aisa hai jaise green traffic light ki photo khinchkar usi photo ko dekhte hue hamesha gaadi chalate rehna!",
+        "exam_answer": "How while works:\n1. Loop control variable initialise karo.\n2. Har iteration se pehle condition evaluate karo.\n3. True ho toh body chalao aur variable update karo; step 2 repeat karo.\n4. False ho toh loop exit karo.\nExample: i = 4; while i <= 6: print(i); i += 1 -> 4, 5, 6 print hota hai.\n\nThree Common Mistakes:\n1. Missing initialisation:\n   while counter < 3: print(counter) -> NameError: name 'counter' is not defined.\n2. Precomputed / frozen condition:\n   counter = 0; cond = (counter < 3); while cond: counter += 1 -> Infinite loop (cond kabhi update nahi hota!).\n3. Loop variable update karna bhoolna:\n   i = 0; while i < 3: print(\"Hi\") -> Infinite loop (i += 1 missing hai).",
+        "key_points": [
+          "while har pass se PEHLE condition check karta hai (start mein False ho toh 0 baar chalta hai).",
+          "Mistake 1: Initialization missing -> NameError.",
+          "Mistake 2: Loop se pehle boolean mein condition freeze karna -> infinite loop.",
+          "Mistake 3: Body ke andar loop counter update na karna -> infinite loop."
+        ],
+        "game_explanations": {
+          "g1": "Hamesha pehle initialize karo, while mein dynamically check karo, aur andar update karo.",
+          "g2": "False! while ek pre-test loop hai, toh start mein False hone par 0 baar chalta hai.",
+          "g3": "NameError: name 'counter' is not defined."
+        },
+        "voice_script": "Dekho, while loop kaise kaam karta hai aur kin teen common mistakes se bachna hai. Iske chaar steps hain: counter initialize karo, har pass se pehle condition check karo, body chalao aur counter update karo, aur False hone tak repeat karo. Teen traps yaad rakho. Pehla: counter initialize karna bhool gaye toh NameError aayega. Doosra: condition ko loop se pehle ek variable mein freeze kar diya toh woh hamesha True rahega—infinite loop! Teesra: loop ke andar counter badhana bhool gaye toh bhi infinite loop. Samajh aaya? Bahut badhiya!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">while loop</prosody> kaise kaam karta hai aur kin teen common mistakes se bachna hai.<break time=\"300ms\"/>Iske chaar steps hain: counter initialize karo, har pass se pehle condition check karo, body chalao aur counter update karo, aur False hone tak repeat karo.<break time=\"300ms\"/>Teen traps yaad rakho. Pehla: counter initialize karna bhool gaye toh <prosody rate=\"92%\">NameError</prosody> aayega. Doosra: condition ko loop se pehle ek variable mein freeze kar diya toh woh hamesha True rahega—infinite loop! Teesra: loop ke andar counter badhana bhool gaye toh bhi infinite loop.<break time=\"300ms\"/>Samajh aaya? Bahut badhiya!</speak>",
+        "audio_file": "/audio/py-ch2-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch2-q6",
@@ -292,7 +729,9 @@
     "topic": "while vs for Loop & Iterating Characters",
     "order": 6,
     "marks": null,
-    "prerequisites": ["py-ch2-q5"],
+    "prerequisites": [
+      "py-ch2-q5"
+    ],
     "question": "Differentiate between the while loop and the for loop. Write a Python program that reads a word and displays each character on a separate line using a for loop.",
     "simple_explanation": "Use a `for` loop when you know the sequence or count in advance (looping over a string, list, or `range(n)`)—Python advances the variable automatically, so infinite loops are nearly impossible! Use a `while` loop when you repeat UNTIL a condition changes (like user input validation or `num > 0`) and you manage the counter yourself!",
     "missing_basics": [
@@ -334,7 +773,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "For input \"Hi\", `for ch in word: print(ch)` prints _____ lines.",
-        "acceptable_answers": ["2", "two"],
+        "acceptable_answers": [
+          "2",
+          "two"
+        ],
         "hint": "One line per character.",
         "explanation": "'H' on line 1, 'i' on line 2."
       }
@@ -342,7 +784,84 @@
     "video_file": "",
     "video_title": "while vs for: When to Use Which",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Side-by-side comparison table, then `for ch in 'Python':` prints P, y, t, h, o, n one per line automatically.\nVoiceover: When should you pick `for` vs `while`? Use `for` whenever you're stepping through a sequence or fixed count—like characters in a word, items in a list, or range(). Python moves forward automatically! Use `while` when you don't know how many steps it'll take and just repeat until a condition turns False. Bonus: `for ch in word:` prints every letter in 2 lines!"
+    "video_script": "Visual: Side-by-side comparison table, then `for ch in 'Python':` prints P, y, t, h, o, n one per line automatically.\nVoiceover: When should you pick `for` vs `while`? Use `for` whenever you're stepping through a sequence or fixed count—like characters in a word, items in a list, or range(). Python moves forward automatically! Use `while` when you don't know how many steps it'll take and just repeat until a condition turns False. Bonus: `for ch in word:` prints every letter in 2 lines!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Use a `for` loop when you know the sequence or count in advance (looping over a string, list, or `range(n)`)—Python advances the variable automatically, so infinite loops are nearly impossible! Use a `while` loop when you repeat UNTIL a condition changes (like user input validation or `num > 0`) and you manage the counter yourself!",
+        "missing_basics": [
+          {
+            "term": "Strings Are Directly Iterable",
+            "explanation": "In Python, `for ch in word:` gives each character directly without needing index numbers or len(word)!"
+          }
+        ],
+        "real_life_example": "Processing lines in a file, characters in a password validator, or items in a cart all use `for item in sequence:`.",
+        "funny_example": "`for` is a guided bus tour stopping cleanly at every landmark; `while` is driving manually until your fuel gauge hits zero (forget to steer and you drive in circles forever)!",
+        "exam_answer": "while vs for:\n- How it repeats: while repeats while a condition is True | for iterates once per item in a sequence/iterable.\n- Counter/Update: manual in while | automatic in for.\n- Infinite loop risk: higher in while (if update missed) | very low in for.\n- Best used when: unknown iteration count (condition-based) | known sequence or count.\n\nProgram:\nword = input(\"Enter a word: \")\nfor ch in word:\n    print(ch)\n\n# Input: Python -> prints P, y, t, h, o, n on separate lines.",
+        "key_points": [
+          "while repeats based on a boolean condition (manual counter).",
+          "for iterates automatically over sequences (strings, lists, range).",
+          "for ch in word: prints each character cleanly on its own line."
+        ],
+        "game_explanations": {
+          "g1": "Strings are iterable, so for ch in word visits every character cleanly.",
+          "g2": "False! A for loop advances automatically to the next item.",
+          "g3": "'H' on line 1, 'i' on line 2."
+        },
+        "voice_script": "Let's see when to pick a for loop versus a while loop. Use a for loop whenever you already have a sequence or a known count—like characters in a word, items in a list, or range(). Python moves to the next item automatically, so you don't manage a counter! Use a while loop when you don't know how many steps it will take and just repeat until a condition becomes False. And to print each letter of a word on its own line? Just write for ch in word: print(ch). Got it? Two lines and done!",
+        "ssml": "<speak>Let's see when to pick a <prosody rate=\"92%\">for loop</prosody> versus a <prosody rate=\"92%\">while loop</prosody>.<break time=\"300ms\"/>Use a for loop whenever you already have a sequence or a known count—like characters in a word, items in a list, or range(). Python moves to the next item automatically, so you don't manage a counter!<break time=\"300ms\"/>Use a while loop when you don't know how many steps it will take and just repeat until a condition becomes False. And to print each letter of a word on its own line? Just write for ch in word: print(ch).<break time=\"300ms\"/>Got it? Two lines and done!</speak>",
+        "audio_file": "/audio/py-ch2-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`for` loop तब लगाओ जब आपको पहले से sequence या गिनती पता हो (जैसे string, list, या `range(n)`)—Python variable को अपने-आप आगे बढ़ाता है, इसलिए infinite loop का खतरा लगभग नहीं होता! `while` loop तब लगाओ जब आप किसी condition के बदलने तक दोहराना चाहते हो (जैसे `num > 0`) और counter खुद संभालते हो!",
+        "missing_basics": [
+          {
+            "term": "Strings Are Directly Iterable",
+            "explanation": "Python में `for ch in word:` बिना index या len(word) के सीधे हर अक्षर दे देता है!"
+          }
+        ],
+        "real_life_example": "File की lines, password validator के अक्षर, या cart के items सभी पर `for item in sequence:` चलता है।",
+        "funny_example": "`for` एक guided bus tour है जो हर पड़ाव पर अपने-आप रुकता है; `while` खुद गाड़ी चलाना है जब तक पेट्रोल खत्म न हो (steering छोड़ी तो गोल-गोल घूमते रहोगे)!",
+        "exam_answer": "while बनाम for:\n- कैसे दोहराता है: while condition True रहने तक | for sequence/iterable के हर item पर एक बार।\n- Counter/Update: while में manual | for में automatic।\n- Infinite loop का खतरा: while में ज़्यादा | for में बहुत कम।\n- कब उपयोग करें: जब गिनती पहले से न पता हो | जब sequence या गिनती पता हो।\n\nProgram:\nword = input(\"Enter a word: \")\nfor ch in word:\n    print(ch)\n\n# Input: Python -> P, y, t, h, o, n अलग-अलग lines पर print होते हैं।",
+        "key_points": [
+          "while एक boolean condition के आधार पर दोहराता है (manual counter)।",
+          "for अपने-आप sequences (strings, lists, range) पर चलता है।",
+          "for ch in word: हर अक्षर को साफ-सुथरे तरीके से अलग line पर print करता है।"
+        ],
+        "game_explanations": {
+          "g1": "Strings iterable हैं, इसलिए for ch in word हर अक्षर पर आसानी से चलता है।",
+          "g2": "गलत! for loop अपने-आप अगले item पर चला जाता है।",
+          "g3": "Line 1 पर 'H', line 2 पर 'i'।"
+        },
+        "voice_script": "देखो, for loop और while loop में से किसे कब चुनना चाहिए। जब आपके पास पहले से कोई sequence या गिनती हो—जैसे किसी शब्द के अक्षर, list के items, या range()—तो for loop चुनो। इसमें Python अपने-आप आगे बढ़ता है! और जब यह न पता हो कि loop कितनी बार चलेगा, बस किसी शर्त के False होने तक चलाना हो, तब while loop चुनो। किसी शब्द के हर अक्षर को अलग line पर print करने के लिए बस दो lines लिखो: for ch in word: print(ch)। समझ आया? बहुत आसान!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">for loop</prosody> और <prosody rate=\"92%\">while loop</prosody> में से किसे कब चुनना चाहिए।<break time=\"300ms\"/>जब आपके पास पहले से कोई sequence या गिनती हो—जैसे किसी शब्द के अक्षर, list के items, या range()—तो for loop चुनो। इसमें Python अपने-आप आगे बढ़ता है!<break time=\"300ms\"/>और जब यह न पता हो कि loop कितनी बार चलेगा, बस किसी शर्त के False होने तक चलाना हो, तब while loop चुनो। किसी शब्द के हर अक्षर को अलग line पर print करने के लिए बस दो lines लिखो: for ch in word: print(ch)।<break time=\"300ms\"/>समझ आया? बहुत आसान!</speak>",
+        "audio_file": "/audio/py-ch2-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`for` loop tab use karo jab sequence ya count pehle se pata ho (string, list, ya `range(n)`)—Python variable ko automatically aage badhata hai, toh infinite loop ka risk lagbhag zero hota hai! `while` loop tab use karo jab kisi condition ke change hone tak repeat karna ho (jaise `num > 0`) aur counter khud manage karte ho!",
+        "missing_basics": [
+          {
+            "term": "Strings Are Directly Iterable",
+            "explanation": "Python mein `for ch in word:` bina index numbers ya len(word) ke seedha har character deta hai!"
+          }
+        ],
+        "real_life_example": "File ki lines, password validator ke characters, ya cart ke items sabhi `for item in sequence:` use karte hain.",
+        "funny_example": "`for` ek guided bus tour hai jo har stop par cleanly rukta hai; `while` khud drive karna hai jab tak fuel zero na ho (steer karna bhool gaye toh gol ghoomte rahoge)!",
+        "exam_answer": "while vs for:\n- Kaise repeat hota hai: while condition True rehne tak | for sequence/iterable ke har item par ek baar.\n- Counter/Update: while mein manual | for mein automatic.\n- Infinite loop risk: while mein zyada | for mein bahut kam.\n- Kab use karein: unknown iteration count | known sequence ya count.\n\nProgram:\nword = input(\"Enter a word: \")\nfor ch in word:\n    print(ch)\n\n# Input: Python -> P, y, t, h, o, n alag lines par print hote hain.",
+        "key_points": [
+          "while boolean condition ke base par repeat hota hai (manual counter).",
+          "for sequences (strings, lists, range) par automatically iterate karta hai.",
+          "for ch in word: har character ko apni alag line par print karta hai."
+        ],
+        "game_explanations": {
+          "g1": "Strings iterable hain, isliye for ch in word har character par cleanly visit karta hai.",
+          "g2": "False! for loop automatically next item par chala jata hai.",
+          "g3": "Line 1 par 'H', line 2 par 'i'."
+        },
+        "voice_script": "Dekho, for loop aur while loop mein se kab kaunsa use karna chahiye. Jab aapke paas sequence ya fixed count pehle se ho—jaise word ke letters, list ke items, ya range()—toh for loop lagao. Python automatically next item par chala jata hai! Aur jab pata na ho ki kitne steps lagenge, bas condition False hone tak chalana ho, toh while loop lagao. Word ke har letter ko alag line par print karne ke liye bas likho: for ch in word: print(ch). Samajh aaya? Bilkul simple!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">for loop</prosody> aur <prosody rate=\"92%\">while loop</prosody> mein se kab kaunsa use karna chahiye.<break time=\"300ms\"/>Jab aapke paas sequence ya fixed count pehle se ho—jaise word ke letters, list ke items, ya range()—toh for loop lagao. Python automatically next item par chala jata hai!<break time=\"300ms\"/>Aur jab pata na ho ki kitne steps lagenge, bas condition False hone tak chalana ho, toh while loop lagao. Word ke har letter ko alag line par print karne ke liye bas likho: for ch in word: print(ch).<break time=\"300ms\"/>Samajh aaya? Bilkul simple!</speak>",
+        "audio_file": "/audio/py-ch2-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch2-q7",
@@ -352,7 +871,9 @@
     "topic": "Prime Number Check With range() and break",
     "order": 7,
     "marks": null,
-    "prerequisites": ["py-ch2-q6"],
+    "prerequisites": [
+      "py-ch2-q6"
+    ],
     "question": "Write a Python program that reads an integer n and checks whether it is a prime number, using a for loop with range() and the break statement.",
     "simple_explanation": "A prime number (>= 2) has NO divisors between 2 and n-1! Start assuming `is_prime = True` (unless `n < 2`, which makes it `False`). Loop `i` over `range(2, n)`: the moment `n % i == 0`, you found a divisor! Set `is_prime = False` and `break` immediately—no need to keep checking! After the loop, print `'Prime'` if `is_prime` stayed True!",
     "missing_basics": [
@@ -379,7 +900,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "What does this program print for n = 1?",
-        "options": ["Prime", "Not Prime", "Error", "Nothing"],
+        "options": [
+          "Prime",
+          "Not Prime",
+          "Error",
+          "Nothing"
+        ],
         "answer_index": 1,
         "explanation": "Because n < 2 sets is_prime = False, 1 is correctly reported as Not Prime."
       },
@@ -394,7 +920,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "For n = 12, the loop stops immediately via break on the first divisor i = _____.",
-        "acceptable_answers": ["2", "two"],
+        "acceptable_answers": [
+          "2",
+          "two"
+        ],
         "hint": "12 % 2 == 0.",
         "explanation": "At i = 2, 12 % 2 == 0 triggers break right away."
       }
@@ -402,7 +931,99 @@
     "video_file": "",
     "video_title": "Prime Check Logic (And the 2 Rookie Traps)",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Checking n=9: i=2 skips, i=3 divides evenly -> is_prime=False -> break; n=1 hits n<2 guard -> Not Prime.\nVoiceover: Prime check is an exam classic—dodge two common traps! Trap 1: 1 is NOT prime, so handle `if n < 2: is_prime = False` first! Trap 2: don't print 'Prime' inside the loop! Loop `i` in `range(2, n)`: if `n % i == 0`, flip `is_prime = False` and `break`. Only AFTER the loop finishes, check `if is_prime:`!"
+    "video_script": "Visual: Checking n=9: i=2 skips, i=3 divides evenly -> is_prime=False -> break; n=1 hits n<2 guard -> Not Prime.\nVoiceover: Prime check is an exam classic—dodge two common traps! Trap 1: 1 is NOT prime, so handle `if n < 2: is_prime = False` first! Trap 2: don't print 'Prime' inside the loop! Loop `i` in `range(2, n)`: if `n % i == 0`, flip `is_prime = False` and `break`. Only AFTER the loop finishes, check `if is_prime:`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "A prime number (>= 2) has NO divisors between 2 and n-1! Start assuming `is_prime = True` (unless `n < 2`, which makes it `False`). Loop `i` over `range(2, n)`: the moment `n % i == 0`, you found a divisor! Set `is_prime = False` and `break` immediately—no need to keep checking! After the loop, print `'Prime'` if `is_prime` stayed True!",
+        "missing_basics": [
+          {
+            "term": "Don't Print Inside the Loop!",
+            "explanation": "Checking 1 divisor isn't enough to say 'Prime'—wait until the whole loop finishes without hitting break before printing 'Prime'!"
+          },
+          {
+            "term": "Edge Case n < 2 (like 1, 0, -5)",
+            "explanation": "1 is NOT prime! Always set is_prime = False if n < 2."
+          }
+        ],
+        "real_life_example": "Public-key cryptography (RSA) depends on testing huge prime numbers efficiently with early breaks on factors.",
+        "funny_example": "Printing 'Prime' inside the loop on `i = 2` for `n = 9` yells 'Prime!' just because 9 isn't divisible by 2—ignoring `i = 3` right behind it! Always check ALL divisors first, and celebrate AFTER the loop!",
+        "exam_answer": "Program:\nn = int(input(\"Enter an integer: \"))\nis_prime = True\nif n < 2:\n    is_prime = False\nelse:\n    for i in range(2, n):\n        if n % i == 0:\n            is_prime = False\n            break\nif is_prime:\n    print(\"Prime\")\nelse:\n    print(\"Not Prime\")\n\n# Sample runs: 7 -> Prime | 12 -> Not Prime | 1 -> Not Prime",
+        "key_points": [
+          "Numbers < 2 (including 1) are NOT prime.",
+          "Loop range(2, n) checks potential divisors 2 through n - 1.",
+          "Once n % i == 0, set is_prime = False and break early.",
+          "Decide 'Prime' vs 'Not Prime' AFTER the loop ends."
+        ],
+        "game_explanations": {
+          "g1": "Because n < 2 sets is_prime = False, 1 is correctly reported as Not Prime.",
+          "g2": "False! range(2, 7) stops before 7: it checks 2, 3, 4, 5, 6.",
+          "g3": "At i = 2, 12 % 2 == 0 triggers break right away."
+        },
+        "voice_script": "Let's see how to check if a number is prime without falling into two common traps. Trap one: 1 is not prime! So handle n less than 2 first by setting is_prime to False. Trap two: never print \"Prime\" inside the loop! Loop i from 2 up to n minus 1 using range(2, n). The moment n modulo i equals 0, you found a divisor—so set is_prime to False and break immediately. Only after the loop finishes, check is_prime to print \"Prime\" or \"Not Prime\". Got it? Handle those two traps and you'll ace it!",
+        "ssml": "<speak>Let's see how to check if a number is <prosody rate=\"92%\">prime</prosody> without falling into two common traps.<break time=\"300ms\"/>Trap one: 1 is not prime! So handle n less than 2 first by setting <prosody rate=\"92%\">is_prime</prosody> to False. Trap two: never print \"Prime\" inside the loop!<break time=\"300ms\"/>Loop i from 2 up to n minus 1 using range(2, n). The moment n modulo i equals 0, you found a divisor—so set is_prime to False and <prosody rate=\"92%\">break</prosody> immediately. Only after the loop finishes, check is_prime to print \"Prime\" or \"Not Prime\".<break time=\"300ms\"/>Got it? Handle those two traps and you'll ace it!</speak>",
+        "audio_file": "/audio/py-ch2-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Prime number (>= 2) का 2 से n-1 के बीच कोई गुणनखंड नहीं होता! पहले मान लो `is_prime = True` (जब तक `n < 2` न हो, वरना `False`)। `range(2, n)` पर loop चलाओ: जैसे ही `n % i == 0` मिले, समझो भाग करने वाला मिल गया! तुरंत `is_prime = False` करो और `break` कर दो! Loop खत्म होने के बाद ही `is_prime` देखकर `'Prime'` print करो!",
+        "missing_basics": [
+          {
+            "term": "Don't Print Inside the Loop!",
+            "explanation": "सिर्फ एक संख्या से भाग न जाने पर 'Prime' नहीं कह सकते—जब तक पूरा loop बिना break के खत्म न हो, तब तक इंतजार करें!"
+          },
+          {
+            "term": "Edge Case n < 2 (like 1, 0, -5)",
+            "explanation": "1 prime नहीं है! इसलिए n < 2 होने पर हमेशा is_prime = False सेट करें।"
+          }
+        ],
+        "real_life_example": "Public-key cryptography (RSA) में बड़े prime numbers को जल्दी जाँचने के लिए ऐसे ही early break का उपयोग होता है।",
+        "funny_example": "`n = 9` के लिए `i = 2` पर ही loop के अंदर 'Prime' print कर देना ऐसा है जैसे 2 से भाग न होने पर ही जश्न मना लेना और पीछे खड़े `i = 3` को नज़रअंदाज़ कर देना!",
+        "exam_answer": "Program:\nn = int(input(\"Enter an integer: \"))\nis_prime = True\nif n < 2:\n    is_prime = False\nelse:\n    for i in range(2, n):\n        if n % i == 0:\n            is_prime = False\n            break\nif is_prime:\n    print(\"Prime\")\nelse:\n    print(\"Not Prime\")\n\n# Sample runs: 7 -> Prime | 12 -> Not Prime | 1 -> Not Prime",
+        "key_points": [
+          "2 से छोटी संख्याएँ (1 सहित) prime नहीं होतीं।",
+          "range(2, n) 2 से n - 1 तक संभावित divisors जाँचता है।",
+          "n % i == 0 मिलते ही is_prime = False करके break करें।",
+          "Loop खत्म होने के बाद ही 'Prime' या 'Not Prime' तय करें।"
+        ],
+        "game_explanations": {
+          "g1": "क्योंकि n < 2 से is_prime = False हो जाता है, 1 को सही ढंग से Not Prime बताया जाता है।",
+          "g2": "गलत! range(2, 7) 7 से पहले रुक जाता है: यह 2, 3, 4, 5, 6 जाँचता है।",
+          "g3": "i = 2 पर 12 % 2 == 0 होते ही तुरंत break हो जाता है।"
+        },
+        "voice_script": "देखो, prime number चेक करते समय दो आम गलतियों से बचना ज़रूरी है। पहली गलती: 1 prime नहीं होता! इसलिए सबसे पहले जाँचो कि अगर n, 2 से कम है तो is_prime को False कर दो। दूसरी गलती: loop के अंदर कभी \"Prime\" मत print करो! range(2, n) से 2 से लेकर n minus 1 तक जाँचो। जैसे ही n % i == 0 मिले, is_prime को False करके break कर दो। पूरा loop खत्म होने के बाद ही फैसला करो कि \"Prime\" है या \"Not Prime\"। समझ आया? शाबाश!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">prime number</prosody> चेक करते समय दो आम गलतियों से बचना ज़रूरी है।<break time=\"300ms\"/>पहली गलती: 1 prime नहीं होता! इसलिए सबसे पहले जाँचो कि अगर n, 2 से कम है तो <prosody rate=\"92%\">is_prime</prosody> को False कर दो। दूसरी गलती: loop के अंदर कभी \"Prime\" मत print करो!<break time=\"300ms\"/>range(2, n) से 2 से लेकर n minus 1 तक जाँचो। जैसे ही n % i == 0 मिले, is_prime को False करके <prosody rate=\"92%\">break</prosody> कर दो। पूरा loop खत्म होने के बाद ही फैसला करो कि \"Prime\" है या \"Not Prime\"।<break time=\"300ms\"/>समझ आया? शाबाश!</speak>",
+        "audio_file": "/audio/py-ch2-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Prime number (>= 2) ka 2 se n-1 ke beech koi divisor nahi hota! Pehle maan lo `is_prime = True` (jab tak `n < 2` na ho, jo `False` kar deta hai). `range(2, n)` par loop chalao: jaise hi `n % i == 0` mile, divisor mil gaya! Turant `is_prime = False` karo aur `break` lagao! Loop khatam hone ke BAAD hi `'Prime'` print karo!",
+        "missing_basics": [
+          {
+            "term": "Don't Print Inside the Loop!",
+            "explanation": "Ek divisor check karna kaafi nahi hai—poore loop ke bina break hue khatam hone ka wait karo tabhi 'Prime' print karo!"
+          },
+          {
+            "term": "Edge Case n < 2 (like 1, 0, -5)",
+            "explanation": "1 prime NAHI hai! Hamesha n < 2 par is_prime = False set karo."
+          }
+        ],
+        "real_life_example": "Public-key cryptography (RSA) bade prime numbers ko efficiently test karne ke liye factors par early break use karta hai.",
+        "funny_example": "`n = 9` ke liye `i = 2` par loop ke andar 'Prime' print karna aisa hai jaise 9 ke 2 se divide na hone par hi party shuru kar dena aur peeche khade `i = 3` ko ignore kar dena!",
+        "exam_answer": "Program:\nn = int(input(\"Enter an integer: \"))\nis_prime = True\nif n < 2:\n    is_prime = False\nelse:\n    for i in range(2, n):\n        if n % i == 0:\n            is_prime = False\n            break\nif is_prime:\n    print(\"Prime\")\nelse:\n    print(\"Not Prime\")\n\n# Sample runs: 7 -> Prime | 12 -> Not Prime | 1 -> Not Prime",
+        "key_points": [
+          "2 se chhote numbers (1 samet) prime NAHI hote.",
+          "Loop range(2, n) 2 se n - 1 tak divisors check karta hai.",
+          "n % i == 0 milte hi is_prime = False karke break karo.",
+          "'Prime' vs 'Not Prime' loop khatam hone ke BAAD decide karo."
+        ],
+        "game_explanations": {
+          "g1": "Kyunki n < 2 se is_prime = False set hota hai, 1 sahi se Not Prime report hota hai.",
+          "g2": "False! range(2, 7) 7 se pehle rukta hai: yeh 2, 3, 4, 5, 6 check karta hai.",
+          "g3": "i = 2 par 12 % 2 == 0 turant break trigger karta hai."
+        },
+        "voice_script": "Dekho, prime check exam ka classic question hai—do traps se bachna! Trap one: 1 prime nahi hota, toh sabse pehle check karo ki agar n, 2 se kam hai toh is_prime = False kar do. Trap two: loop ke andar kabhi \"Prime\" print mat karo! range(2, n) se 2 se n minus 1 tak check karo. Jaise hi n % i == 0 mile, is_prime = False karke break kar do. Loop poora khatam hone ke baad hi decide karo ki \"Prime\" hai ya \"Not Prime\". Samajh aaya? Bilkul solid!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">prime check</prosody> exam ka classic question hai—do traps se bachna!<break time=\"300ms\"/>Trap one: 1 prime nahi hota, toh sabse pehle check karo ki agar n, 2 se kam hai toh <prosody rate=\"92%\">is_prime</prosody> = False kar do. Trap two: loop ke andar kabhi \"Prime\" print mat karo!<break time=\"300ms\"/>range(2, n) se 2 se n minus 1 tak check karo. Jaise hi n % i == 0 mile, is_prime = False karke <prosody rate=\"92%\">break</prosody> kar do. Loop poora khatam hone ke baad hi decide karo ki \"Prime\" hai ya \"Not Prime\".<break time=\"300ms\"/>Samajh aaya? Bilkul solid!</speak>",
+        "audio_file": "/audio/py-ch2-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch2-q8",
@@ -412,7 +1033,9 @@
     "topic": "Counting Iterations in Nested for Loops",
     "order": 8,
     "marks": null,
-    "prerequisites": ["py-ch2-q6"],
+    "prerequisites": [
+      "py-ch2-q6"
+    ],
     "question": "How many times is Hi printed by the following code?\nfor i in range(3):\n    for j in range(2, 6):\n        print(\"Hi\")\na) 7\nb) 9\nc) 12\nd) 18",
     "simple_explanation": "Outer loop `range(3)` runs `3` times (`0, 1, 2`). Inner loop `range(2, 6)` runs `6 - 2 = 4` times (`2, 3, 4, 5` — remember stop value 6 is excluded!). Since the full inner loop runs once per outer turn, multiply `3 x 4 = 12` times!",
     "missing_basics": [
@@ -434,7 +1057,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "How many numbers does range(2, 6) produce? _____",
-        "acceptable_answers": ["4", "four"],
+        "acceptable_answers": [
+          "4",
+          "four"
+        ],
         "hint": "2, 3, 4, 5.",
         "explanation": "6 - 2 = 4 numbers."
       },
@@ -449,7 +1075,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "How many times does print(\"Ok\") run in `for i in range(5): for j in range(1, 4): print(\"Ok\")`?",
-        "options": ["8", "15", "20", "12"],
+        "options": [
+          "8",
+          "15",
+          "20",
+          "12"
+        ],
         "answer_index": 1,
         "explanation": "5 outer x 3 inner (1, 2, 3) = 15."
       }
@@ -457,7 +1088,84 @@
     "video_file": "",
     "video_title": "Nested Loops Multiply! (3 x 4 = 12)",
     "video_duration_seconds": 30,
-    "video_script": "Visual: 3x4 grid of 'Hi' boxes lights up row by row for i=0,1,2 and j=2,3,4,5, totaling 12.\nVoiceover: Nested loops multiply! Outer loop `range(3)` runs 3 times: 0, 1, 2. Inner loop `range(2, 6)` stops before 6, so it runs 4 times: 2, 3, 4, 5. Three rows of four 'Hi's equals 3 times 4 = 12—never 3 plus 4!"
+    "video_script": "Visual: 3x4 grid of 'Hi' boxes lights up row by row for i=0,1,2 and j=2,3,4,5, totaling 12.\nVoiceover: Nested loops multiply! Outer loop `range(3)` runs 3 times: 0, 1, 2. Inner loop `range(2, 6)` stops before 6, so it runs 4 times: 2, 3, 4, 5. Three rows of four 'Hi's equals 3 times 4 = 12—never 3 plus 4!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Outer loop `range(3)` runs `3` times (`0, 1, 2`). Inner loop `range(2, 6)` runs `6 - 2 = 4` times (`2, 3, 4, 5` — remember stop value 6 is excluded!). Since the full inner loop runs once per outer turn, multiply `3 x 4 = 12` times!",
+        "missing_basics": [
+          {
+            "term": "range(start, stop) Count",
+            "explanation": "range(a, b) produces b - a numbers (includes a, excludes b). So range(2, 6) has 6 - 2 = 4 values: 2, 3, 4, 5."
+          }
+        ],
+        "real_life_example": "Processing pixels in an image (rows x columns) or pairs in a 2D matrix multiplies outer count by inner count.",
+        "funny_example": "Don't add `3 + 4 = 7`! Nested loops MULTIPLY: 3 weeks x 4 days = 12 days, not 7!",
+        "exam_answer": "Correct Option: c) 12\n\nWorking:\n- Outer loop range(3) yields 0, 1, 2 -> 3 iterations.\n- Inner loop range(2, 6) yields 2, 3, 4, 5 -> 4 iterations.\n- Total executions of print(\"Hi\") = 3 x 4 = 12.",
+        "key_points": [
+          "range(n) runs n times (0 to n-1); range(a, b) runs b - a times (stop excluded).",
+          "Independent nested loops multiply counts: 3 x 4 = 12.",
+          "Do not add 3 + 4."
+        ],
+        "game_explanations": {
+          "g1": "6 - 2 = 4 numbers.",
+          "g2": "False! The stop value in range() is always excluded.",
+          "g3": "5 outer x 3 inner (1, 2, 3) = 15."
+        },
+        "voice_script": "Let's see how many times \"Hi\" gets printed in this nested loop. Remember: nested loops multiply, they never add! The outer loop uses range(3), which runs 3 times: 0, 1, 2. The inner loop uses range(2, 6), and since stop is excluded, it runs 4 times: 2, 3, 4, 5. Three outer rounds times four inner rounds equals 12! Got it? Never add 3 plus 4—always multiply!",
+        "ssml": "<speak>Let's see how many times \"Hi\" gets printed in this <prosody rate=\"92%\">nested loop</prosody>.<break time=\"300ms\"/>Remember: nested loops multiply, they never add! The outer loop uses <prosody rate=\"92%\">range(3)</prosody>, which runs 3 times: 0, 1, 2. The inner loop uses <prosody rate=\"92%\">range(2, 6)</prosody>, and since stop is excluded, it runs 4 times: 2, 3, 4, 5.<break time=\"300ms\"/>Three outer rounds times four inner rounds equals 12!<break time=\"300ms\"/>Got it? Never add 3 plus 4—always multiply!</speak>",
+        "audio_file": "/audio/py-ch2-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "बाहरी loop `range(3)` कुल `3` बार चलता है (`0, 1, 2`)। अंदर वाला loop `range(2, 6)` कुल `6 - 2 = 4` बार चलता है (`2, 3, 4, 5` — याद रहे 6 बाहर रहता है!)। क्योंकि हर बाहरी चक्कर के लिए पूरा अंदरूनी loop चलता है, इसलिए `3 x 4 = 12` बार गुणा होगा!",
+        "missing_basics": [
+          {
+            "term": "range(start, stop) Count",
+            "explanation": "range(a, b) कुल b - a संख्याएँ देता है (a शामिल, b बाहर)। इसलिए range(2, 6) में 6 - 2 = 4 मान होते हैं: 2, 3, 4, 5।"
+          }
+        ],
+        "real_life_example": "Image के pixels (rows x columns) या 2D matrix को process करने में बाहरी और अंदरूनी गिनती गुणा होती है।",
+        "funny_example": "`3 + 4 = 7` मत जोड़ देना! Nested loops हमेशा गुणा (MULTIPLY) होते हैं: 3 हफ्ते x 4 दिन = 12 दिन, 7 नहीं!",
+        "exam_answer": "सही विकल्प: c) 12\n\nव्याख्या:\n- बाहरी loop range(3) से 0, 1, 2 -> 3 बार चलता है।\n- अंदरूनी loop range(2, 6) से 2, 3, 4, 5 -> 4 बार चलता है।\n- print(\"Hi\") कुल 3 x 4 = 12 बार चलेगा।",
+        "key_points": [
+          "range(n) n बार चलता है; range(a, b) b - a बार चलता है (stop बाहर रहता है)।",
+          "स्वतंत्र nested loops की गिनती गुणा होती है: 3 x 4 = 12।",
+          "3 + 4 न जोड़ें।"
+        ],
+        "game_explanations": {
+          "g1": "6 - 2 = 4 संख्याएँ।",
+          "g2": "गलत! range() में stop मान हमेशा बाहर रहता है।",
+          "g3": "5 बाहरी x 3 अंदरूनी (1, 2, 3) = 15।"
+        },
+        "voice_script": "देखो, इस nested loop में \"Hi\" कितनी बार print होगा। एक नियम पक्का याद रखो: nested loops हमेशा गुणा होते हैं, जुड़ते नहीं! बाहरी loop range(3) 3 बार चलता है: 0, 1, 2। अंदर वाला loop range(2, 6) 6 से पहले रुककर 4 बार चलता है: 2, 3, 4, 5। तो 3 गुणा 4 बराबर 12 बार \"Hi\" print होगा। समझ आया? कभी 3 जमा 4 मत कर देना!",
+        "ssml": "<speak>देखो, इस <prosody rate=\"92%\">nested loop</prosody> में \"Hi\" कितनी बार print होगा।<break time=\"300ms\"/>एक नियम पक्का याद रखो: nested loops हमेशा गुणा होते हैं, जुड़ते नहीं! बाहरी loop <prosody rate=\"92%\">range(3)</prosody> 3 बार चलता है: 0, 1, 2। अंदर वाला loop <prosody rate=\"92%\">range(2, 6)</prosody> 6 से पहले रुककर 4 बार चलता है: 2, 3, 4, 5।<break time=\"300ms\"/>तो 3 गुणा 4 बराबर 12 बार \"Hi\" print होगा।<break time=\"300ms\"/>समझ आया? कभी 3 जमा 4 मत कर देना!</speak>",
+        "audio_file": "/audio/py-ch2-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Outer loop `range(3)` `3` baar chalta hai (`0, 1, 2`). Inner loop `range(2, 6)` `6 - 2 = 4` baar chalta hai (`2, 3, 4, 5` — yaad rakho stop value 6 excluded hai!). Har outer turn par poora inner loop chalta hai, toh `3 x 4 = 12` times multiply hoga!",
+        "missing_basics": [
+          {
+            "term": "range(start, stop) Count",
+            "explanation": "range(a, b) b - a numbers deta hai (a included, b excluded). Toh range(2, 6) mein 6 - 2 = 4 values hain: 2, 3, 4, 5."
+          }
+        ],
+        "real_life_example": "Image ke pixels (rows x columns) ya 2D matrix ke pairs process karne mein outer count aur inner count multiply hota hai.",
+        "funny_example": "`3 + 4 = 7` add mat kar dena! Nested loops MULTIPLY hote hain: 3 weeks x 4 days = 12 days, 7 nahi!",
+        "exam_answer": "Correct Option: c) 12\n\nWorking:\n- Outer loop range(3) deta hai 0, 1, 2 -> 3 iterations.\n- Inner loop range(2, 6) deta hai 2, 3, 4, 5 -> 4 iterations.\n- Total executions of print(\"Hi\") = 3 x 4 = 12.",
+        "key_points": [
+          "range(n) n baar chalta hai; range(a, b) b - a baar chalta hai (stop excluded).",
+          "Independent nested loops counts ko multiply karte hain: 3 x 4 = 12.",
+          "3 + 4 add mat karo."
+        ],
+        "game_explanations": {
+          "g1": "6 - 2 = 4 numbers.",
+          "g2": "False! range() mein stop value hamesha excluded hoti hai.",
+          "g3": "5 outer x 3 inner (1, 2, 3) = 15."
+        },
+        "voice_script": "Dekho, is nested loop mein \"Hi\" kitni baar print hoga. Ek rule yaad rakho: nested loops hamesha multiply hote hain, add nahi! Outer loop range(3) 3 baar chalta hai: 0, 1, 2. Inner loop range(2, 6) 6 se pehle ruk kar 4 baar chalta hai: 2, 3, 4, 5. Toh 3 times 4 equals 12 baar \"Hi\" print hoga! Samajh aaya? Kabhi 3 plus 4 mat karna!",
+        "ssml": "<speak>Dekho, is <prosody rate=\"92%\">nested loop</prosody> mein \"Hi\" kitni baar print hoga.<break time=\"300ms\"/>Ek rule yaad rakho: nested loops hamesha multiply hote hain, add nahi! Outer loop <prosody rate=\"92%\">range(3)</prosody> 3 baar chalta hai: 0, 1, 2. Inner loop <prosody rate=\"92%\">range(2, 6)</prosody> 6 se pehle ruk kar 4 baar chalta hai: 2, 3, 4, 5.<break time=\"300ms\"/>Toh 3 times 4 equals 12 baar \"Hi\" print hoga!<break time=\"300ms\"/>Samajh aaya? Kabhi 3 plus 4 mat karna!</speak>",
+        "audio_file": "/audio/py-ch2-q8/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch2-q9",
@@ -467,7 +1175,9 @@
     "topic": "break Inside an Inner Nested Loop",
     "order": 9,
     "marks": null,
-    "prerequisites": ["py-ch2-q8"],
+    "prerequisites": [
+      "py-ch2-q8"
+    ],
     "question": "Predict the output of the following code:\ncount = 0\nfor i in range(4):\n    for j in range(5):\n        if j == 2:\n            break\n        count = count + 1\nprint(count)\na) 20\nb) 4\nc) 8\nd) 12",
     "simple_explanation": "Golden rule: `break` exits ONLY the **inner loop** it sits inside—NOT the outer loop! So for each of the 4 outer passes (`i = 0, 1, 2, 3`), the inner loop increments `count` at `j = 0` and `j = 1`, then hits `j == 2` and breaks out of the inner loop only! `4 outer passes x 2 inner increments = 8`!",
     "missing_basics": [
@@ -502,7 +1212,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "For each value of i, how many times does `count = count + 1` run before `j == 2` triggers break? _____",
-        "acceptable_answers": ["2", "two"],
+        "acceptable_answers": [
+          "2",
+          "two"
+        ],
         "hint": "j = 0 and j = 1.",
         "explanation": "Twice per outer pass (j=0, j=1)."
       },
@@ -517,7 +1230,84 @@
     "video_file": "",
     "video_title": "break Only Exits the Inner Loop!",
     "video_duration_seconds": 35,
-    "video_script": "Visual: 4x5 grid shows j=0 and j=1 lighting green on every row i=0..3 while j=2 breaks the inner row and jumps back to outer i.\nVoiceover: Classic nested-loop trap! Does `break` inside `for j` kill the outer `for i` loop too? NO! `break` exits ONLY the loop it sits inside. On every outer row, j=0 and j=1 add 1 to count, then j=2 breaks out—back to the next outer i! Four outer rows times 2 increments equals 8!"
+    "video_script": "Visual: 4x5 grid shows j=0 and j=1 lighting green on every row i=0..3 while j=2 breaks the inner row and jumps back to outer i.\nVoiceover: Classic nested-loop trap! Does `break` inside `for j` kill the outer `for i` loop too? NO! `break` exits ONLY the loop it sits inside. On every outer row, j=0 and j=1 add 1 to count, then j=2 breaks out—back to the next outer i! Four outer rows times 2 increments equals 8!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Golden rule: `break` exits ONLY the **inner loop** it sits inside—NOT the outer loop! So for each of the 4 outer passes (`i = 0, 1, 2, 3`), the inner loop increments `count` at `j = 0` and `j = 1`, then hits `j == 2` and breaks out of the inner loop only! `4 outer passes x 2 inner increments = 8`!",
+        "missing_basics": [
+          {
+            "term": "Scope of break in Nested Loops",
+            "explanation": "break always exits ONLY the single closest enclosing loop, returning control to the outer loop's next iteration."
+          }
+        ],
+        "real_life_example": "Searching rows of a spreadsheet for a target and stopping the current row scan early (`break`) while continuing to the next row works just like this.",
+        "funny_example": "`break` in the inner loop is like leaving one noisy classroom early (`j == 2`)—you don't drop out of the entire college (`i` outer loop continues to the next class)!",
+        "exam_answer": "Correct Option: c) 8\n\nWorking:\n- Outer loop runs 4 times (i = 0, 1, 2, 3).\n- Inside each outer pass, inner loop runs j = 0 (count += 1), j = 1 (count += 1), then at j = 2 executes break.\n- break exits ONLY the inner loop.\n- Total count = 4 x 2 = 8.",
+        "key_points": [
+          "break inside a nested loop exits ONLY the inner loop.",
+          "Each outer pass runs j = 0 and j = 1 (2 increments) before breaking at j = 2.",
+          "4 outer passes x 2 = 8."
+        ],
+        "game_explanations": {
+          "g1": "break only exits its immediate enclosing loop.",
+          "g2": "Twice per outer pass (j=0, j=1).",
+          "g3": "True! Then j=0, 1, 2 would increment (3 per pass), giving 4 x 3 = 12."
+        },
+        "voice_script": "Let's see a classic nested-loop trap! When break runs inside the inner j loop, does it stop the outer i loop too? No! Break exits only the single innermost loop it sits inside. So for each of the 4 outer passes, j runs at 0 and 1, adding 2 to count, and then j equals 2 breaks out back to the outer loop. Four outer passes times 2 increments equals 8! Got it? Break only breaks one level!",
+        "ssml": "<speak>Let's see a classic nested-loop trap!<break time=\"300ms\"/>When <prosody rate=\"92%\">break</prosody> runs inside the inner j loop, does it stop the outer i loop too? No! Break exits only the single <prosody rate=\"92%\">innermost loop</prosody> it sits inside.<break time=\"300ms\"/>So for each of the 4 outer passes, j runs at 0 and 1, adding 2 to count, and then j equals 2 breaks out back to the outer loop. Four outer passes times 2 increments equals 8!<break time=\"300ms\"/>Got it? Break only breaks one level!</speak>",
+        "audio_file": "/audio/py-ch2-q9/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "सुनहरा नियम: `break` सिर्फ उस **अंदरूनी loop** से बाहर निकलता है जिसके अंदर वह लिखा है—बाहरी loop से नहीं! इसलिए चारों बाहरी चक्करों (`i = 0, 1, 2, 3`) में अंदरूनी loop `j = 0` और `j = 1` पर `count` बढ़ाता है, फिर `j == 2` पर सिर्फ अंदरूनी loop से break कर जाता है! `4 बाहरी चक्कर x 2 बढ़ोतरी = 8`!",
+        "missing_basics": [
+          {
+            "term": "Scope of break in Nested Loops",
+            "explanation": "break हमेशा सिर्फ अपने सबसे करीबी एक loop से बाहर निकलता है, और नियंत्रण बाहरी loop के अगले चक्कर को दे देता है।"
+          }
+        ],
+        "real_life_example": "Spreadsheet की हर पंक्ति में कुछ खोजते समय किसी पंक्ति को बीच में रोककर (`break`) अगली पंक्ति पर जाना बिल्कुल ऐसे ही काम करता है।",
+        "funny_example": "अंदरूनी loop में `break` करना किसी एक शोर वाली कक्षा से जल्दी बाहर आने (`j == 2`) जैसा है—आप पूरा कॉलेज नहीं छोड़ देते (`i` वाला बाहरी loop अगली कक्षा में चलता रहता है)!",
+        "exam_answer": "सही विकल्प: c) 8\n\nव्याख्या:\n- बाहरी loop 4 बार चलता है (i = 0, 1, 2, 3)।\n- हर बाहरी pass में अंदरूनी loop j = 0 (count += 1), j = 1 (count += 1) चलाता है, फिर j = 2 पर break करता है।\n- break सिर्फ अंदरूनी loop से बाहर निकलता है।\n- कुल count = 4 x 2 = 8।",
+        "key_points": [
+          "Nested loop के अंदर break सिर्फ अंदरूनी loop से बाहर निकलता है।",
+          "हर बाहरी pass में j = 2 पर break से पहले j = 0 और j = 1 (2 बार) चलते हैं।",
+          "4 बाहरी passes x 2 = 8।"
+        ],
+        "game_explanations": {
+          "g1": "break सिर्फ अपने ठीक बाहर वाले loop को बंद करता है।",
+          "g2": "हर बाहरी pass में दो बार (j=0, j=1)।",
+          "g3": "सही! तब j=0, 1, 2 बढ़ते (हर pass में 3), जिससे 4 x 3 = 12 मिलता।"
+        },
+        "voice_script": "देखो, यह nested loop का एक बड़ा trap है! जब अंदर वाले j loop में break चलता है, तो क्या बाहरी i loop भी रुक जाता है? बिल्कुल नहीं! break सिर्फ उसी एक अंदरूनी loop से बाहर निकलता है जिसमें वह लिखा है। तो चारों बाहरी चक्करों में j पहले 0 और 1 पर count को 2 बढ़ाएगा, फिर j बराबर 2 पर अंदरूनी loop टूट जाएगा और हम अगले i पर चले जाएँगे। 4 गुना 2 बराबर 8! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, यह nested loop का एक बड़ा trap है!<break time=\"300ms\"/>जब अंदर वाले j loop में <prosody rate=\"92%\">break</prosody> चलता है, तो क्या बाहरी i loop भी रुक जाता है? बिल्कुल नहीं! break सिर्फ उसी एक <prosody rate=\"92%\">अंदरूनी loop</prosody> से बाहर निकलता है जिसमें वह लिखा है।<break time=\"300ms\"/>तो चारों बाहरी चक्करों में j पहले 0 और 1 पर count को 2 बढ़ाएगा, फिर j बराबर 2 पर अंदरूनी loop टूट जाएगा और हम अगले i पर चले जाएँगे। 4 गुना 2 बराबर 8!<break time=\"300ms\"/>समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch2-q9/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Golden rule: `break` sirf us **inner loop** ko exit karta hai jiske andar woh likha hai—outer loop ko NAHI! Toh 4 outer passes (`i = 0, 1, 2, 3`) mein har baar inner loop `j = 0` aur `j = 1` par `count` badhata hai, phir `j == 2` par sirf inner loop se break karta hai! `4 outer passes x 2 inner increments = 8`!",
+        "missing_basics": [
+          {
+            "term": "Scope of break in Nested Loops",
+            "explanation": "break hamesha sirf apne sabse paas wale ek loop ko exit karta hai aur control outer loop ke next step ko de deta hai."
+          }
+        ],
+        "real_life_example": "Spreadsheet ki rows search karte waqt current row scan ko jaldi rokna (`break`) aur next row par badhna bilkul aise hi kaam karta hai.",
+        "funny_example": "Inner loop mein `break` ek noisy classroom se jaldi nikalne (`j == 2`) jaisa hai—aap poora college nahi chhod dete (`i` outer loop next class par chalta rehta hai)!",
+        "exam_answer": "Correct Option: c) 8\n\nWorking:\n- Outer loop 4 baar chalta hai (i = 0, 1, 2, 3).\n- Har outer pass mein inner loop j = 0 (count += 1), j = 1 (count += 1) chalata hai, phir j = 2 par break karta hai.\n- break sirf inner loop se exit karta hai.\n- Total count = 4 x 2 = 8.",
+        "key_points": [
+          "Nested loop ke andar break sirf inner loop ko exit karta hai.",
+          "Har outer pass mein j = 2 par break se pehle j = 0 aur j = 1 (2 increments) chalte hain.",
+          "4 outer passes x 2 = 8."
+        ],
+        "game_explanations": {
+          "g1": "break sirf apne immediate enclosing loop ko exit karta hai.",
+          "g2": "Har outer pass mein do baar (j=0, j=1).",
+          "g3": "True! Tab j=0, 1, 2 increment hote (3 per pass), aur 4 x 3 = 12 milta."
+        },
+        "voice_script": "Dekho, yeh nested loop ka ek classic trap hai! Jab inner j loop ke andar break chalta hai, toh kya outer i loop bhi ruk jata hai? Nahi! break sirf us ek innermost loop se bahar nikalta hai jiske andar woh baitha hai. Toh 4 outer passes mein har baar j=0 aur j=1 par count 2 badhega, aur j=2 par inner loop break hokar next i par chala jayega. 4 times 2 equals 8! Samajh aaya? Ekdum clear!",
+        "ssml": "<speak>Dekho, yeh nested loop ka ek classic trap hai!<break time=\"300ms\"/>Jab inner j loop ke andar <prosody rate=\"92%\">break</prosody> chalta hai, toh kya outer i loop bhi ruk jata hai? Nahi! break sirf us ek <prosody rate=\"92%\">innermost loop</prosody> se bahar nikalta hai jiske andar woh baitha hai.<break time=\"300ms\"/>Toh 4 outer passes mein har baar j=0 aur j=1 par count 2 badhega, aur j=2 par inner loop break hokar next i par chala jayega. 4 times 2 equals 8!<break time=\"300ms\"/>Samajh aaya? Ekdum clear!</speak>",
+        "audio_file": "/audio/py-ch2-q9/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch2-q10",
@@ -527,7 +1317,9 @@
     "topic": "Right-Angled Star Triangle & Role of end=\" \" and print()",
     "order": 10,
     "marks": null,
-    "prerequisites": ["py-ch2-q8"],
+    "prerequisites": [
+      "py-ch2-q8"
+    ],
     "question": "Write a Python program that reads n and prints a right-angled triangle of stars using nested for loops. Show the output for n = 4 and explain the role of end=\" \" and the empty print().",
     "simple_explanation": "Outer loop `i` picks the row number (`1` to `n`), and inner loop `j` prints `i` stars on that row! Normally `print(\"*\")` hits Enter after EVERY star, stacking them vertically—so `end=\" \"` overrides the newline with a space to keep stars on the SAME line! Once row `i` finishes, an empty `print()` hits Enter once to drop to the next row!",
     "missing_basics": [
@@ -562,7 +1354,11 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "By default in Python, print() ends every call with the newline character _____.",
-        "acceptable_answers": ["\\n", "'\\n'", "\"\\n\""],
+        "acceptable_answers": [
+          "\\n",
+          "'\\n'",
+          "\"\\n\""
+        ],
         "hint": "Backslash n.",
         "explanation": "print(..., end='\\n') is the default."
       },
@@ -577,7 +1373,84 @@
     "video_file": "",
     "video_title": "Star Triangle Pattern & Why Empty print() Matters",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Code builds row by row for n=4: *, then * *, * * *, * * * *, showing what breaks if end=' ' or empty print() is removed.\nVoiceover: How do nested loops draw a star triangle? Outer loop `i` goes 1 to n for each row. Inner loop `range(i)` prints `i` stars! Because print() normally jumps to a new line every time, pass `end=' '` so stars stay side-by-side on that row. Then put an empty `print()` right after the inner loop to drop down to the next row!"
+    "video_script": "Visual: Code builds row by row for n=4: *, then * *, * * *, * * * *, showing what breaks if end=' ' or empty print() is removed.\nVoiceover: How do nested loops draw a star triangle? Outer loop `i` goes 1 to n for each row. Inner loop `range(i)` prints `i` stars! Because print() normally jumps to a new line every time, pass `end=' '` so stars stay side-by-side on that row. Then put an empty `print()` right after the inner loop to drop down to the next row!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Outer loop `i` picks the row number (`1` to `n`), and inner loop `j` prints `i` stars on that row! Normally `print(\"*\")` hits Enter after EVERY star, stacking them vertically—so `end=\" \"` overrides the newline with a space to keep stars on the SAME line! Once row `i` finishes, an empty `print()` hits Enter once to drop to the next row!",
+        "missing_basics": [
+          {
+            "term": "Default end=\"\\n\" in print()",
+            "explanation": "Every print() adds a newline at the end by default; end=\" \" swaps that newline for a space."
+          }
+        ],
+        "real_life_example": "Printing formatted grids, multiplication tables, and pattern exercises all rely on `end=\" \"` inside the inner loop and `print()` after it.",
+        "funny_example": "Forget the empty `print()` after the inner loop and your neat triangle squishes into one single 10-star caterpillar line `* * * * * * * * * *`!",
+        "exam_answer": "Program:\nn = int(input(\"Enter rows: \"))\nfor i in range(1, n + 1):\n    for j in range(i):\n        print(\"*\", end=\" \")\n    print()\n\nOutput for n = 4:\n*\n* *\n* * *\n* * * *\n\nRoles:\n- end=\" \": Replaces print()'s default newline with a space so stars on the same row stay side-by-side.\n- Empty print(): Outputs a newline after each inner loop finishes, moving the cursor to the next row.",
+        "key_points": [
+          "Outer loop range(1, n + 1) controls row number i (1..n).",
+          "Inner loop range(i) prints i stars on row i.",
+          "end=\" \" keeps stars on the same line; empty print() starts a new row."
+        ],
+        "game_explanations": {
+          "g1": "Without empty print(), no newline is ever printed between rows!",
+          "g2": "print(..., end='\\n') is the default.",
+          "g3": "True! Stopping at n + 1 = 5 includes 1, 2, 3, 4."
+        },
+        "voice_script": "Let's see how nested loops draw a star triangle. The outer loop i runs from 1 to n for each row, and the inner loop range(i) prints i stars on that row. Normally print() jumps to a new line every single time. Passing end=\" \" replaces that newline with a space so stars stay side-by-side on the same row! Then, right after the inner loop finishes, an empty print() drops the cursor down to the next row. Got it? Leave out that empty print() and all your stars squish into one long line!",
+        "ssml": "<speak>Let's see how nested loops draw a star triangle.<break time=\"300ms\"/>The outer loop i runs from 1 to n for each row, and the inner loop range(i) prints i stars on that row. Normally print() jumps to a new line every single time.<break time=\"300ms\"/>Passing <prosody rate=\"92%\">end=\" \"</prosody> replaces that newline with a space so stars stay side-by-side on the same row! Then, right after the inner loop finishes, an <prosody rate=\"92%\">empty print()</prosody> drops the cursor down to the next row.<break time=\"300ms\"/>Got it? Leave out that empty print() and all your stars squish into one long line!</speak>",
+        "audio_file": "/audio/py-ch2-q10/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "बाहरी loop `i` row संख्या चुनता है (`1` से `n`), और अंदरूनी loop `j` उस row में `i` तारे print करता है! आम तौर पर `print(\"*\")` हर तारे के बाद Enter दबाकर नई line पर ले जाता है—इसलिए `end=\" \"` नई line की जगह space लगाकर तारों को एक ही line में रखता है! एक row पूरी होते ही खाली `print()` एक Enter दबाकर अगली row पर ले जाता है!",
+        "missing_basics": [
+          {
+            "term": "Default end=\"\\n\" in print()",
+            "explanation": "हर print() अपने-आप अंत में एक newline जोड़ता है; end=\" \" उस newline को space से बदल देता है।"
+          }
+        ],
+        "real_life_example": "Grids, पहाड़े, और pattern वाले programs सभी में अंदरूनी loop में `end=\" \"` और उसके बाद `print()` लगता है।",
+        "funny_example": "अंदरूनी loop के बाद खाली `print()` लिखना भूल गए, तो आपका सुंदर triangle पिचककर एक लंबी 10-तारों वाली रेलगाड़ी `* * * * * * * * * *` बन जाएगा!",
+        "exam_answer": "Program:\nn = int(input(\"Enter rows: \"))\nfor i in range(1, n + 1):\n    for j in range(i):\n        print(\"*\", end=\" \")\n    print()\n\nn = 4 के लिए Output:\n*\n* *\n* * *\n* * * *\n\nभूमिका:\n- end=\" \": print() की default newline की जगह space लगाता है ताकि एक ही row के तारे साथ-साथ रहें।\n- खाली print(): हर अंदरूनी loop के बाद नई line शुरू करता है ताकि अगली row नीचे आए।",
+        "key_points": [
+          "बाहरी loop range(1, n + 1) row संख्या i (1..n) संभालता है।",
+          "अंदरूनी loop range(i) row i पर i तारे print करता है।",
+          "end=\" \" तारों को एक ही line में रखता है; खाली print() नई row शुरू करता है।"
+        ],
+        "game_explanations": {
+          "g1": "खाली print() के बिना rows के बीच कभी नई line नहीं आएगी!",
+          "g2": "print(..., end='\\n') default होता है।",
+          "g3": "सही! n + 1 = 5 पर रुकने से 1, 2, 3, 4 शामिल होते हैं।"
+        },
+        "voice_script": "देखो, nested loops से star triangle कैसे बनाते हैं। बाहरी loop i, 1 से n तक हर row के लिए चलता है, और अंदरूनी loop range(i) उस row में i तारे print करता है। अब क्योंकि print() हर बार नई line पर चला जाता है, हम end=\" \" लिखते हैं ताकि एक ही row के तारे space के साथ पास-पास रहें। फिर जैसे ही अंदरूनी loop खत्म हो, एक खाली print() अगली row के लिए नीचे ले आता है। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, nested loops से star triangle कैसे बनाते हैं।<break time=\"300ms\"/>बाहरी loop i, 1 से n तक हर row के लिए चलता है, और अंदरूनी loop range(i) उस row में i तारे print करता है। अब क्योंकि print() हर बार नई line पर चला जाता है, हम <prosody rate=\"92%\">end=\" \"</prosody> लिखते हैं ताकि एक ही row के तारे space के साथ पास-पास रहें।<break time=\"300ms\"/>फिर जैसे ही अंदरूनी loop खत्म हो, एक <prosody rate=\"92%\">खाली print()</prosody> अगली row के लिए नीचे ले आता है।<break time=\"300ms\"/>समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch2-q10/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Outer loop `i` row number pick karta hai (`1` se `n`), aur inner loop `j` us row par `i` stars print karta hai! Normally `print(\"*\")` har star ke baad Enter dabata hai—toh `end=\" \"` newline ki jagah space lagakar stars ko SAME line par rakhta hai! Row `i` khatam hote hi empty `print()` ek Enter dabakar next row par le jata hai!",
+        "missing_basics": [
+          {
+            "term": "Default end=\"\\n\" in print()",
+            "explanation": "Har print() default mein end par newline lagata hai; end=\" \" us newline ko space se swap kar deta hai."
+          }
+        ],
+        "real_life_example": "Formatted grids, multiplication tables, aur pattern exercises sabhi inner loop mein `end=\" \"` aur baad mein `print()` use karte hain.",
+        "funny_example": "Inner loop ke baad empty `print()` lagana bhool gaye toh aapka neat triangle ek hi 10-star caterpillar line `* * * * * * * * * *` mein squish ho jayega!",
+        "exam_answer": "Program:\nn = int(input(\"Enter rows: \"))\nfor i in range(1, n + 1):\n    for j in range(i):\n        print(\"*\", end=\" \")\n    print()\n\nOutput for n = 4:\n*\n* *\n* * *\n* * * *\n\nRoles:\n- end=\" \": print() ki default newline ko space se replace karta hai taaki same row ke stars side-by-side rahein.\n- Empty print(): Har inner loop ke baad newline deta hai taaki cursor next row par jaye.",
+        "key_points": [
+          "Outer loop range(1, n + 1) row number i (1..n) control karta hai.",
+          "Inner loop range(i) row i par i stars print karta hai.",
+          "end=\" \" stars ko same line par rakhta hai; empty print() nayi row shuru karta hai."
+        ],
+        "game_explanations": {
+          "g1": "Empty print() ke bina rows ke beech kabhi newline print nahi hogi!",
+          "g2": "print(..., end='\\n') default hai.",
+          "g3": "True! n + 1 = 5 par rukne se 1, 2, 3, 4 include hote hain."
+        },
+        "voice_script": "Dekho, nested loops se star triangle kaise banta hai. Outer loop i, 1 se n tak har row ke liye chalta hai, aur inner loop range(i) us row par i stars print karta hai. Normally print() har star ke baad nayi line par jump karta hai, isliye hum end=\" \" lagate hain taaki stars same line par side-by-side rahein! Phir inner loop khatam hote hi ek empty print() cursor ko next row par le aata hai. Samajh aaya? Easy aur visual hai!",
+        "ssml": "<speak>Dekho, nested loops se star triangle kaise banta hai.<break time=\"300ms\"/>Outer loop i, 1 se n tak har row ke liye chalta hai, aur inner loop range(i) us row par i stars print karta hai. Normally print() har star ke baad nayi line par jump karta hai, isliye hum <prosody rate=\"92%\">end=\" \"</prosody> lagate hain taaki stars same line par side-by-side rahein!<break time=\"300ms\"/>Phir inner loop khatam hote hi ek <prosody rate=\"92%\">empty print()</prosody> cursor ko next row par le aata hai.<break time=\"300ms\"/>Samajh aaya? Easy aur visual hai!</speak>",
+        "audio_file": "/audio/py-ch2-q10/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch2-q11",
@@ -587,7 +1460,9 @@
     "topic": "Tracing Dependent Inner Loop range(1, i + 1)",
     "order": 11,
     "marks": null,
-    "prerequisites": ["py-ch2-q10"],
+    "prerequisites": [
+      "py-ch2-q10"
+    ],
     "question": "Trace the program, write its output, explain why the inner loop runs a different number of times for each i, and state total inner executions:\ncount = 0\nfor i in range(1, 4):\n    for j in range(1, i + 1):\n        count = count + 1\n        print(str(i) + \"x\" + str(j) + \"=\" + str(i * j))\nprint(count)",
     "simple_explanation": "Notice the inner loop's upper limit `i + 1` depends directly on `i`! When `i = 1`, `j` runs `1` time (`1x1=1`). When `i = 2`, `j` runs `2` times (`2x1=2`, `2x2=4`). When `i = 3`, `j` runs `3` times (`3x1=3`, `3x2=6`, `3x3=9`). Total inner executions = `1 + 2 + 3 = 6`, printed at the very end!",
     "missing_basics": [
@@ -609,7 +1484,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "How many total times does the inner loop body run across i = 1, 2, 3? _____",
-        "acceptable_answers": ["6", "six"],
+        "acceptable_answers": [
+          "6",
+          "six"
+        ],
         "hint": "1 + 2 + 3.",
         "explanation": "1 + 2 + 3 = 6 executions."
       },
@@ -617,7 +1495,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "What is the exact 5th line printed by this program?",
-        "options": ["3 x 2 = 6", "3x2=6", "2x3=6", "3x1=3"],
+        "options": [
+          "3 x 2 = 6",
+          "3x2=6",
+          "2x3=6",
+          "3x1=3"
+        ],
         "answer_index": 1,
         "explanation": "No spaces are concatenated around 'x' and '=', so it prints 3x2=6."
       },
@@ -632,7 +1515,84 @@
     "video_file": "",
     "video_title": "Tracing Triangular Loops: range(1, i + 1)",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Trace builds i=1 (1 line), i=2 (2 lines), i=3 (3 lines), summing 1+2+3 = 6 at the bottom.\nVoiceover: Here the inner loop depends on `i`: `for j in range(1, i + 1)`! For `i = 1`, `j` runs once: `1x1=1`. For `i = 2`, `j` runs twice: `2x1=2`, `2x2=4`. For `i = 3`, `j` runs 3 times: `3x1=3`, `3x2=6`, `3x3=9`. Count total runs: 1 + 2 + 3 = 6! Notice there are no spaces around x or =!"
+    "video_script": "Visual: Trace builds i=1 (1 line), i=2 (2 lines), i=3 (3 lines), summing 1+2+3 = 6 at the bottom.\nVoiceover: Here the inner loop depends on `i`: `for j in range(1, i + 1)`! For `i = 1`, `j` runs once: `1x1=1`. For `i = 2`, `j` runs twice: `2x1=2`, `2x2=4`. For `i = 3`, `j` runs 3 times: `3x1=3`, `3x2=6`, `3x3=9`. Count total runs: 1 + 2 + 3 = 6! Notice there are no spaces around x or =!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Notice the inner loop's upper limit `i + 1` depends directly on `i`! When `i = 1`, `j` runs `1` time (`1x1=1`). When `i = 2`, `j` runs `2` times (`2x1=2`, `2x2=4`). When `i = 3`, `j` runs `3` times (`3x1=3`, `3x2=6`, `3x3=9`). Total inner executions = `1 + 2 + 3 = 6`, printed at the very end!",
+        "missing_basics": [
+          {
+            "term": "Triangular Loop Count 1 + 2 + ... + k",
+            "explanation": "When inner loop runs up to i, the total iterations grow as 1 + 2 + ... + k (triangular number) instead of a fixed rectangle."
+          }
+        ],
+        "real_life_example": "Comparing every pair in a list without duplicates (like bubble sort or pairwise distance checks) uses an inner loop bounded by the outer loop variable.",
+        "funny_example": "Because there are NO spaces around `'x'` or `'='` inside `str(i) + 'x' + str(j) + '=' + str(i*j)`, Python prints `2x2=4`, NOT `2 x 2 = 4`—watch exact spacing in output questions!",
+        "exam_answer": "Exact Output:\n1x1=1\n2x1=2\n2x2=4\n3x1=3\n3x2=6\n3x3=9\n6\n\nExplanation:\n- Outer loop runs for i = 1, 2, 3.\n- Inner range(1, i + 1) depends on i:\n  * i = 1 -> range(1, 2) -> 1 iteration (j = 1)\n  * i = 2 -> range(1, 3) -> 2 iterations (j = 1, 2)\n  * i = 3 -> range(1, 4) -> 3 iterations (j = 1, 2, 3)\n- Total inner body executions = 1 + 2 + 3 = 6.",
+        "key_points": [
+          "Inner range(1, i + 1) varies with outer variable i.",
+          "Runs 1 + 2 + 3 = 6 times total.",
+          "Prints 1x1=1, 2x1=2, 2x2=4, 3x1=3, 3x2=6, 3x3=9, then 6."
+        ],
+        "game_explanations": {
+          "g1": "1 + 2 + 3 = 6 executions.",
+          "g2": "No spaces are concatenated around 'x' and '=', so it prints 3x2=6.",
+          "g3": "True! 1 + 2 + 3 + 4 = 10."
+        },
+        "voice_script": "Let's see how this triangular nested loop works. Notice the inner loop uses range(1, i + 1), so its size depends directly on i! When i is 1, j runs 1 time and prints 1x1=1. When i is 2, j runs 2 times: 2x1=2 and 2x2=4. When i is 3, j runs 3 times: 3x1=3, 3x2=6, and 3x3=9. Watch the exact spacing—there are no spaces around x or equals! Finally, total inner runs equal 1 plus 2 plus 3, which is 6. Got it? Step-by-step tracing makes it effortless!",
+        "ssml": "<speak>Let's see how this <prosody rate=\"92%\">triangular nested loop</prosody> works.<break time=\"300ms\"/>Notice the inner loop uses <prosody rate=\"92%\">range(1, i + 1)</prosody>, so its size depends directly on i! When i is 1, j runs 1 time and prints 1x1=1. When i is 2, j runs 2 times: 2x1=2 and 2x2=4. When i is 3, j runs 3 times: 3x1=3, 3x2=6, and 3x3=9.<break time=\"300ms\"/>Watch the exact spacing—there are no spaces around x or equals! Finally, total inner runs equal 1 plus 2 plus 3, which is 6.<break time=\"300ms\"/>Got it? Step-by-step tracing makes it effortless!</speak>",
+        "audio_file": "/audio/py-ch2-q11/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "ध्यान दो कि अंदरूनी loop की ऊपरी सीमा `i + 1` सीधे `i` पर निर्भर है! जब `i = 1`, तो `j` `1` बार चलता है (`1x1=1`)। जब `i = 2`, तो `j` `2` बार चलता है (`2x1=2`, `2x2=4`)। जब `i = 3`, तो `j` `3` बार चलता है (`3x1=3`, `3x2=6`, `3x3=9`)। कुल अंदरूनी गिनती = `1 + 2 + 3 = 6`, जो सबसे आखिर में print होती है!",
+        "missing_basics": [
+          {
+            "term": "Triangular Loop Count 1 + 2 + ... + k",
+            "explanation": "जब अंदरूनी loop i तक चलता है, तो कुल गिनती आयत के बजाय 1 + 2 + ... + k (triangular number) की तरह बढ़ती है।"
+          }
+        ],
+        "real_life_example": "List में बिना दोहराव के हर जोड़े की तुलना करने (जैसे bubble sort) में बाहरी variable पर निर्भर अंदरूनी loop लगता है।",
+        "funny_example": "क्योंकि `str(i) + 'x' + str(j) + '=' + str(i*j)` में `'x'` या `'='` के आसपास कोई space नहीं है, Python `2x2=4` print करता है, `2 x 2 = 4` नहीं—output वाले सवालों में spacing ध्यान से देखें!",
+        "exam_answer": "Exact Output:\n1x1=1\n2x1=2\n2x2=4\n3x1=3\n3x2=6\n3x3=9\n6\n\nव्याख्या:\n- बाहरी loop i = 1, 2, 3 के लिए चलता है।\n- अंदरूनी range(1, i + 1) i पर निर्भर है:\n  * i = 1 -> range(1, 2) -> 1 बार (j = 1)\n  * i = 2 -> range(1, 3) -> 2 बार (j = 1, 2)\n  * i = 3 -> range(1, 4) -> 3 बार (j = 1, 2, 3)\n- कुल अंदरूनी executions = 1 + 2 + 3 = 6।",
+        "key_points": [
+          "अंदरूनी range(1, i + 1) बाहरी variable i के साथ बदलता है।",
+          "यह कुल 1 + 2 + 3 = 6 बार चलता है।",
+          "1x1=1, 2x1=2, 2x2=4, 3x1=3, 3x2=6, 3x3=9, और फिर 6 print होता है।"
+        ],
+        "game_explanations": {
+          "g1": "1 + 2 + 3 = 6 executions।",
+          "g2": "'x' और '=' के आसपास कोई space नहीं जोड़ा गया है, इसलिए 3x2=6 print होता है।",
+          "g3": "सही! 1 + 2 + 3 + 4 = 10।"
+        },
+        "voice_script": "देखो, यहाँ अंदर वाला loop बाहरी i पर निर्भर है: range(1, i + 1)। तो जब i, 1 होगा तो j एक बार चलेगा: 1x1=1। जब i, 2 होगा तो j दो बार चलेगा: 2x1=2 और 2x2=4। जब i, 3 होगा तो j तीन बार चलेगा: 3x1=3, 3x2=6 और 3x3=9। ध्यान रहे, x और = के बीच कोई space नहीं है! कुल मिलाकर अंदरूनी loop 1 जमा 2 जमा 3 यानी 6 बार चलेगा। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, यहाँ अंदर वाला loop बाहरी i पर निर्भर है: <prosody rate=\"92%\">range(1, i + 1)</prosody>।<break time=\"300ms\"/>तो जब i, 1 होगा तो j एक बार चलेगा: 1x1=1। जब i, 2 होगा तो j दो बार चलेगा: 2x1=2 और 2x2=4। जब i, 3 होगा तो j तीन बार चलेगा: 3x1=3, 3x2=6 और 3x3=9।<break time=\"300ms\"/>ध्यान रहे, x और बराबर के बीच कोई space नहीं है! कुल मिलाकर अंदरूनी loop 1 जमा 2 जमा 3 यानी 6 बार चलेगा।<break time=\"300ms\"/>समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch2-q11/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Dhyan do ki inner loop ki upper limit `i + 1` seedhe `i` par depend karti hai! Jab `i = 1`, `j` `1` baar chalta hai (`1x1=1`). Jab `i = 2`, `j` `2` baar chalta hai (`2x1=2`, `2x2=4`). Jab `i = 3`, `j` `3` baar chalta hai (`3x1=3`, `3x2=6`, `3x3=9`). Total inner executions = `1 + 2 + 3 = 6`, jo end mein print hota hai!",
+        "missing_basics": [
+          {
+            "term": "Triangular Loop Count 1 + 2 + ... + k",
+            "explanation": "Jab inner loop i tak chalta hai, toh total iterations fixed rectangle ke bajay 1 + 2 + ... + k (triangular number) ki tarah badhte hain."
+          }
+        ],
+        "real_life_example": "List mein bina duplicates ke har pair compare karne (jaise bubble sort) mein outer loop variable se bounded inner loop use hota hai.",
+        "funny_example": "Kyunki `str(i) + 'x' + str(j) + '=' + str(i*j)` mein `'x'` ya `'='` ke aas-paas koi spaces NAHI hain, Python `2x2=4` print karta hai, `2 x 2 = 4` nahi—exact spacing dhyan se dekho!",
+        "exam_answer": "Exact Output:\n1x1=1\n2x1=2\n2x2=4\n3x1=3\n3x2=6\n3x3=9\n6\n\nExplanation:\n- Outer loop i = 1, 2, 3 ke liye chalta hai.\n- Inner range(1, i + 1) i par depend karta hai:\n  * i = 1 -> range(1, 2) -> 1 iteration (j = 1)\n  * i = 2 -> range(1, 3) -> 2 iterations (j = 1, 2)\n  * i = 3 -> range(1, 4) -> 3 iterations (j = 1, 2, 3)\n- Total inner body executions = 1 + 2 + 3 = 6.",
+        "key_points": [
+          "Inner range(1, i + 1) outer variable i ke saath vary karta hai.",
+          "Total 1 + 2 + 3 = 6 baar chalta hai.",
+          "1x1=1, 2x1=2, 2x2=4, 3x1=3, 3x2=6, 3x3=9, aur phir 6 print hota hai."
+        ],
+        "game_explanations": {
+          "g1": "1 + 2 + 3 = 6 executions.",
+          "g2": "'x' aur '=' ke around koi spaces nahi hain, isliye 3x2=6 print hota hai.",
+          "g3": "True! 1 + 2 + 3 + 4 = 10."
+        },
+        "voice_script": "Dekho, yahan inner loop outer variable i par depend karta hai: range(1, i + 1). Toh jab i equals 1, j ek baar chalega: 1x1=1. Jab i equals 2, j do baar chalega: 2x1=2, 2x2=4. Jab i equals 3, j teen baar chalega: 3x1=3, 3x2=6, 3x3=9. Yaad rakhna, x aur equals ke around koi spaces nahi hain! Total inner runs honge 1 plus 2 plus 3 equals 6. Samajh aaya? Ekdum clear!",
+        "ssml": "<speak>Dekho, yahan inner loop outer variable i par depend karta hai: <prosody rate=\"92%\">range(1, i + 1)</prosody>.<break time=\"300ms\"/>Toh jab i equals 1, j ek baar chalega: 1x1=1. Jab i equals 2, j do baar chalega: 2x1=2, 2x2=4. Jab i equals 3, j teen baar chalega: 3x1=3, 3x2=6, 3x3=9.<break time=\"300ms\"/>Yaad rakhna, x aur equals ke around koi spaces nahi hain! Total inner runs honge 1 plus 2 plus 3 equals 6.<break time=\"300ms\"/>Samajh aaya? Ekdum clear!</speak>",
+        "audio_file": "/audio/py-ch2-q11/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch2-q12",
@@ -642,7 +1602,9 @@
     "topic": "while + for Hybrid Loop With continue (j == i)",
     "order": 12,
     "marks": null,
-    "prerequisites": ["py-ch2-q9"],
+    "prerequisites": [
+      "py-ch2-q9"
+    ],
     "question": "Trace the program, write its output, state how many times print executes, and explain continue:\ni = 3\nwhile i > 0:\n    for j in range(1, 4):\n        if j == i:\n            continue\n        print(str(i) + \"-\" + str(j))\n    i = i - 1",
     "simple_explanation": "Outer `while` counts DOWN: `i = 3, 2, 1`. Inside each pass, `for j` loops `1, 2, 3`, EXCEPT `if j == i: continue` skips ONLY the rest of that single inner iteration (skipping `3-3`, `2-2`, `1-1`)! Out of `3 x 3 = 9` pairs, 3 diagonal pairs are skipped, so `print` runs `6` times!",
     "missing_basics": [
@@ -664,7 +1626,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "How many times does print() execute in total? _____",
-        "acceptable_answers": ["6", "six"],
+        "acceptable_answers": [
+          "6",
+          "six"
+        ],
         "hint": "9 total pairs minus 3 skipped pairs.",
         "explanation": "3x3 - 3 = 6 prints."
       },
@@ -672,7 +1637,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "Which pair is printed right AFTER 2-1?",
-        "options": ["2-2", "2-3", "1-2", "3-2"],
+        "options": [
+          "2-2",
+          "2-3",
+          "1-2",
+          "3-2"
+        ],
         "answer_index": 1,
         "explanation": "At i=2, j=2 hits continue and is skipped, so j=3 prints 2-3 next."
       },
@@ -687,7 +1657,84 @@
     "video_file": "",
     "video_title": "Tracing continue Inside a while + for Hybrid",
     "video_duration_seconds": 40,
-    "video_script": "Visual: 3x3 matrix of i (3,2,1) and j (1,2,3) crosses out diagonal pairs 3-3, 2-2, 1-1 via continue, printing the 6 remaining pairs.\nVoiceover: Outer `while` steps i = 3, 2, 1. Inner `for` tries j = 1, 2, 3. When `j == i`, `continue` skips just that print and moves to the next j! So i=3 prints 3-1, 3-2 (skips 3-3). i=2 prints 2-1, 2-3 (skips 2-2). i=1 prints 1-2, 1-3 (skips 1-1). Six prints total!"
+    "video_script": "Visual: 3x3 matrix of i (3,2,1) and j (1,2,3) crosses out diagonal pairs 3-3, 2-2, 1-1 via continue, printing the 6 remaining pairs.\nVoiceover: Outer `while` steps i = 3, 2, 1. Inner `for` tries j = 1, 2, 3. When `j == i`, `continue` skips just that print and moves to the next j! So i=3 prints 3-1, 3-2 (skips 3-3). i=2 prints 2-1, 2-3 (skips 2-2). i=1 prints 1-2, 1-3 (skips 1-1). Six prints total!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Outer `while` counts DOWN: `i = 3, 2, 1`. Inside each pass, `for j` loops `1, 2, 3`, EXCEPT `if j == i: continue` skips ONLY the rest of that single inner iteration (skipping `3-3`, `2-2`, `1-1`)! Out of `3 x 3 = 9` pairs, 3 diagonal pairs are skipped, so `print` runs `6` times!",
+        "missing_basics": [
+          {
+            "term": "continue Inside Nested Loop",
+            "explanation": "continue jumps straight to the next iteration of the INNER loop—it does not exit either loop."
+          }
+        ],
+        "real_life_example": "Skipping self-comparisons (when index `i == j`) in matrix or graph pair loops works identically with `if j == i: continue`.",
+        "funny_example": "Think of `continue` as hitting 'Skip Track' on a playlist: you skip ONLY the current song (`3-3`), then immediately play the next track—not closing the whole music app like `break`!",
+        "exam_answer": "Exact Output:\n3-1\n3-2\n2-1\n2-3\n1-2\n1-3\n\nAnalysis:\n- Outer while runs for i = 3, 2, 1 (3 times).\n- Inner for runs j = 1, 2, 3 (3 times per i -> 9 pairs total).\n- When j == i, continue skips the print statement for that inner step only (skipping 3-3, 2-2, 1-1).\n- Thus print() executes 9 - 3 = 6 times.",
+        "key_points": [
+          "Outer while steps i = 3, 2, 1.",
+          "continue skips only the current inner iteration where j == i (3-3, 2-2, 1-1).",
+          "print executes 6 times: 3-1, 3-2, 2-1, 2-3, 1-2, 1-3."
+        ],
+        "game_explanations": {
+          "g1": "3x3 - 3 = 6 prints.",
+          "g2": "At i=2, j=2 hits continue and is skipped, so j=3 prints 2-3 next.",
+          "g3": "False! break would stop the j loop at j=2, skipping 2-3 as well."
+        },
+        "voice_script": "Let's trace this hybrid while-plus-for loop with continue! The outer while loop counts down i as 3, 2, 1. Inside, the for loop tries j as 1, 2, 3. Whenever j equals i, continue skips just that single print and jumps to the next j—it doesn't exit either loop! So i equals 3 prints 3-1 and 3-2, skipping 3-3. i equals 2 prints 2-1 and 2-3, skipping 2-2. And i equals 1 prints 1-2 and 1-3, skipping 1-1. That's 6 prints total! Got it? Continue is just a single-step skip!",
+        "ssml": "<speak>Let's trace this hybrid while-plus-for loop with <prosody rate=\"92%\">continue</prosody>!<break time=\"300ms\"/>The outer while loop counts down i as 3, 2, 1. Inside, the for loop tries j as 1, 2, 3. Whenever j equals i, continue skips just that single print and jumps to the next j—it doesn't exit either loop!<break time=\"300ms\"/>So i equals 3 prints 3-1 and 3-2, skipping 3-3. i equals 2 prints 2-1 and 2-3, skipping 2-2. And i equals 1 prints 1-2 and 1-3, skipping 1-1. That's 6 prints total!<break time=\"300ms\"/>Got it? Continue is just a single-step skip!</speak>",
+        "audio_file": "/audio/py-ch2-q12/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "बाहरी `while` उलटी गिनती करता है: `i = 3, 2, 1`। हर बार अंदरूनी `for j` `1, 2, 3` चलता है, बस `if j == i: continue` उस एक अंदरूनी चक्कर के बाकी हिस्से को छोड़ देता है (यानी `3-3`, `2-2`, `1-1` छूट जाते हैं)! `3 x 3 = 9` जोड़ों में से 3 छूटने पर `print` कुल `6` बार चलता है!",
+        "missing_basics": [
+          {
+            "term": "continue Inside Nested Loop",
+            "explanation": "continue सीधे अंदरूनी loop के अगले चक्कर पर कूद जाता है—यह किसी भी loop से बाहर नहीं निकलता।"
+          }
+        ],
+        "real_life_example": "Matrix या graph के जोड़ों में खुद से तुलना छोड़ने (`i == j`) के लिए बिल्कुल ऐसे ही `if j == i: continue` लगता है।",
+        "funny_example": "`continue` को playlist में 'Skip Track' दबाने जैसा समझो: आप सिर्फ मौजूदा गाना (`3-3`) छोड़ते हो और तुरंत अगला गाना चलता है—`break` की तरह पूरा music app बंद नहीं होता!",
+        "exam_answer": "Exact Output:\n3-1\n3-2\n2-1\n2-3\n1-2\n1-3\n\nविश्लेषण:\n- बाहरी while i = 3, 2, 1 (3 बार) चलता है।\n- अंदरूनी for हर i पर j = 1, 2, 3 (कुल 9 जोड़े) चलता है।\n- जब j == i होता है, continue सिर्फ उस एक कदम का print छोड़ देता है (3-3, 2-2, 1-1 छूटते हैं)।\n- इसलिए print() कुल 9 - 3 = 6 बार चलता है।",
+        "key_points": [
+          "बाहरी while i = 3, 2, 1 पर चलता है।",
+          "continue सिर्फ उस अंदरूनी iteration को छोड़ता है जहाँ j == i हो (3-3, 2-2, 1-1)।",
+          "print 6 बार चलता है: 3-1, 3-2, 2-1, 2-3, 1-2, 1-3।"
+        ],
+        "game_explanations": {
+          "g1": "3x3 - 3 = 6 बार print।",
+          "g2": "i=2 पर j=2 continue से छूट जाता है, इसलिए अगला print j=3 यानी 2-3 होता है।",
+          "g3": "गलत! break लगाने से j loop j=2 पर ही रुक जाता, जिससे 2-3 भी छूट जाता।"
+        },
+        "voice_script": "देखो, while और for के इस hybrid loop में continue कैसे काम करता है! बाहरी while loop i को 3, 2, 1 तक घटाता है। अंदर for loop j को 1, 2, 3 चलाता है। जब भी j और i बराबर होते हैं, continue सिर्फ उस एक print को छोड़कर अगले j पर चला जाता है—यह किसी loop को बंद नहीं करता! तो i=3 पर 3-1, 3-2 print होंगे (3-3 छूटेगा)। i=2 पर 2-1, 2-3 (2-2 छूटेगा)। और i=1 पर 1-2, 1-3 (1-1 छूटेगा)। कुल 6 बार print! समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, while और for के इस hybrid loop में <prosody rate=\"92%\">continue</prosody> कैसे काम करता है!<break time=\"300ms\"/>बाहरी while loop i को 3, 2, 1 तक घटाता है। अंदर for loop j को 1, 2, 3 चलाता है। जब भी j और i बराबर होते हैं, continue सिर्फ उस एक print को छोड़कर अगले j पर चला जाता है—यह किसी loop को बंद नहीं करता!<break time=\"300ms\"/>तो i=3 पर 3-1, 3-2 print होंगे (3-3 छूटेगा)। i=2 पर 2-1, 2-3 (2-2 छूटेगा)। और i=1 पर 1-2, 1-3 (1-1 छूटेगा)। कुल 6 बार print!<break time=\"300ms\"/>समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch2-q12/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Outer `while` reverse count karta hai: `i = 3, 2, 1`. Har pass ke andar `for j` `1, 2, 3` chalta hai, bas `if j == i: continue` sirf us ek inner step ko skip kar deta hai (`3-3`, `2-2`, `1-1` skip hote hain)! `3 x 3 = 9` pairs mein se 3 diagonal pairs skip hone par `print` `6` baar chalta hai!",
+        "missing_basics": [
+          {
+            "term": "continue Inside Nested Loop",
+            "explanation": "continue seedhe INNER loop ke next iteration par jump karta hai—yeh kisi bhi loop ko exit nahi karta."
+          }
+        ],
+        "real_life_example": "Matrix ya graph pair loops mein self-comparisons (`i == j`) skip karne ke liye bilkul aise hi `if j == i: continue` use hota hai.",
+        "funny_example": "`continue` playlist par 'Skip Track' dabane jaisa hai: aap sirf current song (`3-3`) skip karte ho aur turant next song bajta hai—`break` ki tarah poori music app band nahi hoti!",
+        "exam_answer": "Exact Output:\n3-1\n3-2\n2-1\n2-3\n1-2\n1-3\n\nAnalysis:\n- Outer while i = 3, 2, 1 (3 baar) chalta hai.\n- Inner for j = 1, 2, 3 (total 9 pairs) chalta hai.\n- Jab j == i hota hai, continue sirf us inner step ka print skip karta hai (3-3, 2-2, 1-1).\n- Isliye print() 9 - 3 = 6 baar execute hota hai.",
+        "key_points": [
+          "Outer while i = 3, 2, 1 step karta hai.",
+          "continue sirf us current inner iteration ko skip karta hai jahan j == i (3-3, 2-2, 1-1).",
+          "print 6 baar execute hota hai: 3-1, 3-2, 2-1, 2-3, 1-2, 1-3."
+        ],
+        "game_explanations": {
+          "g1": "3x3 - 3 = 6 prints.",
+          "g2": "i=2 par j=2 continue hit karke skip hota hai, toh next j=3 par 2-3 print hota hai.",
+          "g3": "False! break j loop ko j=2 par hi rok deta, jisse 2-3 bhi skip ho jata."
+        },
+        "voice_script": "Dekho, while plus for hybrid loop mein continue kaise kaam karta hai! Outer while loop i ko 3, 2, 1 step karta hai. Andar for loop j ko 1, 2, 3 chalata hai. Jab bhi j == i hota hai, continue sirf us ek print ko skip karke next j par jump karta hai—kisi loop ko band nahi karta! Toh i=3 par 3-1, 3-2 print honge (3-3 skip). i=2 par 2-1, 2-3 (2-2 skip). Aur i=1 par 1-2, 1-3 (1-1 skip). Total 6 prints! Samajh aaya? Super clear!",
+        "ssml": "<speak>Dekho, while plus for hybrid loop mein <prosody rate=\"92%\">continue</prosody> kaise kaam karta hai!<break time=\"300ms\"/>Outer while loop i ko 3, 2, 1 step karta hai. Andar for loop j ko 1, 2, 3 chalata hai. Jab bhi j == i hota hai, continue sirf us ek print ko skip karke next j par jump karta hai—kisi loop ko band nahi karta!<break time=\"300ms\"/>Toh i=3 par 3-1, 3-2 print honge (3-3 skip). i=2 par 2-1, 2-3 (2-2 skip). Aur i=1 par 1-2, 1-3 (1-1 skip). Total 6 prints!<break time=\"300ms\"/>Samajh aaya? Super clear!</speak>",
+        "audio_file": "/audio/py-ch2-q12/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch2-q13",
@@ -697,7 +1744,9 @@
     "topic": "Combining break and continue in a Loop Trace",
     "order": 13,
     "marks": null,
-    "prerequisites": ["py-ch2-q12"],
+    "prerequisites": [
+      "py-ch2-q12"
+    ],
     "question": "This loop skips some numbers and stops early. What value of s is printed?\ns = 0\nfor k in range(1, 10):\n    if k == 7:\n        break\n    if k % 3 == 0:\n        continue\n    s += k\nprint(s)\na) 12\nb) 21\nc) 15\nd) 28",
     "simple_explanation": "Walk `k` from `1` upward: `k=1` (add -> `s=1`), `k=2` (add -> `3`), `k=3` (`3%3==0` -> `continue`, skip!), `k=4` (add -> `7`), `k=5` (add -> `12`), `k=6` (`6%3==0` -> `continue`, skip!), `k=7` (`k==7` -> `break`, stop completely!). Final `s = 1 + 2 + 4 + 5 = 12`!",
     "missing_basics": [
@@ -719,7 +1768,11 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "Which multiples of 3 are skipped by continue before break triggers at k = 7? _____ (e.g. 3, 6)",
-        "acceptable_answers": ["3, 6", "3,6", "3 and 6"],
+        "acceptable_answers": [
+          "3, 6",
+          "3,6",
+          "3 and 6"
+        ],
         "hint": "Multiples of 3 less than 7.",
         "explanation": "Both 3 and 6 are skipped by continue."
       },
@@ -734,7 +1787,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "What would s equal if `k == 7: break` stopped at k == 5 instead?",
-        "options": ["3", "7", "12", "10"],
+        "options": [
+          "3",
+          "7",
+          "12",
+          "10"
+        ],
         "answer_index": 1,
         "explanation": "1 + 2 + (skip 3) + 4 = 7, then break at k=5."
       }
@@ -742,7 +1800,84 @@
     "video_file": "",
     "video_title": "Tracing break + continue Together (= 12)",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Numbers 1..9 walk down a belt: 1, 2 enter sum; 3 bounces out (continue); 4, 5 enter sum; 6 bounces out; 7 hits stop button (break); sum shows 12.\nVoiceover: Let's trace `break` and `continue` side-by-side! k starts at 1: add 1 (s=1). k=2: add 2 (s=3). k=3: divisible by 3, `continue` skips it! k=4: add 4 (s=7). k=5: add 5 (s=12). k=6: divisible by 3, skipped! k=7: `break` stops the loop cold! Final answer: 12!"
+    "video_script": "Visual: Numbers 1..9 walk down a belt: 1, 2 enter sum; 3 bounces out (continue); 4, 5 enter sum; 6 bounces out; 7 hits stop button (break); sum shows 12.\nVoiceover: Let's trace `break` and `continue` side-by-side! k starts at 1: add 1 (s=1). k=2: add 2 (s=3). k=3: divisible by 3, `continue` skips it! k=4: add 4 (s=7). k=5: add 5 (s=12). k=6: divisible by 3, skipped! k=7: `break` stops the loop cold! Final answer: 12!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Walk `k` from `1` upward: `k=1` (add -> `s=1`), `k=2` (add -> `3`), `k=3` (`3%3==0` -> `continue`, skip!), `k=4` (add -> `7`), `k=5` (add -> `12`), `k=6` (`6%3==0` -> `continue`, skip!), `k=7` (`k==7` -> `break`, stop completely!). Final `s = 1 + 2 + 4 + 5 = 12`!",
+        "missing_basics": [
+          {
+            "term": "Order of if Checks Matters",
+            "explanation": "Here k == 7 comes BEFORE k % 3 == 0, and 7 is checked before s += k—tracing line-by-line prevents mistakes."
+          }
+        ],
+        "real_life_example": "Data pipelines filter out invalid records (`continue`) and halt on a sentinel/stop marker (`break`) inside a single loop.",
+        "funny_example": "Numbers 3 and 6 get bounced at the door by `continue`; number 7 pulls the fire alarm (`break`) and sends everyone home at `s = 12`!",
+        "exam_answer": "Correct Option: a) 12\n\nTrace for k in range(1, 10):\n- k = 1 -> s = 1\n- k = 2 -> s = 3\n- k = 3 (3%3==0) -> continue (skipped)\n- k = 4 -> s = 7\n- k = 5 -> s = 12\n- k = 6 (6%3==0) -> continue (skipped)\n- k = 7 (k==7) -> break (loop stops)\nFinal output: 12.",
+        "key_points": [
+          "k = 3 and k = 6 are skipped by continue.",
+          "k = 7 triggers break, ending the loop before 8 or 9.",
+          "Sum s = 1 + 2 + 4 + 5 = 12."
+        ],
+        "game_explanations": {
+          "g1": "Both 3 and 6 are skipped by continue.",
+          "g2": "True! range(1, 10) runs through 9 without the break.",
+          "g3": "1 + 2 + (skip 3) + 4 = 7, then break at k=5."
+        },
+        "voice_script": "Let's trace break and continue together in one loop. k starts at 1 and adds to s, so s is 1. k equals 2 adds 2, making s equal 3. At k equals 3, it's divisible by 3, so continue skips it! k equals 4 gives 7, k equals 5 gives 12. At k equals 6, divisible by 3 again, so continue skips it! Finally at k equals 7, break stops the whole loop before 8 or 9 ever run. Final answer: 12. Got it? Tracing one number at a time never fails!",
+        "ssml": "<speak>Let's trace <prosody rate=\"92%\">break</prosody> and <prosody rate=\"92%\">continue</prosody> together in one loop.<break time=\"300ms\"/>k starts at 1 and adds to s, so s is 1. k equals 2 adds 2, making s equal 3. At k equals 3, it's divisible by 3, so continue skips it! k equals 4 gives 7, k equals 5 gives 12. At k equals 6, divisible by 3 again, so continue skips it!<break time=\"300ms\"/>Finally at k equals 7, break stops the whole loop before 8 or 9 ever run. Final answer: 12.<break time=\"300ms\"/>Got it? Tracing one number at a time never fails!</speak>",
+        "audio_file": "/audio/py-ch2-q13/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`k` को `1` से आगे बढ़ाओ: `k=1` (जोड़ो -> `s=1`), `k=2` (जोड़ो -> `3`), `k=3` (`3%3==0` -> `continue`, छोड़ो!), `k=4` (जोड़ो -> `7`), `k=5` (जोड़ो -> `12`), `k=6` (`6%3==0` -> `continue`, छोड़ो!), `k=7` (`k==7` -> `break`, पूरा बंद!)। अंतिम `s = 1 + 2 + 4 + 5 = 12`!",
+        "missing_basics": [
+          {
+            "term": "Order of if Checks Matters",
+            "explanation": "यहाँ k == 7 पहले है और k % 3 == 0 बाद में, तथा 7 को s += k से पहले जाँचा जाता है—line-by-line trace करने से गलती नहीं होती।"
+          }
+        ],
+        "real_life_example": "Data pipelines एक ही loop के अंदर गलत records को छोड़ने (`continue`) और stop marker पर रुकने (`break`) का काम करती हैं।",
+        "funny_example": "3 और 6 को `continue` दरवाज़े से लौटा देता है; 7 नंबर fire alarm (`break`) खींचकर सबको `s = 12` पर घर भेज देता है!",
+        "exam_answer": "सही विकल्प: a) 12\n\nk in range(1, 10) का Trace:\n- k = 1 -> s = 1\n- k = 2 -> s = 3\n- k = 3 (3%3==0) -> continue (छूट गया)\n- k = 4 -> s = 7\n- k = 5 -> s = 12\n- k = 6 (6%3==0) -> continue (छूट गया)\n- k = 7 (k==7) -> break (loop रुक गया)\nअंतिम output: 12।",
+        "key_points": [
+          "k = 3 और k = 6 continue से छूट जाते हैं।",
+          "k = 7 पर break चलता है, जिससे 8 या 9 से पहले ही loop बंद हो जाता है।",
+          "योग s = 1 + 2 + 4 + 5 = 12।"
+        ],
+        "game_explanations": {
+          "g1": "3 और 6 दोनों continue से छूट जाते हैं।",
+          "g2": "सही! break न होने पर range(1, 10) 9 तक चलता।",
+          "g3": "1 + 2 + (3 छूटा) + 4 = 7, फिर k=5 पर break।"
+        },
+        "voice_script": "देखो, एक ही loop में break और continue को साथ-साथ trace करते हैं। k=1 पर s बना 1। k=2 पर s बना 3। k=3 पर 3 से भाग जाता है, तो continue उसे छोड़ देता है! k=4 पर s हुआ 7, k=5 पर 12। फिर k=6 भी 3 से कटता है, तो वह भी छूट गया! आखिर में k=7 पर break पूरे loop को बंद कर देता है, 8 और 9 तक पहुँचने ही नहीं देता। जवाब आया 12। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, एक ही loop में <prosody rate=\"92%\">break</prosody> और <prosody rate=\"92%\">continue</prosody> को साथ-साथ trace करते हैं।<break time=\"300ms\"/>k=1 पर s बना 1। k=2 पर s बना 3। k=3 पर 3 से भाग जाता है, तो continue उसे छोड़ देता है! k=4 पर s हुआ 7, k=5 पर 12। फिर k=6 भी 3 से कटता है, तो वह भी छूट गया!<break time=\"300ms\"/>आखिर में k=7 पर break पूरे loop को बंद कर देता है, 8 और 9 तक पहुँचने ही नहीं देता। जवाब आया 12।<break time=\"300ms\"/>समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch2-q13/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`k` ko `1` se upar trace karo: `k=1` (add -> `s=1`), `k=2` (add -> `3`), `k=3` (`3%3==0` -> `continue`, skip!), `k=4` (add -> `7`), `k=5` (add -> `12`), `k=6` (`6%3==0` -> `continue`, skip!), `k=7` (`k==7` -> `break`, poora stop!). Final `s = 1 + 2 + 4 + 5 = 12`!",
+        "missing_basics": [
+          {
+            "term": "Order of if Checks Matters",
+            "explanation": "Yahan k == 7 `k % 3 == 0` se PEHLE aata hai, aur 7 s += k se pehle check hota hai—line-by-line trace karne se galti nahi hoti."
+          }
+        ],
+        "real_life_example": "Data pipelines ek hi loop ke andar invalid records filter (`continue`) aur stop marker par halt (`break`) karti hain.",
+        "funny_example": "3 aur 6 ko `continue` gate par bounce kar deta hai; number 7 fire alarm (`break`) kheench kar sabko `s = 12` par ghar bhej deta hai!",
+        "exam_answer": "Correct Option: a) 12\n\nTrace for k in range(1, 10):\n- k = 1 -> s = 1\n- k = 2 -> s = 3\n- k = 3 (3%3==0) -> continue (skipped)\n- k = 4 -> s = 7\n- k = 5 -> s = 12\n- k = 6 (6%3==0) -> continue (skipped)\n- k = 7 (k==7) -> break (loop stops)\nFinal output: 12.",
+        "key_points": [
+          "k = 3 aur k = 6 continue se skip hote hain.",
+          "k = 7 break trigger karta hai, jisse 8 ya 9 se pehle loop end ho jata hai.",
+          "Sum s = 1 + 2 + 4 + 5 = 12."
+        ],
+        "game_explanations": {
+          "g1": "3 aur 6 dono continue se skip hote hain.",
+          "g2": "True! break hatane par range(1, 10) 9 tak chalta.",
+          "g3": "1 + 2 + (skip 3) + 4 = 7, phir k=5 par break."
+        },
+        "voice_script": "Dekho, break aur continue ko ek saath trace karte hain! k=1 par s bana 1. k=2 par s bana 3. k=3 par 3 se divide hota hai, toh continue use skip kar deta hai! k=4 par s hua 7, k=5 par 12. Phir k=6 bhi 3 se divide hota hai, toh skip! Finally k=7 par break poore loop ko rok deta hai, 8 aur 9 chalte hi nahi. Final answer: 12. Samajh aaya? Easy tha na!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">break</prosody> aur <prosody rate=\"92%\">continue</prosody> ko ek saath trace karte hain!<break time=\"300ms\"/>k=1 par s bana 1. k=2 par s bana 3. k=3 par 3 se divide hota hai, toh continue use skip kar deta hai! k=4 par s hua 7, k=5 par 12. Phir k=6 bhi 3 se divide hota hai, toh skip!<break time=\"300ms\"/>Finally k=7 par break poore loop ko rok deta hai, 8 aur 9 chalte hi nahi. Final answer: 12.<break time=\"300ms\"/>Samajh aaya? Easy tha na!</speak>",
+        "audio_file": "/audio/py-ch2-q13/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch2-q14",
@@ -752,7 +1887,9 @@
     "topic": "Comparing break, continue and pass",
     "order": 14,
     "marks": null,
-    "prerequisites": ["py-ch2-q13"],
+    "prerequisites": [
+      "py-ch2-q13"
+    ],
     "question": "Explain the loop control statements break, continue and pass with an example for each.",
     "simple_explanation": "All 3 look similar, yet do totally different jobs! `break` = **STOP** the whole loop now. `continue` = **SKIP** just this turn and jump to the next item. `pass` = **DO NOTHING** (an empty placeholder so Python doesn't throw an `IndentationError` while you plan code to write later)!",
     "missing_basics": [
@@ -775,9 +1912,18 @@
         "type": "match",
         "prompt": "Match each loop control keyword to its behaviour",
         "pairs": [
-          { "left": "break", "right": "Stops the loop completely" },
-          { "left": "continue", "right": "Skips to the next iteration" },
-          { "left": "pass", "right": "Does nothing (empty placeholder)" }
+          {
+            "left": "break",
+            "right": "Stops the loop completely"
+          },
+          {
+            "left": "continue",
+            "right": "Skips to the next iteration"
+          },
+          {
+            "left": "pass",
+            "right": "Does nothing (empty placeholder)"
+          }
         ],
         "explanation": "Three distinct control statements in Python."
       },
@@ -792,7 +1938,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Writing `for i in range(3):` with an empty body raises an _____ unless you put `pass` inside.",
-        "acceptable_answers": ["IndentationError", "SyntaxError"],
+        "acceptable_answers": [
+          "IndentationError",
+          "SyntaxError"
+        ],
         "hint": "Python requires an indented statement after ':'",
         "explanation": "pass prevents IndentationError for empty blocks."
       }
@@ -800,7 +1949,84 @@
     "video_file": "",
     "video_title": "break vs continue vs pass in 35 Seconds",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Loop range(5) runs 3 versions side-by-side: break prints 0,1,2; continue prints 0,1,2,4; pass sits quietly as an empty placeholder.\nVoiceover: Three Python keywords, zero confusion! `break` stops the loop dead—at i=3, it prints 0, 1, 2 and exits. `continue` skips ONLY the current turn—at i=3, it prints 0, 1, 2, 4. And `pass`? It does literally nothing—it's just a placeholder so an empty loop or function doesn't throw an IndentationError!"
+    "video_script": "Visual: Loop range(5) runs 3 versions side-by-side: break prints 0,1,2; continue prints 0,1,2,4; pass sits quietly as an empty placeholder.\nVoiceover: Three Python keywords, zero confusion! `break` stops the loop dead—at i=3, it prints 0, 1, 2 and exits. `continue` skips ONLY the current turn—at i=3, it prints 0, 1, 2, 4. And `pass`? It does literally nothing—it's just a placeholder so an empty loop or function doesn't throw an IndentationError!",
+    "languages": {
+      "en": {
+        "simple_explanation": "All 3 look similar, yet do totally different jobs! `break` = **STOP** the whole loop now. `continue` = **SKIP** just this turn and jump to the next item. `pass` = **DO NOTHING** (an empty placeholder so Python doesn't throw an `IndentationError` while you plan code to write later)!",
+        "missing_basics": [
+          {
+            "term": "pass Does NOT Skip Remaining Lines in the Same Block",
+            "explanation": "Unlike continue, if you put code AFTER `pass` in the same loop iteration, that code STILL runs!"
+          }
+        ],
+        "real_life_example": "Stubbing empty functions or exception blocks while designing a Python module uses `pass` cleanly.",
+        "funny_example": "`break` walks out of the movie theater; `continue` skips a boring commercial; `pass` sits there blinking and does literally nothing!",
+        "exam_answer": "Comparison:\n- break: Terminates the loop immediately.\n- continue: Skips the rest of the current iteration and moves to the next iteration.\n- pass: Null statement (does nothing; placeholder to avoid IndentationError).\n\nExamples (for i in range(5):):\n1. break at i == 3:\n   if i == 3: break -> prints 0, 1, 2, END\n2. continue at i == 3:\n   if i == 3: continue -> prints 0, 1, 2, 4, END\n3. pass:\n   for i in range(3): pass -> valid empty loop, prints END.",
+        "key_points": [
+          "break exits the loop completely (0, 1, 2, END).",
+          "continue skips only the current iteration (0, 1, 2, 4, END).",
+          "pass does nothing—acts as a syntax placeholder."
+        ],
+        "game_explanations": {
+          "g1": "Three distinct control statements in Python.",
+          "g2": "False! pass does nothing at all—execution continues right to the next line in the same iteration.",
+          "g3": "pass prevents IndentationError for empty blocks."
+        },
+        "voice_script": "Let's see the exact difference between break, continue, and pass. First, break stops the loop completely—in range(5), breaking at 3 prints 0, 1, 2 and exits. Second, continue skips only the current turn and jumps to the next item—at 3, it prints 0, 1, 2, and 4. Third, pass literally does nothing! It's just an empty placeholder so Python doesn't throw an IndentationError when a block is empty. And remember: pass does not skip lines below it! Got it? Three keywords, zero confusion!",
+        "ssml": "<speak>Let's see the exact difference between <prosody rate=\"92%\">break, continue, and pass</prosody>.<break time=\"300ms\"/>First, break stops the loop completely—in range(5), breaking at 3 prints 0, 1, 2 and exits. Second, continue skips only the current turn and jumps to the next item—at 3, it prints 0, 1, 2, and 4.<break time=\"300ms\"/>Third, pass literally does nothing! It's just an empty placeholder so Python doesn't throw an <prosody rate=\"92%\">IndentationError</prosody> when a block is empty. And remember: pass does not skip lines below it!<break time=\"300ms\"/>Got it? Three keywords, zero confusion!</speak>",
+        "audio_file": "/audio/py-ch2-q14/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "तीनों एक जैसे दिखते हैं, पर काम बिल्कुल अलग करते हैं! `break` = पूरा loop अभी **रोको**। `continue` = सिर्फ इस चक्कर को **छोड़ो** और अगले item पर जाओ। `pass` = **कुछ मत करो** (एक खाली placeholder ताकि जब तक आप बाद में code लिखें, Python `IndentationError` न दे)!",
+        "missing_basics": [
+          {
+            "term": "pass Does NOT Skip Remaining Lines in the Same Block",
+            "explanation": "continue के उलट, अगर आप उसी loop iteration में `pass` के बाद कोई code लिखते हैं, तो वह code फिर भी चलता है!"
+          }
+        ],
+        "real_life_example": "Python module बनाते समय खाली functions या exception blocks की जगह रखने के लिए `pass` का इस्तेमाल होता है।",
+        "funny_example": "`break` सिनेमा हॉल से बाहर निकल जाता है; `continue` बोरिंग विज्ञापन छोड़ देता है; `pass` चुपचाप बैठकर पलकें झपकाता है और सचमुच कुछ नहीं करता!",
+        "exam_answer": "तुलना:\n- break: Loop को तुरंत समाप्त कर देता है।\n- continue: मौजूदा iteration का बाकी हिस्सा छोड़कर अगले iteration पर जाता है।\n- pass: Null statement (कुछ नहीं करता; IndentationError से बचने का placeholder)।\n\nउदाहरण (for i in range(5):):\n1. i == 3 पर break:\n   if i == 3: break -> 0, 1, 2, END print होता है\n2. i == 3 पर continue:\n   if i == 3: continue -> 0, 1, 2, 4, END print होता है\n3. pass:\n   for i in range(3): pass -> सही खाली loop, END print होता है।",
+        "key_points": [
+          "break loop से पूरी तरह बाहर निकलता है (0, 1, 2, END)।",
+          "continue सिर्फ मौजूदा iteration को छोड़ता है (0, 1, 2, 4, END)।",
+          "pass कुछ नहीं करता—सिर्फ एक syntax placeholder है।"
+        ],
+        "game_explanations": {
+          "g1": "Python में तीन अलग-अलग loop control statements।",
+          "g2": "गलत! pass कुछ भी नहीं करता—execution उसी iteration की अगली line पर जारी रहता है।",
+          "g3": "खाली blocks में IndentationError से बचने के लिए pass लगता है।"
+        },
+        "voice_script": "देखो, break, continue और pass में बिल्कुल साफ फर्क समझ लो। पहला: break पूरे loop को वहीं बंद कर देता है—range(5) में 3 पर break किया तो 0, 1, 2 के बाद बाहर। दूसरा: continue सिर्फ मौजूदा चक्कर को छोड़ता है—3 पर continue किया तो 0, 1, 2 और 4 print होंगे। तीसरा: pass सचमुच कुछ नहीं करता! यह बस एक खाली जगह भरने के लिए होता है ताकि IndentationError न आए। याद रहे, pass अपने नीचे की lines को skip नहीं करता! समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">break, continue और pass</prosody> में बिल्कुल साफ फर्क समझ लो।<break time=\"300ms\"/>पहला: break पूरे loop को वहीं बंद कर देता है—range(5) में 3 पर break किया तो 0, 1, 2 के बाद बाहर। दूसरा: continue सिर्फ मौजूदा चक्कर को छोड़ता है—3 पर continue किया तो 0, 1, 2 और 4 print होंगे।<break time=\"300ms\"/>तीसरा: pass सचमुच कुछ नहीं करता! यह बस एक खाली जगह भरने के लिए होता है ताकि <prosody rate=\"92%\">IndentationError</prosody> न आए। याद रहे, pass अपने नीचे की lines को skip नहीं करता!<break time=\"300ms\"/>समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch2-q14/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Teeno similar lagte hain, par kaam bilkul alag karte hain! `break` = poora loop abhi **STOP** karo. `continue` = sirf yeh turn **SKIP** karo aur next item par jao. `pass` = **KUCH MAT KARO** (ek empty placeholder taaki Python `IndentationError` na de jab tak aap baad mein code likho)!",
+        "missing_basics": [
+          {
+            "term": "pass Does NOT Skip Remaining Lines in the Same Block",
+            "explanation": "continue ke opposite, agar aap same loop iteration mein `pass` ke BAAD code likhte ho, toh woh code PHIR BHI chalta hai!"
+          }
+        ],
+        "real_life_example": "Python module design karte waqt empty functions ya exception blocks stub karne ke liye `pass` use hota hai.",
+        "funny_example": "`break` movie theater se bahar nikal jata hai; `continue` boring ad skip karta hai; `pass` wahin baithkar literally kuch nahi karta!",
+        "exam_answer": "Comparison:\n- break: Loop ko turant terminate karta hai.\n- continue: Current iteration ka baaki part skip karke next iteration par jata hai.\n- pass: Null statement (kuch nahi karta; IndentationError avoid karne ka placeholder).\n\nExamples (for i in range(5):):\n1. break at i == 3:\n   if i == 3: break -> 0, 1, 2, END print hota hai\n2. continue at i == 3:\n   if i == 3: continue -> 0, 1, 2, 4, END print hota hai\n3. pass:\n   for i in range(3): pass -> valid empty loop, END print hota hai.",
+        "key_points": [
+          "break loop ko completely exit karta hai (0, 1, 2, END).",
+          "continue sirf current iteration skip karta hai (0, 1, 2, 4, END).",
+          "pass kuch nahi karta—ek syntax placeholder hai."
+        ],
+        "game_explanations": {
+          "g1": "Python mein teen distinct control statements.",
+          "g2": "False! pass kuch nahi karta—execution same iteration ki next line par chalta rehta hai.",
+          "g3": "pass empty blocks mein IndentationError rokta hai."
+        },
+        "voice_script": "Dekho, break, continue aur pass ka exact difference samajh lo. Pehla: break poore loop ko wahin stop kar deta hai—range(5) mein 3 par break kiya toh 0, 1, 2 print hokar exit. Doosra: continue sirf current turn skip karta hai—3 par continue kiya toh 0, 1, 2 aur 4 print honge. Teesra: pass literally kuch nahi karta! Yeh bas ek empty placeholder hai taaki IndentationError na aaye. Aur yaad rakhna, pass apne neeche ki lines skip nahi karta! Samajh aaya? Zero confusion!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">break, continue aur pass</prosody> ka exact difference samajh lo.<break time=\"300ms\"/>Pehla: break poore loop ko wahin stop kar deta hai—range(5) mein 3 par break kiya toh 0, 1, 2 print hokar exit. Doosra: continue sirf current turn skip karta hai—3 par continue kiya toh 0, 1, 2 aur 4 print honge.<break time=\"300ms\"/>Teesra: pass literally kuch nahi karta! Yeh bas ek empty placeholder hai taaki <prosody rate=\"92%\">IndentationError</prosody> na aaye. Aur yaad rakhna, pass apne neeche ki lines skip nahi karta!<break time=\"300ms\"/>Samajh aaya? Zero confusion!</speak>",
+        "audio_file": "/audio/py-ch2-q14/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch2-q15",
@@ -810,7 +2036,10 @@
     "topic": "Tracing Multiples of 3 Up to 10 With continue & break",
     "order": 15,
     "marks": null,
-    "prerequisites": ["py-ch2-q13", "py-ch2-q14"],
+    "prerequisites": [
+      "py-ch2-q13",
+      "py-ch2-q14"
+    ],
     "question": "Trace the program, write its exact output, and explain which values of i are skipped by continue and which value triggers break:\ntotal = 0\nfor i in range(1, 20):\n    if i % 3 != 0:\n        continue\n    if i > 10:\n        break\n    total = total + i\n    print(str(i) + \" \" + str(total))\nprint(\"Final: \" + str(total))",
     "simple_explanation": "First filter: `if i % 3 != 0: continue` skips EVERY number that is NOT a multiple of 3 (`1, 2, 4, 5, 7, 8, 10, 11`). So ONLY `3, 6, 9` reach `total` (`3 3`, `6 9`, `9 18`)! Next multiple of 3 is `i = 12`: it passes the first `if`, hits `if i > 10: break`, and stops the loop right there—so `13..19` are never even tested! Final line: `Final: 18`.",
     "missing_basics": [
@@ -832,7 +2061,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "Which exact value of `i` triggers the `break` statement? _____",
-        "acceptable_answers": ["12", "twelve"],
+        "acceptable_answers": [
+          "12",
+          "twelve"
+        ],
         "hint": "11 is caught by `i % 3 != 0: continue` first!",
         "explanation": "i = 12 passes i % 3 != 0 and triggers i > 10: break."
       },
@@ -847,7 +2079,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "What is the final line printed by this program?",
-        "options": ["Final: 9", "Final: 18", "Final: 30", "18"],
+        "options": [
+          "Final: 9",
+          "Final: 18",
+          "Final: 30",
+          "18"
+        ],
         "answer_index": 1,
         "explanation": "3 + 6 + 9 = 18 -> `Final: 18`."
       }
@@ -855,6 +2092,83 @@
     "video_file": "",
     "video_title": "Why i = 12 Triggers break (Not 11!)",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Trace highlights 1..12: 1,2 skipped; 3 prints '3 3'; 4,5 skipped; 6 prints '6 9'; 7,8 skipped; 9 prints '9 18'; 10,11 skipped by continue; 12 hits break!\nVoiceover: Watch this sneaky exam trace! Line 3 skips any number NOT divisible by 3. So 1, 2 skipped -> 3 prints '3 3'; 4, 5 skipped -> 6 prints '6 9'; 7, 8 skipped -> 9 prints '9 18'. Now watch i=11: it's NOT divisible by 3, so `continue` skips 11 BEFORE line 5! It's `i = 12` that finally reaches `if i > 10: break`! Output ends with `Final: 18`."
+    "video_script": "Visual: Trace highlights 1..12: 1,2 skipped; 3 prints '3 3'; 4,5 skipped; 6 prints '6 9'; 7,8 skipped; 9 prints '9 18'; 10,11 skipped by continue; 12 hits break!\nVoiceover: Watch this sneaky exam trace! Line 3 skips any number NOT divisible by 3. So 1, 2 skipped -> 3 prints '3 3'; 4, 5 skipped -> 6 prints '6 9'; 7, 8 skipped -> 9 prints '9 18'. Now watch i=11: it's NOT divisible by 3, so `continue` skips 11 BEFORE line 5! It's `i = 12` that finally reaches `if i > 10: break`! Output ends with `Final: 18`.",
+    "languages": {
+      "en": {
+        "simple_explanation": "First filter: `if i % 3 != 0: continue` skips EVERY number that is NOT a multiple of 3 (`1, 2, 4, 5, 7, 8, 10, 11`). So ONLY `3, 6, 9` reach `total` (`3 3`, `6 9`, `9 18`)! Next multiple of 3 is `i = 12`: it passes the first `if`, hits `if i > 10: break`, and stops the loop right there—so `13..19` are never even tested! Final line: `Final: 18`.",
+        "missing_basics": [
+          {
+            "term": "Why 10 Is Skipped, Not 11 Triggering break",
+            "explanation": "10 % 3 != 0 hits continue (even though 10 <= 10). 11 % 3 != 0 ALSO hits continue BEFORE reaching `if i > 10: break`! So i = 12 is the first value that actually triggers break!"
+          }
+        ],
+        "real_life_example": "Filtering out non-matching items first with `continue` (guard clause) keeps loop bodies flat and readable.",
+        "funny_example": "Watch the sneak exam question: 'Which value triggers `break`?' It's NOT `11`! `11` isn't divisible by 3, so `continue` kicks `11` out on line 3—`i = 12` is the one that reaches `break`!",
+        "exam_answer": "Exact Output:\n3 3\n6 9\n9 18\nFinal: 18\n\nAnalysis:\n- Values skipped by continue (i % 3 != 0 before break): 1, 2, 4, 5, 7, 8, 10, 11.\n- Multiples processed: i = 3 (total=3), i = 6 (total=9), i = 9 (total=18).\n- Value triggering break: i = 12 (the first multiple of 3 greater than 10; i = 11 was skipped earlier by continue!).",
+        "key_points": [
+          "continue skips non-multiples of 3: 1, 2, 4, 5, 7, 8, 10, 11.",
+          "i = 12 (NOT 11!) is the value that triggers break.",
+          "Exact output: 3 3, 6 9, 9 18, Final: 18."
+        ],
+        "game_explanations": {
+          "g1": "i = 12 passes i % 3 != 0 and triggers i > 10: break.",
+          "g2": "False! 11 % 3 != 0 runs first and hits continue before reaching `if i > 10`.",
+          "g3": "3 + 6 + 9 = 18 -> `Final: 18`."
+        },
+        "voice_script": "Let's trace this sneaky exam question carefully! The first if skips any i not divisible by 3 using continue. So 1 and 2 skip, then 3 prints 3 3. 4 and 5 skip, then 6 prints 6 9. 7 and 8 skip, then 9 prints 9 18. Now watch i equals 10 and 11! Neither is divisible by 3, so continue skips both of them BEFORE they ever reach the break check! It's i equals 12—the first multiple of 3 greater than 10—that actually triggers break! And the last line prints Final: 18. Got it? Always follow the exact line order!",
+        "ssml": "<speak>Let's trace this sneaky exam question carefully!<break time=\"300ms\"/>The first if skips any i not divisible by 3 using <prosody rate=\"92%\">continue</prosody>. So 1 and 2 skip, then 3 prints 3 3. 4 and 5 skip, then 6 prints 6 9. 7 and 8 skip, then 9 prints 9 18.<break time=\"300ms\"/>Now watch i equals 10 and 11! Neither is divisible by 3, so continue skips both of them BEFORE they ever reach the break check! It's <prosody rate=\"92%\">i equals 12</prosody>—the first multiple of 3 greater than 10—that actually triggers <prosody rate=\"92%\">break</prosody>! And the last line prints Final: 18.<break time=\"300ms\"/>Got it? Always follow the exact line order!</speak>",
+        "audio_file": "/audio/py-ch2-q15/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "पहला filter: `if i % 3 != 0: continue` हर उस संख्या को छोड़ देता है जो 3 का गुणज नहीं है (`1, 2, 4, 5, 7, 8, 10, 11`)। इसलिए सिर्फ `3, 6, 9` ही `total` तक पहुँचते हैं (`3 3`, `6 9`, `9 18`)! 3 का अगला गुणज है `i = 12`: यह पहले `if` से आगे बढ़ता है, `if i > 10: break` से टकराता है, और loop यहीं रुक जाता है! आखिरी line: `Final: 18`।",
+        "missing_basics": [
+          {
+            "term": "Why 10 Is Skipped, Not 11 Triggering break",
+            "explanation": "10 % 3 != 0 पर continue चलता है। 11 % 3 != 0 पर भी `if i > 10: break` तक पहुँचने से पहले ही continue चल जाता है! इसलिए i = 12 ही असल में break चलाता है!"
+          }
+        ],
+        "real_life_example": "पहले `continue` से अनचाहे items को छानकर बाहर करना loop को साफ और पढ़ने में आसान रखता है।",
+        "funny_example": "इस चालाक exam सवाल से बचकर रहना: 'कौन सा मान `break` चलाता है?' जवाब `11` नहीं है! `11` 3 से नहीं कटता, इसलिए `continue` उसे पहले ही बाहर कर देता है—`i = 12` `break` तक पहुँचता है!",
+        "exam_answer": "Exact Output:\n3 3\n6 9\n9 18\nFinal: 18\n\nविश्लेषण:\n- continue से छूटे मान (break से पहले i % 3 != 0): 1, 2, 4, 5, 7, 8, 10, 11।\n- प्रोसेस हुए गुणज: i = 3 (total=3), i = 6 (total=9), i = 9 (total=18)।\n- break चलाने वाला मान: i = 12 (10 से बड़ा 3 का पहला गुणज; i = 11 पहले ही continue से छूट गया था!)।",
+        "key_points": [
+          "continue 3 के अलावा बाकी संख्याएँ छोड़ता है: 1, 2, 4, 5, 7, 8, 10, 11।",
+          "i = 12 (11 नहीं!) वह मान है जो break चलाता है।",
+          "सही output: 3 3, 6 9, 9 18, Final: 18।"
+        ],
+        "game_explanations": {
+          "g1": "i = 12 i % 3 != 0 को पार करके i > 10: break चलाता है।",
+          "g2": "गलत! 11 % 3 != 0 पहले चलता है और `if i > 10` तक पहुँचने से पहले ही continue कर देता है।",
+          "g3": "3 + 6 + 9 = 18 -> `Final: 18`।"
+        },
+        "voice_script": "देखो, यह exam का एक बहुत चालाक सवाल है, ध्यान से समझना! पहली शर्त हर उस नंबर को continue से छोड़ देती है जो 3 से न कटे। तो 1, 2 छूटे, 3 ने 3 3 print किया। 4, 5 छूटे, 6 ने 6 9 print किया। 7, 8 छूटे, 9 ने 9 18 print किया। अब 10 और 11 को देखो! दोनों 3 से नहीं कटते, इसलिए break वाली line तक पहुँचने से पहले ही continue दोनों को बाहर कर देता है! आखिर में i बराबर 12 ही break चलाता है, और अंत में Final: 18 print होता है। समझ आया? शाबाश!",
+        "ssml": "<speak>देखो, यह exam का एक बहुत चालाक सवाल है, ध्यान से समझना!<break time=\"300ms\"/>पहली शर्त हर उस नंबर को <prosody rate=\"92%\">continue</prosody> से छोड़ देती है जो 3 से न कटे। तो 1, 2 छूटे, 3 ने 3 3 print किया। 4, 5 छूटे, 6 ने 6 9 print किया। 7, 8 छूटे, 9 ने 9 18 print किया।<break time=\"300ms\"/>अब 10 और 11 को देखो! दोनों 3 से नहीं कटते, इसलिए break वाली line तक पहुँचने से पहले ही continue दोनों को बाहर कर देता है! आखिर में <prosody rate=\"92%\">i बराबर 12</prosody> ही <prosody rate=\"92%\">break</prosody> चलाता है, और अंत में Final: 18 print होता है।<break time=\"300ms\"/>समझ आया? शाबाश!</speak>",
+        "audio_file": "/audio/py-ch2-q15/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Pehla filter: `if i % 3 != 0: continue` har us number ko skip karta hai jo 3 ka multiple nahi hai (`1, 2, 4, 5, 7, 8, 10, 11`). Toh SIRF `3, 6, 9` `total` tak pahunchte hain (`3 3`, `6 9`, `9 18`)! 3 ka agla multiple hai `i = 12`: yeh pehle `if` ko pass karke `if i > 10: break` hit karta hai aur loop yahin ruk jata hai! Final line: `Final: 18`.",
+        "missing_basics": [
+          {
+            "term": "Why 10 Is Skipped, Not 11 Triggering break",
+            "explanation": "10 % 3 != 0 continue hit karta hai. 11 % 3 != 0 BHI `if i > 10: break` par pahunchne se PEHLE continue hit karta hai! Toh i = 12 actually break trigger karta hai!"
+          }
+        ],
+        "real_life_example": "Pehle `continue` se non-matching items filter out karna loop bodies ko flat aur readable rakhta hai.",
+        "funny_example": "Is sneaky exam question se bachna: 'Kaunsi value `break` trigger karti hai?' `11` NAHI hai! `11` 3 se divisible nahi hai, toh `continue` `11` ko line 3 par hi bahar kar deta hai—`i = 12` `break` tak pahunchta hai!",
+        "exam_answer": "Exact Output:\n3 3\n6 9\n9 18\nFinal: 18\n\nAnalysis:\n- continue se skip hui values (break se pehle i % 3 != 0): 1, 2, 4, 5, 7, 8, 10, 11.\n- Processed multiples: i = 3 (total=3), i = 6 (total=9), i = 9 (total=18).\n- break trigger karne wali value: i = 12 (10 se bada 3 ka pehla multiple; i = 11 pehle hi continue se skip ho gaya!).",
+        "key_points": [
+          "continue 3 ke non-multiples ko skip karta hai: 1, 2, 4, 5, 7, 8, 10, 11.",
+          "i = 12 (11 nahi!) woh value hai jo break trigger karti hai.",
+          "Exact output: 3 3, 6 9, 9 18, Final: 18."
+        ],
+        "game_explanations": {
+          "g1": "i = 12 i % 3 != 0 pass karke i > 10: break trigger karta hai.",
+          "g2": "False! 11 % 3 != 0 pehle chalta hai aur `if i > 10` tak pahunchne se pehle continue hit karta hai.",
+          "g3": "3 + 6 + 9 = 18 -> `Final: 18`."
+        },
+        "voice_script": "Dekho, is sneaky exam trace ko dhyan se samjho! Pehla if har us number ko continue se skip karta hai jo 3 se divide na ho. Toh 1, 2 skip; 3 par 3 3 print. 4, 5 skip; 6 par 6 9 print. 7, 8 skip; 9 par 9 18 print. Ab 10 aur 11 ko dekho! Dono 3 se divide nahi hote, toh break check tak pahunchne se PEHLE hi continue dono ko skip kar deta hai! Actually i equals 12 break trigger karta hai, aur end mein Final: 18 print hota hai. Samajh aaya? Line order hamesha follow karo!",
+        "ssml": "<speak>Dekho, is sneaky exam trace ko dhyan se samjho!<break time=\"300ms\"/>Pehla if har us number ko <prosody rate=\"92%\">continue</prosody> se skip karta hai jo 3 se divide na ho. Toh 1, 2 skip; 3 par 3 3 print. 4, 5 skip; 6 par 6 9 print. 7, 8 skip; 9 par 9 18 print.<break time=\"300ms\"/>Ab 10 aur 11 ko dekho! Dono 3 se divide nahi hote, toh break check tak pahunchne se PEHLE hi continue dono ko skip kar deta hai! Actually <prosody rate=\"92%\">i equals 12</prosody> <prosody rate=\"92%\">break</prosody> trigger karta hai, aur end mein Final: 18 print hota hai.<break time=\"300ms\"/>Samajh aaya? Line order hamesha follow karo!</speak>",
+        "audio_file": "/audio/py-ch2-q15/hinglish.mp3"
+      }
+    }
   }
 ]

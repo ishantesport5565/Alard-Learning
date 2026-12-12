@@ -7,7 +7,9 @@
     "topic": "Importing With Alias (from math import factorial as fact)",
     "order": 1,
     "marks": null,
-    "prerequisites": ["py-ch6-q9"],
+    "prerequisites": [
+      "py-ch6-q9"
+    ],
     "question": "Predict the output of the following code:\nfrom math import factorial as fact\nprint(fact(4))\na) 4\nb) 24\nc) 12\nd) Error",
     "simple_explanation": "`from math import factorial as fact` pulls ONLY the `factorial` function out of Python's `math` module and gives it the short nickname `fact`! Calling `fact(4)` computes `4! = 4 x 3 x 2 x 1 = 24`!",
     "missing_basics": [
@@ -29,7 +31,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "What keyword gives an imported module or function a shorter nickname? _____",
-        "acceptable_answers": ["as"],
+        "acceptable_answers": [
+          "as"
+        ],
         "hint": "Used in `import numpy ___ np`.",
         "explanation": "`as` creates an alias."
       },
@@ -44,7 +48,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "What does `fact(5)` return?",
-        "options": ["24", "60", "120", "720"],
+        "options": [
+          "24",
+          "60",
+          "120",
+          "720"
+        ],
         "answer_index": 2,
         "explanation": "5! = 5 x 4 x 3 x 2 x 1 = 120."
       }
@@ -52,7 +61,84 @@
     "video_file": "",
     "video_title": "Module Aliasing With `as`",
     "video_duration_seconds": 30,
-    "video_script": "Visual: `math.factorial` gets name-tag `fact`, and `fact(4)` prints 24.\nVoiceover: Short and sweet: `from math import factorial as fact` grabs `factorial` out of `math` and gives it the nickname `fact`! Because you used `from math`, don't write `math.`—just call `fact(4)`, which computes 4! = 24!"
+    "video_script": "Visual: `math.factorial` gets name-tag `fact`, and `fact(4)` prints 24.\nVoiceover: Short and sweet: `from math import factorial as fact` grabs `factorial` out of `math` and gives it the nickname `fact`! Because you used `from math`, don't write `math.`—just call `fact(4)`, which computes 4! = 24!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`from math import factorial as fact` pulls ONLY the `factorial` function out of Python's `math` module and gives it the short nickname `fact`! Calling `fact(4)` computes `4! = 4 x 3 x 2 x 1 = 24`!",
+        "missing_basics": [
+          {
+            "term": "Aliasing With `as`",
+            "explanation": "Once you alias `factorial as fact`, call `fact(4)` directly (no `math.` prefix, and `factorial` itself isn't defined under that name)."
+          }
+        ],
+        "real_life_example": "Data scientists use `as` aliases everywhere: `import numpy as np`, `import pandas as pd`.",
+        "funny_example": "Using `as fact` is just giving `factorial` a shorter nickname so your fingers don't get tired!",
+        "exam_answer": "Correct Option: b) 24\n\nExplanation:\n- Imports `factorial` from the `math` module under the local alias `fact`.\n- `fact(4)` computes 4! = 4 x 3 x 2 x 1 = 24.",
+        "key_points": [
+          "`as` creates a local alias (`fact`) for the imported function.",
+          "`from math import ...` lets you call `fact(4)` without `math.`.",
+          "4! = 24."
+        ],
+        "game_explanations": {
+          "g1": "`as` creates an alias.",
+          "g2": "False! `math` itself wasn't imported into scope; call `fact(4)` directly.",
+          "g3": "5! = 5 x 4 x 3 x 2 x 1 = 120."
+        },
+        "voice_script": "Let's see how module aliasing works in Python! The line from math import factorial as fact grabs just the factorial function out of the math module and gives it a shorter nickname, fact. Notice two things: because we used from math, we don't write math.fact—we just call fact(4) directly. And 4 factorial is 4 times 3 times 2 times 1, which equals 24! Got it? Nice and easy!",
+        "ssml": "<speak>Let's see how <prosody rate=\"92%\">module aliasing</prosody> works in Python! <break time=\"300ms\"/> The line <prosody rate=\"92%\">from math import factorial as fact</prosody> grabs just the factorial function out of the math module and gives it a shorter nickname, fact. <break time=\"300ms\"/> Notice two things: because we used from math, we don't write math.fact, we just call fact(4) directly. And 4 factorial is 4 times 3 times 2 times 1, which equals 24! Got it? Nice and easy!</speak>",
+        "audio_file": "/audio/py-ch7-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`from math import factorial as fact` Python के `math` module (बने-बनाए code की फ़ाइल) में से सिर्फ़ `factorial` function निकालता है और उसे छोटा नाम `fact` दे देता है! `fact(4)` चलाने पर `4! = 4 x 3 x 2 x 1 = 24` मिलता है!",
+        "missing_basics": [
+          {
+            "term": "`as` से Alias (उपनाम) बनाना",
+            "explanation": "एक बार `factorial as fact` लिखने के बाद सीधे `fact(4)` लिखें (`math.` लगाने की ज़रूरत नहीं, और `factorial` नाम भी यहाँ मौजूद नहीं रहता)।"
+          }
+        ],
+        "real_life_example": "Data scientists हर जगह `as` aliases इस्तेमाल करते हैं: `import numpy as np`, `import pandas as pd`।",
+        "funny_example": "`as fact` लिखना बस `factorial` को एक छोटा nickname देने जैसा है ताकि आपकी उँगलियाँ टाइप करते-करते न थकें!",
+        "exam_answer": "सही विकल्प: b) 24\n\nव्याख्या:\n- `math` module से `factorial` को `fact` नाम (alias) के साथ import किया गया है।\n- `fact(4)` से 4! = 4 x 3 x 2 x 1 = 24 निकलता है।",
+        "key_points": [
+          "`as` imported function के लिए एक local alias (`fact`) बनाता है।",
+          "`from math import ...` की वजह से आप बिना `math.` के सीधे `fact(4)` लिख सकते हैं।",
+          "4! = 24."
+        ],
+        "game_explanations": {
+          "g1": "`as` एक alias (उपनाम) बनाता है।",
+          "g2": "False! `math` खुद import नहीं हुआ है; सीधे `fact(4)` call करें।",
+          "g3": "5! = 5 x 4 x 3 x 2 x 1 = 120."
+        },
+        "voice_script": "देखो, Python में `as` keyword से हम किसी module या function को छोटा नाम दे सकते हैं! यहाँ `from math import factorial as fact` का मतलब है math module से सिर्फ़ factorial निकालो और उसका nickname `fact` रख दो। अब आपको `math.` लिखने की ज़रूरत नहीं—सीधे `fact(4)` चलाओ। और 4 factorial यानी 4 गुणा 3 गुणा 2 गुणा 1, जो बनता है 24! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, Python में <prosody rate=\"92%\">as keyword</prosody> से हम किसी module या function को छोटा नाम दे सकते हैं! <break time=\"300ms\"/> यहाँ <prosody rate=\"92%\">from math import factorial as fact</prosody> का मतलब है math module से सिर्फ़ factorial निकालो और उसका nickname fact रख दो। <break time=\"300ms\"/> अब आपको math dot लिखने की ज़रूरत नहीं, सीधे fact(4) चलाओ। और 4 factorial यानी 4 गुणा 3 गुणा 2 गुणा 1, जो बनता है 24! समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch7-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`from math import factorial as fact` Python ke `math` module (ready-made code file) se SIRF `factorial` function nikalta hai aur usse short nickname `fact` de deta hai! `fact(4)` call karne par `4! = 4 x 3 x 2 x 1 = 24` calculate hota hai!",
+        "missing_basics": [
+          {
+            "term": "`as` ke Saath Aliasing",
+            "explanation": "Ek baar `factorial as fact` alias kar diya, toh seedhe `fact(4)` call karo (`math.` prefix nahi lagana, aur `factorial` khud us naam se defined nahi rehta)."
+          }
+        ],
+        "real_life_example": "Data scientists har jagah `as` aliases use karte hain: `import numpy as np`, `import pandas as pd`.",
+        "funny_example": "`as fact` use karna bas `factorial` ko ek chhota nickname dena hai taaki aapki fingers type karte-karte thakein nahi!",
+        "exam_answer": "Correct Option: b) 24\n\nExplanation:\n- `math` module se `factorial` ko local alias `fact` ke under import karta hai.\n- `fact(4)` compute karta hai 4! = 4 x 3 x 2 x 1 = 24.",
+        "key_points": [
+          "`as` imported function ke liye ek local alias (`fact`) banata hai.",
+          "`from math import ...` aapko bina `math.` ke `fact(4)` call karne deta hai.",
+          "4! = 24."
+        ],
+        "game_explanations": {
+          "g1": "`as` ek alias banata hai.",
+          "g2": "False! `math` khud scope mein import nahi hua; seedhe `fact(4)` call karo.",
+          "g3": "5! = 5 x 4 x 3 x 2 x 1 = 120."
+        },
+        "voice_script": "Dekho, module aliasing kitna simple hai! `from math import factorial as fact` math module mein se sirf factorial ko nikalta hai aur usse short nickname `fact` de deta hai. Kyunki humne `from math` likha hai, humein `math.fact` nahi likhna—seedhe `fact(4)` call karo. Aur 4 factorial hota hai 4 times 3 times 2 times 1, matlab 24! Samajh aaya? Nice!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">module aliasing</prosody> kitna simple hai! <break time=\"300ms\"/> <prosody rate=\"92%\">from math import factorial as fact</prosody> math module mein se sirf factorial ko nikalta hai aur usse short nickname fact de deta hai. <break time=\"300ms\"/> Kyunki humne from math likha hai, humein math dot fact nahi likhna, seedhe fact(4) call karo. Aur 4 factorial hota hai 24! Samajh aaya? Nice!</speak>",
+        "audio_file": "/audio/py-ch7-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch7-q2",
@@ -62,7 +148,9 @@
     "topic": "Selective Import Syntax (from math import factorial)",
     "order": 2,
     "marks": null,
-    "prerequisites": ["py-ch7-q1"],
+    "prerequisites": [
+      "py-ch7-q1"
+    ],
     "question": "Which statement imports only the function factorial from the math module?\na) import math.factorial\nb) from math import factorial\nc) import factorial from math\nd) from factorial import math",
     "simple_explanation": "Read Python's import order like English: **FROM** which toolbox (`math`), **IMPORT** which tool (`factorial`) -> `from math import factorial`! Notice `import math.factorial` doesn't work because `factorial` is a function inside `math`, not a submodule!",
     "missing_basics": [
@@ -84,7 +172,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To import only `sqrt` from `math`, write: _____ math import sqrt.",
-        "acceptable_answers": ["from"],
+        "acceptable_answers": [
+          "from"
+        ],
         "hint": "Source module keyword.",
         "explanation": "`from math import sqrt` imports only `sqrt`."
       },
@@ -99,7 +189,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "If you write `import math`, how must you call `sqrt(16)`?",
-        "options": ["sqrt(16)", "math.sqrt(16)", "from.sqrt(16)", "math(16)"],
+        "options": [
+          "sqrt(16)",
+          "math.sqrt(16)",
+          "from.sqrt(16)",
+          "math(16)"
+        ],
         "answer_index": 1,
         "explanation": "Importing the whole module requires the `math.` prefix."
       }
@@ -107,7 +202,84 @@
     "video_file": "",
     "video_title": "from <module> import <name> Syntax",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Toolbox `math` opens; `from math import factorial` pulls out just the `factorial` tool cleanly.\nVoiceover: Want ONLY `factorial` from the `math` module? Remember the exact English order: `from` toolbox `import` tool -> `from math import factorial`! Not `import factorial from math`, and not `import math.factorial`—`from` ALWAYS goes first!"
+    "video_script": "Visual: Toolbox `math` opens; `from math import factorial` pulls out just the `factorial` tool cleanly.\nVoiceover: Want ONLY `factorial` from the `math` module? Remember the exact English order: `from` toolbox `import` tool -> `from math import factorial`! Not `import factorial from math`, and not `import math.factorial`—`from` ALWAYS goes first!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Read Python's import order like English: **FROM** which toolbox (`math`), **IMPORT** which tool (`factorial`) -> `from math import factorial`! Notice `import math.factorial` doesn't work because `factorial` is a function inside `math`, not a submodule!",
+        "missing_basics": [
+          {
+            "term": "import module vs from module import item",
+            "explanation": "`import math` keeps everything under `math.factorial(...)`; `from math import factorial` pulls `factorial` directly into your file."
+          }
+        ],
+        "real_life_example": "Importing only needed functions keeps namespace clean and code readable.",
+        "funny_example": "Don't flip it to `import factorial from math`—Python reads `from <place> import <thing>`, never backwards!",
+        "exam_answer": "Correct Option: b) from math import factorial\n\nExplanation:\n- `from <module> import <name>` imports only the specified object into the current namespace.\n- Option a) fails with ModuleNotFoundError because `math` is not a package containing a `factorial` submodule.\n- Options c) and d) are invalid syntax / wrong order.",
+        "key_points": [
+          "Correct syntax: `from <module> import <name>`.",
+          "`import math.factorial` only works for sub-modules inside packages, not functions.",
+          "Then call `factorial(n)` directly."
+        ],
+        "game_explanations": {
+          "g1": "`from math import sqrt` imports only `sqrt`.",
+          "g2": "False! `from` always comes first: `from math import factorial`.",
+          "g3": "Importing the whole module requires the `math.` prefix."
+        },
+        "voice_script": "Want to import just one specific function from a module? Just read Python's syntax like plain English: FROM the math toolbox, IMPORT factorial. That gives you: from math import factorial! Never write import factorial from math—from always comes first! And import math.factorial fails too, because factorial is a function, not a sub-module. Got it? Great!",
+        "ssml": "<speak>Want to import just one specific function from a module? <break time=\"300ms\"/> Just read Python's syntax like plain English: FROM the math toolbox, IMPORT factorial. That gives you: <prosody rate=\"92%\">from math import factorial</prosody>! <break time=\"300ms\"/> Never write import factorial from math; <prosody rate=\"92%\">from</prosody> always comes first! And import math.factorial fails too, because factorial is a function, not a sub-module. Got it? Great!</speak>",
+        "audio_file": "/audio/py-ch7-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Python के import का क्रम अंग्रेज़ी वाक्य की तरह पढ़ो: **FROM** कौन-सा toolbox (`math`), **IMPORT** कौन-सा tool (`factorial`) -> `from math import factorial`! ध्यान दो `import math.factorial` काम नहीं करता क्योंकि `factorial` `math` के अंदर एक function है, कोई अलग submodule नहीं!",
+        "missing_basics": [
+          {
+            "term": "import module बनाम from module import item",
+            "explanation": "`import math` सब कुछ `math.factorial(...)` के अंदर रखता है; `from math import factorial` सीधे `factorial` को आपकी फ़ाइल में ले आता है।"
+          }
+        ],
+        "real_life_example": "सिर्फ़ ज़रूरी functions import करने से namespace साफ रहता है और code पढ़ने में आसान होता है।",
+        "funny_example": "इसे उल्टा करके `import factorial from math` मत लिखना—Python हमेशा `from <जगह> import <चीज़>` पढ़ता है, उल्टा कभी नहीं!",
+        "exam_answer": "सही विकल्प: b) from math import factorial\n\nव्याख्या:\n- `from <module> import <name>` सिर्फ़ उसी तय चीज़ को current namespace में लाता है।\n- Option a) ModuleNotFoundError देगा क्योंकि `factorial` कोई submodule नहीं है।\n- Options c) और d) गलत syntax / गलत क्रम हैं।",
+        "key_points": [
+          "सही syntax: `from <module> import <name>`.",
+          "`import math.factorial` सिर्फ़ packages के sub-modules पर चलता है, functions पर नहीं।",
+          "इसके बाद सीधे `factorial(n)` लिखकर call करें।"
+        ],
+        "game_explanations": {
+          "g1": "`from math import sqrt` सिर्फ़ `sqrt` को import करता है।",
+          "g2": "False! `from` हमेशा पहले आता है: `from math import factorial`।",
+          "g3": "पूरा module import करने पर `math.` लगाना ज़रूरी होता है।"
+        },
+        "voice_script": "अगर आपको किसी module में से सिर्फ़ एक function चाहिए, तो क्रम याद रखने का सबसे आसान तरीका है: पहले बताओ कहाँ से (from math), फिर बताओ क्या चाहिए (import factorial)। यानी `from math import factorial`! इसे उल्टा करके `import factorial from math` मत लिखना, और न ही `import math.factorial`, क्योंकि factorial एक function है, submodule नहीं। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>अगर आपको किसी module में से सिर्फ़ एक function चाहिए, तो क्रम याद रखने का सबसे आसान तरीका है: <break time=\"300ms\"/> पहले बताओ कहाँ से, फिर बताओ क्या चाहिए। यानी <prosody rate=\"92%\">from math import factorial</prosody>! <break time=\"300ms\"/> इसे उल्टा करके import factorial from math मत लिखना, और न ही import math.factorial, क्योंकि factorial एक function है, submodule नहीं। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch7-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Python ka import order English ki tarah padho: **FROM** kaunsa toolbox (`math`), **IMPORT** kaunsa tool (`factorial`) -> `from math import factorial`! Notice `import math.factorial` kaam nahi karta kyunki `factorial` `math` ke andar ek function hai, submodule nahi!",
+        "missing_basics": [
+          {
+            "term": "import module vs from module import item",
+            "explanation": "`import math` sab kuch `math.factorial(...)` ke under rakhta hai; `from math import factorial` `factorial` ko seedhe aapki file mein laata hai."
+          }
+        ],
+        "real_life_example": "Sirf zaroori functions import karne se namespace clean rehta hai aur code readable banta hai.",
+        "funny_example": "Isse ulta karke `import factorial from math` mat likhna—Python `from <place> import <thing>` padhta hai, ulta kabhi nahi!",
+        "exam_answer": "Correct Option: b) from math import factorial\n\nExplanation:\n- `from <module> import <name>` sirf specified object ko current namespace mein import karta hai.\n- Option a) ModuleNotFoundError deta hai kyunki `math` mein `factorial` submodule nahi hai.\n- Options c) aur d) invalid syntax / wrong order hain.",
+        "key_points": [
+          "Correct syntax: `from <module> import <name>`.",
+          "`import math.factorial` sirf packages ke sub-modules par chalta hai, functions par nahi.",
+          "Phir seedhe `factorial(n)` call karo."
+        ],
+        "game_explanations": {
+          "g1": "`from math import sqrt` sirf `sqrt` import karta hai.",
+          "g2": "False! `from` hamesha pehle aata hai: `from math import factorial`.",
+          "g3": "Poora module import karne par `math.` prefix zaroori hota hai."
+        },
+        "voice_script": "Agar `math` module se sirf `factorial` import karna ho, toh syntax ko seedhe English ki tarah padho: FROM math, IMPORT factorial! Yani `from math import factorial`. Kabhi `import factorial from math` mat likhna—`from` hamesha pehle aata hai! Aur `import math.factorial` bhi fail hota hai kyunki factorial ek function hai, submodule nahi. Samajh aaya? Badhiya!",
+        "ssml": "<speak>Agar math module se sirf factorial import karna ho, toh syntax ko seedhe English ki tarah padho: <break time=\"300ms\"/> FROM math, IMPORT factorial! Yani <prosody rate=\"92%\">from math import factorial</prosody>. <break time=\"300ms\"/> Kabhi import factorial from math mat likhna, <prosody rate=\"92%\">from</prosody> hamesha pehle aata hai! Aur import math.factorial bhi fail hota hai kyunki factorial ek function hai, submodule nahi. Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/py-ch7-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch7-q3",
@@ -117,7 +289,9 @@
     "topic": "Standard Library, Module vs Package & 4 Import Styles",
     "order": 3,
     "marks": null,
-    "prerequisites": ["py-ch7-q2"],
+    "prerequisites": [
+      "py-ch7-q2"
+    ],
     "question": "What is the Python Standard Library? Explain the terms module and package. Explain the different ways of importing a module (or a definition from it) with an example for each.",
     "simple_explanation": "A **module** is a single `.py` file of reusable Python code (like `math.py`). A **package** is a folder holding multiple modules together (like `email` or `json`). The **Python Standard Library** is the giant built-in collection of ready-made modules (`math`, `random`, `datetime`, `os`, `json`) that ship free with Python! Four ways to import: `import math`, `import math as m1`, `from math import factorial`, and `from math import factorial as fact`.",
     "missing_basics": [
@@ -140,9 +314,18 @@
         "type": "match",
         "prompt": "Match each Python organization term to its meaning",
         "pairs": [
-          { "left": "Module", "right": "A single .py file of reusable code" },
-          { "left": "Package", "right": "A folder containing related modules" },
-          { "left": "Standard Library", "right": "Built-in modules shipped free with Python" }
+          {
+            "left": "Module",
+            "right": "A single .py file of reusable code"
+          },
+          {
+            "left": "Package",
+            "right": "A folder containing related modules"
+          },
+          {
+            "left": "Standard Library",
+            "right": "Built-in modules shipped free with Python"
+          }
         ],
         "explanation": "Files -> Modules; Folders -> Packages; Built-in -> Standard Library."
       },
@@ -157,7 +340,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "With `import math as m1`, call factorial on 5 as _____.",
-        "acceptable_answers": ["m1.factorial(5)"],
+        "acceptable_answers": [
+          "m1.factorial(5)"
+        ],
         "hint": "Use the alias m1 with dot notation.",
         "explanation": "m1.factorial(5) returns 120."
       }
@@ -165,7 +350,84 @@
     "video_file": "",
     "video_title": "Modules, Packages & 4 Import Styles",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Single .py card (Module) -> folder of .py cards (Package) -> full bookshelf (Standard Library), then 4 import snippets printing 120.\nVoiceover: Know these 3 terms! A module is one `.py` file. A package is a folder of modules. And Python's Standard Library is the huge free shelf of built-in tools—like `math` and `random`—already included! Four ways to import: `import math`, `import math as m1`, `from math import factorial`, and `from math import factorial as fact`!"
+    "video_script": "Visual: Single .py card (Module) -> folder of .py cards (Package) -> full bookshelf (Standard Library), then 4 import snippets printing 120.\nVoiceover: Know these 3 terms! A module is one `.py` file. A package is a folder of modules. And Python's Standard Library is the huge free shelf of built-in tools—like `math` and `random`—already included! Four ways to import: `import math`, `import math as m1`, `from math import factorial`, and `from math import factorial as fact`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "A **module** is a single `.py` file of reusable Python code (like `math.py`). A **package** is a folder holding multiple modules together (like `email` or `json`). The **Python Standard Library** is the giant built-in collection of ready-made modules (`math`, `random`, `datetime`, `os`, `json`) that ship free with Python! Four ways to import: `import math`, `import math as m1`, `from math import factorial`, and `from math import factorial as fact`.",
+        "missing_basics": [
+          {
+            "term": "Avoid `from math import *` in Production",
+            "explanation": "Star imports dump every name into your file and can silently overwrite your own variable names."
+          }
+        ],
+        "real_life_example": "Using Python Standard Library modules saves reinventing math, JSON, dates, or random generators from scratch.",
+        "funny_example": "Module = one recipe card (`.py` file); Package = a recipe binder (folder of `.py` files); Standard Library = the whole free kitchen cookbook already sitting in Python!",
+        "exam_answer": "1. Python Standard Library: Built-in collection of tested modules/packages included with Python (math, random, datetime, os, etc.).\n2. Module: A single `.py` file containing Python functions, classes, and variables.\n3. Package: A directory organizing related modules (often with `__init__.py`).\n\nFour Import Styles (each printing 120 for 5!):\n1. `import math` -> `print(math.factorial(5))`\n2. `import math as m1` -> `print(m1.factorial(5))`\n3. `from math import factorial` -> `print(factorial(5))`\n4. `from math import factorial as fact` -> `print(fact(5))`",
+        "key_points": [
+          "Module = single .py file; Package = folder of modules.",
+          "Standard Library = built-in modules shipped with Python.",
+          "4 clean import styles: import M, import M as A, from M import X, from M import X as A."
+        ],
+        "game_explanations": {
+          "g1": "Files -> Modules; Folders -> Packages; Built-in -> Standard Library.",
+          "g2": "False! `math` is part of the Python Standard Library and is already installed.",
+          "g3": "m1.factorial(5) returns 120."
+        },
+        "voice_script": "Let's lock down three key Python terms! First, a module is just a single .py file of reusable code, like math.py. Second, a package is a folder that groups related modules together. Third, the Python Standard Library is the huge built-in collection of modules—like math, random, datetime, os, and json—that comes free with Python! Now, four clean ways to import: import math, import math as m1, from math import factorial, and from math import factorial as fact. Got it? You're doing great!",
+        "ssml": "<speak>Let's lock down three key Python terms! <break time=\"300ms\"/> First, a <prosody rate=\"92%\">module</prosody> is just a single .py file of reusable code, like math.py. Second, a <prosody rate=\"92%\">package</prosody> is a folder that groups related modules together. <break time=\"300ms\"/> Third, the <prosody rate=\"92%\">Python Standard Library</prosody> is the huge built-in collection of modules, like math, random, datetime, os, and json, that comes free with Python! <break time=\"300ms\"/> Now, four clean ways to import: import math, import math as m1, from math import factorial, and from math import factorial as fact. Got it? You're doing great!</speak>",
+        "audio_file": "/audio/py-ch7-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "**Module** का मतलब है reusable Python code की एक अकेली `.py` फ़ाइल (जैसे `math.py`)। **Package** का मतलब है एक folder जिसमें कई modules साथ रखे हों (जैसे `email` या `json`)। **Python Standard Library** Python के साथ मुफ़्त मिलने वाले तैयार modules (`math`, `random`, `datetime`, `os`, `json`) का बड़ा संग्रह है! Import करने के चार तरीके: `import math`, `import math as m1`, `from math import factorial`, और `from math import factorial as fact`।",
+        "missing_basics": [
+          {
+            "term": "Production में `from math import *` से बचें",
+            "explanation": "Star import से सारे नाम आपकी फ़ाइल में आ जाते हैं और आपके खुद के variables को चुपचाप बदल सकते हैं।"
+          }
+        ],
+        "real_life_example": "Python Standard Library इस्तेमाल करने से math, JSON, dates या random numbers के लिए code दोबारा लिखने की ज़रूरत नहीं पड़ती।",
+        "funny_example": "Module = एक recipe card (`.py` फ़ाइल); Package = recipe binder (`.py` फ़ाइलों का folder); Standard Library = पूरी मुफ़्त cookbook जो Python के साथ पहले से मिलती है!",
+        "exam_answer": "1. Python Standard Library: Python के साथ मिलने वाले built-in और tested modules/packages का संग्रह (math, random, datetime, os आदि)।\n2. Module: एक अकेली `.py` फ़ाइल जिसमें Python functions, classes और variables होते हैं।\n3. Package: संबंधित modules को व्यवस्थित करने वाला folder (अक्सर `__init__.py` के साथ)।\n\nचार Import तरीके (हर एक 5! के लिए 120 print करता है):\n1. `import math` -> `print(math.factorial(5))`\n2. `import math as m1` -> `print(m1.factorial(5))`\n3. `from math import factorial` -> `print(factorial(5))`\n4. `from math import factorial as fact` -> `print(fact(5))`",
+        "key_points": [
+          "Module = एक .py फ़ाइल; Package = modules का folder.",
+          "Standard Library = Python के साथ आने वाले built-in modules.",
+          "4 साफ import तरीके: import M, import M as A, from M import X, from M import X as A."
+        ],
+        "game_explanations": {
+          "g1": "फ़ाइलें -> Modules; Folders -> Packages; Built-in -> Standard Library.",
+          "g2": "False! `math` Python Standard Library का हिस्सा है और पहले से मौजूद होता है।",
+          "g3": "m1.factorial(5) से 120 मिलता है।"
+        },
+        "voice_script": "चलो इन तीन शब्दों का फर्क पक्का करते हैं! Module मतलब code की एक अकेली .py फ़ाइल। Package मतलब कई modules को साथ रखने वाला folder। और Python Standard Library मतलब Python के साथ पहले से मिलने वाले ढेर सारे built-in modules, जैसे math, random, datetime, os और json! अब import करने के चार आसान तरीके: import math, import math as m1, from math import factorial, और from math import factorial as fact। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>चलो इन तीन शब्दों का फर्क पक्का करते हैं! <break time=\"300ms\"/> <prosody rate=\"92%\">Module</prosody> मतलब code की एक अकेली .py फ़ाइल। <prosody rate=\"92%\">Package</prosody> मतलब कई modules को साथ रखने वाला folder। <break time=\"300ms\"/> और <prosody rate=\"92%\">Python Standard Library</prosody> मतलब Python के साथ पहले से मिलने वाले ढेर सारे built-in modules, जैसे math, random, datetime, os और json! <break time=\"300ms\"/> अब import करने के चार आसान तरीके: import math, import math as m1, from math import factorial, और from math import factorial as fact। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch7-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "**Module** ek single `.py` file hoti hai reusable Python code ki (jaise `math.py`). **Package** ek folder hota hai jo multiple modules ko saath rakhta hai (jaise `email` ya `json`). **Python Standard Library** Python ke saath free aane wale ready-made modules (`math`, `random`, `datetime`, `os`, `json`) ka bada collection hai! Import karne ke chaar tareeke: `import math`, `import math as m1`, `from math import factorial`, aur `from math import factorial as fact`.",
+        "missing_basics": [
+          {
+            "term": "Production mein `from math import *` Avoid Karo",
+            "explanation": "Star imports saare names aapki file mein dump kar dete hain aur aapke apne variables ko silently overwrite kar sakte hain."
+          }
+        ],
+        "real_life_example": "Python Standard Library modules use karne se math, JSON, dates, ya random generators scratch se banane ki zaroorat nahi padti.",
+        "funny_example": "Module = ek recipe card (`.py` file); Package = recipe binder (`.py` files ka folder); Standard Library = poori free kitchen cookbook jo Python mein pehle se milti hai!",
+        "exam_answer": "1. Python Standard Library: Python ke saath included tested built-in modules/packages ka collection (math, random, datetime, os, etc.).\n2. Module: Ek single `.py` file jismein Python functions, classes, aur variables hote hain.\n3. Package: Related modules ko organize karne wali directory (aksar `__init__.py` ke saath).\n\nFour Import Styles (har ek 5! ke liye 120 print karta hai):\n1. `import math` -> `print(math.factorial(5))`\n2. `import math as m1` -> `print(m1.factorial(5))`\n3. `from math import factorial` -> `print(factorial(5))`\n4. `from math import factorial as fact` -> `print(fact(5))`",
+        "key_points": [
+          "Module = single .py file; Package = modules ka folder.",
+          "Standard Library = Python ke saath aane wale built-in modules.",
+          "4 clean import styles: import M, import M as A, from M import X, from M import X as A."
+        ],
+        "game_explanations": {
+          "g1": "Files -> Modules; Folders -> Packages; Built-in -> Standard Library.",
+          "g2": "False! `math` Python Standard Library ka hissa hai aur pehle se installed hota hai.",
+          "g3": "m1.factorial(5) 120 return karta hai."
+        },
+        "voice_script": "Chalo teen important terms clear karte hain! Module ek single .py file hoti hai. Package ek folder hota hai jo related modules ko saath rakhta hai. Aur Python Standard Library woh poora free collection hai built-in modules ka—jaise math, random, datetime, os, aur json—jo Python ke saath aata hai! Import karne ke chaar clean tareeke: import math, import math as m1, from math import factorial, aur from math import factorial as fact. Samajh aaya? Bahut acche!",
+        "ssml": "<speak>Chalo teen important terms clear karte hain! <break time=\"300ms\"/> <prosody rate=\"92%\">Module</prosody> ek single .py file hoti hai. <prosody rate=\"92%\">Package</prosody> ek folder hota hai jo related modules ko saath rakhta hai. <break time=\"300ms\"/> Aur <prosody rate=\"92%\">Python Standard Library</prosody> woh poora free collection hai built-in modules ka, jaise math, random, datetime, os, aur json, jo Python ke saath aata hai! <break time=\"300ms\"/> Import karne ke chaar clean tareeke: import math, import math as m1, from math import factorial, aur from math import factorial as fact. Samajh aaya? Bahut acche!</speak>",
+        "audio_file": "/audio/py-ch7-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch7-q4",
@@ -175,7 +437,9 @@
     "topic": "random.choice() From a Sequence",
     "order": 4,
     "marks": null,
-    "prerequisites": ["py-ch7-q3"],
+    "prerequisites": [
+      "py-ch7-q3"
+    ],
     "question": "Which function of the random module returns a random element from a sequence?\na) randint()\nb) choice()\nc) random()\nd) pick()",
     "simple_explanation": "`random.choice(seq)` picks one random element from any non-empty list, tuple, or string! By contrast, `random.randint(a, b)` returns a random integer between `a` and `b` (inclusive!), `random.random()` returns a float between `0.0` and `1.0`, and `pick()` doesn't exist!",
     "missing_basics": [
@@ -198,9 +462,18 @@
         "type": "match",
         "prompt": "Match each `random` function to what it returns",
         "pairs": [
-          { "left": "random.choice(['a', 'b', 'c'])", "right": "Random element from sequence" },
-          { "left": "random.randint(1, 6)", "right": "Random int from 1 to 6 inclusive" },
-          { "left": "random.random()", "right": "Random float in [0.0, 1.0)" }
+          {
+            "left": "random.choice(['a', 'b', 'c'])",
+            "right": "Random element from sequence"
+          },
+          {
+            "left": "random.randint(1, 6)",
+            "right": "Random int from 1 to 6 inclusive"
+          },
+          {
+            "left": "random.random()",
+            "right": "Random float in [0.0, 1.0)"
+          }
         ],
         "explanation": "Three core functions in Python's random module."
       },
@@ -215,7 +488,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "To pick one random winner from a list `names`, call random._____(names).",
-        "acceptable_answers": ["choice"],
+        "acceptable_answers": [
+          "choice"
+        ],
         "hint": "One element from a sequence.",
         "explanation": "random.choice(names) picks a random element."
       }
@@ -223,7 +498,84 @@
     "video_file": "",
     "video_title": "random.choice(), randint() & random()",
     "video_duration_seconds": 30,
-    "video_script": "Visual: List ['A','B','C'] feeds random.choice() -> 'B'; die 1..6 shows random.randint(1,6) inclusive; 0.0..1.0 slider shows random.random().\nVoiceover: Three go-to functions in Python's `random` module! Pick a random item from a list or string? `random.choice(seq)`! Roll a 6-sided die? `random.randint(1, 6)`—careful, unlike range(), `randint` INCLUDES both 1 and 6! Need a random decimal between 0 and 1? `random.random()`!"
+    "video_script": "Visual: List ['A','B','C'] feeds random.choice() -> 'B'; die 1..6 shows random.randint(1,6) inclusive; 0.0..1.0 slider shows random.random().\nVoiceover: Three go-to functions in Python's `random` module! Pick a random item from a list or string? `random.choice(seq)`! Roll a 6-sided die? `random.randint(1, 6)`—careful, unlike range(), `randint` INCLUDES both 1 and 6! Need a random decimal between 0 and 1? `random.random()`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`random.choice(seq)` picks one random element from any non-empty list, tuple, or string! By contrast, `random.randint(a, b)` returns a random integer between `a` and `b` (inclusive!), `random.random()` returns a float between `0.0` and `1.0`, and `pick()` doesn't exist!",
+        "missing_basics": [
+          {
+            "term": "random.randint(a, b) Includes BOTH Endpoints!",
+            "explanation": "Unlike range(1, 7) which stops at 6, random.randint(1, 6) INCLUDES 6 (returning 1, 2, 3, 4, 5, or 6)!"
+          }
+        ],
+        "real_life_example": "Picking a random quiz question, raffle winner, or AI bot greeting uses `random.choice(options)`.",
+        "funny_example": "Watch `range(1, 6)` vs `random.randint(1, 6)`: `range` stops at 5, while `randint(1, 6)` rolls a full 6-sided die including 6!",
+        "exam_answer": "Correct Option: b) choice()\n\nRandom Module Quick Reference:\n- random.choice(seq): Returns one random item from a non-empty sequence.\n- random.randint(a, b): Returns random integer N with a <= N <= b (both inclusive).\n- random.random(): Returns random float in [0.0, 1.0).\n- pick(): Does not exist in Python's random module.",
+        "key_points": [
+          "random.choice(seq) picks a random item from a list, tuple, or string.",
+          "random.randint(a, b) includes BOTH endpoints a and b.",
+          "random.random() returns a float in [0.0, 1.0)."
+        ],
+        "game_explanations": {
+          "g1": "Three core functions in Python's random module.",
+          "g2": "False! Unlike range(), randint(a, b) includes BOTH a and b.",
+          "g3": "random.choice(names) picks a random element."
+        },
+        "voice_script": "Let's meet the three go-to functions in Python's random module! Need to pick one random item from a list, tuple, or string? Use random.choice(seq)! Need a random whole number like rolling a 6-sided die? Use random.randint(1, 6)—and notice that unlike range(), randint includes both 1 and 6! Need a random decimal between 0.0 and 1.0? Use random.random(). And watch out: pick() doesn't exist in Python. Got it? Nice!",
+        "ssml": "<speak>Let's meet the three go-to functions in Python's <prosody rate=\"92%\">random</prosody> module! <break time=\"300ms\"/> Need to pick one random item from a list, tuple, or string? Use <prosody rate=\"92%\">random.choice(seq)</prosody>! <break time=\"300ms\"/> Need a random whole number like rolling a 6-sided die? Use <prosody rate=\"92%\">random.randint(1, 6)</prosody>, and notice that unlike range(), randint includes both 1 and 6! <break time=\"300ms\"/> Need a random decimal between 0.0 and 1.0? Use <prosody rate=\"92%\">random.random()</prosody>. And watch out: pick() doesn't exist in Python. Got it? Nice!</speak>",
+        "audio_file": "/audio/py-ch7-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`random.choice(seq)` किसी भी गैर-खाली list, tuple या string में से एक random item चुनता है! वहीं `random.randint(a, b)` `a` और `b` (दोनों शामिल!) के बीच एक random integer देता है, `random.random()` `0.0` से `1.0` के बीच का float देता है, और `pick()` नाम का कोई function होता ही नहीं!",
+        "missing_basics": [
+          {
+            "term": "random.randint(a, b) में दोनों सिरे शामिल हैं!",
+            "explanation": "range(1, 7) जहाँ 6 पर रुक जाता है, वहीं random.randint(1, 6) में 6 भी शामिल है (1, 2, 3, 4, 5, या 6 में से कुछ भी आ सकता है)!"
+          }
+        ],
+        "real_life_example": "कोई random quiz सवाल, raffle winner, या AI bot greeting चुनने में `random.choice(options)` काम आता है।",
+        "funny_example": "`range(1, 6)` और `random.randint(1, 6)` का फर्क देखो: `range` 5 पर रुक जाता है, जबकि `randint(1, 6)` 6 सहित पूरा 6-तरफ़ा पासा फेंकता है!",
+        "exam_answer": "सही विकल्प: b) choice()\n\nRandom Module Quick Reference:\n- random.choice(seq): किसी non-empty sequence से एक random item देता है।\n- random.randint(a, b): a <= N <= b (दोनों शामिल) के बीच random integer देता है।\n- random.random(): [0.0, 1.0) के बीच random float देता है।\n- pick(): Python के random module में नहीं होता।",
+        "key_points": [
+          "random.choice(seq) list, tuple या string से एक random item चुनता है।",
+          "random.randint(a, b) में दोनों सिरे a और b शामिल होते हैं।",
+          "random.random() [0.0, 1.0) में एक float देता है।"
+        ],
+        "game_explanations": {
+          "g1": "Python के random module के तीन मुख्य functions।",
+          "g2": "False! range() से अलग, randint(a, b) में a और b दोनों शामिल होते हैं।",
+          "g3": "random.choice(names) एक random element चुनता है।"
+        },
+        "voice_script": "चलो Python के random module के तीन सबसे काम के functions देखते हैं! अगर किसी list, tuple या string में से एक random item चुनना हो, तो `random.choice()` लगाओ। अगर 1 से 6 के बीच कोई random integer चाहिए, तो `random.randint(1, 6)` लगाओ—और ध्यान रखना, range() के उलट randint में 1 और 6 दोनों शामिल होते हैं! और 0 से 1 के बीच का decimal चाहिए तो `random.random()` है। `pick()` जैसा कुछ नहीं होता। समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>चलो Python के <prosody rate=\"92%\">random</prosody> module के तीन सबसे काम के functions देखते हैं! <break time=\"300ms\"/> अगर किसी list, tuple या string में से एक random item चुनना हो, तो <prosody rate=\"92%\">random.choice()</prosody> लगाओ। <break time=\"300ms\"/> अगर 1 से 6 के बीच कोई random integer चाहिए, तो <prosody rate=\"92%\">random.randint(1, 6)</prosody> लगाओ, और ध्यान रखना, range() के उलट randint में 1 और 6 दोनों शामिल होते हैं! <break time=\"300ms\"/> और 0 से 1 के बीच का decimal चाहिए तो <prosody rate=\"92%\">random.random()</prosody> है। pick() जैसा कुछ नहीं होता। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch7-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`random.choice(seq)` kisi bhi non-empty list, tuple, ya string se ek random element pick karta hai! Wahin `random.randint(a, b)` `a` aur `b` ke beech (dono inclusive!) ek random integer return karta hai, `random.random()` `0.0` aur `1.0` ke beech ka float deta hai, aur `pick()` exist hi nahi karta!",
+        "missing_basics": [
+          {
+            "term": "random.randint(a, b) DONO Endpoints Include Karta Hai!",
+            "explanation": "range(1, 7) jahan 6 par ruk jaata hai, wahin random.randint(1, 6) 6 ko INCLUDE karta hai (1, 2, 3, 4, 5, ya 6 return karta hai)!"
+          }
+        ],
+        "real_life_example": "Random quiz question, raffle winner, ya AI bot greeting pick karne ke liye `random.choice(options)` use hota hai.",
+        "funny_example": "`range(1, 6)` vs `random.randint(1, 6)` dekho: `range` 5 par rukta hai, jabki `randint(1, 6)` poora 6-sided die roll karta hai including 6!",
+        "exam_answer": "Correct Option: b) choice()\n\nRandom Module Quick Reference:\n- random.choice(seq): Non-empty sequence se ek random item return karta hai.\n- random.randint(a, b): Random integer N deta hai jahan a <= N <= b (both inclusive).\n- random.random(): [0.0, 1.0) mein random float return karta hai.\n- pick(): Python ke random module mein exist nahi karta.",
+        "key_points": [
+          "random.choice(seq) list, tuple, ya string se random item pick karta hai.",
+          "random.randint(a, b) DONO endpoints a aur b include karta hai.",
+          "random.random() [0.0, 1.0) mein float return karta hai."
+        ],
+        "game_explanations": {
+          "g1": "Python ke random module ke teen core functions.",
+          "g2": "False! range() ke opposite, randint(a, b) mein a aur b DONO include hote hain.",
+          "g3": "random.choice(names) ek random element pick karta hai."
+        },
+        "voice_script": "Chalo Python ke random module ke teen go-to functions dekhte hain! Kisi list, tuple, ya string se ek random item chahiye? `random.choice()` use karo! 1 se 6 ke beech random integer chahiye, jaise dice roll? `random.randint(1, 6)` use karo—aur yaad rakhna, range() ke opposite randint mein 1 aur 6 dono include hote hain! 0.0 se 1.0 ke beech decimal chahiye? `random.random()`. `pick()` kuch nahi hota. Samajh aaya? Nice!",
+        "ssml": "<speak>Chalo Python ke <prosody rate=\"92%\">random</prosody> module ke teen go-to functions dekhte hain! <break time=\"300ms\"/> Kisi list, tuple, ya string se ek random item chahiye? <prosody rate=\"92%\">random.choice()</prosody> use karo! <break time=\"300ms\"/> 1 se 6 ke beech random integer chahiye? <prosody rate=\"92%\">random.randint(1, 6)</prosody> use karo, aur yaad rakhna, range() ke opposite randint mein 1 aur 6 dono include hote hain! <break time=\"300ms\"/> 0.0 se 1.0 ke beech decimal chahiye? <prosody rate=\"92%\">random.random()</prosody>. pick() kuch nahi hota. Samajh aaya? Nice!</speak>",
+        "audio_file": "/audio/py-ch7-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch7-q5",
@@ -233,7 +585,9 @@
     "topic": "math.sqrt, ceil, floor vs random.randint & shuffle",
     "order": 5,
     "marks": null,
-    "prerequisites": ["py-ch7-q4"],
+    "prerequisites": [
+      "py-ch7-q4"
+    ],
     "question": "Write a Python program using `math` to display sqrt(81), ceil(7.3), floor(7.9), and using `random` to display a random integer 50..100 and shuffle [1, 2, 3, 4, 5]. Which lines stay the same on every run?",
     "simple_explanation": "`math.sqrt(81)` always prints `9.0` (remember `sqrt` returns a float!), `math.ceil(7.3)` rounds UP to `8`, and `math.floor(7.9)` rounds DOWN to `7`—all 3 are deterministic so they NEVER change across runs! Meanwhile `random.randint(50, 100)` and `random.shuffle(marks)` (which shuffles IN PLACE and returns `None`!) change on every run!",
     "missing_basics": [
@@ -255,7 +609,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "What does `math.ceil(7.1)` return? _____",
-        "acceptable_answers": ["8", "eight"],
+        "acceptable_answers": [
+          "8",
+          "eight"
+        ],
         "hint": "Ceiling rounds UP to the next whole integer.",
         "explanation": "ceil(7.1) = 8."
       },
@@ -263,7 +620,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "What does `print(random.shuffle([1, 2, 3]))` print?",
-        "options": ["[3, 1, 2]", "None", "[1, 2, 3]", "Error"],
+        "options": [
+          "[3, 1, 2]",
+          "None",
+          "[1, 2, 3]",
+          "Error"
+        ],
         "answer_index": 1,
         "explanation": "random.shuffle() mutates the list in place and returns None."
       },
@@ -278,7 +640,84 @@
     "video_file": "",
     "video_title": "math (ceil/floor/sqrt) vs random (randint/shuffle)",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Deterministic math outputs 9.0, 8, 7 stay frozen across runs, while randint(50,100) and shuffle([1..5]) change every run.\nVoiceover: Compare `math` and `random`! `math.sqrt(81)` gives float 9.0. `math.ceil(7.3)` rounds UP to 8. `math.floor(7.9)` rounds DOWN to 7. Those 3 lines NEVER change! Now `random.randint(50, 100)` and `random.shuffle(marks)` change every run—just remember `random.shuffle(marks)` shuffles in place and returns None, so print `marks` on the next line!"
+    "video_script": "Visual: Deterministic math outputs 9.0, 8, 7 stay frozen across runs, while randint(50,100) and shuffle([1..5]) change every run.\nVoiceover: Compare `math` and `random`! `math.sqrt(81)` gives float 9.0. `math.ceil(7.3)` rounds UP to 8. `math.floor(7.9)` rounds DOWN to 7. Those 3 lines NEVER change! Now `random.randint(50, 100)` and `random.shuffle(marks)` change every run—just remember `random.shuffle(marks)` shuffles in place and returns None, so print `marks` on the next line!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`math.sqrt(81)` always prints `9.0` (remember `sqrt` returns a float!), `math.ceil(7.3)` rounds UP to `8`, and `math.floor(7.9)` rounds DOWN to `7`—all 3 are deterministic so they NEVER change across runs! Meanwhile `random.randint(50, 100)` and `random.shuffle(marks)` (which shuffles IN PLACE and returns `None`!) change on every run!",
+        "missing_basics": [
+          {
+            "term": "random.shuffle(lst) Mutates In Place!",
+            "explanation": "Never write `print(random.shuffle(lst))`—shuffle returns None! Call `random.shuffle(lst)` first, then `print(lst)`."
+          }
+        ],
+        "real_life_example": "Pagination uses `math.ceil(total_items / per_page)`, while card/quiz games use `random.shuffle(deck)`.",
+        "funny_example": "Calling `print(random.shuffle([1, 2, 3]))` prints `None` just like `.sort()`—shuffle modifies the list in place, then you print the list!",
+        "exam_answer": "Program:\nimport math\nimport random\n\nprint(math.sqrt(81))            # 9.0 (same every run)\nprint(math.ceil(7.3))           # 8   (same every run)\nprint(math.floor(7.9))          # 7   (same every run)\nprint(random.randint(50, 100))  # e.g. 73 (changes each run)\nmarks = [1, 2, 3, 4, 5]\nrandom.shuffle(marks)\nprint(marks)                    # e.g. [3, 5, 1, 4, 2] (changes each run)\n\nWhich stay the same: The first 3 math lines (9.0, 8, 7) are deterministic and stay identical on every run.",
+        "key_points": [
+          "math.sqrt(81) = 9.0 (float), math.ceil(7.3) = 8, math.floor(7.9) = 7.",
+          "First 3 math lines stay identical every run; randint & shuffle vary.",
+          "random.shuffle(marks) shuffles in place and returns None."
+        ],
+        "game_explanations": {
+          "g1": "ceil(7.1) = 8.",
+          "g2": "random.shuffle() mutates the list in place and returns None.",
+          "g3": "True! math.sqrt() always returns a float."
+        },
+        "voice_script": "Let's compare math and random in one quick program! First, math.sqrt(81) always gives float 9.0. math.ceil(7.3) rounds up to 8, and math.floor(7.9) rounds down to 7. Those three math lines are deterministic—they give the exact same output every single time you run the code! Next, random.randint(50, 100) and random.shuffle(marks) change on every run. Just remember one trick: random.shuffle() modifies the list in place and returns None, so always shuffle first and print marks on the next line! Got it? Great!",
+        "ssml": "<speak>Let's compare <prosody rate=\"92%\">math</prosody> and <prosody rate=\"92%\">random</prosody> in one quick program! <break time=\"300ms\"/> First, math.sqrt(81) always gives float 9.0. math.ceil(7.3) rounds up to 8, and math.floor(7.9) rounds down to 7. Those three math lines give the exact same output every single time! <break time=\"300ms\"/> Next, random.randint(50, 100) and <prosody rate=\"92%\">random.shuffle(marks)</prosody> change on every run. <break time=\"300ms\"/> Just remember one trick: random.shuffle() modifies the list in place and returns <prosody rate=\"92%\">None</prosody>, so always shuffle first and print marks on the next line! Got it? Great!</speak>",
+        "audio_file": "/audio/py-ch7-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`math.sqrt(81)` हमेशा `9.0` print करता है (याद रहे `sqrt` float देता है!), `math.ceil(7.3)` ऊपर की तरफ round करके `8` देता है, और `math.floor(7.9)` नीचे की तरफ round करके `7` देता है—ये तीनों कभी नहीं बदलते! वहीं `random.randint(50, 100)` और `random.shuffle(marks)` (जो list को अपनी जगह पर ही मिलाता है और `None` लौटाता है!) हर बार चलाने पर बदलते हैं!",
+        "missing_basics": [
+          {
+            "term": "random.shuffle(lst) अपनी जगह पर बदलता है!",
+            "explanation": "कभी `print(random.shuffle(lst))` मत लिखना—shuffle None लौटाता है! पहले `random.shuffle(lst)` चलाओ, फिर `print(lst)` लिखो।"
+          }
+        ],
+        "real_life_example": "Pagination में `math.ceil(total_items / per_page)` और card या quiz games में `random.shuffle(deck)` इस्तेमाल होता है।",
+        "funny_example": "`print(random.shuffle([1, 2, 3]))` चलाने पर `.sort()` की तरह `None` print होता है—shuffle list को अंदर ही बदल देता है, फिर आपको list print करनी होती है!",
+        "exam_answer": "Program:\nimport math\nimport random\n\nprint(math.sqrt(81))            # 9.0 (हर बार एक जैसा)\nprint(math.ceil(7.3))           # 8   (हर बार एक जैसा)\nprint(math.floor(7.9))          # 7   (हर बार एक जैसा)\nprint(random.randint(50, 100))  # जैसे 73 (हर बार अलग)\nmarks = [1, 2, 3, 4, 5]\nrandom.shuffle(marks)\nprint(marks)                    # जैसे [3, 5, 1, 4, 2] (हर बार अलग)\n\nकौन-सी लाइनें एक जैसी रहती हैं: पहली 3 math लाइनें (9.0, 8, 7) हर run पर एक जैसी रहती हैं।",
+        "key_points": [
+          "math.sqrt(81) = 9.0 (float), math.ceil(7.3) = 8, math.floor(7.9) = 7.",
+          "पहली 3 math लाइनें हर बार एक जैसी रहती हैं; randint और shuffle बदलते रहते हैं।",
+          "random.shuffle(marks) in-place shuffle करता है और None लौटाता है।"
+        ],
+        "game_explanations": {
+          "g1": "ceil(7.1) = 8.",
+          "g2": "random.shuffle() list को in-place बदलता है और None लौटाता है।",
+          "g3": "True! math.sqrt() हमेशा float लौटाता है।"
+        },
+        "voice_script": "चलो math और random के फर्क को इस program से समझते हैं! `math.sqrt(81)` हमेशा float 9.0 देता है। `math.ceil(7.3)` ऊपर ले जाकर 8 देता है, और `math.floor(7.9)` नीचे लाकर 7 देता है। ये तीनों math वाली लाइनें हर बार चलाने पर बिल्कुल वही output देंगी! जबकि `random.randint(50, 100)` और `random.shuffle(marks)` हर बार बदलेंगे। बस ध्यान रखना: `random.shuffle()` list को अंदर ही मिलाता है और None लौटाता है, इसलिए पहले shuffle करो और अगली लाइन में marks को print करो। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>चलो <prosody rate=\"92%\">math</prosody> और <prosody rate=\"92%\">random</prosody> के फर्क को इस program से समझते हैं! <break time=\"300ms\"/> math.sqrt(81) हमेशा float 9.0 देता है। math.ceil(7.3) ऊपर ले जाकर 8 देता है, और math.floor(7.9) नीचे लाकर 7 देता है। ये तीनों math वाली लाइनें हर बार चलाने पर बिल्कुल वही output देंगी! <break time=\"300ms\"/> जबकि random.randint(50, 100) और <prosody rate=\"92%\">random.shuffle(marks)</prosody> हर बार बदलेंगे। <break time=\"300ms\"/> बस ध्यान रखना: random.shuffle() list को अंदर ही मिलाता है और <prosody rate=\"92%\">None</prosody> लौटाता है, इसलिए पहले shuffle करो और अगली लाइन में marks को print करो। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch7-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`math.sqrt(81)` hamesha `9.0` print karta hai (yaad rakhna `sqrt` float return karta hai!), `math.ceil(7.3)` UP round karke `8`, aur `math.floor(7.9)` DOWN round karke `7` deta hai—yeh teeno deterministic hain isliye kabhi nahi badalte! Wahin `random.randint(50, 100)` aur `random.shuffle(marks)` (jo IN PLACE shuffle karta hai aur `None` return karta hai!) har run par change hote hain!",
+        "missing_basics": [
+          {
+            "term": "random.shuffle(lst) In-Place Mutate Karta Hai!",
+            "explanation": "Kabhi `print(random.shuffle(lst))` mat likhna—shuffle None return karta hai! Pehle `random.shuffle(lst)` call karo, phir `print(lst)`."
+          }
+        ],
+        "real_life_example": "Pagination mein `math.ceil(total_items / per_page)` use hota hai, jabki card/quiz games mein `random.shuffle(deck)`.",
+        "funny_example": "`print(random.shuffle([1, 2, 3]))` call karne par `.sort()` ki tarah `None` print hota hai—shuffle list ko in-place modify karta hai, phir aapko list print karni hoti hai!",
+        "exam_answer": "Program:\nimport math\nimport random\n\nprint(math.sqrt(81))            # 9.0 (same every run)\nprint(math.ceil(7.3))           # 8   (same every run)\nprint(math.floor(7.9))          # 7   (same every run)\nprint(random.randint(50, 100))  # e.g. 73 (changes each run)\nmarks = [1, 2, 3, 4, 5]\nrandom.shuffle(marks)\nprint(marks)                    # e.g. [3, 5, 1, 4, 2] (changes each run)\n\nKaunsi lines same rehti hain: Pehli 3 math lines (9.0, 8, 7) deterministic hain aur har run par identical rehti hain.",
+        "key_points": [
+          "math.sqrt(81) = 9.0 (float), math.ceil(7.3) = 8, math.floor(7.9) = 7.",
+          "Pehli 3 math lines har run par identical rehti hain; randint & shuffle vary karte hain.",
+          "random.shuffle(marks) in-place shuffle karta hai aur None return karta hai."
+        ],
+        "game_explanations": {
+          "g1": "ceil(7.1) = 8.",
+          "g2": "random.shuffle() list ko in-place mutate karta hai aur None return karta hai.",
+          "g3": "True! math.sqrt() hamesha float return karta hai."
+        },
+        "voice_script": "Chalo math aur random ko compare karte hain! `math.sqrt(81)` hamesha float 9.0 deta hai. `math.ceil(7.3)` upar round karke 8, aur `math.floor(7.9)` neeche round karke 7 deta hai. Yeh teeno math lines har run par bilkul same rahengi! Jabki `random.randint(50, 100)` aur `random.shuffle(marks)` har run par badalenge. Bas ek trick yaad rakhna: `random.shuffle()` list ko in-place shuffle karke None return karta hai, isliye pehle shuffle karo aur phir marks print karo. Samajh aaya? Badhiya!",
+        "ssml": "<speak>Chalo <prosody rate=\"92%\">math</prosody> aur <prosody rate=\"92%\">random</prosody> ko compare karte hain! <break time=\"300ms\"/> math.sqrt(81) hamesha float 9.0 deta hai. math.ceil(7.3) upar round karke 8, aur math.floor(7.9) neeche round karke 7 deta hai. Yeh teeno math lines har run par bilkul same rahengi! <break time=\"300ms\"/> Jabki random.randint(50, 100) aur <prosody rate=\"92%\">random.shuffle(marks)</prosody> har run par badalenge. <break time=\"300ms\"/> Bas ek trick yaad rakhna: random.shuffle() list ko in-place shuffle karke <prosody rate=\"92%\">None</prosody> return karta hai, isliye pehle shuffle karo aur phir marks print karo. Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/py-ch7-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch7-q6",
@@ -288,7 +727,9 @@
     "topic": "Dice Simulation Loop Counting Sixes",
     "order": 6,
     "marks": null,
-    "prerequisites": ["py-ch7-q4"],
+    "prerequisites": [
+      "py-ch7-q4"
+    ],
     "question": "Write a Python program that uses the random module to roll a dice 5 times (random integers between 1 and 6), displays each roll and displays how many times 6 appeared.",
     "simple_explanation": "Loop `for i in range(5):`, call `roll = random.randint(1, 6)` inside the loop (remember BOTH 1 and 6 are included!), print `roll`, and increment `sixes += 1` whenever `roll == 6`. Print `Sixes:` after the loop!",
     "missing_basics": [
@@ -330,7 +771,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "To repeat the roll 5 times, write `for i in _____(5):`.",
-        "acceptable_answers": ["range"],
+        "acceptable_answers": [
+          "range"
+        ],
         "hint": "Built-in sequence of 5 integers.",
         "explanation": "range(5) loops 5 times."
       }
@@ -338,7 +781,84 @@
     "video_file": "",
     "video_title": "5-Roll Dice Simulator & Sixes Counter",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Loop runs 5 rolls (3, 6, 1, 6, 4), lighting up both 6s to print Sixes: 2.\nVoiceover: Simulate 5 dice rolls in 7 lines! Set `sixes = 0`, loop `for i in range(5):`, and roll INSIDE the loop with `random.randint(1, 6)`—so every turn gets a fresh roll from 1 to 6! Print each roll, bump `sixes += 1` if `roll == 6`, and print `Sixes:` when the loop finishes!"
+    "video_script": "Visual: Loop runs 5 rolls (3, 6, 1, 6, 4), lighting up both 6s to print Sixes: 2.\nVoiceover: Simulate 5 dice rolls in 7 lines! Set `sixes = 0`, loop `for i in range(5):`, and roll INSIDE the loop with `random.randint(1, 6)`—so every turn gets a fresh roll from 1 to 6! Print each roll, bump `sixes += 1` if `roll == 6`, and print `Sixes:` when the loop finishes!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Loop `for i in range(5):`, call `roll = random.randint(1, 6)` inside the loop (remember BOTH 1 and 6 are included!), print `roll`, and increment `sixes += 1` whenever `roll == 6`. Print `Sixes:` after the loop!",
+        "missing_basics": [
+          {
+            "term": "Generate Inside the Loop",
+            "explanation": "Calling random.randint(1, 6) BEFORE the loop only rolls once and repeats the same number 5 times!"
+          }
+        ],
+        "real_life_example": "Monte Carlo probability simulations run thousands of random trials inside loops just like this 5-roll dice check.",
+        "funny_example": "Rolling `roll = random.randint(1, 6)` outside the loop makes a rigged die that lands on the same face 5 times in a row!",
+        "exam_answer": "Program:\nimport random\n\nsixes = 0\nfor i in range(5):\n    roll = random.randint(1, 6)\n    print(roll)\n    if roll == 6:\n        sixes += 1\nprint(\"Sixes:\", sixes)\n\n# Sample output:\n# 3\n# 6\n# 1\n# 6\n# 4\n# Sixes: 2",
+        "key_points": [
+          "Call random.randint(1, 6) INSIDE the loop for 5 independent rolls.",
+          "Both 1 and 6 are included by randint(1, 6).",
+          "Count sixes with `if roll == 6: sixes += 1` and print after loop."
+        ],
+        "game_explanations": {
+          "g1": "randint(1, 6) returns 1, 2, 3, 4, 5, or 6.",
+          "g2": "False! It must be called inside the loop on every iteration.",
+          "g3": "range(5) loops 5 times."
+        },
+        "voice_script": "Let's build a 5-roll dice simulator in just 7 lines! Start with sixes = 0, then write a for loop using range(5). Inside the loop—and this is super important, always inside the loop—call roll = random.randint(1, 6) so you get a fresh roll from 1 to 6 on every turn. Print the roll, and if roll equals 6, add 1 to sixes. Once the loop finishes, print Sixes! Got it? Nice!",
+        "ssml": "<speak>Let's build a 5-roll dice simulator in just 7 lines! <break time=\"300ms\"/> Start with sixes = 0, then write a for loop using <prosody rate=\"92%\">range(5)</prosody>. <break time=\"300ms\"/> Inside the loop, and this is super important, always inside the loop, call <prosody rate=\"92%\">roll = random.randint(1, 6)</prosody> so you get a fresh roll from 1 to 6 on every turn. <break time=\"300ms\"/> Print the roll, and if roll equals 6, add 1 to sixes. Once the loop finishes, print Sixes! Got it? Nice!</speak>",
+        "audio_file": "/audio/py-ch7-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`for i in range(5):` loop चलाओ, loop के अंदर `roll = random.randint(1, 6)` call करो (याद रहे 1 और 6 दोनों शामिल हैं!), `roll` print करो, और जब भी `roll == 6` हो तो `sixes += 1` बढ़ाओ। Loop के बाद `Sixes:` print कर दो!",
+        "missing_basics": [
+          {
+            "term": "Loop के अंदर Generate करो",
+            "explanation": "Loop से पहले random.randint(1, 6) चलाने पर पासा सिर्फ़ एक बार चलेगा और वही नंबर 5 बार दोहराया जाएगा!"
+          }
+        ],
+        "real_life_example": "Monte Carlo probability simulations बिल्कुल इसी 5-roll dice check की तरह loops के अंदर हज़ारों random trials चलाती हैं।",
+        "funny_example": "Loop के बाहर `roll = random.randint(1, 6)` रखना एक नकली पासे जैसा है जो लगातार 5 बार एक ही नंबर दिखाता है!",
+        "exam_answer": "Program:\nimport random\n\nsixes = 0\nfor i in range(5):\n    roll = random.randint(1, 6)\n    print(roll)\n    if roll == 6:\n        sixes += 1\nprint(\"Sixes:\", sixes)\n\n# Sample output:\n# 3\n# 6\n# 1\n# 6\n# 4\n# Sixes: 2",
+        "key_points": [
+          "5 अलग-अलग rolls के लिए random.randint(1, 6) को loop के अंदर call करें।",
+          "randint(1, 6) में 1 और 6 दोनों शामिल होते हैं।",
+          "`if roll == 6: sixes += 1` से 6 गिनें और loop के बाद print करें।"
+        ],
+        "game_explanations": {
+          "g1": "randint(1, 6) 1, 2, 3, 4, 5, या 6 देता है।",
+          "g2": "False! इसे हर चक्कर में loop के अंदर call करना ज़रूरी है।",
+          "g3": "range(5) 5 बार loop चलाता है।"
+        },
+        "voice_script": "चलो सिर्फ़ 7 लाइनों में एक dice simulator बनाते हैं! पहले `sixes = 0` रखो, फिर `for i in range(5):` loop चलाओ। अब सबसे ज़रूरी बात: `roll = random.randint(1, 6)` को loop के अंदर लिखना, ताकि हर बार 1 से 6 के बीच एक नया नंबर आए। हर roll print करो, और अगर `roll == 6` हो, तो `sixes += 1` कर दो। Loop खत्म होने पर `Sixes:` print कर दो! समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>चलो सिर्फ़ 7 लाइनों में एक dice simulator बनाते हैं! <break time=\"300ms\"/> पहले sixes = 0 रखो, फिर <prosody rate=\"92%\">for i in range(5)</prosody> loop चलाओ। <break time=\"300ms\"/> अब सबसे ज़रूरी बात: <prosody rate=\"92%\">roll = random.randint(1, 6)</prosody> को loop के अंदर लिखना, ताकि हर बार 1 से 6 के बीच एक नया नंबर आए। <break time=\"300ms\"/> हर roll print करो, और अगर roll == 6 हो, तो sixes += 1 कर दो। Loop खत्म होने पर Sixes print कर दो! समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch7-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`for i in range(5):` loop chalao, loop ke andar `roll = random.randint(1, 6)` call karo (yaad rakhna 1 aur 6 DONO include hote hain!), `roll` print karo, aur jab bhi `roll == 6` ho toh `sixes += 1` karo. Loop ke baad `Sixes:` print kar do!",
+        "missing_basics": [
+          {
+            "term": "Loop ke Andar Generate Karo",
+            "explanation": "Loop se PEHLE random.randint(1, 6) call karne par sirf ek baar roll hota hai aur wahi same number 5 baar repeat hota hai!"
+          }
+        ],
+        "real_life_example": "Monte Carlo probability simulations bilkul is 5-roll dice check ki tarah loops ke andar hazaaron random trials chalati hain.",
+        "funny_example": "Loop ke bahar `roll = random.randint(1, 6)` rakhna ek rigged die jaisa hai jo lagatar 5 baar same face dikhata hai!",
+        "exam_answer": "Program:\nimport random\n\nsixes = 0\nfor i in range(5):\n    roll = random.randint(1, 6)\n    print(roll)\n    if roll == 6:\n        sixes += 1\nprint(\"Sixes:\", sixes)\n\n# Sample output:\n# 3\n# 6\n# 1\n# 6\n# 4\n# Sixes: 2",
+        "key_points": [
+          "5 independent rolls ke liye random.randint(1, 6) loop ke ANDAR call karo.",
+          "randint(1, 6) mein 1 aur 6 dono include hote hain.",
+          "`if roll == 6: sixes += 1` se sixes count karo aur loop ke baad print karo."
+        ],
+        "game_explanations": {
+          "g1": "randint(1, 6) 1, 2, 3, 4, 5, ya 6 return karta hai.",
+          "g2": "False! Isse har iteration par loop ke andar call karna zaroori hai.",
+          "g3": "range(5) 5 baar loop karta hai."
+        },
+        "voice_script": "Chalo sirf 7 lines mein ek 5-roll dice simulator banate hain! Pehle `sixes = 0` set karo, phir `for i in range(5):` loop chalao. Sabse important rule: `roll = random.randint(1, 6)` hamesha loop ke ANDAR likho taaki har turn par 1 se 6 ke beech ek fresh roll mile. Har roll print karo, aur agar `roll == 6` ho toh `sixes += 1` kar do. Loop ke baad `Sixes:` print kar do! Samajh aaya? Nice!",
+        "ssml": "<speak>Chalo sirf 7 lines mein ek 5-roll dice simulator banate hain! <break time=\"300ms\"/> Pehle sixes = 0 set karo, phir <prosody rate=\"92%\">for i in range(5)</prosody> loop chalao. <break time=\"300ms\"/> Sabse important rule: <prosody rate=\"92%\">roll = random.randint(1, 6)</prosody> hamesha loop ke andar likho taaki har turn par 1 se 6 ke beech ek fresh roll mile. <break time=\"300ms\"/> Har roll print karo, aur agar roll == 6 ho toh sixes += 1 kar do. Loop ke baad Sixes print kar do! Samajh aaya? Nice!</speak>",
+        "audio_file": "/audio/py-ch7-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch7-q7",
@@ -348,7 +868,10 @@
     "topic": "Finding Maximum With functools.reduce()",
     "order": 7,
     "marks": null,
-    "prerequisites": ["py-ch6-q1", "py-ch7-q3"],
+    "prerequisites": [
+      "py-ch6-q1",
+      "py-ch7-q3"
+    ],
     "question": "Predict the output of the following code:\nfrom functools import reduce\ndef bigger(a, b):\n    if a > b:\n        return a\n    return b\nprint(reduce(bigger, [4, 11, 7, 2]))\na) 2\nb) 24\nc) 11\nd) 4",
     "simple_explanation": "`reduce(fn, list)` combines items two at a time like a tournament bracket until **ONE single value** remains! Step 1: `bigger(4, 11)` -> `11`. Step 2: `bigger(11, 7)` -> `11`. Step 3: `bigger(11, 2)` -> `11`. Final winner: `11`! (Remember: `reduce` lives in `functools`, NOT built-ins!)",
     "missing_basics": [
@@ -370,7 +893,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To use `reduce()`, import it from the _____ module.",
-        "acceptable_answers": ["functools"],
+        "acceptable_answers": [
+          "functools"
+        ],
         "hint": "from _____ import reduce.",
         "explanation": "from functools import reduce."
       },
@@ -378,7 +903,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "What does `reduce(lambda a, b: a * b, [2, 3, 4])` return?",
-        "options": ["9", "24", "[2, 6, 24]", "Error"],
+        "options": [
+          "9",
+          "24",
+          "[2, 6, 24]",
+          "Error"
+        ],
         "answer_index": 1,
         "explanation": "2*3 = 6, then 6*4 = 24."
       },
@@ -393,7 +923,84 @@
     "video_file": "",
     "video_title": "How reduce() Folds a List Into One Winner",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Tournament bracket folds [4, 11, 7, 2]: (4 vs 11)->11, (11 vs 7)->11, (11 vs 2)->11.\nVoiceover: How does `reduce()` work? First remember it lives in `functools` (`from functools import reduce`). `reduce` folds a list two items at a time down to ONE answer! Here `bigger(4, 11)` picks 11, then `bigger(11, 7)` stays 11, then `bigger(11, 2)` stays 11! Output: 11!"
+    "video_script": "Visual: Tournament bracket folds [4, 11, 7, 2]: (4 vs 11)->11, (11 vs 7)->11, (11 vs 2)->11.\nVoiceover: How does `reduce()` work? First remember it lives in `functools` (`from functools import reduce`). `reduce` folds a list two items at a time down to ONE answer! Here `bigger(4, 11)` picks 11, then `bigger(11, 7)` stays 11, then `bigger(11, 2)` stays 11! Output: 11!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`reduce(fn, list)` combines items two at a time like a tournament bracket until **ONE single value** remains! Step 1: `bigger(4, 11)` -> `11`. Step 2: `bigger(11, 7)` -> `11`. Step 3: `bigger(11, 2)` -> `11`. Final winner: `11`! (Remember: `reduce` lives in `functools`, NOT built-ins!)",
+        "missing_basics": [
+          {
+            "term": "Where reduce() Lives",
+            "explanation": "map() and filter() are built-in, whereas reduce() must be imported: `from functools import reduce`."
+          }
+        ],
+        "real_life_example": "Map-Reduce pipelines summarize collections (sums, products, max/min, merging dicts) down to one final value.",
+        "funny_example": "`reduce(bigger, [4, 11, 7, 2])` is basically a mini knockout tournament: 11 beats 4, beats 7, beats 2—champion: `11`!",
+        "exam_answer": "Correct Option: c) 11\n\nTrace of reduce(bigger, [4, 11, 7, 2]):\n1. bigger(4, 11) -> 11\n2. bigger(11, 7) -> 11\n3. bigger(11, 2) -> 11\nOutput: 11.",
+        "key_points": [
+          "Import reduce from functools (`from functools import reduce`).",
+          "reduce folds items left-to-right into a single value.",
+          "bigger(4, 11) -> 11 -> bigger(11, 7) -> 11 -> bigger(11, 2) -> 11."
+        ],
+        "game_explanations": {
+          "g1": "from functools import reduce.",
+          "g2": "2*3 = 6, then 6*4 = 24.",
+          "g3": "False! reduce() folds the sequence down to a SINGLE combined value."
+        },
+        "voice_script": "Let's see how reduce() works—it's like a knockout tournament! First, remember that reduce isn't built-in like map or filter; you have to import it from functools. Now trace reduce(bigger, [4, 11, 7, 2]) left to right. Match 1: bigger(4, 11) gives 11. Match 2: bigger(11, 7) stays 11. Match 3: bigger(11, 2) stays 11! So the single final winner is 11. Got it? Nice work!",
+        "ssml": "<speak>Let's see how <prosody rate=\"92%\">reduce()</prosody> works: it's like a knockout tournament! <break time=\"300ms\"/> First, remember that reduce isn't built-in like map or filter; you have to import it from <prosody rate=\"92%\">functools</prosody>. <break time=\"300ms\"/> Now trace reduce(bigger, [4, 11, 7, 2]) left to right. Match 1: bigger(4, 11) gives 11. Match 2: bigger(11, 7) stays 11. Match 3: bigger(11, 2) stays 11! So the single final winner is 11. Got it? Nice work!</speak>",
+        "audio_file": "/audio/py-ch7-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`reduce(fn, list)` items को दो-दो करके किसी tournament bracket की तरह जोड़ता जाता है जब तक **सिर्फ़ एक आखिरी value** न बचे! Step 1: `bigger(4, 11)` -> `11`. Step 2: `bigger(11, 7)` -> `11`. Step 3: `bigger(11, 2)` -> `11`. आखिरी विजेता: `11`! (याद रहे: `reduce` `functools` में रहता है, built-ins में नहीं!)",
+        "missing_basics": [
+          {
+            "term": "reduce() कहाँ मिलता है",
+            "explanation": "map() और filter() built-in हैं, जबकि reduce() को import करना पड़ता है: `from functools import reduce`।"
+          }
+        ],
+        "real_life_example": "Map-Reduce pipelines पूरे data को निचोड़कर एक आखिरी नतीजे (sum, product, max/min आदि) में बदलती हैं।",
+        "funny_example": "`reduce(bigger, [4, 11, 7, 2])` एक छोटे knockout tournament जैसा है: 11 ने 4 को हराया, 7 को हराया, 2 को हराया—चैंपियन: `11`!",
+        "exam_answer": "सही विकल्प: c) 11\n\nreduce(bigger, [4, 11, 7, 2]) का Trace:\n1. bigger(4, 11) -> 11\n2. bigger(11, 7) -> 11\n3. bigger(11, 2) -> 11\nOutput: 11.",
+        "key_points": [
+          "functools से reduce import करें (`from functools import reduce`)।",
+          "reduce बाएँ से दाएँ items को समेटकर एक अकेली value बनाता है।",
+          "bigger(4, 11) -> 11 -> bigger(11, 7) -> 11 -> bigger(11, 2) -> 11."
+        ],
+        "game_explanations": {
+          "g1": "from functools import reduce.",
+          "g2": "2*3 = 6, फिर 6*4 = 24.",
+          "g3": "False! reduce() पूरी sequence को समेटकर एक अकेली value लौटाता है।"
+        },
+        "voice_script": "देखो reduce() कैसे काम करता है—बिल्कुल एक knockout tournament की तरह! सबसे पहले याद रखो कि map और filter की तरह reduce built-in नहीं है, इसे `functools` से import करना पड़ता है। अब `[4, 11, 7, 2]` पर बाएँ से दाएँ चलो। पहले `bigger(4, 11)` ने 11 चुना। फिर `bigger(11, 7)` से 11 आया। फिर `bigger(11, 2)` से भी 11 आया। तो आखिरी विजेता हुआ 11! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो <prosody rate=\"92%\">reduce()</prosody> कैसे काम करता है, बिल्कुल एक knockout tournament की तरह! <break time=\"300ms\"/> सबसे पहले याद रखो कि map और filter की तरह reduce built-in नहीं है, इसे <prosody rate=\"92%\">functools</prosody> से import करना पड़ता है। <break time=\"300ms\"/> अब [4, 11, 7, 2] पर बाएँ से दाएँ चलो। पहले bigger(4, 11) ने 11 चुना। फिर bigger(11, 7) से 11 आया। फिर bigger(11, 2) से भी 11 आया। तो आखिरी विजेता हुआ 11! समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch7-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`reduce(fn, list)` items ko do-do karke ek tournament bracket ki tarah combine karta hai jab tak **EK single value** na bache! Step 1: `bigger(4, 11)` -> `11`. Step 2: `bigger(11, 7)` -> `11`. Step 3: `bigger(11, 2)` -> `11`. Final winner: `11`! (Yaad rakhna: `reduce` `functools` mein rehta hai, built-ins mein NAHI!)",
+        "missing_basics": [
+          {
+            "term": "reduce() Kahan Rehta Hai",
+            "explanation": "map() aur filter() built-in hain, jabki reduce() ko import karna padta hai: `from functools import reduce`."
+          }
+        ],
+        "real_life_example": "Map-Reduce pipelines collections ko ek final value (sums, products, max/min, merging dicts) mein summarize karti hain.",
+        "funny_example": "`reduce(bigger, [4, 11, 7, 2])` basically ek mini knockout tournament hai: 11 ne 4 ko haraya, 7 ko haraya, 2 ko haraya—champion: `11`!",
+        "exam_answer": "Correct Option: c) 11\n\nTrace of reduce(bigger, [4, 11, 7, 2]):\n1. bigger(4, 11) -> 11\n2. bigger(11, 7) -> 11\n3. bigger(11, 2) -> 11\nOutput: 11.",
+        "key_points": [
+          "functools se reduce import karo (`from functools import reduce`).",
+          "reduce items ko left-to-right fold karke ek single value banata hai.",
+          "bigger(4, 11) -> 11 -> bigger(11, 7) -> 11 -> bigger(11, 2) -> 11."
+        ],
+        "game_explanations": {
+          "g1": "from functools import reduce.",
+          "g2": "2*3 = 6, phir 6*4 = 24.",
+          "g3": "False! reduce() sequence ko fold karke ek SINGLE combined value deta hai."
+        },
+        "voice_script": "Dekho reduce() kaise kaam karta hai—bilkul ek knockout tournament jaisa! Pehle yaad rakhna ki reduce built-in nahi hai; usse `functools` se import karna padta hai. Ab `[4, 11, 7, 2]` ko left to right trace karo. Pehle `bigger(4, 11)` ne 11 diya. Phir `bigger(11, 7)` ne 11 diya. Phir `bigger(11, 2)` ne 11 diya. Toh final winner hai 11! Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho <prosody rate=\"92%\">reduce()</prosody> kaise kaam karta hai, bilkul ek knockout tournament jaisa! <break time=\"300ms\"/> Pehle yaad rakhna ki reduce built-in nahi hai; usse <prosody rate=\"92%\">functools</prosody> se import karna padta hai. <break time=\"300ms\"/> Ab [4, 11, 7, 2] ko left to right trace karo. Pehle bigger(4, 11) ne 11 diya. Phir bigger(11, 7) ne 11 diya. Phir bigger(11, 2) ne 11 diya. Toh final winner hai 11! Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/py-ch7-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch7-q8",
@@ -403,7 +1010,9 @@
     "topic": "lambda With map(), filter() & sorted(key=...)",
     "order": 8,
     "marks": null,
-    "prerequisites": ["py-ch7-q7"],
+    "prerequisites": [
+      "py-ch7-q7"
+    ],
     "question": "What is a lambda function? Write the output:\nnums = [5, 12, 7, 20, 3]\nprint(list(map(lambda x: x * 10, nums)))\nprint(list(filter(lambda x: x > 6, nums)))\nwords = [\"kiwi\", \"fig\", \"banana\", \"apple\"]\nprint(sorted(words, key=lambda w: len(w)))",
     "simple_explanation": "A `lambda` is a tiny anonymous one-line function written without `def` (`lambda x: x * 10` means 'take x, return x*10')! Pair it with `map()` to transform every item (`[50, 120, 70, 200, 30]`), `filter()` to keep only items passing a condition (`[12, 7, 20]`), or `sorted(..., key=...)` to sort words by length (`['fig', 'kiwi', 'apple', 'banana']`, lengths 3, 4, 5, 6)!",
     "missing_basics": [
@@ -425,7 +1034,11 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In `sorted([\"kiwi\", \"fig\", \"banana\", \"apple\"], key=lambda w: len(w))`, which word comes FIRST? _____",
-        "acceptable_answers": ["fig", "'fig'", "\"fig\""],
+        "acceptable_answers": [
+          "fig",
+          "'fig'",
+          "\"fig\""
+        ],
         "hint": "Shortest length (3 letters).",
         "explanation": "'fig' has length 3, shortest of all."
       },
@@ -440,7 +1053,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "What does `list(filter(lambda x: x > 6, [5, 12, 7, 20, 3]))` output?",
-        "options": ["[False, True, True, True, False]", "[12, 7, 20]", "[5, 3]", "[20, 12, 7]"],
+        "options": [
+          "[False, True, True, True, False]",
+          "[12, 7, 20]",
+          "[5, 3]",
+          "[20, 12, 7]"
+        ],
         "answer_index": 1,
         "explanation": "filter() keeps the original elements for which the condition is True (preserving order)."
       }
@@ -448,7 +1066,84 @@
     "video_file": "",
     "video_title": "lambda + map(), filter() & sorted(key=...) in 40s",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Sticky note `lambda x: x*10` maps [5,12,7,20,3] -> [50,120,70,200,30]; `filter(x>6)` keeps [12,7,20]; `sorted(key=len)` arranges fig, kiwi, apple, banana.\nVoiceover: A `lambda` is just a quick one-line function with no name—and NO `return` keyword! Pair it with `map()` to multiply every number by 10. Pair it with `filter()` to keep only numbers above 6: `[12, 7, 20]`. Pair it with `sorted(..., key=lambda w: len(w))` to sort words from shortest to longest: `['fig', 'kiwi', 'apple', 'banana']`!"
+    "video_script": "Visual: Sticky note `lambda x: x*10` maps [5,12,7,20,3] -> [50,120,70,200,30]; `filter(x>6)` keeps [12,7,20]; `sorted(key=len)` arranges fig, kiwi, apple, banana.\nVoiceover: A `lambda` is just a quick one-line function with no name—and NO `return` keyword! Pair it with `map()` to multiply every number by 10. Pair it with `filter()` to keep only numbers above 6: `[12, 7, 20]`. Pair it with `sorted(..., key=lambda w: len(w))` to sort words from shortest to longest: `['fig', 'kiwi', 'apple', 'banana']`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "A `lambda` is a tiny anonymous one-line function written without `def` (`lambda x: x * 10` means 'take x, return x*10')! Pair it with `map()` to transform every item (`[50, 120, 70, 200, 30]`), `filter()` to keep only items passing a condition (`[12, 7, 20]`), or `sorted(..., key=...)` to sort words by length (`['fig', 'kiwi', 'apple', 'banana']`, lengths 3, 4, 5, 6)!",
+        "missing_basics": [
+          {
+            "term": "Why Wrap map() and filter() in list()",
+            "explanation": "In Python 3, map() and filter() return lazy iterator objects—printing them without list() shows `<map object at 0x...>`. Wrap in list() to see the items!"
+          }
+        ],
+        "real_life_example": "Sorting records by custom fields like `sorted(students, key=lambda s: s['score'], reverse=True)` uses `lambda` every day.",
+        "funny_example": "A `lambda` is a disposable sticky-note function: write `lambda x: x * 10` right where you need it and toss it—no `def` ceremony needed!",
+        "exam_answer": "Lambda Function:\nAn anonymous, single-expression function defined inline with `lambda parameters: expression` (automatically returns the expression value).\n\nExact Output:\n[50, 120, 70, 200, 30]\n[12, 7, 20]\n['fig', 'kiwi', 'apple', 'banana']",
+        "key_points": [
+          "lambda args: expr defines a one-line anonymous function.",
+          "map() transforms every element; filter() keeps elements where predicate is True.",
+          "sorted(words, key=lambda w: len(w)) sorts by word length (3, 4, 5, 6)."
+        ],
+        "game_explanations": {
+          "g1": "'fig' has length 3, shortest of all.",
+          "g2": "False! Putting `return` inside a lambda is a SyntaxError—lambda automatically returns its single expression.",
+          "g3": "filter() keeps the original elements for which the condition is True (preserving order)."
+        },
+        "voice_script": "Let's see how lambda pairs with map, filter, and sorted! A lambda is just a quick, nameless one-line function—no def, and no return keyword needed. First, map(lambda x: x * 10, nums) multiplies every number by 10, giving [50, 120, 70, 200, 30]. Second, filter(lambda x: x > 6, nums) keeps only numbers bigger than 6, giving [12, 7, 20]. Notice we wrap map and filter in list() so Python shows the items! Third, sorted(words, key=lambda w: len(w)) sorts by word length: fig, kiwi, apple, banana. Got it? Awesome!",
+        "ssml": "<speak>Let's see how <prosody rate=\"92%\">lambda</prosody> pairs with map, filter, and sorted! <break time=\"300ms\"/> A lambda is just a quick, nameless one-line function: no def, and no return keyword needed. <break time=\"300ms\"/> First, <prosody rate=\"92%\">map</prosody> multiplies every number by 10, giving [50, 120, 70, 200, 30]. Second, <prosody rate=\"92%\">filter</prosody> keeps only numbers greater than 6, giving [12, 7, 20]. Notice we wrap map and filter in list() so Python shows the items! <break time=\"300ms\"/> Third, <prosody rate=\"92%\">sorted</prosody> with key=lambda w: len(w) sorts by word length: fig, kiwi, apple, banana. Got it? Awesome!</speak>",
+        "audio_file": "/audio/py-ch7-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`lambda` बिना `def` के लिखा गया एक छोटा, बिना नाम का one-line function है (`lambda x: x * 10` मतलब 'x लो और x*10 लौटाओ')! इसे `map()` के साथ हर item बदलने के लिए (`[50, 120, 70, 200, 30]`), `filter()` के साथ शर्त पास करने वाले items रखने के लिए (`[12, 7, 20]`), या `sorted(..., key=...)` के साथ लंबाई के हिसाब से sort करने के लिए (`['fig', 'kiwi', 'apple', 'banana']`, लंबाई 3, 4, 5, 6) इस्तेमाल करो!",
+        "missing_basics": [
+          {
+            "term": "map() और filter() को list() में क्यों लपेटते हैं",
+            "explanation": "Python 3 में map() और filter() lazy iterator objects देते हैं—list() के बिना print करने पर `<map object at 0x...>` दिखता है। Items देखने के लिए list() में लपेटो!"
+          }
+        ],
+        "real_life_example": "`sorted(students, key=lambda s: s['score'], reverse=True)` जैसे custom sort में रोज़ `lambda` इस्तेमाल होता है।",
+        "funny_example": "`lambda` एक sticky-note function जैसा है: जहाँ ज़रूरत हो वहीं `lambda x: x * 10` लिखो और काम खत्म—`def` वाली कोई औपचारिकता नहीं!",
+        "exam_answer": "Lambda Function:\n`lambda parameters: expression` से बना एक बिना नाम का, एक-expression वाला function (जो अपने आप expression की value लौटाता है)।\n\nसटीक Output:\n[50, 120, 70, 200, 30]\n[12, 7, 20]\n['fig', 'kiwi', 'apple', 'banana']",
+        "key_points": [
+          "lambda args: expr एक लाइन का बिना नाम वाला function बनाता है।",
+          "map() हर element को बदलता है; filter() सिर्फ़ True शर्त वाले elements रखता है।",
+          "sorted(words, key=lambda w: len(w)) शब्द की लंबाई (3, 4, 5, 6) से sort करता है।"
+        ],
+        "game_explanations": {
+          "g1": "'fig' की लंबाई 3 है, जो सबसे छोटी है।",
+          "g2": "False! lambda के अंदर `return` लिखने से SyntaxError आता है—यह अपने आप value लौटाता है।",
+          "g3": "filter() उन मूल elements को रखता है जिनके लिए शर्त True हो।"
+        },
+        "voice_script": "देखो lambda, map, filter और sorted की जोड़ी कितना कमाल करती है! Lambda एक छोटा-सा, बिना नाम का एक-लाइन वाला function है—न `def` लिखना है, न `return`। पहले `map` हर नंबर को 10 से गुणा करके `[50, 120, 70, 200, 30]` बनाता है। दूसरा `filter` सिर्फ़ 6 से बड़े नंबर `[12, 7, 20]` रखता है। इन्हें देखने के लिए `list()` में लपेटना ज़रूरी है! तीसरा `sorted` शब्दों को लंबाई के हिसाब से सजाता है: fig, kiwi, apple, banana। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो <prosody rate=\"92%\">lambda</prosody>, map, filter और sorted की जोड़ी कितना कमाल करती है! <break time=\"300ms\"/> Lambda एक छोटा-सा, बिना नाम का एक-लाइन वाला function है, न def लिखना है, न return। <break time=\"300ms\"/> पहले <prosody rate=\"92%\">map</prosody> हर नंबर को 10 से गुणा करके [50, 120, 70, 200, 30] बनाता है। दूसरा <prosody rate=\"92%\">filter</prosody> सिर्फ़ 6 से बड़े नंबर [12, 7, 20] रखता है। इन्हें देखने के लिए list() में लपेटना ज़रूरी है! <break time=\"300ms\"/> तीसरा <prosody rate=\"92%\">sorted</prosody> शब्दों को लंबाई के हिसाब से सजाता है: fig, kiwi, apple, banana। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch7-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`lambda` bina `def` ke likha ek chhota anonymous one-line function hai (`lambda x: x * 10` matlab 'x lo, x*10 return karo')! Isse `map()` ke saath har item transform karne (`[50, 120, 70, 200, 30]`), `filter()` ke saath condition pass karne wale items rakhne (`[12, 7, 20]`), ya `sorted(..., key=...)` ke saath length se sort karne (`['fig', 'kiwi', 'apple', 'banana']`, lengths 3, 4, 5, 6) mein use karo!",
+        "missing_basics": [
+          {
+            "term": "map() aur filter() ko list() mein Kyun Wrap Karte Hain",
+            "explanation": "Python 3 mein map() aur filter() lazy iterator objects return karte hain—bina list() ke print karne par `<map object at 0x...>` dikhta hai. Items dekhne ke liye list() mein wrap karo!"
+          }
+        ],
+        "real_life_example": "`sorted(students, key=lambda s: s['score'], reverse=True)` jaise custom sorting mein roz `lambda` use hota hai.",
+        "funny_example": "`lambda` ek disposable sticky-note function hai: jahan zaroorat ho wahin `lambda x: x * 10` likho aur kaam khatam—koi `def` ceremony nahi!",
+        "exam_answer": "Lambda Function:\nEk anonymous, single-expression function jo `lambda parameters: expression` se inline define hota hai (automatically expression value return karta hai).\n\nExact Output:\n[50, 120, 70, 200, 30]\n[12, 7, 20]\n['fig', 'kiwi', 'apple', 'banana']",
+        "key_points": [
+          "lambda args: expr ek one-line anonymous function define karta hai.",
+          "map() har element transform karta hai; filter() sirf woh elements rakhta hai jahan predicate True ho.",
+          "sorted(words, key=lambda w: len(w)) word length (3, 4, 5, 6) se sort karta hai."
+        ],
+        "game_explanations": {
+          "g1": "'fig' ki length 3 hai, sabse chhoti.",
+          "g2": "False! lambda ke andar `return` likhna SyntaxError hai—lambda automatically apna expression return karta hai.",
+          "g3": "filter() un original elements ko rakhta hai jinke liye condition True ho."
+        },
+        "voice_script": "Chalo lambda ko map, filter, aur sorted ke saath dekhte hain! Lambda bas ek quick, bina naam ka one-line function hai—na def chahiye, na return keyword. Pehle map(lambda x: x * 10, nums) har number ko 10 se multiply karke [50, 120, 70, 200, 30] deta hai. Doosra filter(lambda x: x > 6, nums) sirf 6 se bade numbers [12, 7, 20] rakhta hai. Yaad se list() mein wrap karna! Teesra sorted(words, key=lambda w: len(w)) word length se sort karta hai: fig, kiwi, apple, banana. Samajh aaya? Bahut acche!",
+        "ssml": "<speak>Chalo <prosody rate=\"92%\">lambda</prosody> ko map, filter, aur sorted ke saath dekhte hain! <break time=\"300ms\"/> Lambda bas ek quick, bina naam ka one-line function hai, na def chahiye, na return keyword. <break time=\"300ms\"/> Pehle <prosody rate=\"92%\">map</prosody> har number ko 10 se multiply karke [50, 120, 70, 200, 30] deta hai. Doosra <prosody rate=\"92%\">filter</prosody> sirf 6 se bade numbers [12, 7, 20] rakhta hai. Yaad se list() mein wrap karna! <break time=\"300ms\"/> Teesra <prosody rate=\"92%\">sorted</prosody> word length se sort karta hai: fig, kiwi, apple, banana. Samajh aaya? Bahut acche!</speak>",
+        "audio_file": "/audio/py-ch7-q8/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch7-q9",
@@ -458,7 +1153,9 @@
     "topic": "Pipeline: map(int) -> filter(positive) -> reduce(sum)",
     "order": 9,
     "marks": null,
-    "prerequisites": ["py-ch7-q8"],
+    "prerequisites": [
+      "py-ch7-q8"
+    ],
     "question": "Write a Python program that reads space-separated integers in one line, converts them with map(), keeps only positive numbers with filter(), and finds their sum with reduce(). Display the list of positive numbers and the sum.",
     "simple_explanation": "Chain all three Functional Python tools in a clean 3-step pipeline! Step 1: `numbers = list(map(int, input().split()))` converts strings to ints. Step 2: `positives = list(filter(is_positive, numbers))` keeps `n > 0` (`[3, 4, 2]`). Step 3: `total = reduce(add, positives)` sums them (`9`)!",
     "missing_basics": [
@@ -480,7 +1177,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "For input `3 -1 4 -5 2`, what list of positives is printed? _____",
-        "acceptable_answers": ["[3, 4, 2]", "[3,4,2]"],
+        "acceptable_answers": [
+          "[3, 4, 2]",
+          "[3,4,2]"
+        ],
         "hint": "Keep only > 0.",
         "explanation": "3, 4, and 2 are positive."
       },
@@ -508,7 +1208,84 @@
     "video_file": "",
     "video_title": "Map -> Filter -> Reduce Pipeline in Python",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Input '3 -1 4 -5 2' enters map(int) -> [3,-1,4,-5,2] -> filter(>0) -> [3,4,2] -> reduce(+) -> 9.\nVoiceover: Chain map, filter, and reduce in one clean pipeline! First, `list(map(int, input().split()))` turns text tokens into ints. Second, `list(filter(is_positive, numbers))` keeps only numbers > 0—`[3, 4, 2]`—and saving it as a list prevents iterator exhaustion! Third, `reduce(add, positives)` folds `[3, 4, 2]` into `9`!"
+    "video_script": "Visual: Input '3 -1 4 -5 2' enters map(int) -> [3,-1,4,-5,2] -> filter(>0) -> [3,4,2] -> reduce(+) -> 9.\nVoiceover: Chain map, filter, and reduce in one clean pipeline! First, `list(map(int, input().split()))` turns text tokens into ints. Second, `list(filter(is_positive, numbers))` keeps only numbers > 0—`[3, 4, 2]`—and saving it as a list prevents iterator exhaustion! Third, `reduce(add, positives)` folds `[3, 4, 2]` into `9`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Chain all three Functional Python tools in a clean 3-step pipeline! Step 1: `numbers = list(map(int, input().split()))` converts strings to ints. Step 2: `positives = list(filter(is_positive, numbers))` keeps `n > 0` (`[3, 4, 2]`). Step 3: `total = reduce(add, positives)` sums them (`9`)!",
+        "missing_basics": [
+          {
+            "term": "Pass Function Name Without () to map/filter/reduce",
+            "explanation": "Write filter(is_positive, numbers), NOT filter(is_positive(), numbers)!"
+          }
+        ],
+        "real_life_example": "Real-world ETL data pipelines clean (`map`), validate (`filter`), and aggregate (`reduce`) streams identically.",
+        "funny_example": "Keep `0` out of positives (`n > 0`, strict greater-than!), and don't forget `list(...)` around `filter(...)` if you plan to print it AND reduce it—an exhausted iterator is empty on the second use!",
+        "exam_answer": "Program:\nfrom functools import reduce\n\ndef is_positive(n):\n    return n > 0\n\ndef add(a, b):\n    return a + b\n\nnumbers = list(map(int, input().split()))\npositives = list(filter(is_positive, numbers))\ntotal = reduce(add, positives, 0)\nprint(positives)\nprint(total)\n\n# Sample input: 3 -1 4 -5 2\n# Output:\n# [3, 4, 2]\n# 9",
+        "key_points": [
+          "map(int, input().split()) parses space-separated integers.",
+          "filter(is_positive, numbers) keeps strictly n > 0.",
+          "Convert filter() to a list before printing AND passing to reduce()."
+        ],
+        "game_explanations": {
+          "g1": "3, 4, and 2 are positive.",
+          "g2": "Saving `list(filter(...))` lets you reuse the values multiple times.",
+          "g3": "False! Pass the function object `int` without parentheses."
+        },
+        "voice_script": "Let's build a clean three-step pipeline using map, filter, and reduce! Step one: read the input line, split it, and use map(int, ...) to turn each piece into an integer. Step two: pass those numbers to filter(is_positive, numbers) to keep only values greater than zero. Notice we save it with list() so we can both print it and reuse it without exhausting the iterator! Step three: use reduce(add, positives, 0) from functools to sum them up. For 3, -1, 4, -5, 2, we get [3, 4, 2] and 9. Got it? Nice!",
+        "ssml": "<speak>Let's build a clean three-step pipeline using <prosody rate=\"92%\">map</prosody>, <prosody rate=\"92%\">filter</prosody>, and <prosody rate=\"92%\">reduce</prosody>! <break time=\"300ms\"/> Step one: read the input line, split it, and use map(int, ...) to turn each piece into an integer. <break time=\"300ms\"/> Step two: pass those numbers to filter(is_positive, numbers) to keep only values greater than zero. Notice we save it with <prosody rate=\"92%\">list()</prosody> so we can both print it and reuse it! <break time=\"300ms\"/> Step three: use reduce(add, positives, 0) from functools to sum them up. For 3, -1, 4, -5, 2, we get [3, 4, 2] and 9. Got it? Nice!</speak>",
+        "audio_file": "/audio/py-ch7-q9/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "तीनों Functional Python tools को 3 आसान कदमों में जोड़ो! Step 1: `numbers = list(map(int, input().split()))` strings को ints में बदलता है। Step 2: `positives = list(filter(is_positive, numbers))` सिर्फ़ `n > 0` रखता है (`[3, 4, 2]`)। Step 3: `total = reduce(add, positives)` उन्हें जोड़कर `9` देता है!",
+        "missing_basics": [
+          {
+            "term": "map/filter/reduce में बिना () के Function का नाम लिखें",
+            "explanation": "filter(is_positive, numbers) लिखें, filter(is_positive(), numbers) नहीं!"
+          }
+        ],
+        "real_life_example": "असली ETL data pipelines बिल्कुल इसी तरह data को साफ (`map`), जाँच (`filter`), और इकट्ठा (`reduce`) करती हैं।",
+        "funny_example": "`0` को positives से बाहर रखो (`n > 0`), और अगर आप `filter(...)` को print भी करना चाहते हो और `reduce` भी, तो `list(...)` लगाना मत भूलना—वरना iterator एक बार में खाली हो जाएगा!",
+        "exam_answer": "Program:\nfrom functools import reduce\n\ndef is_positive(n):\n    return n > 0\n\ndef add(a, b):\n    return a + b\n\nnumbers = list(map(int, input().split()))\npositives = list(filter(is_positive, numbers))\ntotal = reduce(add, positives, 0)\nprint(positives)\nprint(total)\n\n# Sample input: 3 -1 4 -5 2\n# Output:\n# [3, 4, 2]\n# 9",
+        "key_points": [
+          "map(int, input().split()) space से अलग किए गए integers पढ़ता है।",
+          "filter(is_positive, numbers) सिर्फ़ n > 0 रखता है।",
+          "Print और reduce() दोनों के लिए filter() को पहले list में बदलें।"
+        ],
+        "game_explanations": {
+          "g1": "3, 4, और 2 positive हैं।",
+          "g2": "`list(filter(...))` सहेजने से आप values को कई बार इस्तेमाल कर सकते हैं।",
+          "g3": "False! `int` function को बिना parentheses के लिखें।"
+        },
+        "voice_script": "चलो map, filter और reduce को जोड़कर एक पूरा pipeline बनाते हैं! पहला कदम: input को split करके `map(int, ...)` से सभी को integer बना लो। दूसरा कदम: `filter(is_positive, numbers)` से सिर्फ़ 0 से बड़े नंबर रखो। इसे `list()` में सेव करना ज़रूरी है ताकि हम इसे print भी कर सकें और आगे reduce में भी भेज सकें! तीसरा कदम: `reduce(add, positives, 0)` से सबको जोड़ दो। Input 3 -1 4 -5 2 के लिए मिलेगा [3, 4, 2] और 9। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>चलो <prosody rate=\"92%\">map</prosody>, <prosody rate=\"92%\">filter</prosody> और <prosody rate=\"92%\">reduce</prosody> को जोड़कर एक पूरा pipeline बनाते हैं! <break time=\"300ms\"/> पहला कदम: input को split करके map(int, ...) से सभी को integer बना लो। <break time=\"300ms\"/> दूसरा कदम: filter(is_positive, numbers) से सिर्फ़ 0 से बड़े नंबर रखो। इसे <prosody rate=\"92%\">list()</prosody> में सेव करना ज़रूरी है ताकि हम इसे print भी कर सकें और आगे reduce में भी भेज सकें! <break time=\"300ms\"/> तीसरा कदम: reduce(add, positives, 0) से सबको जोड़ दो। Input 3 -1 4 -5 2 के लिए मिलेगा [3, 4, 2] और 9। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch7-q9/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Teeno Functional Python tools ko ek clean 3-step pipeline mein chain karo! Step 1: `numbers = list(map(int, input().split()))` strings ko ints mein badalta hai. Step 2: `positives = list(filter(is_positive, numbers))` sirf `n > 0` rakhta hai (`[3, 4, 2]`). Step 3: `total = reduce(add, positives)` unka sum (`9`) nikalta hai!",
+        "missing_basics": [
+          {
+            "term": "map/filter/reduce ko Bina () ke Function Name Pass Karo",
+            "explanation": "filter(is_positive, numbers) likho, filter(is_positive(), numbers) NAHI!"
+          }
+        ],
+        "real_life_example": "Real-world ETL data pipelines bilkul aise hi streams ko clean (`map`), validate (`filter`), aur aggregate (`reduce`) karti hain.",
+        "funny_example": "`0` ko positives se bahar rakho (`n > 0`), aur `filter(...)` ke around `list(...)` lagana mat bhoolna agar usse print AUR reduce dono karna hai—exhausted iterator doosri baar empty hota hai!",
+        "exam_answer": "Program:\nfrom functools import reduce\n\ndef is_positive(n):\n    return n > 0\n\ndef add(a, b):\n    return a + b\n\nnumbers = list(map(int, input().split()))\npositives = list(filter(is_positive, numbers))\ntotal = reduce(add, positives, 0)\nprint(positives)\nprint(total)\n\n# Sample input: 3 -1 4 -5 2\n# Output:\n# [3, 4, 2]\n# 9",
+        "key_points": [
+          "map(int, input().split()) space-separated integers parse karta hai.",
+          "filter(is_positive, numbers) strictly n > 0 rakhta hai.",
+          "Print AUR reduce() dono ke liye filter() ko pehle list mein convert karo."
+        ],
+        "game_explanations": {
+          "g1": "3, 4, aur 2 positive hain.",
+          "g2": "`list(filter(...))` save karne se aap values ko multiple times reuse kar sakte ho.",
+          "g3": "False! Function object `int` ko bina parentheses ke pass karo."
+        },
+        "voice_script": "Chalo map, filter, aur reduce ko ek saath chain karte hain! Step 1: input ko split karke `map(int, ...)` se sabko integer mein badal do. Step 2: `filter(is_positive, numbers)` se sirf 0 se bade numbers rakho—aur isse `list()` mein save zaroor karna, taaki print bhi ho sake aur reduce mein bhi ja sake! Step 3: `reduce(add, positives, 0)` se sum nikal lo. Input 3 -1 4 -5 2 ke liye output aayega [3, 4, 2] aur 9. Samajh aaya? Badhiya!",
+        "ssml": "<speak>Chalo <prosody rate=\"92%\">map</prosody>, <prosody rate=\"92%\">filter</prosody>, aur <prosody rate=\"92%\">reduce</prosody> ko ek saath chain karte hain! <break time=\"300ms\"/> Step 1: input ko split karke map(int, ...) se sabko integer mein badal do. <break time=\"300ms\"/> Step 2: filter(is_positive, numbers) se sirf 0 se bade numbers rakho, aur isse <prosody rate=\"92%\">list()</prosody> mein save zaroor karna, taaki print bhi ho sake aur reduce mein bhi ja sake! <break time=\"300ms\"/> Step 3: reduce(add, positives, 0) se sum nikal lo. Input 3 -1 4 -5 2 ke liye output aayega [3, 4, 2] aur 9. Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/py-ch7-q9/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch7-q10",
@@ -518,7 +1295,9 @@
     "topic": "Tracing Nested map(), filter(), abs() & sum()",
     "order": 10,
     "marks": null,
-    "prerequisites": ["py-ch7-q9"],
+    "prerequisites": [
+      "py-ch7-q9"
+    ],
     "question": "Write the output and explain each print statement:\ndef cube(n): return n ** 3\ndef is_even(n): return n % 2 == 0\nvalues = [2, 3, -4, 5]\nprint(list(map(cube, values)))\nprint(list(filter(is_even, values)))\nprint(list(map(abs, values)))\nprint(sum(map(cube, filter(is_even, values))))\nprint(list(map(float, \"1 2.5 3\".split())))",
     "simple_explanation": "Trace all 5 lines carefully! Line 1 cubes `[2, 3, -4, 5]` -> `[8, 27, -64, 125]` (watch `(-4)^3 = -64`!). Line 2 keeps evens -> `[2, -4]`. Line 3 takes `abs()` -> `[2, 3, 4, 5]`. Line 4 reads **inside-out**: filter evens `[2, -4]`, cube them `[8, -64]`, then `sum` -> `8 + (-64) = -56`! Line 5 maps `float` over `['1', '2.5', '3']` -> `[1.0, 2.5, 3.0]`!",
     "missing_basics": [
@@ -540,7 +1319,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "What does `sum(map(cube, filter(is_even, [2, 3, -4, 5])))` evaluate to? _____",
-        "acceptable_answers": ["-56"],
+        "acceptable_answers": [
+          "-56"
+        ],
         "hint": "2^3 + (-4)^3 = 8 + (-64).",
         "explanation": "8 - 64 = -56."
       },
@@ -548,7 +1329,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "What does `list(map(float, \"1 2.5 3\".split()))` output?",
-        "options": ["[1, 2.5, 3]", "[1.0, 2.5, 3.0]", "['1.0', '2.5', '3.0']", "Error"],
+        "options": [
+          "[1, 2.5, 3]",
+          "[1.0, 2.5, 3.0]",
+          "['1.0', '2.5', '3.0']",
+          "Error"
+        ],
         "answer_index": 1,
         "explanation": "float('1') is 1.0 and float('3') is 3.0."
       },
@@ -563,7 +1349,84 @@
     "video_file": "",
     "video_title": "Tracing Nested map + filter + sum (-56)",
     "video_duration_seconds": 40,
-    "video_script": "Visual: [2, 3, -4, 5] passes through 5 prints, zooming in on sum(map(cube, filter(is_even, values))): [2,-4] -> [8,-64] -> -56.\nVoiceover: Let's trace 5 map/filter lines on `[2, 3, -4, 5]`! Line 1 cubes all items—watch `-4` cubed is `-64`! Line 2 filters evens: `[2, -4]`. Line 3 takes `abs`: `[2, 3, 4, 5]`. Line 4 reads inside-out: filter evens `[2, -4]`, cube them `[8, -64]`, then `sum` gives `-56`! Line 5 maps `float` over `'1 2.5 3'` -> `[1.0, 2.5, 3.0]`!"
+    "video_script": "Visual: [2, 3, -4, 5] passes through 5 prints, zooming in on sum(map(cube, filter(is_even, values))): [2,-4] -> [8,-64] -> -56.\nVoiceover: Let's trace 5 map/filter lines on `[2, 3, -4, 5]`! Line 1 cubes all items—watch `-4` cubed is `-64`! Line 2 filters evens: `[2, -4]`. Line 3 takes `abs`: `[2, 3, 4, 5]`. Line 4 reads inside-out: filter evens `[2, -4]`, cube them `[8, -64]`, then `sum` gives `-56`! Line 5 maps `float` over `'1 2.5 3'` -> `[1.0, 2.5, 3.0]`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Trace all 5 lines carefully! Line 1 cubes `[2, 3, -4, 5]` -> `[8, 27, -64, 125]` (watch `(-4)^3 = -64`!). Line 2 keeps evens -> `[2, -4]`. Line 3 takes `abs()` -> `[2, 3, 4, 5]`. Line 4 reads **inside-out**: filter evens `[2, -4]`, cube them `[8, -64]`, then `sum` -> `8 + (-64) = -56`! Line 5 maps `float` over `['1', '2.5', '3']` -> `[1.0, 2.5, 3.0]`!",
+        "missing_basics": [
+          {
+            "term": "Chaining filter Inside map Inside sum",
+            "explanation": "Evaluate nested calls from inside out: filter(is_even, values) -> [2, -4], map(cube, ...) -> [8, -64], sum(...) -> -56."
+          }
+        ],
+        "real_life_example": "Combining `sum(map(..., filter(...)))` computes filtered aggregations with zero intermediate lists in memory.",
+        "funny_example": "Watch `(-4) ** 3`: an ODD power keeps the minus sign (`-64`), so `8 + (-64)` is `-56`, NOT `+72`!",
+        "exam_answer": "Exact Output:\n[8, 27, -64, 125]\n[2, -4]\n[2, 3, 4, 5]\n-56\n[1.0, 2.5, 3.0]\n\nExplanation:\n1. Cubes each element (`(-4)**3 = -64`).\n2. Keeps even elements (`2, -4`).\n3. Applies built-in `abs()` to each element.\n4. Filters evens `[2, -4]`, cubes them `[8, -64]`, and sums: `8 + (-64) = -56`.\n5. Splits `\"1 2.5 3\"` and converts each token to `float`.",
+        "key_points": [
+          "(-4) ** 3 = -64 (negative base to odd power stays negative).",
+          "Read sum(map(cube, filter(is_even, values))) inside-out -> -56.",
+          "map(float, ...) turns '1' into 1.0."
+        ],
+        "game_explanations": {
+          "g1": "8 - 64 = -56.",
+          "g2": "float('1') is 1.0 and float('3') is 3.0.",
+          "g3": "True! -4 % 2 == 0."
+        },
+        "voice_script": "Let's trace all five print statements on values = [2, 3, -4, 5]! Line 1 cubes each item: [8, 27, -64, 125]—watch that minus 4 cubed stays negative 64! Line 2 filters evens: [2, -4]. Line 3 applies abs(), turning everything positive: [2, 3, 4, 5]. Line 4 looks scary, so read it from the inside out: filter evens gives [2, -4], cube them gives [8, -64], and sum adds them to -56! Line 5 maps float over '1 2.5 3', giving [1.0, 2.5, 3.0]. Got it? Awesome!",
+        "ssml": "<speak>Let's trace all five print statements on values = [2, 3, -4, 5]! <break time=\"300ms\"/> Line 1 cubes each item: [8, 27, -64, 125], watch that minus 4 cubed stays negative 64! Line 2 filters evens: [2, -4]. Line 3 applies <prosody rate=\"92%\">abs()</prosody>, turning everything positive: [2, 3, 4, 5]. <break time=\"300ms\"/> Line 4 looks scary, so read it from the <prosody rate=\"92%\">inside out</prosody>: filter evens gives [2, -4], cube them gives [8, -64], and sum adds them to -56! <break time=\"300ms\"/> Line 5 maps <prosody rate=\"92%\">float</prosody> over '1 2.5 3', giving [1.0, 2.5, 3.0]. Got it? Awesome!</speak>",
+        "audio_file": "/audio/py-ch7-q10/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "पाँचों लाइनों को ध्यान से trace करो! लाइन 1 `[2, 3, -4, 5]` का cube करती है -> `[8, 27, -64, 125]` (ध्यान रहे `(-4)^3 = -64`!)। लाइन 2 even संख्याएँ रखती है -> `[2, -4]`। लाइन 3 `abs()` लगाती है -> `[2, 3, 4, 5]`। लाइन 4 **अंदर से बाहर** पढ़ो: evens छानकर `[2, -4]`, उनका cube `[8, -64]`, फिर `sum` -> `8 + (-64) = -56`! लाइन 5 `['1', '2.5', '3']` पर `float` लगाती है -> `[1.0, 2.5, 3.0]`!",
+        "missing_basics": [
+          {
+            "term": "sum के अंदर map के अंदर filter",
+            "explanation": "Nested calls को अंदर से बाहर हल करो: filter(is_even, values) -> [2, -4], map(cube, ...) -> [8, -64], sum(...) -> -56."
+          }
+        ],
+        "real_life_example": "`sum(map(..., filter(...)))` जोड़ने से memory में कोई फालतू बीच की list बनाए बिना filtered जोड़ निकल जाता है।",
+        "funny_example": "`(-4) ** 3` पर ध्यान देना: विषम घात (odd power) minus का निशान रखती है (`-64`), इसलिए `8 + (-64)` `-56` होता है, `+72` नहीं!",
+        "exam_answer": "सटीक Output:\n[8, 27, -64, 125]\n[2, -4]\n[2, 3, 4, 5]\n-56\n[1.0, 2.5, 3.0]\n\nव्याख्या:\n1. हर element का cube (`(-4)**3 = -64`).\n2. Even elements रखता है (`2, -4`).\n3. हर element पर built-in `abs()` लगाता है।\n4. Evens `[2, -4]` छानकर cube `[8, -64]` करता है और जोड़ता है: `8 + (-64) = -56`.\n5. `\"1 2.5 3\"` को split करके हर हिस्से को `float` में बदलता है।",
+        "key_points": [
+          "(-4) ** 3 = -64 (negative की odd power negative ही रहती है)।",
+          "sum(map(cube, filter(is_even, values))) को अंदर से बाहर पढ़ें -> -56.",
+          "map(float, ...) '1' को 1.0 में बदल देता है।"
+        ],
+        "game_explanations": {
+          "g1": "8 - 64 = -56.",
+          "g2": "float('1') 1.0 होता है और float('3') 3.0 होता है।",
+          "g3": "True! -4 % 2 == 0."
+        },
+        "voice_script": "चलो `[2, 3, -4, 5]` पर पाँचों print लाइनों को trace करते हैं! पहली लाइन सबका cube करती है: `[8, 27, -64, 125]`—ध्यान रखना -4 का cube -64 होता है! दूसरी लाइन evens रखती है: `[2, -4]`। तीसरी लाइन `abs()` से सबको positive कर देती है: `[2, 3, 4, 5]`। चौथी लाइन को अंदर से बाहर पढ़ो: पहले evens `[2, -4]`, फिर cube `[8, -64]`, और फिर sum से मिला `-56`! पाँचवीं लाइन '1 2.5 3' को float में बदलती है: `[1.0, 2.5, 3.0]`। समझ आया? शाबाश!",
+        "ssml": "<speak>चलो [2, 3, -4, 5] पर पाँचों print लाइनों को trace करते हैं! <break time=\"300ms\"/> पहली लाइन सबका cube करती है: [8, 27, -64, 125], ध्यान रखना -4 का cube -64 होता है! दूसरी लाइन evens रखती है: [2, -4]। तीसरी लाइन <prosody rate=\"92%\">abs()</prosody> से सबको positive कर देती है: [2, 3, 4, 5]। <break time=\"300ms\"/> चौथी लाइन को <prosody rate=\"92%\">अंदर से बाहर</prosody> पढ़ो: पहले evens [2, -4], फिर cube [8, -64], और फिर sum से मिला -56! <break time=\"300ms\"/> पाँचवीं लाइन '1 2.5 3' को <prosody rate=\"92%\">float</prosody> में बदलती है: [1.0, 2.5, 3.0]। समझ आया? शाबाश!</speak>",
+        "audio_file": "/audio/py-ch7-q10/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Paanchon lines carefully trace karo! Line 1 `[2, 3, -4, 5]` ko cube karti hai -> `[8, 27, -64, 125]` (watch `(-4)^3 = -64`!). Line 2 evens rakhti hai -> `[2, -4]`. Line 3 `abs()` leti hai -> `[2, 3, 4, 5]`. Line 4 **inside-out** padho: evens filter karo `[2, -4]`, cube karo `[8, -64]`, phir `sum` -> `8 + (-64) = -56`! Line 5 `['1', '2.5', '3']` par `float` map karti hai -> `[1.0, 2.5, 3.0]`!",
+        "missing_basics": [
+          {
+            "term": "sum ke Andar map ke Andar filter",
+            "explanation": "Nested calls ko inside out evaluate karo: filter(is_even, values) -> [2, -4], map(cube, ...) -> [8, -64], sum(...) -> -56."
+          }
+        ],
+        "real_life_example": "`sum(map(..., filter(...)))` combine karne se memory mein bina intermediate lists banaye filtered aggregations compute hote hain.",
+        "funny_example": "`(-4) ** 3` par dhyan do: ODD power minus sign rakhti hai (`-64`), toh `8 + (-64)` `-56` hota hai, `+72` NAHI!",
+        "exam_answer": "Exact Output:\n[8, 27, -64, 125]\n[2, -4]\n[2, 3, 4, 5]\n-56\n[1.0, 2.5, 3.0]\n\nExplanation:\n1. Har element cube karta hai (`(-4)**3 = -64`).\n2. Even elements rakhta hai (`2, -4`).\n3. Har element par built-in `abs()` lagata hai.\n4. Evens `[2, -4]` filter karke cube `[8, -64]` karta hai aur sum: `8 + (-64) = -56`.\n5. `\"1 2.5 3\"` split karke har token ko `float` mein convert karta hai.",
+        "key_points": [
+          "(-4) ** 3 = -64 (negative base ki odd power negative rehti hai).",
+          "sum(map(cube, filter(is_even, values))) ko inside-out padho -> -56.",
+          "map(float, ...) '1' ko 1.0 mein badalta hai."
+        ],
+        "game_explanations": {
+          "g1": "8 - 64 = -56.",
+          "g2": "float('1') 1.0 hai aur float('3') 3.0 hai.",
+          "g3": "True! -4 % 2 == 0."
+        },
+        "voice_script": "Chalo `[2, 3, -4, 5]` par paanchon print lines trace karte hain! Line 1 sabko cube karti hai: `[8, 27, -64, 125]`—dhyan rakhna -4 ka cube -64 hota hai! Line 2 evens rakhti hai: `[2, -4]`. Line 3 `abs()` se sabko positive banati hai: `[2, 3, 4, 5]`. Line 4 ko inside-out padho: pehle evens `[2, -4]`, phir cube `[8, -64]`, aur sum se aaya `-56`! Line 5 `'1 2.5 3'` ko float mein convert karti hai: `[1.0, 2.5, 3.0]`. Samajh aaya? Bahut acche!",
+        "ssml": "<speak>Chalo [2, 3, -4, 5] par paanchon print lines trace karte hain! <break time=\"300ms\"/> Line 1 sabko cube karti hai: [8, 27, -64, 125], dhyan rakhna -4 ka cube -64 hota hai! Line 2 evens rakhti hai: [2, -4]. Line 3 <prosody rate=\"92%\">abs()</prosody> se sabko positive banati hai: [2, 3, 4, 5]. <break time=\"300ms\"/> Line 4 ko <prosody rate=\"92%\">inside-out</prosody> padho: pehle evens [2, -4], phir cube [8, -64], aur sum se aaya -56! <break time=\"300ms\"/> Line 5 '1 2.5 3' ko <prosody rate=\"92%\">float</prosody> mein convert karti hai: [1.0, 2.5, 3.0]. Samajh aaya? Bahut acche!</speak>",
+        "audio_file": "/audio/py-ch7-q10/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch7-q11",
@@ -573,7 +1436,9 @@
     "topic": "Using sum(nums) and len(nums)",
     "order": 11,
     "marks": null,
-    "prerequisites": ["py-ch4-q9"],
+    "prerequisites": [
+      "py-ch4-q9"
+    ],
     "question": "Predict the output of the following code:\nnums = [4, -3, 6, 1]\nprint(sum(nums) - len(nums))\na) 4\nb) 8\nc) 12\nd) 0",
     "simple_explanation": "Two super-common built-ins: `sum(nums)` adds all values (`4 + (-3) + 6 + 1 = 8`), and `len(nums)` counts how many items are in the list (`4`). Subtract: `8 - 4 = 4`!",
     "missing_basics": [
@@ -595,7 +1460,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "For `nums = [4, -3, 6, 1]`, what is `sum(nums) / len(nums)` (the average)? _____",
-        "acceptable_answers": ["2.0", "2"],
+        "acceptable_answers": [
+          "2.0",
+          "2"
+        ],
         "hint": "8 / 4.",
         "explanation": "8 / 4 = 2.0."
       },
@@ -610,7 +1478,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "What does `sum([])` return for an empty list?",
-        "options": ["None", "0", "Error", "[]"],
+        "options": [
+          "None",
+          "0",
+          "Error",
+          "[]"
+        ],
         "answer_index": 1,
         "explanation": "sum([]) safely returns 0 (though 0 / len([]) would raise ZeroDivisionError)."
       }
@@ -618,7 +1491,84 @@
     "video_file": "",
     "video_title": "sum(nums) - len(nums) Quick Trace",
     "video_duration_seconds": 25,
-    "video_script": "Visual: [4, -3, 6, 1] sums to 8, counts length 4, and subtracts 8 - 4 = 4.\nVoiceover: Quick 10-second check! `sum([4, -3, 6, 1])` is 4 minus 3 plus 6 plus 1 = 8. `len()` counts 4 items. 8 minus 4 equals 4!"
+    "video_script": "Visual: [4, -3, 6, 1] sums to 8, counts length 4, and subtracts 8 - 4 = 4.\nVoiceover: Quick 10-second check! `sum([4, -3, 6, 1])` is 4 minus 3 plus 6 plus 1 = 8. `len()` counts 4 items. 8 minus 4 equals 4!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Two super-common built-ins: `sum(nums)` adds all values (`4 + (-3) + 6 + 1 = 8`), and `len(nums)` counts how many items are in the list (`4`). Subtract: `8 - 4 = 4`!",
+        "missing_basics": [
+          {
+            "term": "sum() vs len()",
+            "explanation": "sum() adds numeric values; len() counts total elements."
+          }
+        ],
+        "real_life_example": "Computing averages always pairs these two: `average = sum(nums) / len(nums)`.",
+        "funny_example": "Careful not to drop the minus sign on `-3`—if you read `+3` by mistake, you'd get `14 - 4 = 10`!",
+        "exam_answer": "Correct Option: a) 4\n\nWorking:\n- sum([4, -3, 6, 1]) = 4 - 3 + 6 + 1 = 8\n- len([4, -3, 6, 1]) = 4\n- 8 - 4 = 4.",
+        "key_points": [
+          "sum(nums) = 8; len(nums) = 4.",
+          "8 - 4 = 4.",
+          "Average shortcut: sum(nums) / len(nums)."
+        ],
+        "game_explanations": {
+          "g1": "8 / 4 = 2.0.",
+          "g2": "False! len() counts all elements regardless of sign (4 elements).",
+          "g3": "sum([]) safely returns 0 (though 0 / len([]) would raise ZeroDivisionError)."
+        },
+        "voice_script": "Here's a quick, clean built-in check! We have nums = [4, -3, 6, 1]. First, sum(nums) adds all the numbers together: 4 minus 3 plus 6 plus 1, which equals 8. Next, len(nums) counts how many items are in the list—that's 4. Subtract them: 8 minus 4 gives 4! Got it? Nice and fast!",
+        "ssml": "<speak>Here's a quick, clean built-in check! <break time=\"300ms\"/> We have nums = [4, -3, 6, 1]. First, <prosody rate=\"92%\">sum(nums)</prosody> adds all the numbers together: 4 minus 3 plus 6 plus 1, which equals 8. <break time=\"300ms\"/> Next, <prosody rate=\"92%\">len(nums)</prosody> counts how many items are in the list, that's 4. Subtract them: 8 minus 4 gives 4! Got it? Nice and fast!</speak>",
+        "audio_file": "/audio/py-ch7-q11/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "दो बहुत आम built-in functions: `sum(nums)` सारी values जोड़ता है (`4 + (-3) + 6 + 1 = 8`), और `len(nums)` list में कुल items गिनता है (`4`)। घटाने पर: `8 - 4 = 4`!",
+        "missing_basics": [
+          {
+            "term": "sum() बनाम len()",
+            "explanation": "sum() संख्याओं को जोड़ता है; len() कुल elements गिनता है।"
+          }
+        ],
+        "real_life_example": "Average निकालने में हमेशा ये दोनों साथ आते हैं: `average = sum(nums) / len(nums)`।",
+        "funny_example": "ध्यान से `-3` का minus मत छोड़ देना—अगर गलती से `+3` पढ़ लिया, तो `14 - 4 = 10` आ जाएगा!",
+        "exam_answer": "सही विकल्प: a) 4\n\nतरीका:\n- sum([4, -3, 6, 1]) = 4 - 3 + 6 + 1 = 8\n- len([4, -3, 6, 1]) = 4\n- 8 - 4 = 4.",
+        "key_points": [
+          "sum(nums) = 8; len(nums) = 4.",
+          "8 - 4 = 4.",
+          "Average shortcut: sum(nums) / len(nums)."
+        ],
+        "game_explanations": {
+          "g1": "8 / 4 = 2.0.",
+          "g2": "False! len() निशान देखे बिना सारे elements गिनता है (4 elements)।",
+          "g3": "sum([]) बिना error के 0 लौटाता है (हालांकि 0 / len([]) से ZeroDivisionError आएगा)।"
+        },
+        "voice_script": "चलो एक झटपट built-in check करते हैं! हमारे पास है nums = [4, -3, 6, 1]। पहले `sum(nums)` सबको जोड़ता है: 4 माइनस 3 प्लस 6 प्लस 1, यानी 8। फिर `len(nums)` गिनता है कि list में कितने items हैं—यानी 4। अब 8 में से 4 घटा दो, जवाब आया 4! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>चलो एक झटपट built-in check करते हैं! <break time=\"300ms\"/> हमारे पास है nums = [4, -3, 6, 1]। पहले <prosody rate=\"92%\">sum(nums)</prosody> सबको जोड़ता है: 4 माइनस 3 प्लस 6 प्लस 1, यानी 8। <break time=\"300ms\"/> फिर <prosody rate=\"92%\">len(nums)</prosody> गिनता है कि list में कितने items हैं, यानी 4। अब 8 में से 4 घटा दो, जवाब आया 4! समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch7-q11/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Do super-common built-ins: `sum(nums)` saari values add karta hai (`4 + (-3) + 6 + 1 = 8`), aur `len(nums)` list mein total items count karta hai (`4`). Subtract karo: `8 - 4 = 4`!",
+        "missing_basics": [
+          {
+            "term": "sum() vs len()",
+            "explanation": "sum() numeric values add karta hai; len() total elements count karta hai."
+          }
+        ],
+        "real_life_example": "Average nikalne mein hamesha yeh dono pair hote hain: `average = sum(nums) / len(nums)`.",
+        "funny_example": "Dhyan se `-3` ka minus sign mat chhodna—agar galti se `+3` padh liya, toh `14 - 4 = 10` aa jaayega!",
+        "exam_answer": "Correct Option: a) 4\n\nWorking:\n- sum([4, -3, 6, 1]) = 4 - 3 + 6 + 1 = 8\n- len([4, -3, 6, 1]) = 4\n- 8 - 4 = 4.",
+        "key_points": [
+          "sum(nums) = 8; len(nums) = 4.",
+          "8 - 4 = 4.",
+          "Average shortcut: sum(nums) / len(nums)."
+        ],
+        "game_explanations": {
+          "g1": "8 / 4 = 2.0.",
+          "g2": "False! len() sign dekhe bina saare elements count karta hai (4 elements).",
+          "g3": "sum([]) safely 0 return karta hai (halanki 0 / len([]) ZeroDivisionError dega)."
+        },
+        "voice_script": "Chalo ek quick built-in check karte hain! Humare paas hai nums = [4, -3, 6, 1]. Pehle `sum(nums)` sabko add karta hai: 4 minus 3 plus 6 plus 1, matlab 8. Phir `len(nums)` list ke total items count karta hai, jo hai 4. Ab 8 minus 4 hota hai 4! Samajh aaya? Nice!",
+        "ssml": "<speak>Chalo ek quick built-in check karte hain! <break time=\"300ms\"/> Humare paas hai nums = [4, -3, 6, 1]. Pehle <prosody rate=\"92%\">sum(nums)</prosody> sabko add karta hai: 4 minus 3 plus 6 plus 1, matlab 8. <break time=\"300ms\"/> Phir <prosody rate=\"92%\">len(nums)</prosody> list ke total items count karta hai, jo hai 4. Ab 8 minus 4 hota hai 4! Samajh aaya? Nice!</speak>",
+        "audio_file": "/audio/py-ch7-q11/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch7-q12",
@@ -628,7 +1578,9 @@
     "topic": "Truthiness With any([0, 0, 2, 0])",
     "order": 12,
     "marks": null,
-    "prerequisites": ["py-ch1-q2"],
+    "prerequisites": [
+      "py-ch1-q2"
+    ],
     "question": "Predict the output of the following code:\nprint(any([0, 0, 2, 0]))\na) True\nb) False\nc) 0\nd) Error",
     "simple_explanation": "`any(...)` asks: 'Is **AT LEAST ONE** item in this list truthy?' In Python, `0`, `0.0`, `\"\"`, `[]`, `None`, and `False` are **falsy**; every non-zero number (like `2`) is **truthy**! Because `2` is truthy, `any([0, 0, 2, 0])` immediately returns `True`!",
     "missing_basics": [
@@ -650,7 +1602,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "What does `all([0, 0, 2, 0])` return instead?",
-        "options": ["True", "False", "2", "0"],
+        "options": [
+          "True",
+          "False",
+          "2",
+          "0"
+        ],
         "answer_index": 1,
         "explanation": "all() requires EVERY item to be truthy, and 0 is falsy -> False."
       },
@@ -665,7 +1622,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "What does `any([\"\", 0, None])` return? _____",
-        "acceptable_answers": ["False"],
+        "acceptable_answers": [
+          "False"
+        ],
         "hint": "All three items are falsy.",
         "explanation": "No truthy item exists, so any() returns False."
       }
@@ -673,7 +1632,84 @@
     "video_file": "",
     "video_title": "any([0, 0, 2, 0]) & Python Truthiness",
     "video_duration_seconds": 30,
-    "video_script": "Visual: [0, 0, 2, 0] scans left to right: falsy, falsy, 2 lights up green -> any() returns True!\nVoiceover: What does `any([0, 0, 2, 0])` print? Remember Python truthiness: 0, empty strings, empty lists, and None are falsy, while any non-zero number like 2 is truthy! `any()` only needs ONE truthy value to return `True`—and since 2 is truthy, output is `True`!"
+    "video_script": "Visual: [0, 0, 2, 0] scans left to right: falsy, falsy, 2 lights up green -> any() returns True!\nVoiceover: What does `any([0, 0, 2, 0])` print? Remember Python truthiness: 0, empty strings, empty lists, and None are falsy, while any non-zero number like 2 is truthy! `any()` only needs ONE truthy value to return `True`—and since 2 is truthy, output is `True`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`any(...)` asks: 'Is **AT LEAST ONE** item in this list truthy?' In Python, `0`, `0.0`, `\"\"`, `[]`, `None`, and `False` are **falsy**; every non-zero number (like `2`) is **truthy**! Because `2` is truthy, `any([0, 0, 2, 0])` immediately returns `True`!",
+        "missing_basics": [
+          {
+            "term": "Truthy vs Falsy in Python",
+            "explanation": "Falsy values: False, None, 0, 0.0, '', [], (), {}, set(). Almost everything else (including 2 or -5) is Truthy!"
+          }
+        ],
+        "real_life_example": "Checking if any sensor triggered (`any(alerts)`), any checkbox is ticked, or any error occurred uses `any()` in one readable line.",
+        "funny_example": "Think of `any()` as a lenient parent: as long as EVEN ONE kid (`2`) passes, `any()` yells `True`!",
+        "exam_answer": "Correct Option: a) True\n\nExplanation:\n- `any(iterable)` returns `True` if at least one element is truthy (evaluates to True in a boolean context).\n- `0` is falsy, but `2` is non-zero (truthy), so `any([0, 0, 2, 0])` returns `True`.",
+        "key_points": [
+          "any() returns a bool (True or False), never the value 2 itself.",
+          "0 is falsy; any non-zero number (even negative) is truthy.",
+          "Because 2 is truthy, any([0, 0, 2, 0]) returns True."
+        ],
+        "game_explanations": {
+          "g1": "all() requires EVERY item to be truthy, and 0 is falsy -> False.",
+          "g2": "False! Only 0 (and 0.0) is falsy among numbers; -5 is truthy.",
+          "g3": "No truthy item exists, so any() returns False."
+        },
+        "voice_script": "Let's see how Python's any() function works with truthy and falsy values! In Python, zero, empty strings, empty lists, None, and False are all falsy. Every non-zero number, like 2, is truthy! Now any([0, 0, 2, 0]) simply asks: is at least one item here truthy? Since 2 is truthy, any() immediately returns True—not 2, always a boolean True or False! Got it? Great!",
+        "ssml": "<speak>Let's see how Python's <prosody rate=\"92%\">any()</prosody> function works with <prosody rate=\"92%\">truthy and falsy</prosody> values! <break time=\"300ms\"/> In Python, zero, empty strings, empty lists, None, and False are all falsy. Every non-zero number, like 2, is truthy! <break time=\"300ms\"/> Now any([0, 0, 2, 0]) simply asks: is at least one item here truthy? Since 2 is truthy, any() immediately returns <prosody rate=\"92%\">True</prosody>, not 2, always a boolean True or False! Got it? Great!</speak>",
+        "audio_file": "/audio/py-ch7-q12/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`any(...)` पूछता है: 'क्या इस list में **कम से कम एक** item truthy है?' Python में `0`, `0.0`, `\"\"`, `[]`, `None`, और `False` **falsy** होते हैं; कोई भी non-zero संख्या (जैसे `2`) **truthy** होती है! चूँकि `2` truthy है, `any([0, 0, 2, 0])` तुरंत `True` लौटाता है!",
+        "missing_basics": [
+          {
+            "term": "Python में Truthy बनाम Falsy",
+            "explanation": "Falsy values: False, None, 0, 0.0, '', [], (), {}, set(). बाकी लगभग सब कुछ (जैसे 2 या -5) Truthy होता है!"
+          }
+        ],
+        "real_life_example": "कोई sensor चला या नहीं (`any(alerts)`), कोई checkbox चुना गया या नहीं, ये सब `any()` से एक लाइन में पता चल जाता है।",
+        "funny_example": "`any()` को एक नरम माता-पिता समझो: अगर एक भी बच्चा (`2`) पास हो जाए, तो `any()` खुश होकर `True` बोल देता है!",
+        "exam_answer": "सही विकल्प: a) True\n\nव्याख्या:\n- `any(iterable)` `True` लौटाता है अगर कम से कम एक element truthy हो।\n- `0` falsy है, लेकिन `2` non-zero (truthy) है, इसलिए `any([0, 0, 2, 0])` `True` लौटाता है।",
+        "key_points": [
+          "any() हमेशा bool (True या False) लौटाता है, 2 खुद नहीं।",
+          "0 falsy है; कोई भी non-zero संख्या (चाहे negative हो) truthy होती है।",
+          "2 के truthy होने से any([0, 0, 2, 0]) True देता है।"
+        ],
+        "game_explanations": {
+          "g1": "all() में हर item का truthy होना ज़रूरी है, और 0 falsy है -> False.",
+          "g2": "False! संख्याओं में सिर्फ़ 0 (और 0.0) falsy है; -5 truthy है।",
+          "g3": "कोई truthy item नहीं है, इसलिए any() False लौटाता है।"
+        },
+        "voice_script": "देखो `any([0, 0, 2, 0])` क्या देता है! Python में 0, खाली string, खाली list, None और False सब falsy माने जाते हैं, जबकि 0 के अलावा कोई भी नंबर—जैसे 2—truthy होता है। अब `any()` बस इतना पूछता है: क्या कम से कम एक item truthy है? यहाँ 2 truthy है, इसलिए `any()` तुरंत `True` लौटा देता है। ध्यान रहे यह 2 नहीं, हमेशा True या False लौटाता है! समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो <prosody rate=\"92%\">any([0, 0, 2, 0])</prosody> क्या देता है! <break time=\"300ms\"/> Python में 0, खाली string, खाली list, None और False सब <prosody rate=\"92%\">falsy</prosody> माने जाते हैं, जबकि 0 के अलावा कोई भी नंबर, जैसे 2, <prosody rate=\"92%\">truthy</prosody> होता है। <break time=\"300ms\"/> अब any() बस इतना पूछता है: क्या कम से कम एक item truthy है? यहाँ 2 truthy है, इसलिए any() तुरंत <prosody rate=\"92%\">True</prosody> लौटा देता है। समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch7-q12/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`any(...)` poochta hai: 'Kya is list mein **AT LEAST ONE** item truthy hai?' Python mein `0`, `0.0`, `\"\"`, `[]`, `None`, aur `False` **falsy** hote hain; koi bhi non-zero number (jaise `2`) **truthy** hota hai! Kyunki `2` truthy hai, `any([0, 0, 2, 0])` turant `True` return karta hai!",
+        "missing_basics": [
+          {
+            "term": "Python mein Truthy vs Falsy",
+            "explanation": "Falsy values: False, None, 0, 0.0, '', [], (), {}, set(). Baaki lagbhag sab kuch (including 2 ya -5) Truthy hota hai!"
+          }
+        ],
+        "real_life_example": "Koi sensor trigger hua (`any(alerts)`), koi checkbox ticked hai, ya koi error aaya—yeh sab `any()` se ek line mein check hota hai.",
+        "funny_example": "`any()` ko ek lenient parent samjho: agar EK BHI kid (`2`) pass ho jaaye, toh `any()` `True` bol deta hai!",
+        "exam_answer": "Correct Option: a) True\n\nExplanation:\n- `any(iterable)` `True` return karta hai agar kam se kam ek element truthy ho.\n- `0` falsy hai, par `2` non-zero (truthy) hai, isliye `any([0, 0, 2, 0])` `True` return karta hai.",
+        "key_points": [
+          "any() bool (True ya False) return karta hai, kabhi value 2 khud nahi.",
+          "0 falsy hai; koi bhi non-zero number (even negative) truthy hai.",
+          "2 truthy hone ki wajah se any([0, 0, 2, 0]) True return karta hai."
+        ],
+        "game_explanations": {
+          "g1": "all() ko HAR item truthy chahiye, aur 0 falsy hai -> False.",
+          "g2": "False! Numbers mein sirf 0 (aur 0.0) falsy hai; -5 truthy hai.",
+          "g3": "Koi truthy item nahi hai, isliye any() False return karta hai."
+        },
+        "voice_script": "Dekho `any([0, 0, 2, 0])` kaise kaam karta hai! Python mein 0, empty string, empty list, None, aur False sab falsy hote hain, jabki koi bhi non-zero number, jaise 2, truthy hota hai. `any()` bas itna poochta hai: kya kam se kam EK item truthy hai? Kyunki 2 truthy hai, `any()` turant `True` return karta hai—2 nahi, hamesha True ya False! Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho <prosody rate=\"92%\">any([0, 0, 2, 0])</prosody> kaise kaam karta hai! <break time=\"300ms\"/> Python mein 0, empty string, empty list, None, aur False sab <prosody rate=\"92%\">falsy</prosody> hote hain, jabki koi bhi non-zero number, jaise 2, <prosody rate=\"92%\">truthy</prosody> hota hai. <break time=\"300ms\"/> any() bas itna poochta hai: kya kam se kam ek item truthy hai? Kyunki 2 truthy hai, any() turant <prosody rate=\"92%\">True</prosody> return karta hai. Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/py-ch7-q12/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch7-q13",
@@ -683,7 +1719,10 @@
     "topic": "Sentence Tools: len(), reversed() & enumerate(words, 1)",
     "order": 13,
     "marks": null,
-    "prerequisites": ["py-ch3-q6", "py-ch7-q11"],
+    "prerequisites": [
+      "py-ch3-q6",
+      "py-ch7-q11"
+    ],
     "question": "Write a Python program that reads a sentence and displays the number of words, the words in reverse order, and each word with its position starting from 1, using len(), reversed(), and enumerate(). Show output for `I love Python`.",
     "simple_explanation": "Split the sentence first: `words = sentence.split()` (`['I', 'love', 'Python']`). Word count = `len(words)` (`3`). Reverse words = `' '.join(reversed(words))` (`Python love I`). Numbered list starting at 1 = `for pos, w in enumerate(words, 1):` (`1 : I`, `2 : love`, `3 : Python`)—no manual `i += 1` counter needed!",
     "missing_basics": [
@@ -705,7 +1744,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "To make `enumerate(words, _____)` start counting at 1 instead of 0, pass what second argument?",
-        "acceptable_answers": ["1", "start=1"],
+        "acceptable_answers": [
+          "1",
+          "start=1"
+        ],
         "hint": "Starting index.",
         "explanation": "enumerate(words, 1) starts at 1."
       },
@@ -713,7 +1755,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "What does `\" \".join(reversed(\"I love Python\".split()))` produce?",
-        "options": ["nohtyP evol I", "Python love I", "['Python', 'love', 'I']", "I love Python"],
+        "options": [
+          "nohtyP evol I",
+          "Python love I",
+          "['Python', 'love', 'I']",
+          "I love Python"
+        ],
         "answer_index": 1,
         "explanation": "It reverses the word list and joins with spaces: 'Python love I'."
       },
@@ -728,7 +1775,84 @@
     "video_file": "",
     "video_title": "len(), reversed() & enumerate(words, 1)",
     "video_duration_seconds": 35,
-    "video_script": "Visual: 'I love Python' splits into ['I','love','Python'] -> len 3 -> 'Python love I' -> enumerate(words, 1) prints 1:I, 2:love, 3:Python.\nVoiceover: Three super clean built-ins on 'I love Python'! Split into `words = sentence.split()`. `len(words)` gives 3 words. `' '.join(reversed(words))` flips word order to 'Python love I'. And `for pos, w in enumerate(words, 1):` gives 1 : I, 2 : love, 3 : Python—passing `1` starts numbering at 1 automatically!"
+    "video_script": "Visual: 'I love Python' splits into ['I','love','Python'] -> len 3 -> 'Python love I' -> enumerate(words, 1) prints 1:I, 2:love, 3:Python.\nVoiceover: Three super clean built-ins on 'I love Python'! Split into `words = sentence.split()`. `len(words)` gives 3 words. `' '.join(reversed(words))` flips word order to 'Python love I'. And `for pos, w in enumerate(words, 1):` gives 1 : I, 2 : love, 3 : Python—passing `1` starts numbering at 1 automatically!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Split the sentence first: `words = sentence.split()` (`['I', 'love', 'Python']`). Word count = `len(words)` (`3`). Reverse words = `' '.join(reversed(words))` (`Python love I`). Numbered list starting at 1 = `for pos, w in enumerate(words, 1):` (`1 : I`, `2 : love`, `3 : Python`)—no manual `i += 1` counter needed!",
+        "missing_basics": [
+          {
+            "term": "enumerate(iterable, start=1)",
+            "explanation": "By default enumerate() starts counting at 0; passing 1 as the second argument starts numbering cleanly at 1."
+          }
+        ],
+        "real_life_example": "Displaying numbered search results or leaderboard rows with `enumerate(items, 1)` is a core Python idiom.",
+        "funny_example": "Passing `1` to `enumerate(words, 1)` saves you from the classic human-vs-programmer numbering clash where item #1 gets printed as `0 : I`!",
+        "exam_answer": "Program:\nsentence = input(\"Enter sentence: \")\nwords = sentence.split()\nprint(len(words))\nprint(\" \".join(reversed(words)))\nfor pos, word in enumerate(words, 1):\n    print(pos, \":\", word)\n\n# Output for \"I love Python\":\n# 3\n# Python love I\n# 1 : I\n# 2 : love\n# 3 : Python",
+        "key_points": [
+          "split() breaks sentence into a list of words; len(words) counts them (3).",
+          "\" \".join(reversed(words)) reverses word order without reversing letters inside words.",
+          "enumerate(words, 1) yields (1, 'I'), (2, 'love'), (3, 'Python')."
+        ],
+        "game_explanations": {
+          "g1": "enumerate(words, 1) starts at 1.",
+          "g2": "It reverses the word list and joins with spaces: 'Python love I'.",
+          "g3": "True! enumerate yields (index, item) pairs automatically."
+        },
+        "voice_script": "Let's see three super handy built-ins working together on 'I love Python'! First, we split the sentence into a list of words: ['I', 'love', 'Python']. Calling len(words) gives 3. Next, ' '.join(reversed(words)) flips the word order to 'Python love I' without scrambling the letters inside any word. Finally, for pos, word in enumerate(words, 1) gives us 1 : I, 2 : love, 3 : Python. Passing 1 as the second argument starts the count at 1 instead of 0! Got it? Nice!",
+        "ssml": "<speak>Let's see three super handy built-ins working together on 'I love Python'! <break time=\"300ms\"/> First, we split the sentence into a list of words: ['I', 'love', 'Python']. Calling <prosody rate=\"92%\">len(words)</prosody> gives 3. <break time=\"300ms\"/> Next, ' '.join(<prosody rate=\"92%\">reversed(words)</prosody>) flips the word order to 'Python love I' without scrambling the letters inside any word. <break time=\"300ms\"/> Finally, <prosody rate=\"92%\">enumerate(words, 1)</prosody> gives us 1 : I, 2 : love, 3 : Python. Passing 1 starts the count at 1 instead of 0! Got it? Nice!</speak>",
+        "audio_file": "/audio/py-ch7-q13/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "पहले sentence को तोड़ो: `words = sentence.split()` (`['I', 'love', 'Python']`)। शब्दों की गिनती = `len(words)` (`3`)। उल्टे क्रम में शब्द = `' '.join(reversed(words))` (`Python love I`)। 1 से शुरू होने वाली गिनती = `for pos, w in enumerate(words, 1):` (`1 : I`, `2 : love`, `3 : Python`)—अलग से `i += 1` चलाने की ज़रूरत नहीं!",
+        "missing_basics": [
+          {
+            "term": "enumerate(iterable, start=1)",
+            "explanation": "Default रूप से enumerate() गिनती 0 से शुरू करता है; दूसरा argument 1 देने पर गिनती साफ-सुथरे तरीके से 1 से शुरू होती है।"
+          }
+        ],
+        "real_life_example": "Numbered search results या leaderboard दिखाने के लिए `enumerate(items, 1)` Python का एक मुख्य तरीका है।",
+        "funny_example": "`enumerate(words, 1)` में `1` देने से आप उस आम उलझन से बच जाते हैं जहाँ पहला item `0 : I` छप जाता है!",
+        "exam_answer": "Program:\nsentence = input(\"Enter sentence: \")\nwords = sentence.split()\nprint(len(words))\nprint(\" \".join(reversed(words)))\nfor pos, word in enumerate(words, 1):\n    print(pos, \":\", word)\n\n# \"I love Python\" का Output:\n# 3\n# Python love I\n# 1 : I\n# 2 : love\n# 3 : Python",
+        "key_points": [
+          "split() वाक्य को शब्दों की list में तोड़ता है; len(words) उन्हें गिनता है (3)।",
+          "\" \".join(reversed(words)) शब्दों के अंदर के अक्षर पलटे बिना शब्दों का क्रम पलटता है।",
+          "enumerate(words, 1) (1, 'I'), (2, 'love'), (3, 'Python') देता है।"
+        ],
+        "game_explanations": {
+          "g1": "enumerate(words, 1) 1 से शुरू होता है।",
+          "g2": "यह शब्दों की list को उल्टा करके space से जोड़ता है: 'Python love I' ।",
+          "g3": "True! enumerate अपने आप (index, item) pairs देता है।"
+        },
+        "voice_script": "चलो 'I love Python' पर तीन बहुत काम के built-in functions देखते हैं! पहले `sentence.split()` से शब्दों की list बनी। `len(words)` ने बताया कि 3 शब्द हैं। फिर `' '.join(reversed(words))` ने अक्षर पलटे बिना शब्दों का क्रम पलटकर `'Python love I'` बना दिया। और आखिर में `enumerate(words, 1)` ने अपने आप `1 : I`, `2 : love`, `3 : Python` print कर दिया—यहाँ `1` देने से गिनती 0 के बजाय 1 से शुरू होती है! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>चलो 'I love Python' पर तीन बहुत काम के built-in functions देखते हैं! <break time=\"300ms\"/> पहले sentence.split() से शब्दों की list बनी। <prosody rate=\"92%\">len(words)</prosody> ने बताया कि 3 शब्द हैं। <break time=\"300ms\"/> फिर ' '.join(<prosody rate=\"92%\">reversed(words)</prosody>) ने अक्षर पलटे बिना शब्दों का क्रम पलटकर 'Python love I' बना दिया। <break time=\"300ms\"/> और आखिर में <prosody rate=\"92%\">enumerate(words, 1)</prosody> ने अपने आप 1 : I, 2 : love, 3 : Python print कर दिया। यहाँ 1 देने से गिनती 0 के बजाय 1 से शुरू होती है! समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch7-q13/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Pehle sentence split karo: `words = sentence.split()` (`['I', 'love', 'Python']`). Word count = `len(words)` (`3`). Reverse words = `' '.join(reversed(words))` (`Python love I`). 1 se start hone wali numbered list = `for pos, w in enumerate(words, 1):` (`1 : I`, `2 : love`, `3 : Python`)—manual `i += 1` counter ki zaroorat nahi!",
+        "missing_basics": [
+          {
+            "term": "enumerate(iterable, start=1)",
+            "explanation": "Default mein enumerate() 0 se count start karta hai; second argument 1 pass karne par numbering cleanly 1 se start hoti hai."
+          }
+        ],
+        "real_life_example": "Numbered search results ya leaderboard rows dikhane ke liye `enumerate(items, 1)` ek core Python idiom hai.",
+        "funny_example": "`enumerate(words, 1)` mein `1` pass karne se aap us classic clash se bach jaate ho jahan item #1 `0 : I` print hota hai!",
+        "exam_answer": "Program:\nsentence = input(\"Enter sentence: \")\nwords = sentence.split()\nprint(len(words))\nprint(\" \".join(reversed(words)))\nfor pos, word in enumerate(words, 1):\n    print(pos, \":\", word)\n\n# Output for \"I love Python\":\n# 3\n# Python love I\n# 1 : I\n# 2 : love\n# 3 : Python",
+        "key_points": [
+          "split() sentence ko words ki list mein todta hai; len(words) unhe count karta hai (3).",
+          "\" \".join(reversed(words)) letters reverse kiye bina word order reverse karta hai.",
+          "enumerate(words, 1) (1, 'I'), (2, 'love'), (3, 'Python') yield karta hai."
+        ],
+        "game_explanations": {
+          "g1": "enumerate(words, 1) 1 se start hota hai.",
+          "g2": "Yeh word list ko reverse karke spaces se join karta hai: 'Python love I'.",
+          "g3": "True! enumerate automatically (index, item) pairs yield karta hai."
+        },
+        "voice_script": "Chalo 'I love Python' par teen super clean built-ins dekhte hain! Pehle `sentence.split()` se words ki list banayi. `len(words)` ne 3 diya. Phir `' '.join(reversed(words))` ne letters ulte kiye bina word order flip kar diya: `'Python love I'`. Aur last mein `enumerate(words, 1)` ne print kiya `1 : I`, `2 : love`, `3 : Python`—yahan `1` pass karne se counting 0 ke bajaye 1 se start hoti hai! Samajh aaya? Nice!",
+        "ssml": "<speak>Chalo 'I love Python' par teen super clean built-ins dekhte hain! <break time=\"300ms\"/> Pehle sentence.split() se words ki list banayi. <prosody rate=\"92%\">len(words)</prosody> ne 3 diya. <break time=\"300ms\"/> Phir ' '.join(<prosody rate=\"92%\">reversed(words)</prosody>) ne letters ulte kiye bina word order flip kar diya: 'Python love I'. <break time=\"300ms\"/> Aur last mein <prosody rate=\"92%\">enumerate(words, 1)</prosody> ne print kiya 1 : I, 2 : love, 3 : Python. Yahan 1 pass karne se counting 0 ke bajaye 1 se start hoti hai! Samajh aaya? Nice!</speak>",
+        "audio_file": "/audio/py-ch7-q13/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch7-q14",
@@ -738,7 +1862,9 @@
     "topic": "all() vs any() & Empty Sequence Edge Case",
     "order": 14,
     "marks": null,
-    "prerequisites": ["py-ch7-q12"],
+    "prerequisites": [
+      "py-ch7-q12"
+    ],
     "question": "Explain the built-in functions all() and any() with examples. State what each returns for an empty sequence.",
     "simple_explanation": "`all(seq)` returns `True` if **EVERY** item is truthy (or no item is falsy); `any(seq)` returns `True` if **AT LEAST ONE** item is truthy! Now watch the famous empty-list surprise: `any([])` is **`False`** (there is no true item), whereas **`all([])` is `True`** (vacuous truth: there is NO false item inside an empty list)!",
     "missing_basics": [
@@ -760,7 +1886,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In Python, `all([])` returns _____.",
-        "acceptable_answers": ["True"],
+        "acceptable_answers": [
+          "True"
+        ],
         "hint": "Vacuous truth: zero falsy items exist.",
         "explanation": "all([]) evaluates to True."
       },
@@ -768,7 +1896,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "In Python, `any([])` returns _____.",
-        "acceptable_answers": ["False"],
+        "acceptable_answers": [
+          "False"
+        ],
         "hint": "Zero truthy items exist.",
         "explanation": "any([]) evaluates to False."
       },
@@ -783,7 +1913,84 @@
     "video_file": "",
     "video_title": "Why all([]) Is True & any([]) Is False",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Checkers scan [1, True, 'hi'] -> all() True; [0, '', None] -> any() False; empty [] shows all([])=True and any([])=False.\nVoiceover: Exam favourite! `all()` checks if EVERY item is truthy; `any()` checks if AT LEAST ONE item is truthy. Now here's the surprise edge case: what do they return on an EMPTY list `[]`? `any([])` is `False`—because zero truthy items exist. But `all([])` is `True`! Why? Because `all()` asks 'is anything false?'—and in an empty list, nothing is false!"
+    "video_script": "Visual: Checkers scan [1, True, 'hi'] -> all() True; [0, '', None] -> any() False; empty [] shows all([])=True and any([])=False.\nVoiceover: Exam favourite! `all()` checks if EVERY item is truthy; `any()` checks if AT LEAST ONE item is truthy. Now here's the surprise edge case: what do they return on an EMPTY list `[]`? `any([])` is `False`—because zero truthy items exist. But `all([])` is `True`! Why? Because `all()` asks 'is anything false?'—and in an empty list, nothing is false!",
+    "languages": {
+      "en": {
+        "simple_explanation": "`all(seq)` returns `True` if **EVERY** item is truthy (or no item is falsy); `any(seq)` returns `True` if **AT LEAST ONE** item is truthy! Now watch the famous empty-list surprise: `any([])` is **`False`** (there is no true item), whereas **`all([])` is `True`** (vacuous truth: there is NO false item inside an empty list)!",
+        "missing_basics": [
+          {
+            "term": "Why all([]) Is True (Vacuous Truth)",
+            "explanation": "all(seq) only returns False when it finds a falsy element. An empty sequence has zero falsy elements, so all([]) returns True!"
+          }
+        ],
+        "real_life_example": "Checking `all(req_fields)` validates a whole form at once—and knowing `all([]) == True` reminds developers to check non-empty lists first when required!",
+        "funny_example": "Ask 'Did ALL dragons in this empty room pass the test?' Since there are zero failing dragons in the room, Python logically says `all([]) -> True`!",
+        "exam_answer": "Comparison:\n- all(iterable): Returns True if all elements are truthy (or if the iterable is empty).\n- any(iterable): Returns True if at least one element is truthy; False if all are falsy or empty.\n\nEmpty Sequence Result:\n- all([]) -> True  (no falsy item exists — vacuous truth)\n- any([]) -> False (no truthy item exists)\n\nExamples:\nprint(all([True, 1, \"hi\"]))  # True\nprint(all([True, 0, \"hi\"]))  # False\nprint(any([0, \"\", None]))     # False\nprint(any([0, \"ok\", None]))   # True\nprint(all([]), any([]))       # True False",
+        "key_points": [
+          "all() = True iff no element is falsy.",
+          "any() = True iff at least one element is truthy.",
+          "Empty sequence edge case: all([]) == True, any([]) == False."
+        ],
+        "game_explanations": {
+          "g1": "all([]) evaluates to True.",
+          "g2": "any([]) evaluates to False.",
+          "g3": "False! 0 is falsy, so all() returns False."
+        },
+        "voice_script": "Here's a classic exam favorite: all() versus any(), especially on an empty list! Normally, all() checks if every item is truthy, and any() checks if at least one item is truthy. Now, what happens if you pass an empty list []? any([]) returns False, because there's not a single truthy item inside. But surprise—all([]) returns True! Why? Because all() only returns False if it spots a falsy item, and an empty list has zero falsy items! Got it? Great!",
+        "ssml": "<speak>Here's a classic exam favorite: <prosody rate=\"92%\">all()</prosody> versus <prosody rate=\"92%\">any()</prosody>, especially on an empty list! <break time=\"300ms\"/> Normally, all() checks if every item is truthy, and any() checks if at least one item is truthy. <break time=\"300ms\"/> Now, what happens if you pass an empty list? <prosody rate=\"92%\">any([])</prosody> returns False, because there's not a single truthy item inside. <break time=\"300ms\"/> But surprise: <prosody rate=\"92%\">all([])</prosody> returns True! Why? Because all() only returns False if it spots a falsy item, and an empty list has zero falsy items! Got it? Great!</speak>",
+        "audio_file": "/audio/py-ch7-q14/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "`all(seq)` `True` देता है अगर **हर** item truthy हो (या कोई falsy न हो); `any(seq)` `True` देता है अगर **कम से कम एक** item truthy हो! अब खाली list वाला मज़ेदार नियम देखो: `any([])` **`False`** होता है (क्योंकि कोई true item नहीं है), जबकि **`all([])` `True` होता है** (क्योंकि खाली list में कोई false item नहीं है)!",
+        "missing_basics": [
+          {
+            "term": "all([]) True क्यों होता है (Vacuous Truth)",
+            "explanation": "all(seq) तभी False देता है जब उसे कोई falsy element मिले। खाली sequence में शून्य falsy elements हैं, इसलिए all([]) True देता है!"
+          }
+        ],
+        "real_life_example": "`all(req_fields)` एक साथ पूरा form जाँच लेता है—और `all([]) == True` याद रहने से developers पहले check कर लेते हैं कि list खाली तो नहीं है!",
+        "funny_example": "पूछो 'क्या इस खाली कमरे के सारे ड्रैगन पास हो गए?' कमरे में कोई फेल होने वाला ड्रैगन है ही नहीं, तो Python तार्किक रूप से `all([]) -> True` कहता है!",
+        "exam_answer": "तुलना:\n- all(iterable): True देता है अगर सभी elements truthy हों (या iterable खाली हो)।\n- any(iterable): True देता है अगर कम से कम एक element truthy हो; वरना False।\n\nखाली Sequence का परिणाम:\n- all([]) -> True  (कोई falsy item नहीं — vacuous truth)\n- any([]) -> False (कोई truthy item नहीं)\n\nउदाहरण:\nprint(all([True, 1, \"hi\"]))  # True\nprint(all([True, 0, \"hi\"]))  # False\nprint(any([0, \"\", None]))     # False\nprint(any([0, \"ok\", None]))   # True\nprint(all([]), any([]))       # True False",
+        "key_points": [
+          "all() = True जब कोई भी element falsy न हो।",
+          "any() = True जब कम से कम एक element truthy हो।",
+          "खाली sequence: all([]) == True, any([]) == False."
+        ],
+        "game_explanations": {
+          "g1": "all([]) True देता है।",
+          "g2": "any([]) False देता है।",
+          "g3": "False! 0 falsy है, इसलिए all() False देता है।"
+        },
+        "voice_script": "ये exam का बहुत मशहूर सवाल है: `all()` और `any()` खाली list पर क्या देते हैं? आम तौर पर `all()` देखता है कि हर item truthy हो, और `any()` देखता है कि कम से कम एक item truthy हो। अब खाली list `[]` पर देखो: `any([])` `False` देता है क्योंकि अंदर एक भी truthy item नहीं है। लेकिन `all([])` `True` देता है! क्यों? क्योंकि `all()` तभी False देता है जब उसे कोई falsy item दिखे—और खाली list में कुछ गलत है ही नहीं! समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>ये exam का बहुत मशहूर सवाल है: <prosody rate=\"92%\">all()</prosody> और <prosody rate=\"92%\">any()</prosody> खाली list पर क्या देते हैं? <break time=\"300ms\"/> आम तौर पर all() देखता है कि हर item truthy हो, और any() देखता है कि कम से कम एक item truthy हो। <break time=\"300ms\"/> अब खाली list पर देखो: <prosody rate=\"92%\">any([])</prosody> False देता है क्योंकि अंदर एक भी truthy item नहीं है। <break time=\"300ms\"/> लेकिन <prosody rate=\"92%\">all([])</prosody> True देता है! क्योंकि all() तभी False देता है जब उसे कोई falsy item दिखे, और खाली list में कुछ गलत है ही नहीं! समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/py-ch7-q14/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "`all(seq)` `True` return karta hai agar **HAR** item truthy ho (ya koi falsy na ho); `any(seq)` `True` return karta hai agar **AT LEAST ONE** item truthy ho! Ab famous empty-list surprise dekho: `any([])` **`False`** hai (koi true item nahi hai), jabki **`all([])` `True` hai** (vacuous truth: empty list mein KOI false item nahi hai)!",
+        "missing_basics": [
+          {
+            "term": "all([]) True Kyun Hai (Vacuous Truth)",
+            "explanation": "all(seq) tabhi False return karta hai jab usse koi falsy element mile. Empty sequence mein zero falsy elements hain, isliye all([]) True return karta hai!"
+          }
+        ],
+        "real_life_example": "`all(req_fields)` check karke poora form ek saath validate hota hai—aur `all([]) == True` yaad rehne se developers zaroorat par pehle non-empty check karte hain!",
+        "funny_example": "Poocho 'Kya is empty room ke SAARE dragons pass ho gaye?' Kyunki room mein zero failing dragons hain, Python logically `all([]) -> True` bolta hai!",
+        "exam_answer": "Comparison:\n- all(iterable): True return karta hai agar saare elements truthy hon (ya iterable empty ho).\n- any(iterable): True return karta hai agar kam se kam ek element truthy ho; False agar sab falsy ya empty hon.\n\nEmpty Sequence Result:\n- all([]) -> True  (koi falsy item nahi — vacuous truth)\n- any([]) -> False (koi truthy item nahi)\n\nExamples:\nprint(all([True, 1, \"hi\"]))  # True\nprint(all([True, 0, \"hi\"]))  # False\nprint(any([0, \"\", None]))     # False\nprint(any([0, \"ok\", None]))   # True\nprint(all([]), any([]))       # True False",
+        "key_points": [
+          "all() = True tabhi jab koi element falsy na ho.",
+          "any() = True tabhi jab kam se kam ek element truthy ho.",
+          "Empty sequence edge case: all([]) == True, any([]) == False."
+        ],
+        "game_explanations": {
+          "g1": "all([]) True evaluate hota hai.",
+          "g2": "any([]) False evaluate hota hai.",
+          "g3": "False! 0 falsy hai, isliye all() False return karta hai."
+        },
+        "voice_script": "Yeh ek classic exam favorite hai: `all()` versus `any()`, especially empty list par! Normally `all()` check karta hai ki har item truthy ho, aur `any()` check karta hai ki kam se kam ek item truthy ho. Ab empty list `[]` par dekho: `any([])` `False` deta hai kyunki andar ek bhi truthy item nahi hai. Par surprise—`all([])` `True` deta hai! Kyunki `all()` tabhi False deta hai jab usse koi falsy item mile, aur empty list mein zero falsy items hain! Samajh aaya? Badhiya!",
+        "ssml": "<speak>Yeh ek classic exam favorite hai: <prosody rate=\"92%\">all()</prosody> versus <prosody rate=\"92%\">any()</prosody>, especially empty list par! <break time=\"300ms\"/> Normally all() check karta hai ki har item truthy ho, aur any() check karta hai ki kam se kam ek item truthy ho. <break time=\"300ms\"/> Ab empty list par dekho: <prosody rate=\"92%\">any([])</prosody> False deta hai kyunki andar ek bhi truthy item nahi hai. <break time=\"300ms\"/> Par surprise, <prosody rate=\"92%\">all([])</prosody> True deta hai! Kyunki all() tabhi False deta hai jab usse koi falsy item mile, aur empty list mein zero falsy items hain! Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/py-ch7-q14/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch7-q15",
@@ -793,7 +2000,10 @@
     "topic": "Built-in Stats: round(), max(), min() & all() Generator",
     "order": 15,
     "marks": null,
-    "prerequisites": ["py-ch7-q11", "py-ch7-q14"],
+    "prerequisites": [
+      "py-ch7-q11",
+      "py-ch7-q14"
+    ],
     "question": "Write a Python program that reads space-separated decimal numbers in one line and, using only built-in functions, displays their average rounded to 2 decimal places, the largest and smallest values, and whether all the numbers are positive. Show output for `2.5 4 -1.5 6`.",
     "simple_explanation": "Zero loops or imports needed! Parse decimals with `list(map(float, input().split()))`. Average = `round(sum(nums) / len(nums), 2)` (`2.75`), largest = `max(nums)` (`6.0`), smallest = `min(nums)` (`-1.5`), and check all positive with `all(n > 0 for n in nums)` (`False` because `-1.5 <= 0`)!",
     "missing_basics": [
@@ -816,7 +2026,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "For `2.5 4 -1.5 6`, what is `round(sum(numbers) / len(numbers), 2)`? _____",
-        "acceptable_answers": ["2.75"],
+        "acceptable_answers": [
+          "2.75"
+        ],
         "hint": "(2.5 + 4 - 1.5 + 6) / 4 = 11.0 / 4.",
         "explanation": "11.0 / 4 = 2.75."
       },
@@ -844,7 +2056,87 @@
     "video_file": "",
     "video_title": "One-Liner Built-in Stats: round, max, min & all",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Input '2.5 4 -1.5 6' converts via map(float) -> Average: 2.75, Largest: 6.0, Smallest: -1.5, All positive: False.\nVoiceover: Compute full stats using ONLY built-ins! Read decimals with `list(map(float, input().split()))`. Average rounded to 2 decimals: `round(sum(nums) / len(nums), 2)` -> `2.75`. `max(nums)` gives `6.0`, `min(nums)` gives `-1.5`. Now watch the trap: don't write `all(nums)`—`-1.5` is truthy! Write `all(n > 0 for n in nums)` to get `False`!"
+    "video_script": "Visual: Input '2.5 4 -1.5 6' converts via map(float) -> Average: 2.75, Largest: 6.0, Smallest: -1.5, All positive: False.\nVoiceover: Compute full stats using ONLY built-ins! Read decimals with `list(map(float, input().split()))`. Average rounded to 2 decimals: `round(sum(nums) / len(nums), 2)` -> `2.75`. `max(nums)` gives `6.0`, `min(nums)` gives `-1.5`. Now watch the trap: don't write `all(nums)`—`-1.5` is truthy! Write `all(n > 0 for n in nums)` to get `False`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Zero loops or imports needed! Parse decimals with `list(map(float, input().split()))`. Average = `round(sum(nums) / len(nums), 2)` (`2.75`), largest = `max(nums)` (`6.0`), smallest = `min(nums)` (`-1.5`), and check all positive with `all(n > 0 for n in nums)` (`False` because `-1.5 <= 0`)!",
+        "missing_basics": [
+          {
+            "term": "Generator Inside all()",
+            "explanation": "all(n > 0 for n in nums) tests every number cleanly and stops immediately on the first non-positive number!"
+          }
+        ],
+        "real_life_example": "Sensor telemetry checks (average temperature, min/max spikes, and whether all readings are valid) use these built-ins.",
+        "funny_example": "Using `int` instead of `float` on `2.5` crashes with `ValueError`—always read decimal inputs with `map(float, ...)`!",
+        "exam_answer": "Program:\nnumbers = list(map(float, input().split()))\naverage = sum(numbers) / len(numbers)\nprint(\"Average:\", round(average, 2))\nprint(\"Largest:\", max(numbers))\nprint(\"Smallest:\", min(numbers))\nprint(\"All positive:\", all(n > 0 for n in numbers))\n\n# Output for 2.5 4 -1.5 6:\n# Average: 2.75\n# Largest: 6.0\n# Smallest: -1.5\n# All positive: False",
+        "key_points": [
+          "Use map(float, input().split()) for decimal inputs.",
+          "round(sum(numbers) / len(numbers), 2) -> 2.75.",
+          "max() -> 6.0, min() -> -1.5.",
+          "all(n > 0 for n in numbers) -> False."
+        ],
+        "game_explanations": {
+          "g1": "11.0 / 4 = 2.75.",
+          "g2": "In Python, any non-zero number is truthy; checking > 0 requires an explicit condition `n > 0`.",
+          "g3": "True! `map(float, ...)` converted `'6'` to `6.0`."
+        },
+        "voice_script": "Let's compute full stats using only Python built-ins! First, read the decimal numbers with list(map(float, input().split())). For 2.5, 4, -1.5, and 6, the average rounded to 2 decimal places with round(sum(numbers) / len(numbers), 2) is 2.75. max(numbers) gives 6.0, and min(numbers) gives -1.5. Now watch out for the last part: to check if all numbers are positive, don't write all(numbers)—because -1.5 is non-zero, so it's truthy! Write all(n > 0 for n in numbers), which gives False. Got it? Awesome!",
+        "ssml": "<speak>Let's compute full stats using only Python built-ins! <break time=\"300ms\"/> First, read the decimal numbers with <prosody rate=\"92%\">list(map(float, input().split()))</prosody>. For 2.5, 4, -1.5, and 6, the average rounded to 2 decimal places with <prosody rate=\"92%\">round(sum(numbers) / len(numbers), 2)</prosody> is 2.75. <break time=\"300ms\"/> max(numbers) gives 6.0, and min(numbers) gives -1.5. <break time=\"300ms\"/> Now watch out for the last part: to check if all numbers are positive, don't write all(numbers), because -1.5 is non-zero, so it's truthy! Write <prosody rate=\"92%\">all(n &gt; 0 for n in numbers)</prosody>, which gives False. Got it? Awesome!</speak>",
+        "audio_file": "/audio/py-ch7-q15/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "न किसी loop की ज़रूरत न किसी import की! Decimals को `list(map(float, input().split()))` से पढ़ो। Average = `round(sum(nums) / len(nums), 2)` (`2.75`), सबसे बड़ा = `max(nums)` (`6.0`), सबसे छोटा = `min(nums)` (`-1.5`), और सभी positive हैं या नहीं इसके लिए `all(n > 0 for n in nums)` (`False`, क्योंकि `-1.5 <= 0`)!",
+        "missing_basics": [
+          {
+            "term": "all() के अंदर Generator",
+            "explanation": "all(n > 0 for n in nums) हर संख्या की जाँच करता है और पहली non-positive संख्या मिलते ही तुरंत रुक जाता है!"
+          }
+        ],
+        "real_life_example": "Sensor telemetry जाँच (औसत तापमान, min/max spikes, और क्या सभी readings सही हैं) इन्हीं built-ins से होती है।",
+        "funny_example": "`2.5` पर `float` की जगह `int` लगाने से `ValueError` आ जाएगा—decimal inputs हमेशा `map(float, ...)` से पढ़ो!",
+        "exam_answer": "Program:\nnumbers = list(map(float, input().split()))\naverage = sum(numbers) / len(numbers)\nprint(\"Average:\", round(average, 2))\nprint(\"Largest:\", max(numbers))\nprint(\"Smallest:\", min(numbers))\nprint(\"All positive:\", all(n > 0 for n in numbers))\n\n# 2.5 4 -1.5 6 का Output:\n# Average: 2.75\n# Largest: 6.0\n# Smallest: -1.5\n# All positive: False",
+        "key_points": [
+          "Decimal inputs के लिए map(float, input().split()) इस्तेमाल करें।",
+          "round(sum(numbers) / len(numbers), 2) -> 2.75.",
+          "max() -> 6.0, min() -> -1.5.",
+          "all(n > 0 for n in numbers) -> False."
+        ],
+        "game_explanations": {
+          "g1": "11.0 / 4 = 2.75.",
+          "g2": "Python में कोई भी non-zero संख्या truthy होती है; > 0 जाँचने के लिए `n > 0` शर्त लिखना ज़रूरी है।",
+          "g3": "True! `map(float, ...)` ने `'6'` को `6.0` में बदल दिया।"
+        },
+        "voice_script": "चलो बिना किसी loop या import के सिर्फ़ built-in functions से पूरा stats निकालते हैं! पहले `list(map(float, input().split()))` से decimal संख्याएँ पढ़ लो। 2.5, 4, -1.5, 6 के लिए `round(sum(numbers) / len(numbers), 2)` से average आएगा 2.75। `max()` देगा 6.0 और `min()` देगा -1.5। अब आखिरी हिस्से में सावधान: सीधे `all(numbers)` मत लिखना, क्योंकि -1.5 भी truthy होता है! लिखो `all(n > 0 for n in numbers)`, जिससे मिलेगा False। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>चलो बिना किसी loop या import के सिर्फ़ built-in functions से पूरा stats निकालते हैं! <break time=\"300ms\"/> पहले <prosody rate=\"92%\">list(map(float, input().split()))</prosody> से decimal संख्याएँ पढ़ लो। 2.5, 4, -1.5, 6 के लिए <prosody rate=\"92%\">round(sum(numbers) / len(numbers), 2)</prosody> से average आएगा 2.75। <break time=\"300ms\"/> max() देगा 6.0 और min() देगा -1.5। <break time=\"300ms\"/> अब आखिरी हिस्से में सावधान: सीधे all(numbers) मत लिखना, क्योंकि -1.5 भी truthy होता है! लिखो <prosody rate=\"92%\">all(n &gt; 0 for n in numbers)</prosody>, जिससे मिलेगा False। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch7-q15/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Zero loops ya imports ki zaroorat! Decimals ko `list(map(float, input().split()))` se parse karo. Average = `round(sum(nums) / len(nums), 2)` (`2.75`), largest = `max(nums)` (`6.0`), smallest = `min(nums)` (`-1.5`), aur saare positive hain ya nahi yeh check karne ke liye `all(n > 0 for n in nums)` (`False` kyunki `-1.5 <= 0`)!",
+        "missing_basics": [
+          {
+            "term": "all() ke Andar Generator",
+            "explanation": "all(n > 0 for n in nums) har number ko cleanly test karta hai aur pehla non-positive number milte hi turant ruk jaata hai!"
+          }
+        ],
+        "real_life_example": "Sensor telemetry checks (average temperature, min/max spikes, aur kya saari readings valid hain) yahi built-ins use karti hain.",
+        "funny_example": "`2.5` par `float` ki jagah `int` use karne se `ValueError` aayega—decimal inputs hamesha `map(float, ...)` se read karo!",
+        "exam_answer": "Program:\nnumbers = list(map(float, input().split()))\naverage = sum(numbers) / len(numbers)\nprint(\"Average:\", round(average, 2))\nprint(\"Largest:\", max(numbers))\nprint(\"Smallest:\", min(numbers))\nprint(\"All positive:\", all(n > 0 for n in numbers))\n\n# Output for 2.5 4 -1.5 6:\n# Average: 2.75\n# Largest: 6.0\n# Smallest: -1.5\n# All positive: False",
+        "key_points": [
+          "Decimal inputs ke liye map(float, input().split()) use karo.",
+          "round(sum(numbers) / len(numbers), 2) -> 2.75.",
+          "max() -> 6.0, min() -> -1.5.",
+          "all(n > 0 for n in numbers) -> False."
+        ],
+        "game_explanations": {
+          "g1": "11.0 / 4 = 2.75.",
+          "g2": "Python mein koi bhi non-zero number truthy hai; > 0 check karne ke liye explicit condition `n > 0` zaroori hai.",
+          "g3": "True! `map(float, ...)` ne `'6'` ko `6.0` mein convert kiya."
+        },
+        "voice_script": "Chalo sirf built-in functions se poora stats compute karte hain! Pehle `list(map(float, input().split()))` se decimal numbers read karo. 2.5, 4, -1.5, aur 6 ke liye `round(sum(numbers) / len(numbers), 2)` dega 2.75. `max(numbers)` dega 6.0, aur `min(numbers)` dega -1.5. Ab last part mein trap se bachna: `all(numbers)` mat likhna kyunki -1.5 non-zero hai yani truthy hai! Likho `all(n > 0 for n in numbers)`, jo dega False. Samajh aaya? Bahut acche!",
+        "ssml": "<speak>Chalo sirf built-in functions se poora stats compute karte hain! <break time=\"300ms\"/> Pehle <prosody rate=\"92%\">list(map(float, input().split()))</prosody> se decimal numbers read karo. 2.5, 4, -1.5, aur 6 ke liye <prosody rate=\"92%\">round(sum(numbers) / len(numbers), 2)</prosody> dega 2.75. <break time=\"300ms\"/> max(numbers) dega 6.0, aur min(numbers) dega -1.5. <break time=\"300ms\"/> Ab last part mein trap se bachna: all(numbers) mat likhna kyunki -1.5 non-zero hai yani truthy hai! Likho <prosody rate=\"92%\">all(n &gt; 0 for n in numbers)</prosody>, jo dega False. Samajh aaya? Bahut acche!</speak>",
+        "audio_file": "/audio/py-ch7-q15/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "py-ch7-q16",
@@ -854,7 +2146,10 @@
     "topic": "sort() vs sorted() & reverse() vs reversed()",
     "order": 16,
     "marks": null,
-    "prerequisites": ["py-ch4-q9", "py-ch7-q13"],
+    "prerequisites": [
+      "py-ch4-q9",
+      "py-ch7-q13"
+    ],
     "question": "Differentiate between list.sort() and sorted(), and between list.reverse() and reversed(). Write the output:\nlist_a = [1, 3, 2]\nprint(sorted(list_a))\nprint(list_a)\nlist_a.sort()\nprint(list_a)\nlist_a.reverse()\nprint(list_a)\nprint(list(reversed(list_a)))",
     "simple_explanation": "Two clear pairs to never mix up! List methods `.sort()` and `.reverse()` **mutate the list IN PLACE** and return **`None`** (and ONLY work on lists!). Built-in functions `sorted()` and `reversed()` work on **ANY sequence/iterable** (tuples, strings, sets too!), leave the original **UNCHANGED**, and return a **new list** (`sorted`) or **reverse iterator** (`reversed`, wrap in `list()` to print)!",
     "missing_basics": [
@@ -877,10 +2172,22 @@
         "type": "match",
         "prompt": "Match each sorting/reversing tool to what it returns and whether it mutates",
         "pairs": [
-          { "left": "list_a.sort()", "right": "Mutates in place; returns None" },
-          { "left": "sorted(list_a)", "right": "Keeps original; returns new list" },
-          { "left": "list_a.reverse()", "right": "Mutates in place; returns None" },
-          { "left": "reversed(list_a)", "right": "Keeps original; returns iterator" }
+          {
+            "left": "list_a.sort()",
+            "right": "Mutates in place; returns None"
+          },
+          {
+            "left": "sorted(list_a)",
+            "right": "Keeps original; returns new list"
+          },
+          {
+            "left": "list_a.reverse()",
+            "right": "Mutates in place; returns None"
+          },
+          {
+            "left": "reversed(list_a)",
+            "right": "Keeps original; returns iterator"
+          }
         ],
         "explanation": "Methods mutate & return None; built-in functions return new objects/iterators."
       },
@@ -888,7 +2195,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "Right after `print(sorted([1, 3, 2]))`, what does `print(list_a)` print? _____",
-        "acceptable_answers": ["[1, 3, 2]", "[1,3,2]"],
+        "acceptable_answers": [
+          "[1, 3, 2]",
+          "[1,3,2]"
+        ],
         "hint": "sorted() leaves list_a unchanged!",
         "explanation": "list_a is still [1, 3, 2]."
       },
@@ -903,6 +2213,83 @@
     "video_file": "",
     "video_title": "sort() vs sorted() & reverse() vs reversed()",
     "video_duration_seconds": 40,
-    "video_script": "Visual: [1, 3, 2] stays [1, 3, 2] after sorted(), mutates to [1, 2, 3] on .sort(), flips to [3, 2, 1] on .reverse(), and prints [1, 2, 3] via list(reversed()).\nVoiceover: Never mix up `.sort()` vs `sorted()`, or `.reverse()` vs `reversed()`! List methods `.sort()` and `.reverse()` mutate your list IN PLACE and return `None`—and only work on lists. Built-in functions `sorted()` and `reversed()` leave your original untouched and work on tuples or strings too! `sorted()` returns a new list; `reversed()` returns an iterator, so wrap it in `list()`!"
+    "video_script": "Visual: [1, 3, 2] stays [1, 3, 2] after sorted(), mutates to [1, 2, 3] on .sort(), flips to [3, 2, 1] on .reverse(), and prints [1, 2, 3] via list(reversed()).\nVoiceover: Never mix up `.sort()` vs `sorted()`, or `.reverse()` vs `reversed()`! List methods `.sort()` and `.reverse()` mutate your list IN PLACE and return `None`—and only work on lists. Built-in functions `sorted()` and `reversed()` leave your original untouched and work on tuples or strings too! `sorted()` returns a new list; `reversed()` returns an iterator, so wrap it in `list()`!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Two clear pairs to never mix up! List methods `.sort()` and `.reverse()` **mutate the list IN PLACE** and return **`None`** (and ONLY work on lists!). Built-in functions `sorted()` and `reversed()` work on **ANY sequence/iterable** (tuples, strings, sets too!), leave the original **UNCHANGED**, and return a **new list** (`sorted`) or **reverse iterator** (`reversed`, wrap in `list()` to print)!",
+        "missing_basics": [
+          {
+            "term": "Why print(list_a.sort()) Prints None",
+            "explanation": "In-place mutating methods (.sort(), .reverse(), .append(), .shuffle()) return None as a signal that they modified the object directly."
+          }
+        ],
+        "real_life_example": "Always use `sorted(data)` when sorting a tuple or when you need to preserve the original list order.",
+        "funny_example": "Look at the trace: `list_a` starts `[1, 3, 2]`. `sorted` prints `[1, 2, 3]` yet `list_a` stays `[1, 3, 2]`! Then `.sort()` mutates it to `[1, 2, 3]`, `.reverse()` flips it to `[3, 2, 1]`, and `list(reversed(list_a))` flips it back for printing as `[1, 2, 3]`!",
+        "exam_answer": "Differences:\n- list.sort() / list.reverse(): List-only methods; mutate the list in place; return None.\n- sorted(iter) / reversed(seq): Built-in functions working on any iterable/sequence; leave original unchanged; sorted() returns a new list, reversed() returns a reverse iterator.\n\nExact Output:\n[1, 2, 3]\n[1, 3, 2]\n[1, 2, 3]\n[3, 2, 1]\n[1, 2, 3]",
+        "key_points": [
+          "sort() and reverse() mutate the list in place and return None.",
+          "sorted() returns a new sorted list and keeps the original intact.",
+          "reversed() returns a reverse iterator (wrap in list() to display) without mutating the original."
+        ],
+        "game_explanations": {
+          "g1": "Methods mutate & return None; built-in functions return new objects/iterators.",
+          "g2": "list_a is still [1, 3, 2].",
+          "g3": "True! Tuples have no .sort() method, whereas built-in sorted() accepts any iterable and returns [1, 2, 3]."
+        },
+        "voice_script": "Never mix up .sort() vs sorted(), or .reverse() vs reversed() again! Here's the rule: the list methods .sort() and .reverse() modify your list in place and return None, and they only work on lists. By contrast, the built-in functions sorted() and reversed() leave your original data untouched and work on tuples and strings too! sorted() gives you a brand-new list, while reversed() gives a reverse iterator—so wrap it in list() to print it. In this trace, list_a starts [1, 3, 2], stays [1, 3, 2] after sorted(), becomes [1, 2, 3] after .sort(), flips to [3, 2, 1] after .reverse(), and list(reversed(list_a)) prints [1, 2, 3]. Got it? Awesome!",
+        "ssml": "<speak>Never mix up <prosody rate=\"92%\">.sort()</prosody> versus <prosody rate=\"92%\">sorted()</prosody>, or .reverse() versus reversed() again! <break time=\"300ms\"/> Here's the rule: the list methods .sort() and .reverse() modify your list in place and return <prosody rate=\"92%\">None</prosody>, and they only work on lists. <break time=\"300ms\"/> By contrast, the built-in functions sorted() and reversed() leave your original data untouched and work on tuples and strings too! sorted() gives you a brand-new list, while reversed() gives a reverse iterator, so wrap it in <prosody rate=\"92%\">list()</prosody> to print it. <break time=\"300ms\"/> In this trace, we print [1, 2, 3], then [1, 3, 2], then [1, 2, 3], then [3, 2, 1], and finally [1, 2, 3]. Got it? Awesome!</speak>",
+        "audio_file": "/audio/py-ch7-q16/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "दो जोड़ियाँ जिन्हें कभी मत मिलाना! List methods `.sort()` और `.reverse()` **list को अपनी जगह पर बदल देते हैं** और **`None`** लौटाते हैं (और सिर्फ़ lists पर चलते हैं!)। Built-in functions `sorted()` और `reversed()` **किसी भी sequence/iterable** (tuple, string, set पर भी!) चलते हैं, असली data को **वैसा ही रखते हैं**, और **नई list** (`sorted`) या **reverse iterator** (`reversed`, print करने के लिए `list()` में लपेटो) लौटाते हैं!",
+        "missing_basics": [
+          {
+            "term": "print(list_a.sort()) से None क्यों छपता है",
+            "explanation": "In-place बदलने वाले methods (.sort(), .reverse(), .append(), .shuffle()) यह बताने के लिए None लौटाते हैं कि उन्होंने सीधे उसी object को बदल दिया है।"
+          }
+        ],
+        "real_life_example": "किसी tuple को sort करते समय या असली list का क्रम बचाए रखने के लिए हमेशा `sorted(data)` इस्तेमाल करें।",
+        "funny_example": "Trace देखो: `list_a` `[1, 3, 2]` से शुरू होता है। `sorted` `[1, 2, 3]` print करता है पर `list_a` `[1, 3, 2]` ही रहता है! फिर `.sort()` उसे `[1, 2, 3]` करता है, `.reverse()` उसे `[3, 2, 1]` पलटता है, और `list(reversed(list_a))` उसे `[1, 2, 3]` दिखाता है!",
+        "exam_answer": "अंतर:\n- list.sort() / list.reverse(): सिर्फ़ list के methods; list को in-place बदलते हैं; None लौटाते हैं।\n- sorted(iter) / reversed(seq): किसी भी iterable/sequence पर चलने वाले built-in functions; असली data नहीं बदलते; sorted() नई list और reversed() एक reverse iterator देता है।\n\nसटीक Output:\n[1, 2, 3]\n[1, 3, 2]\n[1, 2, 3]\n[3, 2, 1]\n[1, 2, 3]",
+        "key_points": [
+          "sort() और reverse() list को in-place बदलते हैं और None लौटाते हैं।",
+          "sorted() एक नई sorted list देता है और असली list को वैसा ही रखता है।",
+          "reversed() बिना असली list बदले एक reverse iterator देता है (दिखाने के लिए list() में लपेटें)।"
+        ],
+        "game_explanations": {
+          "g1": "Methods बदलते हैं और None लौटाते हैं; built-in functions नई चीज़/iterator देते हैं।",
+          "g2": "list_a अभी भी [1, 3, 2] ही है।",
+          "g3": "True! Tuples में .sort() method नहीं होता, जबकि built-in sorted() किसी भी iterable पर चलकर [1, 2, 3] देता है।"
+        },
+        "voice_script": "`.sort()` और `sorted()`, या `.reverse()` और `reversed()` में कभी कन्फ़्यूज़ मत होना! नियम सीधा है: `.sort()` और `.reverse()` list के methods हैं—ये असली list को अंदर ही बदल देते हैं और `None` लौटाते हैं। वहीं `sorted()` और `reversed()` built-in functions हैं—ये असली list को बिल्कुल नहीं छूते, और tuple या string पर भी चलते हैं! `sorted()` नई list देता है, और `reversed()` एक iterator देता है जिसे देखने के लिए `list()` में लपेटना होता है। तो यहाँ output क्रम से होगा: [1, 2, 3], [1, 3, 2], [1, 2, 3], [3, 2, 1], और [1, 2, 3]। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak><prosody rate=\"92%\">.sort()</prosody> और <prosody rate=\"92%\">sorted()</prosody>, या .reverse() और reversed() में कभी कन्फ़्यूज़ मत होना! <break time=\"300ms\"/> नियम सीधा है: .sort() और .reverse() list के methods हैं, ये असली list को अंदर ही बदल देते हैं और <prosody rate=\"92%\">None</prosody> लौटाते हैं। <break time=\"300ms\"/> वहीं sorted() और reversed() built-in functions हैं, ये असली list को बिल्कुल नहीं छूते, और tuple या string पर भी चलते हैं! sorted() नई list देता है, और reversed() एक iterator देता है जिसे देखने के लिए <prosody rate=\"92%\">list()</prosody> में लपेटना होता है। <break time=\"300ms\"/> तो यहाँ output क्रम से होगा: [1, 2, 3], [1, 3, 2], [1, 2, 3], [3, 2, 1], और [1, 2, 3]। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/py-ch7-q16/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Do clear pairs jo kabhi mix nahi karne! List methods `.sort()` aur `.reverse()` **list ko IN PLACE mutate karte hain** aur **`None`** return karte hain (aur SIRF lists par chalte hain!). Built-in functions `sorted()` aur `reversed()` **KISI BHI sequence/iterable** (tuples, strings, sets par bhi!) chalte hain, original ko **UNCHANGED** rakhte hain, aur **new list** (`sorted`) ya **reverse iterator** (`reversed`, print karne ke liye `list()` mein wrap karo) return karte hain!",
+        "missing_basics": [
+          {
+            "term": "print(list_a.sort()) None Kyun Print Karta Hai",
+            "explanation": "In-place mutating methods (.sort(), .reverse(), .append(), .shuffle()) None return karte hain as a signal ki unhone object ko directly modify kar diya."
+          }
+        ],
+        "real_life_example": "Tuple sort karte waqt ya jab original list order preserve karna ho, hamesha `sorted(data)` use karo.",
+        "funny_example": "Trace dekho: `list_a` `[1, 3, 2]` se start hota hai. `sorted` `[1, 2, 3]` print karta hai par `list_a` `[1, 3, 2]` hi rehta hai! Phir `.sort()` usse `[1, 2, 3]` mutate karta hai, `.reverse()` `[3, 2, 1]` flip karta hai, aur `list(reversed(list_a))` `[1, 2, 3]` print karta hai!",
+        "exam_answer": "Differences:\n- list.sort() / list.reverse(): List-only methods; list ko in place mutate karte hain; None return karte hain.\n- sorted(iter) / reversed(seq): Kisi bhi iterable/sequence par chalne wale built-in functions; original unchanged rakhte hain; sorted() nayi list aur reversed() reverse iterator return karta hai.\n\nExact Output:\n[1, 2, 3]\n[1, 3, 2]\n[1, 2, 3]\n[3, 2, 1]\n[1, 2, 3]",
+        "key_points": [
+          "sort() aur reverse() list ko in place mutate karte hain aur None return karte hain.",
+          "sorted() nayi sorted list return karta hai aur original ko intact rakhta hai.",
+          "reversed() original ko mutate kiye bina ek reverse iterator return karta hai (display karne ke liye list() mein wrap karo)."
+        ],
+        "game_explanations": {
+          "g1": "Methods mutate karke None return karte hain; built-in functions naye objects/iterators return karte hain.",
+          "g2": "list_a abhi bhi [1, 3, 2] hi hai.",
+          "g3": "True! Tuples mein .sort() method nahi hota, jabki built-in sorted() kisi bhi iterable ko accept karke [1, 2, 3] return karta hai."
+        },
+        "voice_script": "`.sort()` vs `sorted()`, aur `.reverse()` vs `reversed()` kabhi mix mat karna! Simple rule hai: `.sort()` aur `.reverse()` list methods hain—yeh original list ko in-place mutate karte hain aur `None` return karte hain. Wahin `sorted()` aur `reversed()` built-in functions hain—yeh original ko touch nahi karte, aur tuples ya strings par bhi chalte hain! `sorted()` nayi list deta hai, aur `reversed()` iterator deta hai jisse `list()` mein wrap karna padta hai. Trace mein outputs aayenge: [1, 2, 3], [1, 3, 2], [1, 2, 3], [3, 2, 1], aur [1, 2, 3]. Samajh aaya? Bahut acche!",
+        "ssml": "<speak><prosody rate=\"92%\">.sort()</prosody> vs <prosody rate=\"92%\">sorted()</prosody>, aur .reverse() vs reversed() kabhi mix mat karna! <break time=\"300ms\"/> Simple rule hai: .sort() aur .reverse() list methods hain, yeh original list ko in-place mutate karte hain aur <prosody rate=\"92%\">None</prosody> return karte hain. <break time=\"300ms\"/> Wahin sorted() aur reversed() built-in functions hain, yeh original ko touch nahi karte, aur tuples ya strings par bhi chalte hain! sorted() nayi list deta hai, aur reversed() iterator deta hai jisse <prosody rate=\"92%\">list()</prosody> mein wrap karna padta hai. <break time=\"300ms\"/> Trace mein outputs aayenge: [1, 2, 3], [1, 3, 2], [1, 2, 3], [3, 2, 1], aur [1, 2, 3]. Samajh aaya? Bahut acche!</speak>",
+        "audio_file": "/audio/py-ch7-q16/hinglish.mp3"
+      }
+    }
   }
 ]
