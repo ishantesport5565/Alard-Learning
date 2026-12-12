@@ -1,222 +1,233 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { DASHBOARD_ROW, DASHBOARD_WIDTH, XpTrendPanel } from "@/components/demo/dashboard-widgets";
-import { PlotReveal } from "@/components/plot-reveal";
-import { cn } from "@/lib/cn";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import {
+  Award,
+  BookMarked,
+  ChevronRight,
+  Flame,
+  GraduationCap,
+  Play,
+  Sparkles,
+  Star,
+  Trophy,
+} from "lucide-react";
+import { BADGE_DEFINITIONS } from "@/lib/badges";
 import type { SubjectGroup } from "@/lib/questions";
-import type { QuestionItem } from "@/types/question";
-
-/**
- * Alard Learning dashboard: a loading state that sketches the study dashboard in blue pencil, morphs each sketch to the
- * real data, then fills in the UI. Settings: normal speed, 1500ms between charts, data arrives straight away, morph on, labels off.
- */
-
-/** Gap between one chart's reveal starting and the next, top left first down to bottom right. */
-const STAGGER = 1500;
-/** The charts wait this long so the page header is sketched first. */
-const HEADER_LEAD = 500;
-/** The pencil's leader lines and spec tags. They hang off each card's right side, over its neighbour, so they're off. */
-const LABELS = false;
-/** Sketch each chart with generic data, then morph the pencil to the real numbers before it fills in. */
-const MORPH = true;
-
-/** Page header (56) + gap (24) + trend (300) + gap (16) + row of tiles (372). Everything is scaled from this size. */
-const DASHBOARD_HEIGHT = 768;
-const MAX_SCALE = 1.25;
-
-/**
- * Scales the dashboard to fill the space it's given, so it frames the same on any screen.
- * The pencil layer lives inside the scaled box and measure.ts is scale-aware, so the drawing stays registered.
- */
-const useFitScale = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
-
-  // Layout effect: fit before the first paint, so the page never shows a frame at the wrong size.
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const fit = () => setScale(Math.min(el.clientWidth / DASHBOARD_WIDTH, el.clientHeight / DASHBOARD_HEIGHT, MAX_SCALE));
-    fit();
-    const observer = new ResizeObserver(fit);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return [ref, scale] as const;
-};
-
-const Icon = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <svg
-    aria-hidden
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={1.75}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={cn("size-4 shrink-0", className)}
-  >
-    {children}
-  </svg>
-);
-
-type StaggeredProps = { delay: number; layer: number; children: ReactNode };
-
-/**
- * Holds a chart's space (invisible), then starts its reveal after `delay`.
- * `layer` stacks earlier charts above later ones, so a chart's labels would sit over its right-hand neighbour, not under it.
- */
-const Staggered = ({ delay, layer, children }: StaggeredProps) => {
-  const [started, setStarted] = useState(delay === 0);
-
-  useEffect(() => {
-    if (started) return;
-    const t = setTimeout(() => setStarted(true), delay);
-    return () => clearTimeout(t);
-  }, [delay, started]);
-
-  return started ? (
-    <div className="relative w-fit" style={{ zIndex: layer }}>
-      <PlotReveal annotate={LABELS} morph={MORPH} ready className="w-fit">
-        {children}
-      </PlotReveal>
-    </div>
-  ) : (
-    <div className="invisible w-fit">{children}</div>
-  );
-};
-
-const TABS = [
-  { label: "Home", active: true },
-  { label: "Subjects" },
-  { label: "Revise" },
-  { label: "Weak topics", count: 4 },
-  { label: "Teacher" },
-];
-
-const TopBar = () => (
-  <header className="relative z-10 flex h-16 shrink-0 items-center gap-10 border-b border-line bg-card px-8">
-    <p className="flex items-center gap-2 text-[18px] leading-none font-medium tracking-[-0.3px]">
-      <svg
-        aria-hidden
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="var(--plot)"
-        strokeWidth={1.75}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="size-[22px]"
-      >
-        <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v15H5.5A1.5 1.5 0 0 0 4 20.5z" />
-        <path d="M8 8h7M8 12h5" />
-      </svg>
-      <span>Alard Learning</span>
-    </p>
-
-    <nav className="flex items-center gap-1">
-      {TABS.map((tab) => (
-        <span
-          key={tab.label}
-          className={cn(
-            "flex h-9 items-center gap-2 rounded-lg px-3 text-[14px] font-medium",
-            tab.active ? "bg-well text-ink" : "text-mid",
-          )}
-        >
-          {tab.label}
-          {tab.count && <span className="text-[12px] text-muted tabular-nums">{tab.count}</span>}
-        </span>
-      ))}
-    </nav>
-
-    <span className="ml-auto flex items-center gap-3">
-      <span className="flex h-9 items-center gap-1 rounded-lg bg-well p-1 text-[12px] font-medium text-mid">
-        <span className="rounded-md bg-card px-2 py-1 text-ink">EN</span>
-        <span className="px-2 py-1">हिं</span>
-        <span className="px-2 py-1">Hinglish</span>
-      </span>
-      <span className="grid size-9 place-items-center rounded-lg text-mid">
-        <Icon>
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-3.5-3.5" />
-        </Icon>
-      </span>
-      <span className="grid size-8 place-items-center rounded-full bg-blue-1 text-[13px] font-semibold text-blue-5">S</span>
-    </span>
-  </header>
-);
-
-/** Title and date range, sketched in pencil before any chart. */
-const PageHeader = () => (
-  <div className="flex h-14 items-center justify-between">
-    <PlotReveal annotate={false} className="w-fit">
-      <h1 className="text-[24px] leading-8 font-semibold tracking-[-0.02em]">
-        <span data-plot="">Your study dashboard</span>
-      </h1>
-    </PlotReveal>
-    <PlotReveal annotate={false} className="w-fit">
-      <span
-        data-plot-frame
-        className="flex h-9 items-center gap-2 rounded-lg border border-line bg-card px-3 text-[13px] font-medium text-mid"
-      >
-        <span data-plot="" data-plot-kind="image">
-          <Icon>
-            <rect x="3" y="4" width="18" height="18" rx="2" />
-            <path d="M16 2v4M8 2v4M3 10h18" />
-          </Icon>
-        </span>
-        <span data-plot="">This week</span>
-      </span>
-    </PlotReveal>
-  </div>
-);
+import {
+  getDefaultProgress,
+  getTopicProgress,
+  isTopicCompleted,
+  loadProgress,
+} from "@/lib/storage";
+import type { QuestionItem, StudentProgress } from "@/types/question";
 
 interface HomeClientProps {
-  subjects?: SubjectGroup[];
-  questions?: QuestionItem[];
+  subjects: SubjectGroup[];
+  questions: QuestionItem[];
 }
 
-export function HomeClient(_props: HomeClientProps) {
-  // Bumping `run` remounts every PlotReveal (new keys), which replays the whole reveal.
-  const [run, setRun] = useState(1);
-  const [fitRef, scale] = useFitScale();
+export function HomeClient({ subjects, questions }: HomeClientProps) {
+  const [progress, setProgress] = useState<StudentProgress>(getDefaultProgress);
+
+  useEffect(() => {
+    setProgress(loadProgress());
+  }, []);
+
+  const continueQuestion = progress.lastTopicId
+    ? questions.find((q) => q.id === progress.lastTopicId)
+    : questions[0];
+
+  const totalCompleted = questions.filter((q) =>
+    isTopicCompleted(progress, q.id)
+  ).length;
+  const totalStars = questions.reduce(
+    (sum, q) => sum + getTopicProgress(progress, q.id).stars,
+    0
+  );
 
   return (
-    <main className="relative flex h-svh flex-col overflow-hidden bg-card text-ink">
-      <TopBar />
+    <div className="space-y-6">
+      <header className="flex items-center justify-between gap-2">
+        <div>
+          <p className="text-xs font-semibold tracking-wider text-cyan-300 uppercase">
+            B.Tech Sem 1 · Exam Prep
+          </p>
+          <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-white">
+            Alard Learning
+          </h1>
+        </div>
 
-      <section ref={fitRef} className="relative m-8 flex min-h-0 flex-1 justify-center">
-        <div style={{ width: DASHBOARD_WIDTH * scale, height: DASHBOARD_HEIGHT * scale }}>
-          <div className="origin-top-left" style={{ width: DASHBOARD_WIDTH, height: DASHBOARD_HEIGHT, transform: `scale(${scale})` }}>
-            <PageHeader key={`header-${run}`} />
-            <div className="mt-6 flex flex-col gap-4">
-              <Staggered key={`trend-${run}`} delay={HEADER_LEAD} layer={DASHBOARD_ROW.length + 1}>
-                <XpTrendPanel />
-              </Staggered>
-              <div className="flex gap-4">
-                {DASHBOARD_ROW.map(({ id, Component }, i) => (
-                  <Staggered key={`${id}-${run}`} delay={HEADER_LEAD + (i + 1) * STAGGER} layer={DASHBOARD_ROW.length - i}>
-                    <Component />
-                  </Staggered>
-                ))}
-              </div>
-            </div>
+        <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 rounded-xl border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-xs font-bold text-amber-300">
+            <Flame className="h-4 w-4" />
+            <span>{progress.streakDays}d</span>
+          </div>
+          <div className="flex items-center gap-1 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-2 text-xs font-bold text-indigo-300">
+            <Trophy className="h-4 w-4" />
+            <span>{progress.xp} XP</span>
           </div>
         </div>
-      </section>
+      </header>
 
-      <button
-        type="button"
-        onClick={() => setRun((r) => r + 1)}
-        className="fixed right-5 bottom-5 z-50 flex h-10 items-center gap-2 rounded-full bg-ink pr-5 pl-4 text-[14px] font-medium text-paper shadow-[0_2px_8px_rgb(2_6_23/0.12),0_16px_40px_-12px_rgb(2_6_23/0.3)] transition-transform active:scale-95"
-      >
-        <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-4">
-          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-          <path d="M3 3v5h5" />
-        </svg>
-        Replay
-      </button>
-    </main>
+      {questions.length === 0 ? (
+        <section className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-500/15 text-cyan-300">
+            <GraduationCap className="h-7 w-7" />
+          </div>
+          <h2 className="mt-4 text-lg font-bold text-white">
+            Question Bank Not Loaded Yet
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-400">
+            This app is ready for your first-semester B.Tech question bank.
+            Once the developer populates{" "}
+            <code className="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300">
+              /data/questions.json
+            </code>
+            , your subjects, topic videos, levels, and AI tutor will appear here
+            automatically.
+          </p>
+        </section>
+      ) : (
+        <>
+          {continueQuestion && (
+            <section className="rounded-3xl border border-indigo-500/30 bg-gradient-to-br from-indigo-950/80 via-slate-900 to-slate-900 p-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-300">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Continue where you left off
+                </span>
+                <span className="truncate text-xs text-slate-400">
+                  {continueQuestion.section}
+                </span>
+              </div>
+              <h2 className="mt-3 text-lg font-bold text-white">
+                {continueQuestion.topic}
+              </h2>
+              <p className="mt-1 text-xs text-slate-400">
+                {continueQuestion.subject} · {continueQuestion.chapter}
+              </p>
+              <Link
+                href={`/learn/${continueQuestion.id}`}
+                className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-indigo-500 px-4 py-3 text-sm font-bold text-white transition active:scale-[0.99]"
+              >
+                <Play className="h-4 w-4" />
+                <span>Resume Topic</span>
+              </Link>
+            </section>
+          )}
+
+          {/* Overall Mastery Strip */}
+          <section className="grid grid-cols-3 gap-2.5">
+            <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-3 text-center">
+              <p className="text-lg font-extrabold text-white">
+                {totalCompleted}/{questions.length}
+              </p>
+              <p className="text-[11px] text-slate-400">Levels Done</p>
+            </div>
+            <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-3 text-center">
+              <p className="inline-flex items-center gap-1 text-lg font-extrabold text-amber-300">
+                <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+                {totalStars}
+              </p>
+              <p className="text-[11px] text-slate-400">Stars Earned</p>
+            </div>
+            <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-3 text-center">
+              <p className="text-lg font-extrabold text-cyan-300">
+                {progress.badges.length}/{BADGE_DEFINITIONS.length}
+              </p>
+              <p className="text-[11px] text-slate-400">Badges</p>
+            </div>
+          </section>
+
+          <section className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-bold text-slate-100">Subjects</h2>
+              <span className="text-xs text-slate-400">
+                {subjects.length} subject{subjects.length === 1 ? "" : "s"} ·{" "}
+                {questions.length} topics
+              </span>
+            </div>
+
+            <div className="grid gap-3">
+              {subjects.map((sub) => {
+                const subQuestions = sub.chapters.flatMap((c) => c.questions);
+                const subDone = subQuestions.filter((q) =>
+                  isTopicCompleted(progress, q.id)
+                ).length;
+                const subPct =
+                  sub.totalQuestions > 0
+                    ? Math.round((subDone / sub.totalQuestions) * 100)
+                    : 0;
+
+                return (
+                  <Link
+                    key={sub.slug}
+                    href={`/subject/${sub.slug}`}
+                    className="block rounded-2xl border border-slate-800 bg-slate-900/90 p-4 transition hover:border-indigo-500/50 active:scale-[0.99]"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3.5">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-300">
+                          <BookMarked className="h-6 w-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-base font-bold text-white">
+                            {sub.subject}
+                          </h3>
+                          <p className="text-xs text-slate-400">
+                            {sub.chapters.length} worlds · {subDone}/
+                            {sub.totalQuestions} cleared
+                          </p>
+                        </div>
+                      </div>
+                      <ChevronRight className="h-5 w-5 shrink-0 text-slate-500" />
+                    </div>
+                    <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                      <div
+                        className="h-full bg-gradient-to-r from-indigo-500 to-cyan-400"
+                        style={{ width: `${subPct}%` }}
+                      />
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Badges Showcase */}
+          <section className="space-y-3">
+            <h2 className="flex items-center gap-2 text-base font-bold text-slate-100">
+              <Award className="h-4 w-4 text-amber-300" />
+              Badges
+            </h2>
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              {BADGE_DEFINITIONS.map((badge) => {
+                const earned = progress.badges.includes(badge.id);
+                return (
+                  <div
+                    key={badge.id}
+                    className={`rounded-2xl border p-3 ${
+                      earned
+                        ? "border-amber-500/40 bg-amber-500/10"
+                        : "border-slate-800 bg-slate-900/50 opacity-55"
+                    }`}
+                  >
+                    <div className="text-xl">{badge.icon}</div>
+                    <p className="mt-1 text-xs font-bold text-white">
+                      {badge.title}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-slate-400">
+                      {badge.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        </>
+      )}
+    </div>
   );
 }
