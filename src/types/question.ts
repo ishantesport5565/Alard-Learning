@@ -97,9 +97,9 @@ export interface LocalizedTopicContent {
   voice_script: string;
   ssml?: string;
   audio_file?: string;
-  captions: CaptionLine[];
-  video_steps: VideoStep[];
-  checkpoint: VideoCheckpoint;
+  captions?: CaptionLine[];
+  video_steps?: VideoStep[];
+  checkpoint?: VideoCheckpoint;
 }
 
 export interface QuestionItem {

@@ -98,7 +98,7 @@
         "audio_file": "/audio/cse-ch1-q1/en.mp3",
         "captions": [
           {
-            "start_seconds": 0.0,
+            "start_seconds": 0,
             "end_seconds": 10.22,
             "text": "One clue changes the whole math — your search shrinks instantly.",
             "highlight_terms": [
@@ -157,7 +157,7 @@
           {
             "step_name": "hook",
             "label": "Hook",
-            "start_seconds": 0.0,
+            "start_seconds": 0,
             "end_seconds": 10.22,
             "on_screen_text": "One clue changes the whole math!",
             "visual_description": "3-room house icon with a glowing phone question mark, then a speech bubble clue spotlights just 1 room.",
@@ -296,7 +296,7 @@
         "audio_file": "/audio/cse-ch1-q1/hi.mp3",
         "captions": [
           {
-            "start_seconds": 0.0,
+            "start_seconds": 0,
             "end_seconds": 10.13,
             "text": "एक छोटा clue आपकी पूरी search को छोटा कर देता है।",
             "highlight_terms": [
@@ -353,7 +353,7 @@
           {
             "step_name": "hook",
             "label": "Hook",
-            "start_seconds": 0.0,
+            "start_seconds": 0,
             "end_seconds": 10.13,
             "on_screen_text": "एक छोटा clue पूरी math बदल देता है!",
             "visual_description": "3-room house icon with a phone clue spotlighting just 1 room.",
@@ -490,7 +490,7 @@
         "audio_file": "/audio/cse-ch1-q1/hinglish.mp3",
         "captions": [
           {
-            "start_seconds": 0.0,
+            "start_seconds": 0,
             "end_seconds": 10.1,
             "text": "Ek clue se poori search space turant chhoti ho jati hai.",
             "highlight_terms": [
@@ -548,7 +548,7 @@
           {
             "step_name": "hook",
             "label": "Hook",
-            "start_seconds": 0.0,
+            "start_seconds": 0,
             "end_seconds": 10.1,
             "on_screen_text": "Ek clue se poori math shrink ho jati hai!",
             "visual_description": "3-room house icon with a phone clue spotlighting 1 room.",
@@ -724,7 +724,96 @@
     "video_file": "",
     "video_title": "Don't Double Count P(A ∪ B)!",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Two overlapping Venn circles labeled 0.7 and 0.4. The overlap glows twice, then one layer peels away showing 0.28 subtracted to leave 0.82.\nVoiceover: Suppose A has a 0.7 chance and independent event B has a 0.4 chance. What's the chance at least one happens? If you just add 0.7 + 0.4, you get 1.10—impossible! Why? Because you counted the middle overlap twice. For independent events, the overlap is 0.7 times 0.4, which is 0.28. Subtract that overlap once: 1.10 minus 0.28 gives 0.82!"
+    "video_script": "Visual: Two overlapping Venn circles labeled 0.7 and 0.4. The overlap glows twice, then one layer peels away showing 0.28 subtracted to leave 0.82.\nVoiceover: Suppose A has a 0.7 chance and independent event B has a 0.4 chance. What's the chance at least one happens? If you just add 0.7 + 0.4, you get 1.10—impossible! Why? Because you counted the middle overlap twice. For independent events, the overlap is 0.7 times 0.4, which is 0.28. Subtract that overlap once: 1.10 minus 0.28 gives 0.82!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Independent events don't affect each other, so the chance both happen is just P(A) x P(B). To find P(A ∪ B) ('A or B or both'), add P(A) + P(B) and subtract the overlap P(A ∩ B) once so you don't double-count it!",
+        "missing_basics": [
+          {
+            "term": "Independent Events",
+            "explanation": "Events where one happening does not change the probability of the other: P(A ∩ B) = P(A) x P(B)."
+          },
+          {
+            "term": "Addition Rule",
+            "explanation": "P(A ∪ B) = P(A) + P(B) - P(A ∩ B). You subtract the intersection because adding A and B counts the overlap twice."
+          }
+        ],
+        "real_life_example": "If your Wi-Fi has a 70% chance of working and mobile data has a 40% chance independently, the chance at least one works is 0.7 + 0.4 - (0.7 x 0.4) = 0.82 (82%).",
+        "funny_example": "If two friends independently promise to bring snacks (70% and 40%), you don't get 110% probability—probability can't cross 100%! Subtract the overlap when both show up with chips.",
+        "exam_answer": "Correct Option: b) 0.82\n\nWorking:\n1. Since A and B are independent:\n   P(A ∩ B) = P(A) x P(B) = 0.7 x 0.4 = 0.28\n2. By the addition rule:\n   P(A ∪ B) = P(A) + P(B) - P(A ∩ B)\n            = 0.7 + 0.4 - 0.28 = 0.82\n\nNote: Option a) 1.10 forgets to subtract the overlap (and probability can never exceed 1). Option c) 0.28 is only P(A ∩ B).",
+        "key_points": [
+          "For independent events: P(A ∩ B) = P(A) x P(B).",
+          "Always use the addition rule: P(A ∪ B) = P(A) + P(B) - P(A ∩ B).",
+          "No probability can ever be greater than 1."
+        ],
+        "game_explanations": {
+          "g1": "Every probability lies between 0 and 1. Adding 0.7 + 0.4 counts the overlap twice!",
+          "g2": "False! Both events can happen together with probability P(A) x P(B), so you must subtract P(A) x P(B).",
+          "g3": "0.7 x 0.4 = 0.28."
+        },
+        "voice_script": "Hey! Let's see how union works for independent events. Here P of A is 0.7 and P of B is 0.4. A common trap is just adding them to get 1.10—but probability can never cross 1! Because A and B are independent, both can happen together with chance 0.7 times 0.4, which is 0.28. When you add 0.7 plus 0.4, that 0.28 overlap gets counted twice. Think of Wi-Fi at 70 percent and mobile data at 40 percent: to find the chance at least one works, add 0.7 plus 0.4 and subtract 0.28 once. That gives 0.82! Got it? Nice and clean!",
+        "ssml": "<speak>Hey! <break time=\"300ms\"/> Let's see how union works for <prosody rate=\"92%\">independent events</prosody>. Here P of A is 0.7 and P of B is 0.4. <break time=\"300ms\"/> A common trap is just adding them to get 1.10, but probability can never cross 1! <break time=\"300ms\"/> Because A and B are independent, both happen together with chance 0.7 times 0.4, which is 0.28. Subtract that overlap once using the <prosody rate=\"92%\">addition rule</prosody>: 0.7 plus 0.4 minus 0.28 equals 0.82. <break time=\"300ms\"/> Got it? Nice and clean!</speak>",
+        "audio_file": "/audio/cse-ch1-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Independent events (एक-दूसरे पर असर न डालने वाली घटनाएँ) में दोनों के एक साथ होने का chance सीधा P(A) x P(B) होता है। P(A ∪ B) यानी 'A या B या दोनों' निकालने के लिए P(A) + P(B) जोड़ो और बीच का common हिस्सा P(A ∩ B) एक बार घटा दो, ताकि double counting न हो!",
+        "missing_basics": [
+          {
+            "term": "Independent Events",
+            "explanation": "ऐसी घटनाएँ जहाँ एक के होने से दूसरे के होने के chance पर कोई फर्क नहीं पड़ता: P(A ∩ B) = P(A) x P(B)।"
+          },
+          {
+            "term": "Addition Rule",
+            "explanation": "P(A ∪ B) = P(A) + P(B) - P(A ∩ B)। दोनों को जोड़ने पर common हिस्सा दो बार गिन लिया जाता है, इसलिए एक बार घटाते हैं।"
+          }
+        ],
+        "real_life_example": "अगर Wi-Fi चलने का chance 70% और mobile data का 40% है (दोनों अलग-अलग), तो कम से कम एक चलने का chance 0.7 + 0.4 - (0.7 x 0.4) = 0.82 (82%) होगा।",
+        "funny_example": "अगर दो दोस्त अलग-अलग snacks लाने का promise करें (70% और 40%), तो probability 110% नहीं हो जाती—probability 100% से ऊपर नहीं जा सकती! जब दोनों chips ले आएं, वो overlap घटाना पड़ता है।",
+        "exam_answer": "सही Option: b) 0.82\n\nतरीका:\n1. क्योंकि A और B independent हैं:\n   P(A ∩ B) = P(A) x P(B) = 0.7 x 0.4 = 0.28\n2. Addition rule से:\n   P(A ∪ B) = P(A) + P(B) - P(A ∩ B)\n            = 0.7 + 0.4 - 0.28 = 0.82\n\nध्यान दें: Option a) 1.10 में overlap घटाना भूल गए हैं (और probability 1 से बड़ी नहीं हो सकती)। Option c) 0.28 सिर्फ P(A ∩ B) है।",
+        "key_points": [
+          "Independent events के लिए: P(A ∩ B) = P(A) x P(B)।",
+          "हमेशा addition rule लगाएं: P(A ∪ B) = P(A) + P(B) - P(A ∩ B)।",
+          "कोई भी probability 1 से बड़ी नहीं हो सकती।"
+        ],
+        "game_explanations": {
+          "g1": "हर probability 0 और 1 के बीच होती है। 0.7 + 0.4 जोड़ने पर overlap दो बार गिन जाता है!",
+          "g2": "गलत! दोनों events एक साथ P(A) x P(B) से हो सकते हैं, इसलिए P(A) x P(B) घटाना ज़रूरी है।",
+          "g3": "0.7 x 0.4 = 0.28।"
+        },
+        "voice_script": "देखो, यहाँ P(A) है 0.7 और P(B) है 0.4, और दोनों independent events हैं—मतलब एक के होने से दूसरे पर कोई असर नहीं। अक्सर लोग सीधा 0.7 और 0.4 जोड़कर 1.10 टिक कर देते हैं, पर रुको! Probability कभी 1 से ऊपर जा ही नहीं सकती। दोनों के साथ होने का chance है 0.7 गुणा 0.4, यानी 0.28। जोड़ने पर ये 0.28 दो बार गिन लिया जाता है। जैसे Wi-Fi का 70 percent और mobile data का 40 percent chance हो, तो कम से कम एक चलने के लिए 0.7 + 0.4 में से 0.28 घटाओ, जवाब आया 0.82! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> यहाँ P(A) है 0.7 और P(B) है 0.4, और दोनों <prosody rate=\"92%\">independent events</prosody> हैं। अक्सर लोग सीधा जोड़कर 1.10 कर देते हैं, पर probability कभी 1 से ऊपर नहीं जा सकती! <break time=\"300ms\"/> दोनों के साथ होने का chance है 0.7 गुणा 0.4, यानी 0.28। <prosody rate=\"92%\">Addition rule</prosody> से 0.7 प्लस 0.4 माइनस 0.28 बराबर 0.82। <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch1-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Independent events mein ek ke hone se doosre par koi asar nahi padta, toh dono ke saath hone ka chance P(A) x P(B) hota hai. P(A ∪ B) ('A ya B ya dono') nikalne ke liye P(A) + P(B) jodo aur overlap P(A ∩ B) ek baar minus karo taaki double-count na ho!",
+        "missing_basics": [
+          {
+            "term": "Independent Events",
+            "explanation": "Aise events jahan ek ka hona doosre ki probability nahi badalta: P(A ∩ B) = P(A) x P(B)."
+          },
+          {
+            "term": "Addition Rule",
+            "explanation": "P(A ∪ B) = P(A) + P(B) - P(A ∩ B). Overlap do baar count ho jata hai isliye ek baar subtract karte hain."
+          }
+        ],
+        "real_life_example": "Agar Wi-Fi chalne ka chance 70% aur mobile data ka 40% independently hai, toh kam se kam ek chalne ka chance 0.7 + 0.4 - (0.7 x 0.4) = 0.82 (82%) hoga.",
+        "funny_example": "Agar do dost independently snacks laane ka promise karein (70% aur 40%), toh 110% probability nahi ban jati—probability 100% cross nahi kar sakti! Dono chips le aayein toh woh overlap minus karna padta hai.",
+        "exam_answer": "Correct Option: b) 0.82\n\nWorking:\n1. Kyunki A aur B independent hain:\n   P(A ∩ B) = P(A) x P(B) = 0.7 x 0.4 = 0.28\n2. Addition rule se:\n   P(A ∪ B) = P(A) + P(B) - P(A ∩ B)\n            = 0.7 + 0.4 - 0.28 = 0.82\n\nNote: Option a) 1.10 mein overlap subtract karna bhool gaye hain (aur probability 1 se zyada nahi ho sakti). Option c) 0.28 sirf P(A ∩ B) hai.",
+        "key_points": [
+          "Independent events ke liye: P(A ∩ B) = P(A) x P(B).",
+          "Hamesha addition rule lagao: P(A ∪ B) = P(A) + P(B) - P(A ∩ B).",
+          "Koi bhi probability 1 se badi nahi ho sakti."
+        ],
+        "game_explanations": {
+          "g1": "Har probability 0 aur 1 ke beech hoti hai. 0.7 + 0.4 karne se overlap do baar count ho jata hai!",
+          "g2": "False! Dono events saath mein P(A) x P(B) se ho sakte hain, isliye P(A) x P(B) subtract karna zaroori hai.",
+          "g3": "0.7 x 0.4 = 0.28."
+        },
+        "voice_script": "Dekho, yahan P(A) hai 0.7 aur P(B) hai 0.4, aur dono independent events hain. Sabse common galti hoti hai seedha 0.7 + 0.4 = 1.10 kar dena—par yaar, probability kabhi 1 se upar nahi ja sakti! Dono ke saath hone ka chance 0.7 times 0.4 yani 0.28 hai. Jab tum 0.7 aur 0.4 jodte ho, toh yeh 0.28 do baar count ho jata hai. Jaise Wi-Fi 70 percent aur mobile data 40 percent, toh at least ek chalne ke liye 0.7 + 0.4 - 0.28 = 0.82! Samajh aaya? Ekdum sorted!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> yahan P(A) hai 0.7 aur P(B) hai 0.4, aur dono <prosody rate=\"92%\">independent events</prosody> hain. Seedha jodke 1.10 mat kar dena, kyunki probability kabhi 1 se upar nahi ja sakti! <break time=\"300ms\"/> Dono ke saath hone ka chance 0.7 times 0.4 yani 0.28 hai. <prosody rate=\"92%\">Addition rule</prosody> se 0.7 plus 0.4 minus 0.28 equals 0.82. <break time=\"300ms\"/> Samajh aaya? Ekdum sorted!</speak>",
+        "audio_file": "/audio/cse-ch1-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch1-q3",
@@ -802,7 +891,96 @@
     "video_file": "",
     "video_title": "Independent vs Mutually Exclusive in 45s",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Two Venn circles overlapping vs two separate circles far apart. Equation P(A)*P(B) = P(A ∩ B) lights up green.\nVoiceover: Big exam trap: independent does NOT mean mutually exclusive! Mutually exclusive means two events can NEVER happen together—like getting heads and tails on one coin toss, so their overlap is zero. Independent means they don't influence each other, and the test is super easy: multiply P(A) times P(B). Here 0.4 times 0.5 equals 0.2, which matches P(A ∩ B). Match means independent!"
+    "video_script": "Visual: Two Venn circles overlapping vs two separate circles far apart. Equation P(A)*P(B) = P(A ∩ B) lights up green.\nVoiceover: Big exam trap: independent does NOT mean mutually exclusive! Mutually exclusive means two events can NEVER happen together—like getting heads and tails on one coin toss, so their overlap is zero. Independent means they don't influence each other, and the test is super easy: multiply P(A) times P(B). Here 0.4 times 0.5 equals 0.2, which matches P(A ∩ B). Match means independent!",
+    "languages": {
+      "en": {
+        "simple_explanation": "To test if A and B are independent, just multiply P(A) x P(B). If that equals P(A ∩ B), they are independent! Here 0.4 x 0.5 = 0.2, which matches P(A ∩ B) = 0.2. Mutually exclusive means they NEVER overlap (P(A ∩ B) = 0), which is the opposite!",
+        "missing_basics": [
+          {
+            "term": "Mutually Exclusive",
+            "explanation": "Events that cannot happen together at all, so P(A ∩ B) = 0."
+          },
+          {
+            "term": "Complementary Events",
+            "explanation": "Two mutually exclusive events whose probabilities sum to 1 (like heads and tails)."
+          }
+        ],
+        "real_life_example": "Flipping a coin and rolling a die are independent: P(Heads and 6) = (1/2) x (1/6) = 1/12. Getting Heads and Tails on the same flip is mutually exclusive (overlap is 0).",
+        "funny_example": "People confuse 'independent' and 'mutually exclusive' all the time! Think: two strangers at a café don't affect each other (independent), so they CAN show up together. Being in Pune and Delhi at the exact same second is mutually exclusive—overlap is zero!",
+        "exam_answer": "Correct Option: b) independent\n\nProof:\n- Given: P(A) = 0.4, P(B) = 0.5, P(A ∩ B) = 0.2\n- Test for independence: P(A) x P(B) = 0.4 x 0.5 = 0.2 = P(A ∩ B).\n- Since P(A) x P(B) = P(A ∩ B), A and B are independent.\n- Why not mutually exclusive: mutually exclusive requires P(A ∩ B) = 0, whereas here P(A ∩ B) = 0.2 > 0.",
+        "key_points": [
+          "Independence test: check whether P(A) x P(B) == P(A ∩ B).",
+          "Mutually exclusive means P(A ∩ B) == 0 (no overlap).",
+          "Two events with positive probabilities can NEVER be both independent and mutually exclusive."
+        ],
+        "game_explanations": {
+          "g1": "Since P(A ∩ B) = 0, they cannot happen together—they are mutually exclusive (and since 0.5 x 0.4 = 0.2 != 0, not independent).",
+          "g2": "False! If both have positive probabilities, P(A) x P(B) > 0, so it cannot equal 0 (which mutually exclusive requires).",
+          "g3": "Each rule uniquely identifies independent, mutually exclusive, or complementary events."
+        },
+        "voice_script": "Let's clear up one of the biggest confusions in probability: independent versus mutually exclusive! Here P of A is 0.4, P of B is 0.5, and their overlap P of A intersection B is 0.2. First, multiply P of A times P of B: 0.4 times 0.5 equals 0.2. Hey, that matches P of A intersection B! That means A and B are independent—they don't affect each other. What about mutually exclusive? That means zero overlap, like being in Pune and Delhi at the exact same second. Since the overlap here is 0.2, not zero, they're definitely not mutually exclusive. Got it? Keep that multiplication check in your pocket!",
+        "ssml": "<speak>Let's clear up a classic confusion: <prosody rate=\"92%\">independent</prosody> versus <prosody rate=\"92%\">mutually exclusive</prosody>. <break time=\"300ms\"/> Multiply P of A times P of B: 0.4 times 0.5 equals 0.2. That matches P of A intersection B, so A and B are independent! <break time=\"300ms\"/> Mutually exclusive means zero overlap, like being in Pune and Delhi at the exact same second. Since overlap is 0.2, not zero, option b is right. <break time=\"300ms\"/> Got it?</speak>",
+        "audio_file": "/audio/cse-ch1-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "A और B independent हैं या नहीं, ये जांचने के लिए बस P(A) x P(B) गुणा करो। अगर वो P(A ∩ B) के बराबर आ जाए, तो वो independent हैं! यहाँ 0.4 x 0.5 = 0.2, जो P(A ∩ B) = 0.2 से बिल्कुल match करता है। Mutually exclusive का मतलब है कोई overlap नहीं (P(A ∩ B) = 0), जो इसका उल्टा है!",
+        "missing_basics": [
+          {
+            "term": "Mutually Exclusive",
+            "explanation": "ऐसी घटनाएँ जो एक साथ कभी नहीं हो सकतीं, यानी P(A ∩ B) = 0।"
+          },
+          {
+            "term": "Complementary Events",
+            "explanation": "दो mutually exclusive घटनाएँ जिनकी probabilities का जोड़ 1 हो (जैसे heads और tails)।"
+          }
+        ],
+        "real_life_example": "सिक्का उछालना और पासा फेंकना independent हैं: P(Heads और 6) = (1/2) x (1/6) = 1/12। एक ही toss में Heads और Tails दोनों आना mutually exclusive है (overlap = 0)।",
+        "funny_example": "लोग अक्सर 'independent' और 'mutually exclusive' में confuse होते हैं! सोचो: दो अजनबी एक café में एक-दूसरे पर निर्भर नहीं हैं (independent), तो वो साथ आ सकते हैं। पर एक ही पल में Pune और Delhi में होना mutually exclusive है—overlap ज़ीरो!",
+        "exam_answer": "सही Option: b) independent\n\nसबूत:\n- दिया है: P(A) = 0.4, P(B) = 0.5, P(A ∩ B) = 0.2\n- Independence जांच: P(A) x P(B) = 0.4 x 0.5 = 0.2 = P(A ∩ B)।\n- क्योंकि P(A) x P(B) = P(A ∩ B), इसलिए A और B independent हैं।\n- Mutually exclusive क्यों नहीं: उसके लिए P(A ∩ B) = 0 चाहिए, जबकि यहाँ P(A ∩ B) = 0.2 > 0 है।",
+        "key_points": [
+          "Independence test: देखो कि क्या P(A) x P(B) == P(A ∩ B) है।",
+          "Mutually exclusive का मतलब P(A ∩ B) == 0 (कोई overlap नहीं)।",
+          "Positive probabilities वाले दो events कभी एक साथ independent और mutually exclusive नहीं हो सकते।"
+        ],
+        "game_explanations": {
+          "g1": "क्योंकि P(A ∩ B) = 0 है, वो साथ नहीं हो सकते—यानी mutually exclusive हैं (और 0.5 x 0.4 = 0.2 != 0, तो independent नहीं)।",
+          "g2": "गलत! अगर दोनों की probability 0 से बड़ी है, तो P(A) x P(B) भी 0 से बड़ा होगा, वो 0 के बराबर नहीं हो सकता।",
+          "g3": "हर नियम अलग से independent, mutually exclusive या complementary events की पहचान करता है।"
+        },
+        "voice_script": "देखो, probability में एक बहुत बड़ी confusion होती है: independent और mutually exclusive में फर्क क्या है? यहाँ P(A) है 0.4, P(B) है 0.5, और दोनों का overlap यानी P(A ∩ B) है 0.2। बस एक काम करो—0.4 और 0.5 को गुणा करो। जवाब आया 0.2! बिल्कुल overlap के बराबर। इसका मतलब A और B independent हैं। और mutually exclusive? उसका मतलब है कोई overlap ही न हो, जैसे एक ही सेकंड में Pune और Delhi दोनों जगह होना। यहाँ तो overlap 0.2 है, ज़ीरो नहीं! समझ आया? बस गुणा करके check कर लिया करो!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> <prosody rate=\"92%\">independent</prosody> और <prosody rate=\"92%\">mutually exclusive</prosody> का फर्क समझो। 0.4 गुणा 0.5 बराबर 0.2, जो P(A ∩ B) के बराबर है, तो ये independent हैं! <break time=\"300ms\"/> Mutually exclusive मतलब ज़ीरो overlap, जैसे एक ही सेकंड में Pune और Delhi में होना। यहाँ overlap 0.2 है, तो option b सही है। <break time=\"300ms\"/> समझ आया?</speak>",
+        "audio_file": "/audio/cse-ch1-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "A aur B independent hain ya nahi, yeh check karne ke liye bas P(A) x P(B) multiply karo. Agar woh P(A ∩ B) ke barabar aa jaye, toh woh independent hain! Yahan 0.4 x 0.5 = 0.2, jo P(A ∩ B) = 0.2 se match karta hai. Mutually exclusive ka matlab bilkul zero overlap (P(A ∩ B) = 0) hota hai, jo iska ulta hai!",
+        "missing_basics": [
+          {
+            "term": "Mutually Exclusive",
+            "explanation": "Aise events jo kabhi ek saath nahi ho sakte, yani P(A ∩ B) = 0."
+          },
+          {
+            "term": "Complementary Events",
+            "explanation": "Do mutually exclusive events jinki probabilities ka sum 1 ho (jaise heads aur tails)."
+          }
+        ],
+        "real_life_example": "Coin toss karna aur die roll karna independent hain: P(Heads aur 6) = (1/2) x (1/6) = 1/12. Ek hi flip mein Heads aur Tails aana mutually exclusive hai (overlap = 0).",
+        "funny_example": "Log 'independent' aur 'mutually exclusive' mein hamesha confuse hote hain! Socho: do strangers café mein ek-doosre ko affect nahi karte (independent), toh saath aa sakte hain. Par ek hi second mein Pune aur Delhi mein hona mutually exclusive hai—overlap zero!",
+        "exam_answer": "Correct Option: b) independent\n\nProof:\n- Given: P(A) = 0.4, P(B) = 0.5, P(A ∩ B) = 0.2\n- Independence check: P(A) x P(B) = 0.4 x 0.5 = 0.2 = P(A ∩ B).\n- Kyunki P(A) x P(B) = P(A ∩ B), A aur B independent hain.\n- Mutually exclusive kyun nahi: uske liye P(A ∩ B) = 0 chahiye, jabki yahan P(A ∩ B) = 0.2 > 0 hai.",
+        "key_points": [
+          "Independence test: check karo ki P(A) x P(B) == P(A ∩ B) hai ya nahi.",
+          "Mutually exclusive ka matlab P(A ∩ B) == 0 (no overlap).",
+          "Positive probabilities wale do events kabhi ek saath independent aur mutually exclusive nahi ho sakte."
+        ],
+        "game_explanations": {
+          "g1": "Kyunki P(A ∩ B) = 0 hai, woh saath nahi ho sakte—mutually exclusive hain (aur 0.5 x 0.4 = 0.2 != 0, toh independent nahi).",
+          "g2": "False! Agar dono ki probability positive hai, toh P(A) x P(B) > 0 hoga, jo 0 ke barabar nahi ho sakta.",
+          "g3": "Har rule alag se independent, mutually exclusive ya complementary events ko identify karta hai."
+        },
+        "voice_script": "Dekho, probability ka ek classic confusion clear karte hain: independent vs mutually exclusive! Yahan P(A) = 0.4, P(B) = 0.5, aur overlap P(A ∩ B) = 0.2 hai. Sabse pehle 0.4 aur 0.5 ko multiply karo: 0.2 aaya! Yeh toh exact P(A ∩ B) ke barabar hai—matlab A aur B independent hain! Aur mutually exclusive ka matlab hota hai zero overlap, jaise ek hi second mein Pune aur Delhi mein hona. Yahan overlap 0.2 hai, zero nahi. Samajh aaya? Bas multiply karke check kar liya karo!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> <prosody rate=\"92%\">independent</prosody> aur <prosody rate=\"92%\">mutually exclusive</prosody> ka farq samjho. 0.4 times 0.5 equals 0.2, jo P(A ∩ B) ke barabar hai, toh yeh independent hain! <break time=\"300ms\"/> Mutually exclusive matlab zero overlap, jaise ek hi second mein Pune aur Delhi mein hona. Yahan overlap 0.2 hai, toh option b sahi hai. <break time=\"300ms\"/> Samajh aaya?</speak>",
+        "audio_file": "/audio/cse-ch1-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch1-q4",
@@ -889,7 +1067,99 @@
     "video_file": "",
     "video_title": "4 Must-Know Failure Probabilities",
     "video_duration_seconds": 55,
-    "video_script": "Visual: Two server icons A (12% red) and B (5% red). Venn diagram highlights both, union, outside, and non-overlapping wings one by one.\nVoiceover: Servers A and B fail independently with 0.12 and 0.05 probability. Let's nail all four questions in 40 seconds! One: both fail—multiply 0.12 times 0.05 to get 0.006. Two: at least one fails—add 0.12 plus 0.05 and subtract 0.006, giving 0.164. Three: neither fails—just subtract from 1: 1 minus 0.164 is 0.836. Four: exactly one fails—take at least one, 0.164, and subtract both failing, 0.006, to get 0.158. Notice 0.836 + 0.158 + 0.006 adds up to 1!"
+    "video_script": "Visual: Two server icons A (12% red) and B (5% red). Venn diagram highlights both, union, outside, and non-overlapping wings one by one.\nVoiceover: Servers A and B fail independently with 0.12 and 0.05 probability. Let's nail all four questions in 40 seconds! One: both fail—multiply 0.12 times 0.05 to get 0.006. Two: at least one fails—add 0.12 plus 0.05 and subtract 0.006, giving 0.164. Three: neither fails—just subtract from 1: 1 minus 0.164 is 0.836. Four: exactly one fails—take at least one, 0.164, and subtract both failing, 0.006, to get 0.158. Notice 0.836 + 0.158 + 0.006 adds up to 1!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Since services A and B fail independently, you can multiply their probabilities directly! 'Both fail' is P(A) x P(B). 'At least one' is the union P(A ∪ B). 'Neither fails' means both succeed: (1 - P(A)) x (1 - P(B)). 'Exactly one' takes 'at least one' and removes the 'both fail' overlap.",
+        "missing_basics": [
+          {
+            "term": "Complement Rule P(A')",
+            "explanation": "If A happens with probability p, then A NOT happening has probability 1 - p."
+          },
+          {
+            "term": "Complements of Independent Events",
+            "explanation": "If A and B are independent, then A' (A succeeds) and B' (B succeeds) are also independent."
+          }
+        ],
+        "real_life_example": "In cloud apps, if your payment API (12% fail rate) and SMS API (5% fail rate) run on separate servers, system architects use these exact 4 numbers to estimate downtime.",
+        "funny_example": "Imagine needing both your alarm clock (12% chance it dies) and your roommate (5% chance they oversleep) to wake up. Neither waking you up is 0.12 x 0.05 = 0.006—pretty rare, so you're probably making it to class!",
+        "exam_answer": "Given: P(A) = 0.12, P(B) = 0.05, and A, B are independent.\n\n(i) Both fail:\n    P(A ∩ B) = P(A) x P(B) = 0.12 x 0.05 = 0.006\n\n(ii) At least one fails:\n    P(A ∪ B) = P(A) + P(B) - P(A ∩ B) = 0.12 + 0.05 - 0.006 = 0.164\n\n(iii) Neither fails:\n    P(A' ∩ B') = (1 - 0.12)(1 - 0.05) = 0.88 x 0.95 = 0.836\n    (Check: 1 - P(A ∪ B) = 1 - 0.164 = 0.836)\n\n(iv) Exactly one fails:\n    P(A ∪ B) - P(A ∩ B) = 0.164 - 0.006 = 0.158\n    (Or P(A)P(B') + P(A')P(B) = 0.12 x 0.95 + 0.88 x 0.05 = 0.114 + 0.044 = 0.158)",
+        "key_points": [
+          "Both fail: P(A) x P(B) = 0.006.",
+          "At least one fails: P(A ∪ B) = 0.164.",
+          "Neither fails = 1 - P(at least one) = (1 - P(A))(1 - P(B)) = 0.836.",
+          "Exactly one fails = P(at least one) - P(both) = 0.158."
+        ],
+        "game_explanations": {
+          "g1": "'Neither fails' is the exact opposite of 'at least one fails': 1 - 0.164 = 0.836.",
+          "g2": "0.12 x 0.05 = 0.006.",
+          "g3": "Notice 0.836 + 0.158 + 0.006 = 1.000!"
+        },
+        "voice_script": "Let's walk through these four parts step by step—they show up in exams all the time! Service A fails with 0.12 and B fails independently with 0.05. Part one, both fail: just multiply 0.12 times 0.05 to get 0.006. Part two, at least one fails: add 0.12 plus 0.05 and subtract 0.006, giving 0.164. Part three, neither fails: that's the exact opposite of at least one failing! So 1 minus 0.164 equals 0.836. Part four, exactly one fails: take at least one (0.164) and subtract both failing (0.006), which gives 0.158. Notice 0.836 plus 0.158 plus 0.006 adds to 1.000! Got it? You're doing great!",
+        "ssml": "<speak>Let's walk through these four parts step by step. <break time=\"300ms\"/> Service A fails with 0.12 and B fails independently with 0.05. First, both fail: 0.12 times 0.05 equals 0.006. <break time=\"300ms\"/> Second, <prosody rate=\"92%\">at least one fails</prosody>: 0.12 plus 0.05 minus 0.006 equals 0.164. <break time=\"300ms\"/> Third, <prosody rate=\"92%\">neither fails</prosody>: just 1 minus 0.164, which is 0.836. <break time=\"300ms\"/> Fourth, <prosody rate=\"92%\">exactly one fails</prosody>: 0.164 minus 0.006 equals 0.158. Got it? You're doing great!</speak>",
+        "audio_file": "/audio/cse-ch1-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "क्योंकि services A और B independently fail होती हैं, हम उनकी probabilities सीधा गुणा कर सकते हैं! 'दोनों fail' = P(A) x P(B)। 'कम से कम एक fail' = P(A ∪ B)। 'कोई भी fail नहीं' = दोनों सफल, यानी (1 - P(A)) x (1 - P(B))। 'ठीक एक fail' के लिए 'कम से कम एक' में से 'दोनों fail' घटा दो।",
+        "missing_basics": [
+          {
+            "term": "Complement Rule P(A')",
+            "explanation": "अगर A के होने का chance p है, तो A के न होने का chance 1 - p होता है।"
+          },
+          {
+            "term": "Complements of Independent Events",
+            "explanation": "अगर A और B independent हैं, तो A' (A का चलना) और B' (B का चलना) भी independent होते हैं।"
+          }
+        ],
+        "real_life_example": "Cloud apps में अगर payment API (12% fail rate) और SMS API (5% fail rate) अलग servers पर हों, तो engineers downtime का अंदाज़ा इन्हीं 4 नंबरों से लगाते हैं।",
+        "funny_example": "सोचो सुबह उठने के लिए alarm (12% बंद होने का chance) और roommate (5% सोने का chance) दोनों चाहिए। दोनों ही फेल हो जाएं इसका chance 0.12 x 0.05 = 0.006—बहुत कम, मतलब class पहुँच जाओगे!",
+        "exam_answer": "दिया है: P(A) = 0.12, P(B) = 0.05, और A, B independent हैं।\n\n(i) दोनों fail:\n    P(A ∩ B) = P(A) x P(B) = 0.12 x 0.05 = 0.006\n\n(ii) कम से कम एक fail:\n    P(A ∪ B) = P(A) + P(B) - P(A ∩ B) = 0.12 + 0.05 - 0.006 = 0.164\n\n(iii) कोई भी fail नहीं:\n    P(A' ∩ B') = (1 - 0.12)(1 - 0.05) = 0.88 x 0.95 = 0.836\n    (जांच: 1 - P(A ∪ B) = 1 - 0.164 = 0.836)\n\n(iv) ठीक एक fail:\n    P(A ∪ B) - P(A ∩ B) = 0.164 - 0.006 = 0.158\n    (या P(A)P(B') + P(A')P(B) = 0.12 x 0.95 + 0.88 x 0.05 = 0.114 + 0.044 = 0.158)",
+        "key_points": [
+          "दोनों fail: P(A) x P(B) = 0.006।",
+          "कम से कम एक fail: P(A ∪ B) = 0.164।",
+          "कोई fail नहीं = 1 - P(कम से कम एक) = (1 - P(A))(1 - P(B)) = 0.836।",
+          "ठीक एक fail = P(कम से कम एक) - P(दोनों) = 0.158।"
+        ],
+        "game_explanations": {
+          "g1": "'कोई fail नहीं' ठीक उल्टा है 'कम से कम एक fail' का: 1 - 0.164 = 0.836।",
+          "g2": "0.12 x 0.05 = 0.006।",
+          "g3": "देखो 0.836 + 0.158 + 0.006 = 1.000!"
+        },
+        "voice_script": "देखो, ये चार सवाल exam में बार-बार आते हैं—चलो आराम से समझते हैं! Service A के fail होने का chance 0.12 और B का 0.05 है, और दोनों independent हैं। पहला, दोनों fail: सीधा गुणा करो 0.12 x 0.05 = 0.006। दूसरा, कम से कम एक fail: 0.12 + 0.05 में से 0.006 घटाओ, मिला 0.164। तीसरा, कोई भी fail नहीं: ये 'कम से कम एक' का ठीक उल्टा है! तो 1 में से 0.164 घटाओ, आया 0.836। चौथा, ठीक एक fail: 'कम से कम एक' (0.164) में से 'दोनों fail' (0.006) हटा दो, जवाब आया 0.158। समझ आया? बहुत अच्छा!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> Service A के fail होने का chance 0.12 और B का 0.05 है। पहला, दोनों fail: 0.12 गुणा 0.05 बराबर 0.006। <break time=\"300ms\"/> दूसरा, <prosody rate=\"92%\">कम से कम एक fail</prosody>: 0.12 प्लस 0.05 माइनस 0.006 बराबर 0.164। <break time=\"300ms\"/> तीसरा, <prosody rate=\"92%\">कोई fail नहीं</prosody>: 1 माइनस 0.164 बराबर 0.836। <break time=\"300ms\"/> चौथा, <prosody rate=\"92%\">ठीक एक fail</prosody>: 0.164 माइनस 0.006 बराबर 0.158। समझ आया?</speak>",
+        "audio_file": "/audio/cse-ch1-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Kyunki services A aur B independently fail hoti hain, unki probabilities seedha multiply kar sakte hain! 'Both fail' = P(A) x P(B). 'At least one' = P(A ∪ B). 'Neither fails' matlab dono pass: (1 - P(A)) x (1 - P(B)). 'Exactly one' ke liye 'at least one' mein se 'both fail' minus karo.",
+        "missing_basics": [
+          {
+            "term": "Complement Rule P(A')",
+            "explanation": "Agar A ke hone ka chance p hai, toh A ke na hone ka chance 1 - p hota hai."
+          },
+          {
+            "term": "Complements of Independent Events",
+            "explanation": "Agar A aur B independent hain, toh A' (A succeeds) aur B' (B succeeds) bhi independent hote hain."
+          }
+        ],
+        "real_life_example": "Cloud apps mein agar payment API (12% fail rate) aur SMS API (5% fail rate) alag servers par chal rahi hain, toh architects downtime estimate karne ke liye yahi 4 numbers nikalte hain.",
+        "funny_example": "Socho uthne ke liye alarm (12% marne ka chance) aur roommate (5% sone ka chance) dono chahiye. Dono fail ho jayein uska chance 0.12 x 0.05 = 0.006—bahut rare hai, toh class pahunch hi jaoge!",
+        "exam_answer": "Given: P(A) = 0.12, P(B) = 0.05, aur A, B independent hain.\n\n(i) Both fail:\n    P(A ∩ B) = P(A) x P(B) = 0.12 x 0.05 = 0.006\n\n(ii) At least one fails:\n    P(A ∪ B) = P(A) + P(B) - P(A ∩ B) = 0.12 + 0.05 - 0.006 = 0.164\n\n(iii) Neither fails:\n    P(A' ∩ B') = (1 - 0.12)(1 - 0.05) = 0.88 x 0.95 = 0.836\n    (Check: 1 - P(A ∪ B) = 1 - 0.164 = 0.836)\n\n(iv) Exactly one fails:\n    P(A ∪ B) - P(A ∩ B) = 0.164 - 0.006 = 0.158\n    (Ya P(A)P(B') + P(A')P(B) = 0.12 x 0.95 + 0.88 x 0.05 = 0.114 + 0.044 = 0.158)",
+        "key_points": [
+          "Both fail: P(A) x P(B) = 0.006.",
+          "At least one fails: P(A ∪ B) = 0.164.",
+          "Neither fails = 1 - P(at least one) = (1 - P(A))(1 - P(B)) = 0.836.",
+          "Exactly one fails = P(at least one) - P(both) = 0.158."
+        ],
+        "game_explanations": {
+          "g1": "'Neither fails' bilkul ulta hai 'at least one fails' ka: 1 - 0.164 = 0.836.",
+          "g2": "0.12 x 0.05 = 0.006.",
+          "g3": "Dekho 0.836 + 0.158 + 0.006 = 1.000!"
+        },
+        "voice_script": "Dekho, yeh chaar parts exam ke favourite hain—ek ek karke solve karte hain! Service A 0.12 se fail hoti hai aur B independently 0.05 se. Part 1, both fail: seedha 0.12 x 0.05 = 0.006. Part 2, at least one fails: 0.12 + 0.05 - 0.006 = 0.164. Part 3, neither fails: yeh at least one ka exact opposite hai! Toh 1 - 0.164 = 0.836. Part 4, exactly one fails: at least one (0.164) mein se both fail (0.006) minus karo, aaya 0.158. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> Service A 0.12 se aur B independently 0.05 se fail hoti hai. Both fail: 0.12 times 0.05 equals 0.006. <break time=\"300ms\"/> <prosody rate=\"92%\">At least one fails</prosody>: 0.12 plus 0.05 minus 0.006 equals 0.164. <break time=\"300ms\"/> <prosody rate=\"92%\">Neither fails</prosody>: 1 minus 0.164 equals 0.836. <break time=\"300ms\"/> <prosody rate=\"92%\">Exactly one fails</prosody>: 0.164 minus 0.006 equals 0.158. Samajh aaya?</speak>",
+        "audio_file": "/audio/cse-ch1-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch1-q5",
@@ -957,7 +1227,96 @@
     "video_file": "",
     "video_title": "With vs Without Replacement Explained",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Box with 5 red and 3 blue balls. Hand pulls 1 red ball out and keeps it aside; box label updates from 8 to 7 total, 5 to 4 red.\nVoiceover: Watch closely for the words 'without replacement'! Start with 5 red and 3 blue balls—8 total. Chance of picking red first is 5 over 8. Since you don't put it back, only 4 red and 7 total balls are left! So the second pick is 4 over 7. Multiply them: 5/8 times 4/7 equals 20/56, which simplifies to 5/14. Put it back? That's 25/64. Keep it out? 5/14!"
+    "video_script": "Visual: Box with 5 red and 3 blue balls. Hand pulls 1 red ball out and keeps it aside; box label updates from 8 to 7 total, 5 to 4 red.\nVoiceover: Watch closely for the words 'without replacement'! Start with 5 red and 3 blue balls—8 total. Chance of picking red first is 5 over 8. Since you don't put it back, only 4 red and 7 total balls are left! So the second pick is 4 over 7. Multiply them: 5/8 times 4/7 equals 20/56, which simplifies to 5/14. Put it back? That's 25/64. Keep it out? 5/14!",
+    "languages": {
+      "en": {
+        "simple_explanation": "'Without replacement' means you keep the first ball in your hand—you DON'T put it back. First draw has 5 red out of 8 balls (5/8). Now only 4 red and 7 total balls remain! So the second draw is 4/7. Multiply (5/8) x (4/7) = 20/56 = 5/14.",
+        "missing_basics": [
+          {
+            "term": "Without Replacement",
+            "explanation": "Items picked are NOT returned to the bag, so both the favourable count and total count shrink by 1 on the next draw."
+          },
+          {
+            "term": "Multiplication Rule",
+            "explanation": "P(E1 ∩ E2) = P(E1) x P(E2 | E1)."
+          }
+        ],
+        "real_life_example": "In a raffle draw where each ticket can only win once, after the first ticket is pulled out, one fewer ticket remains in the bowl for the second prize.",
+        "funny_example": "If a box has 5 chocolate donuts and 3 plain ones, and you eat a chocolate donut first ('without replacement'), there aren't 5 left for your friend—only 4 left out of 7!",
+        "exam_answer": "Correct Option: b) 5/14\n\nWorking:\n- Total balls = 5 red + 3 blue = 8 balls.\n- P(1st ball is red) = 5/8.\n- Since the first ball is not replaced, 4 red and 7 total balls remain.\n- P(2nd ball is red | 1st was red) = 4/7.\n- By multiplication rule: P(both red) = (5/8) x (4/7) = 20/56 = 5/14.\n- Note: 25/64 is the answer WITH replacement.",
+        "key_points": [
+          "Without replacement shrinks the denominator (8 -> 7) and numerator if the same colour was drawn (5 -> 4).",
+          "Multiplication rule: P(R1 and R2) = P(R1) x P(R2 | R1).",
+          "Always simplify fractions: 20/56 divides by 4 to give 5/14."
+        ],
+        "game_explanations": {
+          "g1": "With replacement, the first ball goes back, so both draws stay 5/8: (5/8) x (5/8) = 25/64.",
+          "g2": "False! Removing the first ball changes the counts left in the box, so the second draw depends on the first.",
+          "g3": "4 red balls remain out of 7 total balls, so 4/7."
+        },
+        "voice_script": "Let's see what 'without replacement' really means! You have 5 red and 3 blue balls—8 in total. You pick one red ball and keep it in your hand. You don't put it back! So the first draw chance is 5 out of 8. Now look inside the box: only 4 red balls and 7 total balls are left! So the second draw is 4 out of 7. Multiply 5 over 8 times 4 over 7—that's 20 over 56, which simplifies to 5 over 14. Watch out for 25 over 64, that's the trap if you put the ball back. Got it? Keep going!",
+        "ssml": "<speak>Let's see what <prosody rate=\"92%\">without replacement</prosody> means! <break time=\"300ms\"/> You have 5 red and 3 blue balls, 8 in total. First red draw is 5 out of 8. <break time=\"300ms\"/> Because you don't put it back, only 4 red and 7 total balls remain! So the second draw is 4 out of 7. <break time=\"300ms\"/> Multiply 5 over 8 times 4 over 7 to get 20 over 56, which simplifies to <prosody rate=\"92%\">5 over 14</prosody>. Got it?</speak>",
+        "audio_file": "/audio/cse-ch1-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "'Without replacement' का मतलब है पहली ball निकालकर हाथ में रख लेना—वापस box में नहीं डालना। पहली draw में 8 में से 5 red हैं (5/8)। अब अंदर सिर्फ 4 red और कुल 7 balls बची हैं! तो दूसरी draw का chance 4/7 होगा। गुणा करो: (5/8) x (4/7) = 20/56 = 5/14।",
+        "missing_basics": [
+          {
+            "term": "Without Replacement",
+            "explanation": "निकाली गई चीज़ वापस नहीं डाली जाती, इसलिए अगली बार total और उसी रंग की गिनती 1 कम हो जाती है।"
+          },
+          {
+            "term": "Multiplication Rule",
+            "explanation": "P(E1 ∩ E2) = P(E1) x P(E2 | E1)।"
+          }
+        ],
+        "real_life_example": "किसी lucky draw में जब एक ticket निकलकर जीत जाती है, तो दूसरे इनाम के लिए बाउल में एक ticket कम बचती है।",
+        "funny_example": "अगर डिब्बे में 5 chocolate donuts और 3 plain हैं, और आपने एक chocolate donut खा लिया ('without replacement'), तो दोस्त के लिए 5 नहीं—7 में से सिर्फ 4 बचेंगे!",
+        "exam_answer": "सही Option: b) 5/14\n\nतरीका:\n- कुल balls = 5 red + 3 blue = 8 balls।\n- P(पहली ball red) = 5/8।\n- क्योंकि पहली ball वापस नहीं रखी गई, अब 4 red और कुल 7 balls बची हैं।\n- P(दूसरी red | पहली red थी) = 4/7।\n- Multiplication rule से: P(दोनों red) = (5/8) x (4/7) = 20/56 = 5/14।\n- ध्यान दें: 25/64 वाला जवाब WITH replacement का है।",
+        "key_points": [
+          "Without replacement में denominator (8 -> 7) और अगर वही रंग निकला तो numerator (5 -> 4) दोनों घटते हैं।",
+          "Multiplication rule: P(R1 और R2) = P(R1) x P(R2 | R1)।",
+          "Fraction हमेशा simplify करो: 20/56 को 4 से काटने पर 5/14 आता है।"
+        ],
+        "game_explanations": {
+          "g1": "With replacement में पहली ball वापस चली जाती है, तो दोनों बार 5/8 रहेगा: (5/8) x (5/8) = 25/64।",
+          "g2": "गलत! पहली ball निकालने से box की गिनती बदल जाती है, इसलिए दूसरी draw पहली पर depend करती है।",
+          "g3": "कुल 7 balls में से 4 red बची हैं, तो 4/7।"
+        },
+        "voice_script": "देखो, 'without replacement' का सीधा मतलब है कि पहली ball निकालकर अपने पास रख लो, वापस मत डालो! Box में 5 red और 3 blue, मतलब कुल 8 balls हैं। पहली बार red आने का chance हुआ 5 बटे 8। अब अंदर झांको—सिर्फ 4 red और कुल 7 balls बची हैं! तो दूसरी बार red आने का chance है 4 बटे 7। दोनों को गुणा करो: 5/8 x 4/7 = 20/56, जो कटकर बनता है 5/14। 25/64 वाला trap मत चुनना, वो तो तब होता जब ball वापस रखते। समझ आया? चलो आगे बढ़ते हैं!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> <prosody rate=\"92%\">without replacement</prosody> मतलब पहली ball वापस नहीं डालनी है। कुल 8 balls में 5 red हैं, तो पहली draw हुई 5 बटे 8। <break time=\"300ms\"/> अब 4 red और कुल 7 balls बची हैं, तो दूसरी draw हुई 4 बटे 7। <break time=\"300ms\"/> गुणा करने पर 20 बटे 56, यानी <prosody rate=\"92%\">5 बटे 14</prosody>। समझ आया?</speak>",
+        "audio_file": "/audio/cse-ch1-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "'Without replacement' ka matlab hai pehli ball nikal kar haath mein rakh lena—wapas nahi dalna. Pehli draw mein 8 mein se 5 red hain (5/8). Ab sirf 4 red aur 7 total balls bachi hain! Toh doosri draw 4/7 hogi. Multiply karo: (5/8) x (4/7) = 20/56 = 5/14.",
+        "missing_basics": [
+          {
+            "term": "Without Replacement",
+            "explanation": "Nikali hui cheez wapas nahi rakhte, isliye next draw mein total aur same colour ka count 1 kam ho jata hai."
+          },
+          {
+            "term": "Multiplication Rule",
+            "explanation": "P(E1 ∩ E2) = P(E1) x P(E2 | E1)."
+          }
+        ],
+        "real_life_example": "Raffle draw mein jab ek ticket ek hi baar jeet sakti hai, toh pehli ticket nikalne ke baad doosre prize ke liye bowl mein ek ticket kam bachti hai.",
+        "funny_example": "Agar box mein 5 chocolate donuts aur 3 plain hain, aur tumne pehla chocolate donut kha liya ('without replacement'), toh dost ke liye 5 nahi—7 mein se sirf 4 bachenge!",
+        "exam_answer": "Correct Option: b) 5/14\n\nWorking:\n- Total balls = 5 red + 3 blue = 8 balls.\n- P(1st ball is red) = 5/8.\n- Kyunki pehli ball wapas nahi rakhi, 4 red aur 7 total balls bachi hain.\n- P(2nd ball is red | 1st was red) = 4/7.\n- Multiplication rule se: P(both red) = (5/8) x (4/7) = 20/56 = 5/14.\n- Note: 25/64 WITH replacement ka answer hai.",
+        "key_points": [
+          "Without replacement mein denominator (8 -> 7) aur same colour nikalne par numerator (5 -> 4) ghat-ta hai.",
+          "Multiplication rule: P(R1 and R2) = P(R1) x P(R2 | R1).",
+          "Fractions hamesha simplify karo: 20/56 ko 4 se divide karke 5/14 milta hai."
+        ],
+        "game_explanations": {
+          "g1": "With replacement mein pehli ball wapas chali jati hai, toh dono draws 5/8 rehti hain: (5/8) x (5/8) = 25/64.",
+          "g2": "False! Pehli ball nikalne se box ke counts badal jate hain, toh doosri draw pehli par depend karti hai.",
+          "g3": "7 total balls mein se 4 red bachi hain, toh 4/7."
+        },
+        "voice_script": "Dekho, 'without replacement' ka matlab hai pehli ball haath mein rakh lo, wapas box mein mat daalo! Total 8 balls hain: 5 red, 3 blue. Pehli red aane ka chance 5/8. Ab box mein sirf 4 red aur 7 total balls bachi hain! Toh doosri red ka chance 4/7. Multiply karo: (5/8) x (4/7) = 20/56, jo simplify hoke 5/14 banta hai. 25/64 wala trap mat lena, woh with replacement mein hota hai. Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> <prosody rate=\"92%\">without replacement</prosody> matlab pehli ball wapas nahi daalni. Total 8 mein 5 red hain, toh pehli draw 5/8. <break time=\"300ms\"/> Ab 4 red aur 7 total balls bachi hain, toh doosri draw 4/7. <break time=\"300ms\"/> Multiply karne par 20/56, yani <prosody rate=\"92%\">5/14</prosody>. Samajh aaya?</speak>",
+        "audio_file": "/audio/cse-ch1-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch1-q6",
@@ -1022,7 +1381,84 @@
     "video_file": "",
     "video_title": "Dice Clue Trick: Shrink the Sample Space",
     "video_duration_seconds": 40,
-    "video_script": "Visual: A 6x6 grid of 36 dice pairs fades out except for row 3: (3,1) to (3,6). (3,5) lights up green.\nVoiceover: Two dice give 36 outcomes, right? Not when you get a clue! We're given B: the first die shows 3. So cross out 30 outcomes—only 6 pairs remain, from (3,1) to (3,6). Which one sums to 8? Only (3,5)! That's 1 out of 6. Don't pick 1/5—that's the reverse question P(B | A)!"
+    "video_script": "Visual: A 6x6 grid of 36 dice pairs fades out except for row 3: (3,1) to (3,6). (3,5) lights up green.\nVoiceover: Two dice give 36 outcomes, right? Not when you get a clue! We're given B: the first die shows 3. So cross out 30 outcomes—only 6 pairs remain, from (3,1) to (3,6). Which one sums to 8? Only (3,5)! That's 1 out of 6. Don't pick 1/5—that's the reverse question P(B | A)!",
+    "languages": {
+      "en": {
+        "simple_explanation": "We are GIVEN B ('first die shows 3'). Forget all 36 dice pairs! Only 6 pairs start with 3: (3,1), (3,2), (3,3), (3,4), (3,5), (3,6). Out of those 6, only (3,5) adds up to 8. So P(A | B) = 1/6!",
+        "missing_basics": [
+          {
+            "term": "Order Matters in P(A | B) vs P(B | A)",
+            "explanation": "P(A | B) shrinks the world to B (6 outcomes); P(B | A) shrinks the world to A (5 outcomes summing to 8, giving 1/5)."
+          }
+        ],
+        "real_life_example": "In a board game, you need an 8 to win and your first die already landed on 3. You don't care about all 36 combos anymore—you just need the second die to roll a 5, which is a 1-in-6 shot.",
+        "funny_example": "If you already know the first die landed on 3, checking 36 total outcomes is like re-reading the entire restaurant menu after you already ordered dosa—only the 6 chutneys left matter!",
+        "exam_answer": "Correct Option: b) 1/6\n\nWorking:\n- Given B (first die is 3), the reduced sample space has 6 equally likely outcomes:\n  {(3,1), (3,2), (3,3), (3,4), (3,5), (3,6)}\n- Event A ∩ B (first die is 3 AND sum is 8) has only 1 outcome: {(3,5)}.\n- Therefore, P(A | B) = 1/6.\n- Note: Option c) 1/5 is P(B | A), the reverse conditional probability.",
+        "key_points": [
+          "Conditioning on 'first die is 3' cuts the sample space from 36 down to 6.",
+          "Only (3, 5) gives sum 8 among outcomes starting with 3, so P(A | B) = 1/6.",
+          "Watch out for the reverse trap: P(B | A) = 1/5, NOT 1/6."
+        ],
+        "game_explanations": {
+          "g1": "There are 5 pairs summing to 8: (2,6), (3,5), (4,4), (5,3), (6,2). Only 1 starts with 3, so P(B | A) = 1/5.",
+          "g2": "False! Here P(A | B) = 1/6 while P(B | A) = 1/5.",
+          "g3": "There are 6 outcomes: (3,1) through (3,6)."
+        },
+        "voice_script": "Let's see how fast this becomes when you shrink the sample space! Two dice have 36 outcomes, right? Wait—we are GIVEN B, that the first die shows 3! Instantly, 30 outcomes vanish. Only 6 pairs start with 3: (3,1) up to (3,6). Now, out of those 6, which one adds up to 8? Just (3,5)! That's 1 out of 6. Watch out for option c, 1/5—that's the reverse, P of B given A. Got it? Easy!",
+        "ssml": "<speak>Let's see! <break time=\"300ms\"/> Two dice have 36 outcomes, but we are given <prosody rate=\"92%\">first die shows 3</prosody>. Instantly, only 6 pairs remain: (3,1) up to (3,6). <break time=\"300ms\"/> Out of those 6, only (3,5) sums to 8, so P of A given B is <prosody rate=\"92%\">1 over 6</prosody>. <break time=\"300ms\"/> Got it?</speak>",
+        "audio_file": "/audio/cse-ch1-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "हमें B ('पहला पासा 3 दिखाता है') पहले से पता है। बाकी 36 जोड़ियाँ भूल जाओ! 3 से शुरू होने वाली सिर्फ 6 जोड़ियाँ हैं: (3,1), (3,2), (3,3), (3,4), (3,5), (3,6)। इन 6 में से सिर्फ (3,5) का जोड़ 8 है। तो P(A | B) = 1/6!",
+        "missing_basics": [
+          {
+            "term": "Order Matters in P(A | B) vs P(B | A)",
+            "explanation": "P(A | B) दुनिया को B (6 नतीजों) तक छोटा करता है; P(B | A) दुनिया को A (जोड़ 8 वाले 5 नतीजों) तक छोटा करता है, जिससे 1/5 आता है।"
+          }
+        ],
+        "real_life_example": "किसी board game में जीतने के लिए 8 चाहिए और पहले पासे पर 3 आ चुका है। अब आपको 36 combos की चिंता नहीं—बस दूसरे पासे पर 5 चाहिए, जिसका chance 1/6 है।",
+        "funny_example": "अगर पहले पासे पर 3 आ चुका है और आप फिर भी 36 नतीजे गिन रहे हो, तो ये dosa order करने के बाद पूरा menu दोबारा पढ़ने जैसा है—अब तो बस 6 chutneys काम की हैं!",
+        "exam_answer": "सही Option: b) 1/6\n\nतरीका:\n- B दिया है (पहला पासा 3), तो नया sample space सिर्फ 6 बराबर नतीजों का है:\n  {(3,1), (3,2), (3,3), (3,4), (3,5), (3,6)}\n- Event A ∩ B (पहला पासा 3 और जोड़ 8) में सिर्फ 1 नतीजा है: {(3,5)}।\n- इसलिए, P(A | B) = 1/6।\n- ध्यान दें: Option c) 1/5 उल्टा conditional P(B | A) है।",
+        "key_points": [
+          "'पहला पासा 3' की शर्त लगाने से sample space 36 से घटकर 6 हो जाता है।",
+          "3 से शुरू होने वालों में सिर्फ (3, 5) का जोड़ 8 है, तो P(A | B) = 1/6।",
+          "उल्टे trap से बचें: P(B | A) = 1/5, 1/6 नहीं।"
+        ],
+        "game_explanations": {
+          "g1": "जोड़ 8 देने वाली 5 जोड़ियाँ हैं: (2,6), (3,5), (4,4), (5,3), (6,2)। इनमें सिर्फ 1 की शुरुआत 3 से है, तो P(B | A) = 1/5।",
+          "g2": "गलत! यहाँ P(A | B) = 1/6 है जबकि P(B | A) = 1/5 है।",
+          "g3": "कुल 6 नतीजे हैं: (3,1) से (3,6) तक।"
+        },
+        "voice_script": "देखो, sample space छोटा करते ही ये सवाल सेकंडों में बन जाता है! दो पासों में 36 नतीजे होते हैं, पर यहाँ पहले से पता है कि पहला पासा 3 है। तो बाकी सब भूल जाओ—सिर्फ 6 जोड़ियाँ बचीं: (3,1) से (3,6)। अब इनमें से किसका जोड़ 8 है? सिर्फ (3,5) का! यानी 6 में से 1, जवाब 1/6। Option c) 1/5 से बचना, वो उल्टा P(B | A) है। समझ आया? बहुत आसान था न!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> हमें पहले से पता है कि <prosody rate=\"92%\">पहला पासा 3</prosody> है। तो 36 में से सिर्फ 6 जोड़ियाँ बचीं: (3,1) से (3,6)। <break time=\"300ms\"/> इनमें से सिर्फ (3,5) का जोड़ 8 है, तो P(A | B) हुआ <prosody rate=\"92%\">1 बटे 6</prosody>। <break time=\"300ms\"/> समझ आया?</speak>",
+        "audio_file": "/audio/cse-ch1-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Humein B ('first die shows 3') GIVEN hai. Poore 36 pairs bhool jao! Sirf 6 pairs 3 se start hote hain: (3,1) se (3,6) tak. Un 6 mein se sirf (3,5) ka sum 8 hai. Toh P(A | B) = 1/6!",
+        "missing_basics": [
+          {
+            "term": "Order Matters in P(A | B) vs P(B | A)",
+            "explanation": "P(A | B) world ko B (6 outcomes) tak shrink karta hai; P(B | A) world ko A (sum 8 wale 5 outcomes) tak shrink karta hai, jo 1/5 deta hai."
+          }
+        ],
+        "real_life_example": "Board game mein jeetne ke liye 8 chahiye aur pehle die par 3 aa chuka hai. Ab 36 combos nahi dekhne—bas doosre die par 5 chahiye, jo 1-in-6 shot hai.",
+        "funny_example": "Agar pehle die par 3 aa gaya aur tum phir bhi 36 outcomes check kar rahe ho, toh yeh dosa order karne ke baad poora menu dobara padhne jaisa hai—sirf 6 chutneys matter karti hain!",
+        "exam_answer": "Correct Option: b) 1/6\n\nWorking:\n- Given B (first die is 3), reduced sample space mein 6 equally likely outcomes hain:\n  {(3,1), (3,2), (3,3), (3,4), (3,5), (3,6)}\n- Event A ∩ B (first die 3 AND sum 8) mein sirf 1 outcome hai: {(3,5)}.\n- Isliye, P(A | B) = 1/6.\n- Note: Option c) 1/5 reverse conditional P(B | A) hai.",
+        "key_points": [
+          "'First die is 3' par condition karne se sample space 36 se 6 ho jata hai.",
+          "3 se start hone walon mein sirf (3, 5) ka sum 8 hai, toh P(A | B) = 1/6.",
+          "Reverse trap se bacho: P(B | A) = 1/5, NOT 1/6."
+        ],
+        "game_explanations": {
+          "g1": "Sum 8 wale 5 pairs hain: (2,6), (3,5), (4,4), (5,3), (6,2). Sirf 1 ki shuruat 3 se hai, toh P(B | A) = 1/5.",
+          "g2": "False! Yahan P(A | B) = 1/6 hai jabki P(B | A) = 1/5 hai.",
+          "g3": "Total 6 outcomes hain: (3,1) se (3,6) tak."
+        },
+        "voice_script": "Dekho, sample space shrink karte hi yeh kitna easy ho jata hai! Do dice ke 36 outcomes hote hain, par humein GIVEN hai ki pehla die 3 hai. Bas, 30 outcomes gayab! Sirf 6 pairs bache: (3,1) se (3,6). Inmein se kiska sum 8 hai? Sirf (3,5) ka! Toh 1 out of 6. Option c 1/5 se bachna, woh ulta P(B | A) hai. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> humein given hai ki <prosody rate=\"92%\">first die shows 3</prosody>. Toh 36 mein se sirf 6 pairs bache: (3,1) se (3,6). <break time=\"300ms\"/> Inmein se sirf (3,5) ka sum 8 hai, toh P(A | B) hua <prosody rate=\"92%\">1 by 6</prosody>. <break time=\"300ms\"/> Samajh aaya?</speak>",
+        "audio_file": "/audio/cse-ch1-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch1-q7",
@@ -1087,7 +1523,87 @@
     "video_file": "",
     "video_title": "Don't Miss the Second Order in Sensor Draws",
     "video_duration_seconds": 50,
-    "video_script": "Visual: Box with 6 green sensors and 4 red sensors. Two paths branch out for 'exactly one working': Green->Red (4/15) and Red->Green (4/15), merging into 8/15.\nVoiceover: Ten sensors total: 6 working, 4 faulty. Pick two without replacement. Both working? 6/10 times 5/9, which is 1/3. First working, second faulty? 6/10 times 4/9, which is 4/15. Now the classic trap: 'exactly one working'! Students often stop at 4/15, forgetting you could also pull Faulty first and Working second! Add both paths—4/15 plus 4/15—for 8/15!"
+    "video_script": "Visual: Box with 6 green sensors and 4 red sensors. Two paths branch out for 'exactly one working': Green->Red (4/15) and Red->Green (4/15), merging into 8/15.\nVoiceover: Ten sensors total: 6 working, 4 faulty. Pick two without replacement. Both working? 6/10 times 5/9, which is 1/3. First working, second faulty? 6/10 times 4/9, which is 4/15. Now the classic trap: 'exactly one working'! Students often stop at 4/15, forgetting you could also pull Faulty first and Working second! Add both paths—4/15 plus 4/15—for 8/15!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Total sensors = 10 (6 working, 4 faulty). Since we don't put the first sensor back, the second fraction always has denominator 9. For 'exactly one working', remember there are TWO orders that work: (Working then Faulty) OR (Faulty then Working)—add both!",
+        "missing_basics": [
+          {
+            "term": "Order Matters When Counting Two Draws",
+            "explanation": "'Exactly one working' happens in two distinct ways: (W, F) and (F, W). Forgetting the second order cuts your answer in half!"
+          }
+        ],
+        "real_life_example": "Quality engineers test 2 random hardware sensors from a batch of 10 without re-testing the same sensor to estimate defect rates quickly.",
+        "funny_example": "Picking two sensors from a box of 6 good and 4 duds is like grabbing two pens before an exam without putting them back—if the first writes smoothly, there's still a 4-in-9 chance the second one betrays you!",
+        "exam_answer": "Total sensors = 6 working (W) + 4 faulty (F) = 10 sensors.\n\n(i) Both sensors working:\n    P(W, W) = (6/10) x (5/9) = 30/90 = 1/3 (approx 0.3333)\n\n(ii) First working, second faulty:\n    P(W, F) = (6/10) x (4/9) = 24/90 = 4/15 (approx 0.2667)\n\n(iii) Exactly one sensor working:\n    Can occur as (W, F) or (F, W).\n    P(F, W) = (4/10) x (6/9) = 24/90 = 4/15.\n    P(exactly one W) = 4/15 + 4/15 = 8/15 (approx 0.5333)\n\nQuick Check: P(F, F) = (4/10) x (3/9) = 2/15, and 1/3 + 8/15 + 2/15 = 15/15 = 1.",
+        "key_points": [
+          "Without replacement from 10 sensors: first denominator is 10, second is 9.",
+          "Both working = (6/10) x (5/9) = 1/3.",
+          "'Exactly one working' includes BOTH (W, F) and (F, W), so double 4/15 to get 8/15.",
+          "Sanity check: P(2W) + P(1W) + P(0W) must sum to 1."
+        ],
+        "game_explanations": {
+          "g1": "4/15 is only (Working, Faulty). You must also add (Faulty, Working), which is another 4/15!",
+          "g2": "12/90 simplifies to 2/15.",
+          "g3": "True! Those three cases cover every possible outcome of picking 2 sensors."
+        },
+        "voice_script": "Let's solve this sensor problem together! We have 10 sensors: 6 working and 4 faulty, picked without replacement. So the first denominator is 10, and the second is 9. Part one, both working: 6 over 10 times 5 over 9, which simplifies to 1 over 3. Part two, first working and second faulty: 6 over 10 times 4 over 9, giving 4 over 15. Now watch part three—'exactly one working'. Don't stop at 4 over 15! You could also get Faulty first, then Working, which is another 4 over 15. Add both orders together: 4/15 plus 4/15 equals 8/15! Got it? Always check both orders!",
+        "ssml": "<speak>Let's solve this sensor problem! <break time=\"300ms\"/> We have 6 working and 4 faulty sensors, picked <prosody rate=\"92%\">without replacement</prosody>. Both working is 6/10 times 5/9, which is 1/3. <break time=\"300ms\"/> First working, second faulty is 6/10 times 4/9, giving 4/15. <break time=\"300ms\"/> For <prosody rate=\"92%\">exactly one working</prosody>, add both orders: (W, F) plus (F, W) equals 4/15 plus 4/15, or 8/15. Got it?</speak>",
+        "audio_file": "/audio/cse-ch1-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "कुल sensors = 10 (6 सही, 4 खराब)। क्योंकि पहला sensor वापस नहीं रखते, दूसरे fraction का denominator हमेशा 9 रहेगा। 'ठीक एक सही' के लिए याद रखो दो तरीके हैं: (पहले सही, फिर खराब) या (पहले खराब, फिर सही)—दोनों को जोड़ना होगा!",
+        "missing_basics": [
+          {
+            "term": "Order Matters When Counting Two Draws",
+            "explanation": "'ठीक एक सही' दो अलग तरीकों से हो सकता है: (W, F) और (F, W)। दूसरा तरीका भूलने से जवाब आधा रह जाता है!"
+          }
+        ],
+        "real_life_example": "Quality engineers 10 के batch में से बिना दोबारा test किए 2 random hardware sensors जांचते हैं ताकि defect rate जल्दी पता चले।",
+        "funny_example": "6 अच्छे और 4 खराब sensors में से बिना वापस रखे 2 उठाना exam से पहले 2 पेन उठाने जैसा है—पहला अच्छा चल गया, तब भी 4/9 chance है कि दूसरा धोखा दे दे!",
+        "exam_answer": "कुल sensors = 6 working (W) + 4 faulty (F) = 10 sensors।\n\n(i) दोनों सही:\n    P(W, W) = (6/10) x (5/9) = 30/90 = 1/3 (लगभग 0.3333)\n\n(ii) पहला सही, दूसरा खराब:\n    P(W, F) = (6/10) x (4/9) = 24/90 = 4/15 (लगभग 0.2667)\n\n(iii) ठीक एक सही:\n    यह (W, F) या (F, W) हो सकता है।\n    P(F, W) = (4/10) x (6/9) = 24/90 = 4/15।\n    P(ठीक एक W) = 4/15 + 4/15 = 8/15 (लगभग 0.5333)\n\nजांच: P(F, F) = (4/10) x (3/9) = 2/15, और 1/3 + 8/15 + 2/15 = 15/15 = 1।",
+        "key_points": [
+          "10 sensors में without replacement: पहला denominator 10, दूसरा 9।",
+          "दोनों सही = (6/10) x (5/9) = 1/3।",
+          "'ठीक एक सही' में (W, F) और (F, W) दोनों आते हैं, इसलिए 4/15 को दोगुना करके 8/15 मिलता है।",
+          "जांच: P(2W) + P(1W) + P(0W) का जोड़ 1 होना चाहिए।"
+        ],
+        "game_explanations": {
+          "g1": "4/15 तो सिर्फ (Working, Faulty) है। इसमें (Faulty, Working) भी जोड़ना होगा, जो एक और 4/15 है!",
+          "g2": "12/90 को काटने पर 2/15 आता है।",
+          "g3": "सही! ये तीन cases 2 sensors उठाने के हर possible नतीजे को cover करते हैं।"
+        },
+        "voice_script": "देखो, यहाँ कुल 10 sensors हैं—6 सही और 4 खराब, और बिना वापस रखे दो उठाने हैं। मतलब पहले बटे में 10, दूसरे में 9। पहला हिस्सा, दोनों सही: 6/10 x 5/9 = 1/3। दूसरा हिस्सा, पहला सही और दूसरा खराब: 6/10 x 4/9 = 4/15। अब तीसरे हिस्से में ध्यान देना—'ठीक एक सही'। कई लोग 4/15 पर ही रुक जाते हैं! पर (खराब, फिर सही) भी तो हो सकता है, जो फिर से 4/15 देगा। दोनों को जोड़ो: 4/15 + 4/15 = 8/15! समझ आया? हमेशा दोनों order गिनना!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> 6 सही और 4 खराब sensors हैं, <prosody rate=\"92%\">without replacement</prosody>। दोनों सही: 6/10 गुणा 5/9 बराबर 1/3। <break time=\"300ms\"/> पहला सही, दूसरा खराब: 6/10 गुणा 4/9 बराबर 4/15। <break time=\"300ms\"/> और <prosody rate=\"92%\">ठीक एक सही</prosody> के लिए दोनों order जोड़ो: 4/15 प्लस 4/15 बराबर 8/15। समझ आया?</speak>",
+        "audio_file": "/audio/cse-ch1-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Total sensors = 10 (6 working, 4 faulty). Kyunki pehla sensor wapas nahi rakhte, doosre fraction ka denominator hamesha 9 hoga. 'Exactly one working' ke liye do orders yaad rakho: (Working then Faulty) YA (Faulty then Working)—dono ko add karo!",
+        "missing_basics": [
+          {
+            "term": "Order Matters When Counting Two Draws",
+            "explanation": "'Exactly one working' do tarikon se hota hai: (W, F) aur (F, W). Doosra order bhoolne se answer aadha reh jata hai!"
+          }
+        ],
+        "real_life_example": "Quality engineers 10 ke batch mein se bina dobara test kiye 2 random sensors check karte hain taaki defect rate jaldi pata chale.",
+        "funny_example": "6 ache aur 4 kharab sensors mein se bina wapas rakhe 2 uthana exam se pehle 2 pen uthane jaisa hai—pehla smooth chala toh bhi 4/9 chance hai ki doosra dhokha de de!",
+        "exam_answer": "Total sensors = 6 working (W) + 4 faulty (F) = 10 sensors.\n\n(i) Both sensors working:\n    P(W, W) = (6/10) x (5/9) = 30/90 = 1/3 (approx 0.3333)\n\n(ii) First working, second faulty:\n    P(W, F) = (6/10) x (4/9) = 24/90 = 4/15 (approx 0.2667)\n\n(iii) Exactly one sensor working:\n    (W, F) ya (F, W) ho sakta hai.\n    P(F, W) = (4/10) x (6/9) = 24/90 = 4/15.\n    P(exactly one W) = 4/15 + 4/15 = 8/15 (approx 0.5333)\n\nQuick Check: P(F, F) = (4/10) x (3/9) = 2/15, aur 1/3 + 8/15 + 2/15 = 15/15 = 1.",
+        "key_points": [
+          "10 sensors mein without replacement: pehla denominator 10, doosra 9.",
+          "Both working = (6/10) x (5/9) = 1/3.",
+          "'Exactly one working' mein (W, F) aur (F, W) dono aate hain, isliye 4/15 ko double karke 8/15 milta hai.",
+          "Sanity check: P(2W) + P(1W) + P(0W) ka sum 1 hona chahiye."
+        ],
+        "game_explanations": {
+          "g1": "4/15 sirf (Working, Faulty) hai. Ismein (Faulty, Working) bhi add karna hoga, jo ek aur 4/15 hai!",
+          "g2": "12/90 simplify hoke 2/15 banta hai.",
+          "g3": "True! Yeh teen cases 2 sensors uthane ke har possible outcome ko cover karte hain."
+        },
+        "voice_script": "Dekho, total 10 sensors hain: 6 working aur 4 faulty, bina wapas rakhe 2 uthane hain. Toh pehla denominator 10, doosra 9. Part 1, both working: (6/10) x (5/9) = 1/3. Part 2, first working aur second faulty: (6/10) x (4/9) = 4/15. Ab Part 3 dhyan se—'exactly one working'. 4/15 par mat rukna! (Faulty, Working) bhi toh ho sakta hai, jo ek aur 4/15 dega. Dono add karo: 4/15 + 4/15 = 8/15! Samajh aaya? Dono orders yaad rakhna!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> 6 working aur 4 faulty sensors hain, <prosody rate=\"92%\">without replacement</prosody>. Both working: 6/10 times 5/9 equals 1/3. <break time=\"300ms\"/> First working, second faulty: 6/10 times 4/9 equals 4/15. <break time=\"300ms\"/> <prosody rate=\"92%\">Exactly one working</prosody> ke liye dono orders add karo: 4/15 plus 4/15 equals 8/15. Samajh aaya?</speak>",
+        "audio_file": "/audio/cse-ch1-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch1-q8",
@@ -1154,7 +1670,84 @@
     "video_file": "",
     "video_title": "Counts to Probability & Independence Check",
     "video_duration_seconds": 50,
-    "video_script": "Visual: Two overlapping circles inside a 120-student box: 40 Python-only, 30 Both, 20 Maths-only, 30 Outside.\nVoiceover: 120 students: 70 passed Python, 50 passed Maths, 30 passed both. Watch how easy counts make this! At least one subject? Add 70 plus 50 minus 30 overlap: 90 out of 120, or 0.75. Passed Python given Maths? Zoom in only on the 50 Maths passers—30 passed Python, so 30/50 = 0.60. Are they independent? Overall Python pass rate is 70/120, about 0.583. Since 0.60 isn't 0.583, they're NOT independent!"
+    "video_script": "Visual: Two overlapping circles inside a 120-student box: 40 Python-only, 30 Both, 20 Maths-only, 30 Outside.\nVoiceover: 120 students: 70 passed Python, 50 passed Maths, 30 passed both. Watch how easy counts make this! At least one subject? Add 70 plus 50 minus 30 overlap: 90 out of 120, or 0.75. Passed Python given Maths? Zoom in only on the 50 Maths passers—30 passed Python, so 30/50 = 0.60. Are they independent? Overall Python pass rate is 70/120, about 0.583. Since 0.60 isn't 0.583, they're NOT independent!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Turn counts into probabilities by dividing by 120. For 'at least one', add 70 + 50 and subtract the 30 counted twice. For P(P | M), zoom in on ONLY the 50 Discrete Maths passers—30 of them passed Python, so 30/50 = 0.60. Compare 0.60 to overall P(P) = 70/120 ≈ 0.5833: since they differ, the events are NOT independent.",
+        "missing_basics": [
+          {
+            "term": "Conditional Independence Check",
+            "explanation": "P and M are independent if and only if P(P | M) = P(P) (knowing M didn't change the chance of P)."
+          }
+        ],
+        "real_life_example": "Colleges use this exact check on semester grades to see whether passing one foundational subject correlates with passing another.",
+        "funny_example": "If 58% of the whole class passed Python, yet 60% of Discrete Maths passers passed Python, knowing someone survived Discrete Maths gives a tiny clue—so the two aren't completely independent!",
+        "exam_answer": "Total students = 120.\nP(P) = 70/120 = 7/12, P(M) = 50/120 = 5/12, P(P ∩ M) = 30/120 = 3/12.\n\n(i) P(P ∪ M) = (70 + 50 - 30) / 120 = 90/120 = 3/4 = 0.75\n\n(ii) P(P | M) = P(P ∩ M) / P(M) = 30/50 = 3/5 = 0.60\n\n(iii) Independence check:\n     P(P) = 7/12 ≈ 0.5833, whereas P(P | M) = 0.60.\n     (Or P(P) x P(M) = 35/144 != 30/120 = 36/144.)\n     Since P(P | M) != P(P), passing P and passing M are NOT independent.",
+        "key_points": [
+          "P(P ∪ M) = (70 + 50 - 30) / 120 = 0.75.",
+          "P(P | M) restricts the denominator to the 50 M-passers: 30/50 = 0.60.",
+          "Events are independent iff P(P | M) = P(P) (here 0.60 != 0.5833, so NOT independent)."
+        ],
+        "game_explanations": {
+          "g1": "70 + 50 - 30 = 90 passed at least one, so 120 - 90 = 30 passed neither.",
+          "g2": "30 / 50 = 0.60.",
+          "g3": "False! P(P | M) = 0.60 while P(P) = 7/12 ≈ 0.5833, so they are NOT independent."
+        },
+        "voice_script": "Let's see how counts turn into probabilities! Out of 120 students, 70 passed Python, 50 passed Discrete Maths, and 30 passed both. First, at least one subject: add 70 plus 50, subtract the 30 overlap, and divide by 120—that's 90 over 120, or 0.75. Second, P of Python given Discrete Maths: zoom in only on the 50 Discrete Maths passers! 30 of them passed Python, so 30 over 50 equals 0.60. Third, are they independent? Compare 0.60 with overall Python pass rate 70 over 120, which is about 0.5833. They don't match, so they are NOT independent! Got it? Nice work!",
+        "ssml": "<speak>Let's see! <break time=\"300ms\"/> Out of 120 students, 70 passed Python, 50 passed Discrete Maths, and 30 passed both. At least one subject: 70 plus 50 minus 30 over 120 equals 0.75. <break time=\"300ms\"/> For <prosody rate=\"92%\">P of Python given Discrete Maths</prosody>, zoom in on those 50 students: 30 over 50 equals 0.60. <break time=\"300ms\"/> Since 0.60 does not equal 70 over 120, they are <prosody rate=\"92%\">not independent</prosody>. Got it?</speak>",
+        "audio_file": "/audio/cse-ch1-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Counts को probability में बदलने के लिए 120 से divide करो। 'कम से कम एक' के लिए 70 + 50 जोड़कर दो बार गिने गए 30 घटाओ। P(P | M) के लिए सिर्फ उन 50 Discrete Maths पास करने वालों को देखो—उनमें से 30 ने Python पास किया, तो 30/50 = 0.60। इसे कुल P(P) = 70/120 ≈ 0.5833 से मिलाओ: दोनों अलग हैं, इसलिए ये independent नहीं हैं।",
+        "missing_basics": [
+          {
+            "term": "Conditional Independence Check",
+            "explanation": "P और M तभी independent हैं जब P(P | M) = P(P) हो (यानी M जानने से P के chance पर फर्क न पड़े)।"
+          }
+        ],
+        "real_life_example": "Colleges semester grades पर यही check लगाते हैं कि क्या एक subject पास करने का संबंध दूसरे से है।",
+        "funny_example": "अगर पूरी class में 58% ने Python पास किया, पर Discrete Maths पास करने वालों में 60% ने Python पास किया, तो थोड़ा clue तो मिलता है—मतलब दोनों पूरी तरह independent नहीं हैं!",
+        "exam_answer": "कुल students = 120।\nP(P) = 70/120 = 7/12, P(M) = 50/120 = 5/12, P(P ∩ M) = 30/120 = 3/12।\n\n(i) P(P ∪ M) = (70 + 50 - 30) / 120 = 90/120 = 3/4 = 0.75\n\n(ii) P(P | M) = P(P ∩ M) / P(M) = 30/50 = 3/5 = 0.60\n\n(iii) Independence जांच:\n     P(P) = 7/12 ≈ 0.5833, जबकि P(P | M) = 0.60।\n     (या P(P) x P(M) = 35/144 != 30/120 = 36/144।)\n     क्योंकि P(P | M) != P(P), इसलिए P और M पास करना independent नहीं हैं।",
+        "key_points": [
+          "P(P ∪ M) = (70 + 50 - 30) / 120 = 0.75।",
+          "P(P | M) में denominator सिर्फ 50 M-passers हैं: 30/50 = 0.60।",
+          "Events तभी independent हैं जब P(P | M) = P(P) (यहाँ 0.60 != 0.5833, तो independent नहीं)।"
+        ],
+        "game_explanations": {
+          "g1": "70 + 50 - 30 = 90 ने कम से कम एक पास किया, तो 120 - 90 = 30 ने कोई भी पास नहीं किया।",
+          "g2": "30 / 50 = 0.60।",
+          "g3": "गलत! P(P | M) = 0.60 जबकि P(P) = 7/12 ≈ 0.5833, तो ये independent नहीं हैं।"
+        },
+        "voice_script": "देखो, 120 students में 70 ने Python पास किया, 50 ने Discrete Maths, और 30 ने दोनों। पहला सवाल, कम से कम एक subject: 70 + 50 में से 30 घटाओ और 120 से भाग दो—90/120 यानी 0.75। दूसरा, P(Python | Maths): अब सिर्फ उन 50 Maths पास करने वालों को देखो! उनमें से 30 ने Python भी किया, तो 30/50 = 0.60। तीसरा, क्या ये independent हैं? 0.60 को कुल Python rate 70/120 (लगभग 0.5833) से मिलाओ। बराबर नहीं हैं, मतलब independent नहीं हैं! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> 120 students में 70 ने Python, 50 ने Maths, और 30 ने दोनों पास किए। कम से कम एक: 70 प्लस 50 माइनस 30 बटे 120 बराबर 0.75। <break time=\"300ms\"/> <prosody rate=\"92%\">P(Python | Maths)</prosody> के लिए सिर्फ 50 में से देखो: 30 बटे 50 बराबर 0.60। <break time=\"300ms\"/> ये 70/120 से अलग है, तो <prosody rate=\"92%\">independent नहीं</prosody> हैं। समझ आया?</speak>",
+        "audio_file": "/audio/cse-ch1-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Counts ko probability mein badalne ke liye 120 se divide karo. 'At least one' ke liye 70 + 50 add karke double-count hue 30 subtract karo. P(P | M) ke liye sirf un 50 Discrete Maths passers ko dekho—30 ne Python pass kiya, toh 30/50 = 0.60. Overall P(P) = 70/120 ≈ 0.5833 se compare karo: alag hain, toh independent NAHI hain.",
+        "missing_basics": [
+          {
+            "term": "Conditional Independence Check",
+            "explanation": "P aur M tabhi independent hain jab P(P | M) = P(P) ho (M jaanne se P ka chance na badle)."
+          }
+        ],
+        "real_life_example": "Colleges semester grades par yahi check lagate hain ki ek subject pass karna doosre se correlate karta hai ya nahi.",
+        "funny_example": "Agar poori class mein 58% ne Python pass kiya, par Discrete Maths walon mein 60% ne Python pass kiya, toh Maths pass karne se thoda clue milta hai—yani completely independent nahi hain!",
+        "exam_answer": "Total students = 120.\nP(P) = 70/120 = 7/12, P(M) = 50/120 = 5/12, P(P ∩ M) = 30/120 = 3/12.\n\n(i) P(P ∪ M) = (70 + 50 - 30) / 120 = 90/120 = 3/4 = 0.75\n\n(ii) P(P | M) = P(P ∩ M) / P(M) = 30/50 = 3/5 = 0.60\n\n(iii) Independence check:\n     P(P) = 7/12 ≈ 0.5833, jabki P(P | M) = 0.60.\n     (Ya P(P) x P(M) = 35/144 != 30/120 = 36/144.)\n     Kyunki P(P | M) != P(P), passing P aur M independent NAHI hain.",
+        "key_points": [
+          "P(P ∪ M) = (70 + 50 - 30) / 120 = 0.75.",
+          "P(P | M) mein denominator sirf 50 M-passers hain: 30/50 = 0.60.",
+          "Events tabhi independent hain jab P(P | M) = P(P) (yahan 0.60 != 0.5833, toh NOT independent)."
+        ],
+        "game_explanations": {
+          "g1": "70 + 50 - 30 = 90 ne at least ek pass kiya, toh 120 - 90 = 30 ne dono mein se koi pass nahi kiya.",
+          "g2": "30 / 50 = 0.60.",
+          "g3": "False! P(P | M) = 0.60 jabki P(P) = 7/12 ≈ 0.5833, toh yeh independent NAHI hain."
+        },
+        "voice_script": "Dekho, 120 students mein 70 ne Python pass kiya, 50 ne Discrete Maths, aur 30 ne dono. Part 1, at least one: 70 + 50 - 30 = 90, divide by 120 = 0.75. Part 2, P(Python | Maths): sirf un 50 Maths passers ko dekho! Unmein se 30 ne Python pass kiya, toh 30/50 = 0.60. Part 3, independent hain kya? 0.60 ko overall P(P) = 70/120 (approx 0.5833) se compare karo. Same nahi hain, toh independent NAHI hain! Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> 120 students mein 70 ne Python, 50 ne Maths, aur 30 ne dono pass kiye. At least one: 70 plus 50 minus 30 over 120 equals 0.75. <break time=\"300ms\"/> <prosody rate=\"92%\">P(Python | Maths)</prosody> ke liye sirf 50 mein dekho: 30/50 equals 0.60. <break time=\"300ms\"/> Yeh 70/120 se alag hai, toh <prosody rate=\"92%\">not independent</prosody>. Samajh aaya?</speak>",
+        "audio_file": "/audio/cse-ch1-q8/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch1-q9",
@@ -1223,7 +1816,96 @@
     "video_file": "",
     "video_title": "Reading Two-Way Tables Without Traps",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Two-way table highlights the Coffee column in cyan (36, 14, total 50) while graying out the No Coffee column.\nVoiceover: Two-way tables love one sneaky trick: giving you the wrong denominator! Here we're told the student drinks coffee. So highlight ONLY the Coffee column—total 50. How many study late inside that column? 36! Divide 36 by 50 and you get 0.72. Don't divide by 100—that's joint probability. Don't divide by 60—that's the reverse question!"
+    "video_script": "Visual: Two-way table highlights the Coffee column in cyan (36, 14, total 50) while graying out the No Coffee column.\nVoiceover: Two-way tables love one sneaky trick: giving you the wrong denominator! Here we're told the student drinks coffee. So highlight ONLY the Coffee column—total 50. How many study late inside that column? 36! Divide 36 by 50 and you get 0.72. Don't divide by 100—that's joint probability. Don't divide by 60—that's the reverse question!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Look at the clue: 'the student drinks coffee.' That locks you into ONLY the Coffee column (total = 50). Inside that column, 36 study late. Divide 36 by 50 to get 0.72!",
+        "missing_basics": [
+          {
+            "term": "Contingency (Two-Way) Table",
+            "explanation": "A grid showing counts for two categories at once, with row totals on the right and column totals at the bottom."
+          },
+          {
+            "term": "Joint vs Conditional in Tables",
+            "explanation": "Joint probability divides a cell by the grand total (100). Conditional divides a cell by its given row or column total (50 or 60)."
+          }
+        ],
+        "real_life_example": "Survey analysts read two-way tables like this every day—e.g., among customers who clicked an ad (column total), what fraction actually bought?",
+        "funny_example": "Dividing by 100 instead of 50 is the classic table trap! If you're told the student ALREADY has a coffee mug in hand, the 50 non-coffee drinkers left the chat—only divide by the 50 coffee drinkers!",
+        "exam_answer": "Correct Option: c) 0.72\n\nWorking:\n- Given event: 'drinks coffee' -> restrict to the Coffee column, whose total is 50.\n- Number of coffee drinkers who study late = 36.\n- P(Studies late | Coffee) = 36 / 50 = 0.72.\n- Why other options are traps:\n  a) 0.36 = 36/100 is joint probability P(Studies late ∩ Coffee).\n  b) 0.60 = 36/60 is P(Coffee | Studies late), conditioning on the row instead of the column.",
+        "key_points": [
+          "Always find the GIVEN condition first and circle its row or column total.",
+          "P(Studies late | Coffee) = 36 / 50 = 0.72.",
+          "36/100 is joint probability; 36/60 is the reverse conditional P(Coffee | Studies late)."
+        ],
+        "game_explanations": {
+          "g1": "Now the given condition is 'Studies late' (row total = 60), so 36 / 60 = 0.60.",
+          "g2": "True! P(Studies late ∩ Coffee) = 36 / 100 = 0.36.",
+          "g3": "There are 50 coffee drinkers in total."
+        },
+        "voice_script": "Let's see how to read a two-way table without falling into traps! We know the student drinks coffee. So circle ONLY the Coffee column—its total is 50, not 100! The 50 non-coffee drinkers are out of the picture. Inside that Coffee column, 36 students study late. So divide 36 by 50, and you get 0.72! Watch out for 0.36, that divides by 100, and 0.60 divides by 60, which is the wrong row. Got it? Always circle the given total first!",
+        "ssml": "<speak>Let's see how to read a <prosody rate=\"92%\">two-way table</prosody>. <break time=\"300ms\"/> We know the student drinks coffee, so lock into the Coffee column—total is 50, not 100! <break time=\"300ms\"/> Inside that column, 36 study late. Divide 36 by 50 to get <prosody rate=\"92%\">0.72</prosody>. <break time=\"300ms\"/> Got it? Always circle the given total first!</speak>",
+        "audio_file": "/audio/cse-ch1-q9/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Clue देखो: 'student coffee पीता है।' इससे आप सिर्फ Coffee वाले column (total = 50) में lock हो जाते हो। उस column में 36 लोग late पढ़ते हैं। 36 को 50 से divide करो, जवाब 0.72!",
+        "missing_basics": [
+          {
+            "term": "Contingency (Two-Way) Table",
+            "explanation": "एक grid जिसमें दो categories के counts एक साथ होते हैं, दाईं तरफ row totals और नीचे column totals।"
+          },
+          {
+            "term": "Joint vs Conditional in Tables",
+            "explanation": "Joint probability में cell को grand total (100) से divide करते हैं। Conditional में दिए गए row या column total (50 या 60) से।"
+          }
+        ],
+        "real_life_example": "Survey analysts रोज़ ऐसी tables पढ़ते हैं—जैसे जिन customers ने ad पर click किया (column total), उनमें से कितनों ने खरीदा?",
+        "funny_example": "50 की जगह 100 से divide करना सबसे classic trap है! जब पता है कि student के हाथ में coffee mug है, तो बाकी 50 non-coffee वाले बाहर हो गए—सिर्फ 50 से divide करो!",
+        "exam_answer": "सही Option: c) 0.72\n\nतरीका:\n- दी गई शर्त: 'drinks coffee' -> सिर्फ Coffee column देखें, जिसका total 50 है।\n- Coffee पीने वाले जो late पढ़ते हैं = 36।\n- P(Studies late | Coffee) = 36 / 50 = 0.72।\n- बाकी options trap क्यों हैं:\n  a) 0.36 = 36/100 joint probability है।\n  b) 0.60 = 36/60 उल्टा P(Coffee | Studies late) है।",
+        "key_points": [
+          "हमेशा पहले GIVEN शर्त ढूंढो और उसके row या column total पर गोला लगाओ।",
+          "P(Studies late | Coffee) = 36 / 50 = 0.72।",
+          "36/100 joint probability है; 36/60 उल्टा conditional P(Coffee | Studies late) है।"
+        ],
+        "game_explanations": {
+          "g1": "अब दी गई शर्त 'Studies late' है (row total = 60), तो 36 / 60 = 0.60।",
+          "g2": "सही! P(Studies late ∩ Coffee) = 36 / 100 = 0.36।",
+          "g3": "कुल 50 coffee पीने वाले हैं।"
+        },
+        "voice_script": "देखो, table वाले सवालों में एक classic trap होता है, उससे बचना है! यहाँ clue है कि student coffee पीता है। तो तुरंत सिर्फ Coffee वाले column को पकड़ो—उसका total है 50, 100 नहीं! बिना coffee वाले 50 लोग बाहर हो गए। अब उन 50 में से 36 late पढ़ते हैं। तो 36 बटे 50 बराबर 0.72! 0.36 (100 से भाग) और 0.60 (60 से भाग) दोनों traps हैं। समझ आया? हमेशा पहले दिया हुआ total देखो!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> यहाँ clue है कि student <prosody rate=\"92%\">coffee</prosody> पीता है। तो सिर्फ Coffee column देखो, जिसका total 50 है, 100 नहीं! <break time=\"300ms\"/> उन 50 में से 36 late पढ़ते हैं, तो 36 बटे 50 बराबर <prosody rate=\"92%\">0.72</prosody>। <break time=\"300ms\"/> समझ आया?</speak>",
+        "audio_file": "/audio/cse-ch1-q9/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Clue dekho: 'the student drinks coffee.' Yeh tumhe sirf Coffee column (total = 50) mein lock kar deta hai. Us column mein 36 late padhte hain. 36 ko 50 se divide karo, 0.72 aa gaya!",
+        "missing_basics": [
+          {
+            "term": "Contingency (Two-Way) Table",
+            "explanation": "Ek grid jo do categories ke counts ek saath dikhata hai, right mein row totals aur neeche column totals ke saath."
+          },
+          {
+            "term": "Joint vs Conditional in Tables",
+            "explanation": "Joint probability cell ko grand total (100) se divide karti hai. Conditional apne given row ya column total (50 ya 60) se."
+          }
+        ],
+        "real_life_example": "Survey analysts roz aisi two-way tables padhte hain—jaise jin customers ne ad click kiya (column total), unmein se kitnon ne buy kiya?",
+        "funny_example": "50 ki jagah 100 se divide karna classic table trap hai! Jab pata hai student ke haath mein coffee mug hai, toh 50 non-coffee drinkers chat se bahar—sirf 50 coffee drinkers se divide karo!",
+        "exam_answer": "Correct Option: c) 0.72\n\nWorking:\n- Given event: 'drinks coffee' -> Coffee column par jao, jiska total 50 hai.\n- Coffee drinkers jo late padhte hain = 36.\n- P(Studies late | Coffee) = 36 / 50 = 0.72.\n- Traps:\n  a) 0.36 = 36/100 joint probability hai.\n  b) 0.60 = 36/60 reverse conditional P(Coffee | Studies late) hai.",
+        "key_points": [
+          "Hamesha pehle GIVEN condition dhoondho aur uske row/column total ko circle karo.",
+          "P(Studies late | Coffee) = 36 / 50 = 0.72.",
+          "36/100 joint probability hai; 36/60 reverse conditional P(Coffee | Studies late) hai."
+        ],
+        "game_explanations": {
+          "g1": "Ab given condition 'Studies late' hai (row total = 60), toh 36 / 60 = 0.60.",
+          "g2": "True! P(Studies late ∩ Coffee) = 36 / 100 = 0.36.",
+          "g3": "Total 50 coffee drinkers hain."
+        },
+        "voice_script": "Dekho, two-way table mein trap se kaise bachna hai! Humein pata hai student coffee peeta hai. Toh sirf Coffee column ko circle karo—uska total 50 hai, 100 nahi! Non-coffee wale 50 bahar ho gaye. Un 50 mein se 36 late padhte hain. Toh 36 upon 50 = 0.72! 0.36 aur 0.60 wale traps se bachna. Samajh aaya? Hamesha given total pehle pakdo!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> humein pata hai student <prosody rate=\"92%\">coffee</prosody> peeta hai. Toh sirf Coffee column pakdo, total 50 hai, 100 nahi! <break time=\"300ms\"/> Un 50 mein se 36 late padhte hain, toh 36 upon 50 equals <prosody rate=\"92%\">0.72</prosody>. <break time=\"300ms\"/> Samajh aaya?</speak>",
+        "audio_file": "/audio/cse-ch1-q9/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch1-q10",
@@ -1289,7 +1971,84 @@
     "video_file": "",
     "video_title": "Joint vs Conditional in Tables in 35s",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Table zooms onto the bottom-right cell '26' and divides it by the grand total '100' at the corner.\nVoiceover: No 'given' clue this time! The question asks for the chance a random student does not study late AND does not drink coffee. That's a joint probability over all 100 students. Find the cell where both meet—26—and divide by the grand total 100. Answer: 0.26! Never multiply row times column totals unless you know they're independent!"
+    "video_script": "Visual: Table zooms onto the bottom-right cell '26' and divides it by the grand total '100' at the corner.\nVoiceover: No 'given' clue this time! The question asks for the chance a random student does not study late AND does not drink coffee. That's a joint probability over all 100 students. Find the cell where both meet—26—and divide by the grand total 100. Answer: 0.26! Never multiply row times column totals unless you know they're independent!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Notice there is NO 'given' clue here—we are picking out of ALL 100 students! Just look at the cell where 'Does not study late' meets 'No Coffee' (26) and divide by the grand total 100: 26 / 100 = 0.26.",
+        "missing_basics": [
+          {
+            "term": "Joint Probability",
+            "explanation": "The probability of two conditions happening together across the whole sample: cell count / grand total."
+          }
+        ],
+        "real_life_example": "Finding what percentage of all app users are BOTH on Android AND on Dark Mode uses a single cell divided by total users.",
+        "funny_example": "Option d) 0.20 multiplies 0.40 x 0.50 as if coffee and late-night studying were independent—clearly whoever wrote that never saw engineering students during exam week!",
+        "exam_answer": "Correct Option: a) 0.26\n\nWorking:\n- This is a joint probability over all 100 students (no condition given).\n- Cell count for ('Does not study late' AND 'No Coffee') = 26.\n- P(No Late ∩ No Coffee) = 26 / 100 = 0.26.\n- Why d) 0.20 is wrong: 0.40 x 0.50 only works if the two traits were independent, which they are not here.",
+        "key_points": [
+          "'A and B' with no 'given' clue is a joint probability over the grand total.",
+          "Read the intersecting cell directly: 26 / 100 = 0.26.",
+          "Do not multiply row total x column total unless independence is proven."
+        ],
+        "game_explanations": {
+          "g1": "The cell for 'Studies late' & 'No Coffee' is 24, out of 100 total students: 24/100 = 0.24.",
+          "g2": "False! Multiplying marginal probabilities only works when the two variables are independent.",
+          "g3": "Joint probability uses the grand total of all observations."
+        },
+        "voice_script": "Look closely at the wording here—there is NO 'given' clue! It asks for the chance a random student does not study late AND does not drink coffee. That means we're picking from all 100 students! Just find the cell where 'Does not study late' meets 'No Coffee'—that's 26. Divide 26 by the grand total 100, and you get 0.26! Don't multiply 0.40 times 0.50 here, because studying late and drinking coffee are not independent. Got it? Super straightforward!",
+        "ssml": "<speak>Look closely! <break time=\"300ms\"/> There is no given clue here, so this is a <prosody rate=\"92%\">joint probability</prosody> out of all 100 students. <break time=\"300ms\"/> The cell for no late study and no coffee is 26. Divide 26 by the <prosody rate=\"92%\">grand total</prosody> 100 to get 0.26. <break time=\"300ms\"/> Got it?</speak>",
+        "audio_file": "/audio/cse-ch1-q10/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "ध्यान दो, यहाँ कोई 'given' clue नहीं है—हम पूरे 100 students में से चुन रहे हैं! बस वो cell देखो जहाँ 'Does not study late' और 'No Coffee' मिलते हैं (26), और grand total 100 से divide कर दो: 26 / 100 = 0.26।",
+        "missing_basics": [
+          {
+            "term": "Joint Probability",
+            "explanation": "पूरे sample में दो शर्तों के एक साथ होने की probability: cell count / grand total।"
+          }
+        ],
+        "real_life_example": "ये देखना कि कुल app users में से कितने percent Android पर भी हैं और Dark Mode पर भी, एक cell को total users से divide करके निकलता है।",
+        "funny_example": "Option d) 0.20 में 0.40 x 0.50 गुणा किया है जैसे coffee और देर रात पढ़ाई independent हों—लगता है लिखने वाले ने exam week में engineering students नहीं देखे!",
+        "exam_answer": "सही Option: a) 0.26\n\nतरीका:\n- यह सभी 100 students पर joint probability है (कोई शर्त नहीं दी गई)।\n- ('Does not study late' और 'No Coffee') का cell count = 26।\n- P(No Late ∩ No Coffee) = 26 / 100 = 0.26।\n- d) 0.20 गलत क्यों है: 0.40 x 0.50 तभी चलता जब दोनों independent होते।",
+        "key_points": [
+          "बिना 'given' clue के 'A और B' grand total पर joint probability होती है।",
+          "सीधा cell पढ़ें: 26 / 100 = 0.26।",
+          "जब तक independence साबित न हो, row total x column total गुणा न करें।"
+        ],
+        "game_explanations": {
+          "g1": "'Studies late' और 'No Coffee' का cell 24 है, कुल 100 में से: 24/100 = 0.24।",
+          "g2": "गलत! Marginal probabilities को गुणा करना तभी सही है जब दोनों variables independent हों।",
+          "g3": "Joint probability में सभी observations का grand total इस्तेमाल होता है।"
+        },
+        "voice_script": "देखो, इस सवाल में कोई 'given' शर्त नहीं है! ये पूछ रहा है कि एक random student न तो late पढ़ता है और न ही coffee पीता है। मतलब पूरे 100 students में से देखना है। तो सीधा उस cell पर जाओ जहाँ 'Does not study late' और 'No Coffee' मिलते हैं—वहाँ लिखा है 26। बस 26 को grand total 100 से भाग दो, जवाब आया 0.26! यहाँ 0.40 x 0.50 गुणा मत करना, क्योंकि दोनों independent नहीं हैं। समझ आया? बिल्कुल सीधा सवाल!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> यहाँ कोई given शर्त नहीं है, तो ये पूरे 100 students पर <prosody rate=\"92%\">joint probability</prosody> है। <break time=\"300ms\"/> No late और No coffee वाला cell 26 है। <prosody rate=\"92%\">Grand total</prosody> 100 से भाग देने पर 0.26। <break time=\"300ms\"/> समझ आया?</speak>",
+        "audio_file": "/audio/cse-ch1-q10/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Dhyan do, yahan koi 'given' clue nahi hai—hum poore 100 students mein se pick kar rahe hain! Bas woh cell dekho jahan 'Does not study late' aur 'No Coffee' milte hain (26) aur grand total 100 se divide karo: 26 / 100 = 0.26.",
+        "missing_basics": [
+          {
+            "term": "Joint Probability",
+            "explanation": "Poore sample mein do conditions ke ek saath hone ki probability: cell count / grand total."
+          }
+        ],
+        "real_life_example": "Total app users mein se kitne percent Android par hain AND Dark Mode par hain, yeh ek cell ko total users se divide karke nikalta hai.",
+        "funny_example": "Option d) 0.20 mein 0.40 x 0.50 multiply kiya hai jaise coffee aur late-night padhai independent hon—lagta hai likhne wale ne exam week mein engineering students nahi dekhe!",
+        "exam_answer": "Correct Option: a) 0.26\n\nWorking:\n- Yeh poore 100 students par joint probability hai (koi condition nahi di).\n- ('Does not study late' AND 'No Coffee') ka cell count = 26.\n- P(No Late ∩ No Coffee) = 26 / 100 = 0.26.\n- d) 0.20 galat kyun hai: 0.40 x 0.50 tabhi chalta jab dono independent hote.",
+        "key_points": [
+          "Bina 'given' clue ke 'A and B' grand total par joint probability hoti hai.",
+          "Seedha intersecting cell padho: 26 / 100 = 0.26.",
+          "Jab tak independence prove na ho, row total x column total multiply mat karo."
+        ],
+        "game_explanations": {
+          "g1": "'Studies late' aur 'No Coffee' ka cell 24 hai, 100 total students mein se: 24/100 = 0.24.",
+          "g2": "False! Marginal probabilities multiply karna sirf tab chalta hai jab dono variables independent hon.",
+          "g3": "Joint probability mein saare observations ka grand total use hota hai."
+        },
+        "voice_script": "Dekho, question mein koi 'given' clue nahi hai! Yeh pooch raha hai ki random student late nahi padhta AND coffee nahi peeta. Matlab poore 100 students mein se choose karna hai. Seedha cell dekho jahan 'Does not study late' aur 'No Coffee' milte hain—26. Grand total 100 se divide karo: 26/100 = 0.26! 0.40 x 0.50 mat karna, woh tab chalta jab independent hote. Samajh aaya? Easy!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> yahan koi given clue nahi hai, toh yeh poore 100 students par <prosody rate=\"92%\">joint probability</prosody> hai. <break time=\"300ms\"/> Cell count 26 ko <prosody rate=\"92%\">grand total</prosody> 100 se divide karo: 0.26. <break time=\"300ms\"/> Samajh aaya?</speak>",
+        "audio_file": "/audio/cse-ch1-q10/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch1-q11",
@@ -1357,7 +2116,87 @@
     "video_file": "",
     "video_title": "Proving Independence From a Two-Way Table",
     "video_duration_seconds": 50,
-    "video_script": "Visual: Hiring table shows 45/120 and 30/80 both simplifying to 3/8 = 37.5% with an equals sign flashing.\nVoiceover: 45 CS majors got hired versus 30 Non-CS. Wait—is CS favoured? Check the rates! Overall hire rate is 75 out of 200, which is 0.375. For CS, 45 out of 120 is 0.375. For Non-CS, 30 out of 80 is ALSO 0.375! Because knowing the degree doesn't change the 37.5% hiring rate at all, hiring is completely independent of degree type!"
+    "video_script": "Visual: Hiring table shows 45/120 and 30/80 both simplifying to 3/8 = 37.5% with an equals sign flashing.\nVoiceover: 45 CS majors got hired versus 30 Non-CS. Wait—is CS favoured? Check the rates! Overall hire rate is 75 out of 200, which is 0.375. For CS, 45 out of 120 is 0.375. For Non-CS, 30 out of 80 is ALSO 0.375! Because knowing the degree doesn't change the 37.5% hiring rate at all, hiring is completely independent of degree type!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Divide totals by 200 for marginal probabilities: P(Hired) = 75/200 = 0.375. Now check each degree separately: P(Hired | CS) = 45/120 = 0.375, and P(Hired | Non-CS) = 30/80 = 0.375! Both degree groups get hired at the exact same 37.5% rate, which proves hiring is completely independent of degree type!",
+        "missing_basics": [
+          {
+            "term": "Marginal Probability",
+            "explanation": "A probability taken from the table margins (row total or column total divided by grand total)."
+          }
+        ],
+        "real_life_example": "HR analytics teams run this exact check to audit whether interview hiring rates are fair and unbiased across different degree backgrounds.",
+        "funny_example": "45 CS hires vs 30 Non-CS hires looks unfair at first glance—until you notice 120 CS people applied! Both groups got hired 37.5% of the time—plot twist: zero bias!",
+        "exam_answer": "Grand total = 200.\n\n(i) Marginal probability:\n    P(Hired) = 75 / 200 = 3/8 = 0.375\n\n(ii) Conditional probabilities by degree:\n    P(Hired | CS) = 45 / 120 = 3/8 = 0.375\n    P(Hired | Non-CS) = 30 / 80 = 3/8 = 0.375\n\n(iii) Reverse conditional:\n    P(CS | Hired) = 45 / 75 = 3/5 = 0.60\n\n(iv) Independence:\n    Since P(Hired | CS) = P(Hired | Non-CS) = P(Hired) = 0.375,\n    being hired IS independent of degree type.",
+        "key_points": [
+          "Marginal probability P(Hired) = 75/200 = 0.375.",
+          "P(Hired | CS) = 45/120 = 0.375 and P(Hired | Non-CS) = 30/80 = 0.375.",
+          "P(CS | Hired) = 45/75 = 0.60 (always check which condition is given!).",
+          "Because all conditional hire rates equal the overall hire rate (0.375), hiring and degree are independent."
+        ],
+        "game_explanations": {
+          "g1": "Both groups have the exact same 37.5% hire rate (3/8), matching the overall P(Hired).",
+          "g2": "45 / 75 = 0.60.",
+          "g3": "True! Totals sit in the table margins, hence 'marginal' probability."
+        },
+        "voice_script": "Let's check if this hiring table is fair! Out of 200 applicants, 75 got hired, so overall P of Hired is 75 over 200, which is 0.375. Now let's check each degree: for CS, 45 out of 120 got hired—that's 0.375! For Non-CS, 30 out of 80 got hired—also 0.375! Even though 45 looks bigger than 30, both groups got hired at the exact same 37.5 percent rate! And what's P of CS given Hired? Out of the 75 hired folks, 45 are CS, so 45 over 75 equals 0.60. Since every group's hire rate equals 0.375, hiring is completely independent of degree! Got it? Nice!",
+        "ssml": "<speak>Let's check this hiring table! <break time=\"300ms\"/> Overall <prosody rate=\"92%\">marginal probability</prosody> P of Hired is 75 over 200, or 0.375. <break time=\"300ms\"/> For CS, 45 over 120 is 0.375. For Non-CS, 30 over 80 is also 0.375! <break time=\"300ms\"/> And P of CS given Hired is 45 over 75, or 0.60. Because both hire rates match 0.375, hiring is <prosody rate=\"92%\">independent</prosody> of degree. Got it?</speak>",
+        "audio_file": "/audio/cse-ch1-q11/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Marginal probabilities के लिए totals को 200 से divide करो: P(Hired) = 75/200 = 0.375। अब हर degree को अलग देखो: P(Hired | CS) = 45/120 = 0.375, और P(Hired | Non-CS) = 30/80 = 0.375! दोनों का hire rate ठीक 37.5% है, जो साबित करता है कि hiring degree से पूरी तरह independent है!",
+        "missing_basics": [
+          {
+            "term": "Marginal Probability",
+            "explanation": "Table के किनारों (margins) से ली गई probability: row total या column total को grand total से divide करना।"
+          }
+        ],
+        "real_life_example": "HR analytics teams यही check चलाती हैं कि अलग-अलग degree वालों के लिए interview hiring rate बराबर और fair है या नहीं।",
+        "funny_example": "पहली नज़र में 45 CS hires बनाम 30 Non-CS hires गड़बड़ लगता है—जब तक आप ये न देखें कि 120 CS लोगों ने apply किया था! दोनों को ठीक 37.5% job मिली—plot twist: कोई bias नहीं!",
+        "exam_answer": "Grand total = 200।\n\n(i) Marginal probability:\n    P(Hired) = 75 / 200 = 3/8 = 0.375\n\n(ii) Degree के हिसाब से conditional:\n    P(Hired | CS) = 45 / 120 = 3/8 = 0.375\n    P(Hired | Non-CS) = 30 / 80 = 3/8 = 0.375\n\n(iii) उल्टा conditional:\n    P(CS | Hired) = 45 / 75 = 3/5 = 0.60\n\n(iv) Independence:\n    क्योंकि P(Hired | CS) = P(Hired | Non-CS) = P(Hired) = 0.375,\n    hiring degree type से independent है।",
+        "key_points": [
+          "Marginal probability P(Hired) = 75/200 = 0.375।",
+          "P(Hired | CS) = 45/120 = 0.375 और P(Hired | Non-CS) = 30/80 = 0.375।",
+          "P(CS | Hired) = 45/75 = 0.60 (हमेशा देखो कौन सी शर्त दी है!)।",
+          "क्योंकि सभी conditional rates कुल rate (0.375) के बराबर हैं, hiring और degree independent हैं।"
+        ],
+        "game_explanations": {
+          "g1": "दोनों groups का hire rate ठीक 37.5% (3/8) है, जो कुल P(Hired) के बराबर है।",
+          "g2": "45 / 75 = 0.60।",
+          "g3": "सही! Totals table के margins में होते हैं, इसलिए इसे 'marginal' probability कहते हैं।"
+        },
+        "voice_script": "देखो, इस hiring table में क्या मज़ेदार बात है! कुल 200 applicants में 75 hire हुए, तो P(Hired) हुआ 75/200 यानी 0.375। अब अलग-अलग check करो: CS में 120 में से 45 hire हुए—ये भी 0.375! Non-CS में 80 में से 30 hire हुए—ये भी 0.375! ऊपर से 45 बड़ा दिखता है, पर दोनों का rate ठीक 37.5 percent है। और P(CS | Hired)? जो 75 hire हुए, उनमें 45 CS हैं, तो 45/75 = 0.60। क्योंकि हर group का rate 0.375 के बराबर है, hiring degree से पूरी तरह independent है! समझ आया? बढ़िया!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> कुल 200 में 75 hire हुए, तो <prosody rate=\"92%\">marginal probability</prosody> P(Hired) बराबर 0.375। <break time=\"300ms\"/> CS में 45 बटे 120 भी 0.375, और Non-CS में 30 बटे 80 भी 0.375! <break time=\"300ms\"/> P(CS | Hired) है 45 बटे 75 बराबर 0.60। दोनों rates बराबर हैं, तो hiring degree से <prosody rate=\"92%\">independent</prosody> है। समझ आया?</speak>",
+        "audio_file": "/audio/cse-ch1-q11/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Marginal probabilities ke liye totals ko 200 se divide karo: P(Hired) = 75/200 = 0.375. Ab har degree alag check karo: P(Hired | CS) = 45/120 = 0.375, aur P(Hired | Non-CS) = 30/80 = 0.375! Dono groups ka hire rate exact 37.5% hai, jo prove karta hai ki hiring degree type se completely independent hai!",
+        "missing_basics": [
+          {
+            "term": "Marginal Probability",
+            "explanation": "Table ke margins (row total ya column total) ko grand total se divide karke milne wali probability."
+          }
+        ],
+        "real_life_example": "HR analytics teams yahi check run karti hain audit karne ke liye ki interview hiring rates alag degrees ke liye fair hain ya nahi.",
+        "funny_example": "45 CS hires vs 30 Non-CS hires pehli nazar mein unfair lagta hai—jab tak tum yeh na dekho ki 120 CS logon ne apply kiya tha! Dono groups 37.5% hire hue—plot twist: zero bias!",
+        "exam_answer": "Grand total = 200.\n\n(i) Marginal probability:\n    P(Hired) = 75 / 200 = 3/8 = 0.375\n\n(ii) Conditional probabilities by degree:\n    P(Hired | CS) = 45 / 120 = 3/8 = 0.375\n    P(Hired | Non-CS) = 30 / 80 = 3/8 = 0.375\n\n(iii) Reverse conditional:\n    P(CS | Hired) = 45 / 75 = 3/5 = 0.60\n\n(iv) Independence:\n    Kyunki P(Hired | CS) = P(Hired | Non-CS) = P(Hired) = 0.375,\n    being hired degree type se independent HAI.",
+        "key_points": [
+          "Marginal probability P(Hired) = 75/200 = 0.375.",
+          "P(Hired | CS) = 45/120 = 0.375 aur P(Hired | Non-CS) = 30/80 = 0.375.",
+          "P(CS | Hired) = 45/75 = 0.60 (hamesha check karo kaun si condition given hai!).",
+          "Kyunki sabhi conditional hire rates overall rate (0.375) ke barabar hain, hiring aur degree independent hain."
+        ],
+        "game_explanations": {
+          "g1": "Dono groups ka exact same 37.5% hire rate (3/8) hai, jo overall P(Hired) se match karta hai.",
+          "g2": "45 / 75 = 0.60.",
+          "g3": "True! Totals table ke margins mein baithte hain, isliye 'marginal' probability."
+        },
+        "voice_script": "Dekho, is hiring table mein kya interesting hai! 200 mein se 75 hire hue, toh P(Hired) = 75/200 = 0.375. Ab CS check karo: 45/120 = 0.375! Non-CS check karo: 30/80 = 0.375! Dono groups exact 37.5 percent par hire hue! Aur P(CS | Hired)? 75 hired mein se 45 CS hain, toh 45/75 = 0.60. Kyunki dono hire rates 0.375 ke barabar hain, hiring degree se completely independent hai! Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> 200 mein 75 hire hue, toh <prosody rate=\"92%\">marginal probability</prosody> P(Hired) equals 0.375. <break time=\"300ms\"/> CS mein 45/120 bhi 0.375, aur Non-CS mein 30/80 bhi 0.375! <break time=\"300ms\"/> P(CS | Hired) hai 45/75 equals 0.60. Kyunki rates match karte hain, hiring degree se <prosody rate=\"92%\">independent</prosody> hai. Samajh aaya?</speak>",
+        "audio_file": "/audio/cse-ch1-q11/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch1-q12",
@@ -1423,6 +2262,86 @@
     "video_file": "",
     "video_title": "Table Sudoku & Factory Failure Rates",
     "video_duration_seconds": 50,
-    "video_script": "Visual: Incomplete table fills in missing cells 15, 100, 80, 215, 35 step by step, then compares 15/150 (10%) vs 20/100 (20%).\nVoiceover: Treat missing table cells like mini Sudoku! Line 1 has 135 pass out of 150, so 15 failed. Total boards are 250, so Line 2 has 100 boards—minus 20 fails gives 80 passes. Total fails: 15 plus 20 is 35. So if a board failed, chance it's from Line 2 is 20 over 35, or 4/7. Which line is better? Line 1 fails 15/150, just 10%. Line 2 fails 20/100, 20%. Line 1 wins!"
+    "video_script": "Visual: Incomplete table fills in missing cells 15, 100, 80, 215, 35 step by step, then compares 15/150 (10%) vs 20/100 (20%).\nVoiceover: Treat missing table cells like mini Sudoku! Line 1 has 135 pass out of 150, so 15 failed. Total boards are 250, so Line 2 has 100 boards—minus 20 fails gives 80 passes. Total fails: 15 plus 20 is 35. So if a board failed, chance it's from Line 2 is 20 over 35, or 4/7. Which line is better? Line 1 fails 15/150, just 10%. Line 2 fails 20/100, 20%. Line 1 wins!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Every row and every column must add up to its total, and the totals must add up to 250! Fill the missing blanks like a quick Sudoku puzzle first. Once the table is complete, compare P(Fail | Line 1) = 15/150 (10%) vs P(Fail | Line 2) = 20/100 (20%)—Line 1 is twice as reliable!",
+        "missing_basics": [
+          {
+            "term": "Failure Rate of a Line",
+            "explanation": "How often a line fails given a board came from that line: P(Fail | Line) = Line Fail / Line Total."
+          }
+        ],
+        "real_life_example": "Manufacturing engineers fill incomplete QC logs like this to catch which assembly line needs maintenance.",
+        "funny_example": "Filling an incomplete contingency table is basically a mini Sudoku with only 4 numbers—if your row totals don't match 250 at the end, check your subtraction!",
+        "exam_answer": "(i) Completed table entries:\n- Line 1 Fail = 150 - 135 = 15\n- Line 2 Total = 250 - 150 = 100\n- Line 2 Pass = 100 - 20 = 80\n- Pass Total = 135 + 80 = 215\n- Fail Total = 15 + 20 = 35 (Check: 215 + 35 = 250)\n\n(ii) Given the board failed (Fail Total = 35):\n    P(Line 2 | Fail) = 20 / 35 = 4/7 (approx 0.5714)\n\n(iii) Failure rates:\n    P(Fail | Line 1) = 15 / 150 = 0.10 (10%)\n    P(Fail | Line 2) = 20 / 100 = 0.20 (20%)\n    Therefore, Line 1 has the lower failure rate (10% vs 20%).",
+        "key_points": [
+          "Fill incomplete tables using row sums and column sums checking against the grand total (250).",
+          "P(Line 2 | Fail) = 20 / 35 = 4/7 (conditioned on Fail column).",
+          "Failure rate means P(Fail | Line): Line 1 = 10%, Line 2 = 20%.",
+          "Line 1 has the lower failure rate."
+        ],
+        "game_explanations": {
+          "g1": "100 - 20 = 80 boards passed on Line 2.",
+          "g2": "Total failures = 15 + 20 = 35, and 20 came from Line 2: 20/35 = 4/7.",
+          "g3": "False! Line 1 fails 10% (15/150) while Line 2 fails 20% (20/100)."
+        },
+        "voice_script": "Let's treat part one like a quick mini Sudoku! Grand total is 250, and Line 1 total is 150. So Line 1 Fail is 150 minus 135, which is 15. Line 2 Total is 250 minus 150, which is 100. And Line 2 Pass is 100 minus 20, giving 80! Total Fails are 15 plus 20 equals 35. Now part two: given a board failed, what's the chance it came from Line 2? Divide 20 by 35, which simplifies to 4 over 7! Part three: compare failure rates. Line 1 fails 15 out of 150, that's 10 percent. Line 2 fails 20 out of 100, that's 20 percent. So Line 1 is twice as reliable! Got it? Great finish to Chapter 1!",
+        "ssml": "<speak>Let's fill this table like a mini Sudoku! <break time=\"300ms\"/> Line 1 Fail is 150 minus 135 equals 15. Line 2 Total is 250 minus 150 equals 100, so Line 2 Pass is 80. Total Fails equal 35. <break time=\"300ms\"/> Now <prosody rate=\"92%\">P of Line 2 given Fail</prosody> is 20 over 35, or 4 over 7. <break time=\"300ms\"/> Line 1 failure rate is 10 percent versus Line 2 at 20 percent, so <prosody rate=\"92%\">Line 1</prosody> is better. Got it?</speak>",
+        "audio_file": "/audio/cse-ch1-q12/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "हर row और हर column का जोड़ उसके total के बराबर होना चाहिए, और सबका जोड़ 250! पहले खाली जगहें एक छोटे Sudoku की तरह भरो। Table पूरी होते ही compare करो: P(Fail | Line 1) = 15/150 (10%) बनाम P(Fail | Line 2) = 20/100 (20%)—Line 1 दोगुनी reliable है!",
+        "missing_basics": [
+          {
+            "term": "Failure Rate of a Line",
+            "explanation": "किसी line से आए board के fail होने का rate: P(Fail | Line) = Line Fail / Line Total।"
+          }
+        ],
+        "real_life_example": "Manufacturing engineers ऐसे अधूरे QC logs भरकर पता लगाते हैं कि किस assembly line को maintenance चाहिए।",
+        "funny_example": "अधूरी table भरना बस 4 नंबरों का एक mini Sudoku है—अगर आखिर में row totals 250 न आएं, तो अपना घटाना check करो!",
+        "exam_answer": "(i) पूरी की गई table:\n- Line 1 Fail = 150 - 135 = 15\n- Line 2 Total = 250 - 150 = 100\n- Line 2 Pass = 100 - 20 = 80\n- Pass Total = 135 + 80 = 215\n- Fail Total = 15 + 20 = 35 (जांच: 215 + 35 = 250)\n\n(ii) अगर board fail हुआ (Fail Total = 35):\n    P(Line 2 | Fail) = 20 / 35 = 4/7 (लगभग 0.5714)\n\n(iii) Failure rates:\n    P(Fail | Line 1) = 15 / 150 = 0.10 (10%)\n    P(Fail | Line 2) = 20 / 100 = 0.20 (20%)\n    इसलिए Line 1 का failure rate कम है (10% बनाम 20%)।",
+        "key_points": [
+          "Row sums और column sums से अधूरी table भरो और grand total (250) से मिलान करो।",
+          "P(Line 2 | Fail) = 20 / 35 = 4/7 (Fail column पर आधारित)।",
+          "Failure rate का मतलब P(Fail | Line): Line 1 = 10%, Line 2 = 20%।",
+          "Line 1 का failure rate कम है।"
+        ],
+        "game_explanations": {
+          "g1": "100 - 20 = 80 boards Line 2 पर पास हुए।",
+          "g2": "कुल failures = 15 + 20 = 35, और 20 Line 2 से आए: 20/35 = 4/7।",
+          "g3": "गलत! Line 1 का fail rate 10% (15/150) है जबकि Line 2 का 20% (20/100) है।"
+        },
+        "voice_script": "देखो, पहले हिस्से को एक छोटे Sudoku की तरह भरो! कुल 250 boards हैं और Line 1 में 150। तो Line 1 Fail हुआ 150 - 135 = 15। Line 2 Total हुआ 250 - 150 = 100, तो Line 2 Pass आया 100 - 20 = 80। कुल Fail हुए 15 + 20 = 35। अब दूसरा हिस्सा: अगर board fail हुआ, तो Line 2 से होने का chance? 20 बटे 35, यानी 4/7। तीसरा हिस्सा: दोनों का failure rate देखो—Line 1 का 15/150 मतलब 10 percent, और Line 2 का 20/100 मतलब 20 percent। तो Line 1 का failure rate कम है! समझ आया? Chapter 1 बढ़िया से खत्म हुआ!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> पहले इसे Sudoku की तरह भरो! Line 1 Fail बराबर 15, Line 2 Total बराबर 100, और Line 2 Pass बराबर 80। कुल Fail 35 हुए। <break time=\"300ms\"/> अब <prosody rate=\"92%\">P(Line 2 | Fail)</prosody> बराबर 20 बटे 35, यानी 4/7। <break time=\"300ms\"/> Line 1 का failure rate 10 प्रतिशत और Line 2 का 20 प्रतिशत है, तो <prosody rate=\"92%\">Line 1</prosody> बेहतर है। समझ आया?</speak>",
+        "audio_file": "/audio/cse-ch1-q12/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Har row aur har column ka sum uske total ke barabar hona chahiye, aur sabka sum 250! Pehle missing blanks mini Sudoku ki tarah bharo. Table complete hote hi compare karo: P(Fail | Line 1) = 15/150 (10%) vs P(Fail | Line 2) = 20/100 (20%)—Line 1 double reliable hai!",
+        "missing_basics": [
+          {
+            "term": "Failure Rate of a Line",
+            "explanation": "Kisi line se aaye board ke fail hone ka rate: P(Fail | Line) = Line Fail / Line Total."
+          }
+        ],
+        "real_life_example": "Manufacturing engineers aise incomplete QC logs bharke pakadte hain ki kis assembly line ko maintenance chahiye.",
+        "funny_example": "Incomplete table bharna bas 4 numbers ka mini Sudoku hai—agar end mein row totals 250 match na karein, toh apna subtraction check karo!",
+        "exam_answer": "(i) Completed table entries:\n- Line 1 Fail = 150 - 135 = 15\n- Line 2 Total = 250 - 150 = 100\n- Line 2 Pass = 100 - 20 = 80\n- Pass Total = 135 + 80 = 215\n- Fail Total = 15 + 20 = 35 (Check: 215 + 35 = 250)\n\n(ii) Given board failed (Fail Total = 35):\n    P(Line 2 | Fail) = 20 / 35 = 4/7 (approx 0.5714)\n\n(iii) Failure rates:\n    P(Fail | Line 1) = 15 / 150 = 0.10 (10%)\n    P(Fail | Line 2) = 20 / 100 = 0.20 (20%)\n    Isliye Line 1 ka failure rate kam hai (10% vs 20%).",
+        "key_points": [
+          "Row sums aur column sums se incomplete table bharo aur grand total (250) se check karo.",
+          "P(Line 2 | Fail) = 20 / 35 = 4/7 (Fail column par conditioned).",
+          "Failure rate matlab P(Fail | Line): Line 1 = 10%, Line 2 = 20%.",
+          "Line 1 ka failure rate kam hai."
+        ],
+        "game_explanations": {
+          "g1": "100 - 20 = 80 boards Line 2 par pass hue.",
+          "g2": "Total failures = 15 + 20 = 35, aur 20 Line 2 se aaye: 20/35 = 4/7.",
+          "g3": "False! Line 1 ka fail rate 10% (15/150) hai jabki Line 2 ka 20% (20/100) hai."
+        },
+        "voice_script": "Dekho, Part 1 ko ek mini Sudoku ki tarah solve karte hain! Grand total 250 hai, Line 1 total 150. Toh Line 1 Fail = 150 - 135 = 15. Line 2 Total = 250 - 150 = 100, aur Line 2 Pass = 100 - 20 = 80. Total Fail = 15 + 20 = 35. Ab Part 2: agar board fail hua, toh Line 2 se aane ka chance? 20/35, yani 4/7! Part 3: failure rates compare karo—Line 1 ka 15/150 = 10 percent, aur Line 2 ka 20/100 = 20 percent. Line 1 ka failure rate kam hai! Samajh aaya? Chapter 1 mast complete hua!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> pehle mini Sudoku ki tarah table bharo! Line 1 Fail 15, Line 2 Total 100, aur Line 2 Pass 80. Total Fail 35. <break time=\"300ms\"/> Ab <prosody rate=\"92%\">P(Line 2 | Fail)</prosody> equals 20/35, yani 4/7. <break time=\"300ms\"/> Line 1 failure rate 10 percent aur Line 2 ka 20 percent hai, toh <prosody rate=\"92%\">Line 1</prosody> better hai. Samajh aaya?</speak>",
+        "audio_file": "/audio/cse-ch1-q12/hinglish.mp3"
+      }
+    }
   }
 ]

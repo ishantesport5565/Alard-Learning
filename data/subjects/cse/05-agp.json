@@ -29,7 +29,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In 3 x 2^0, 5 x 2^1, 7 x 2^2, ..., the AP common difference d is _____.",
-        "acceptable_answers": ["2", "two"],
+        "acceptable_answers": [
+          "2",
+          "two"
+        ],
         "hint": "5 - 3 = ?",
         "explanation": "The AP part 3, 5, 7, 9 increases by 2 each step."
       },
@@ -57,7 +60,84 @@
     "video_file": "",
     "video_title": "Split & Solve Any AGP Term in 35s",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Sequence 3*2^0, 5*2^1, 7*2^2 splits into AP row (3, 5, 7...) and GP row (2^0, 2^1, 2^2...), jumping to n=10: 21 * 2^9.\nVoiceover: Don't panic when you see an AGP—just split it in two! Look at 3*2^0, 5*2^1, 7*2^2. Front numbers are an easy AP: start at 3, add 2 each time. Tenth term is 3 + 9(2) = 21. Back numbers are powers of 2 starting at 2^0, so the tenth power is 2^9. Glue them back: 21 times 2^9!"
+    "video_script": "Visual: Sequence 3*2^0, 5*2^1, 7*2^2 splits into AP row (3, 5, 7...) and GP row (2^0, 2^1, 2^2...), jumping to n=10: 21 * 2^9.\nVoiceover: Don't panic when you see an AGP—just split it in two! Look at 3*2^0, 5*2^1, 7*2^2. Front numbers are an easy AP: start at 3, add 2 each time. Tenth term is 3 + 9(2) = 21. Back numbers are powers of 2 starting at 2^0, so the tenth power is 2^9. Glue them back: 21 times 2^9!",
+    "languages": {
+      "en": {
+        "simple_explanation": "An AGP is just two patterns multiplied together: an AP (adding the same step each time) times a GP (multiplying by the same ratio each time). Here the front numbers are 3, 5, 7, 9... (add 2 each step: 10th number is 3 + 9(2) = 21), and the powers are 2^0, 2^1, 2^2... (10th power is 2^9). Stick them together: 21 x 2^9!",
+        "missing_basics": [
+          {
+            "term": "AGP General Term Formula",
+            "explanation": "T_n = [a + (n - 1)d] * b * r^(n - 1), where a, d are AP start & difference, and b, r are GP start & ratio."
+          }
+        ],
+        "real_life_example": "Compound-growth models where both a linear bonus (AP) and an exponential multiplier (GP) grow together each year use AGP terms.",
+        "funny_example": "An AGP is a mashup of a tortoise (AP, steadily adding +2) riding on a rocket (GP, doubling x2 every step)!",
+        "exam_answer": "Correct Option: b) 21 x 2^9\n\nWorking:\n- AP part: 3, 5, 7, 9, ... => a = 3, d = 2.\n- GP part: 2^0, 2^1, 2^2, 2^3, ... => b = 1, r = 2.\n- General term: T_n = [a + (n - 1)d] * b * r^(n - 1).\n- For n = 10:\n  T_10 = [3 + (10 - 1)(2)] * 1 * 2^(10 - 1)\n       = (3 + 18) * 2^9 = 21 x 2^9 (= 10752).",
+        "key_points": [
+          "Split every AGP term into (AP term) x (GP term).",
+          "nth term formula: T_n = [a + (n - 1)d] * b * r^(n - 1).",
+          "Watch the exponent: for n = 10 starting at 2^0, power is n - 1 = 9."
+        ],
+        "game_explanations": {
+          "g1": "The AP part 3, 5, 7, 9 increases by 2 each step.",
+          "g2": "Term 1 has 2^0, Term 2 has 2^1, ..., so Term n has 2^(n-1) = 2^9.",
+          "g3": "False! Each AGP term is the PRODUCT (multiplication) of an AP term and a GP term."
+        },
+        "voice_script": "Hey! Let's see how to crack an AGP without stressing out. An AGP is simply two patterns multiplied together: an AP, where you add the same number each step, and a GP, where you multiply by the same ratio. Look at 3 times 2^0, 5 times 2^1, 7 times 2^2. Split them! The front numbers 3, 5, 7, 9 add 2 each time, so the 10th number is 3 plus 9 times 2, which is 21. Now look at the powers: we start at 2^0, so the 10th term gets 2^9, not 2^10. Put them together: 21 times 2^9. Got it? You've got this!",
+        "ssml": "<speak>Hey! <break time=\"300ms\"/> Let's see how to crack an <prosody rate=\"92%\">AGP</prosody> without stressing out. <break time=\"300ms\"/> An AGP is simply two patterns multiplied together: an <prosody rate=\"92%\">AP</prosody>, where you add the same number each step, and a <prosody rate=\"92%\">GP</prosody>, where you multiply by the same ratio. <break time=\"300ms\"/> Look at 3 times 2 to the 0, 5 times 2 to the 1, 7 times 2 to the 2. Split them! The front numbers 3, 5, 7, 9 add 2 each time, so the 10th number is 3 plus 9 times 2, which is 21. <break time=\"300ms\"/> Now look at the powers: we start at 2 to the 0, so the 10th term gets <prosody rate=\"92%\">2 to the 9</prosody>, not 2 to the 10. Put them together: 21 times 2 to the 9. Got it? You've got this!</speak>",
+        "audio_file": "/audio/cse-ch5-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "AGP (Arithmetic-Geometric Progression) बस दो patterns को multiply करके बनता है: एक AP (जिसमें हर step पर एक ही नंबर जुड़ता है) और एक GP (जिसमें हर step पर एक ही ratio से multiply होता है)। यहाँ आगे के नंबर 3, 5, 7, 9... हैं (हर बार +2, तो 10वाँ नंबर होगा 3 + 9(2) = 21), और powers हैं 2^0, 2^1, 2^2... (तो 10वीं power होगी 2^9)। दोनों को साथ लिखो: 21 x 2^9!",
+        "missing_basics": [
+          {
+            "term": "AGP General Term Formula",
+            "explanation": "T_n = [a + (n - 1)d] * b * r^(n - 1), जहाँ a और d AP के start और common difference हैं, और b, r GP के start और common ratio हैं।"
+          }
+        ],
+        "real_life_example": "Compound-growth models जहाँ हर साल एक linear bonus (AP) और एक exponential multiplier (GP) साथ बढ़ते हैं, वहाँ AGP terms काम आते हैं।",
+        "funny_example": "AGP बिल्कुल ऐसा है जैसे एक कछुआ (AP, जो आराम से +2 जोड़ते चलता है) एक रॉकेट (GP, जो हर step पर x2 double होता है) की पीठ पर बैठा हो!",
+        "exam_answer": "सही विकल्प: b) 21 x 2^9\n\nहल:\n- AP हिस्सा: 3, 5, 7, 9, ... => a = 3, d = 2.\n- GP हिस्सा: 2^0, 2^1, 2^2, 2^3, ... => b = 1, r = 2.\n- General term: T_n = [a + (n - 1)d] * b * r^(n - 1).\n- n = 10 के लिए:\n  T_10 = [3 + (10 - 1)(2)] * 1 * 2^(10 - 1)\n       = (3 + 18) * 2^9 = 21 x 2^9 (= 10752).",
+        "key_points": [
+          "हर AGP term को (AP term) x (GP term) में तोड़ो।",
+          "nth term formula: T_n = [a + (n - 1)d] * b * r^(n - 1).",
+          "Exponent ध्यान से देखो: अगर 2^0 से शुरू है, तो n = 10 पर power n - 1 = 9 होगी।"
+        ],
+        "game_explanations": {
+          "g1": "AP वाला हिस्सा 3, 5, 7, 9 हर step पर 2 बढ़ रहा है।",
+          "g2": "Term 1 में 2^0 है, Term 2 में 2^1, ..., तो Term 10 में 2^(10-1) = 2^9 होगा।",
+          "g3": "गलत! हर AGP term, AP term और GP term का PRODUCT (गुणा) होता है, जोड़ नहीं।"
+        },
+        "voice_script": "अरे वाह, चलो देखते हैं कि AGP का 10th term बिना घबराए कैसे निकालते हैं। देखो, AGP कुछ मुश्किल नहीं है—बस दो patterns की दोस्ती है। एक AP (Arithmetic Progression), जिसमें हर बार एक ही नंबर जुड़ता है, और एक GP (Geometric Progression), जिसमें हर बार एक ही नंबर से multiply होता है। यहाँ आगे के नंबर देखो: 3, 5, 7, 9। हर बार 2 जुड़ रहा है, तो 10वाँ नंबर होगा 3 + 9 गुना 2, यानी 21। अब powers देखो: 2^0 से शुरू है, तो 10वीं term में power 2^9 आएगी, 2^10 नहीं! दोनों को जोड़ दो: 21 times 2^9। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>अरे वाह, <break time=\"300ms\"/> चलो देखते हैं कि <prosody rate=\"92%\">AGP</prosody> का 10th term बिना घबराए कैसे निकालते हैं। <break time=\"300ms\"/> देखो, AGP कुछ मुश्किल नहीं है, बस दो patterns की दोस्ती है। एक <prosody rate=\"92%\">AP</prosody>, जिसमें हर बार एक ही नंबर जुड़ता है, और एक <prosody rate=\"92%\">GP</prosody>, जिसमें हर बार एक ही नंबर से multiply होता है। <break time=\"300ms\"/> यहाँ आगे के नंबर देखो: 3, 5, 7, 9। हर बार 2 जुड़ रहा है, तो 10वाँ नंबर होगा 3 plus 9 गुना 2, यानी 21। <break time=\"300ms\"/> अब powers देखो: 2 to the 0 से शुरू है, तो 10वीं term में power <prosody rate=\"92%\">2 to the 9</prosody> आएगी, 2 to the 10 नहीं! दोनों को जोड़ दो: 21 times 2 to the 9। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch5-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "AGP bas do patterns ko multiply karke banta hai: ek AP (jismein har step par same number add hota hai) aur ek GP (jismein har step par same ratio multiply hota hai). Yahan front numbers 3, 5, 7, 9... hain (har step +2, toh 10th number = 3 + 9(2) = 21), aur powers 2^0, 2^1, 2^2... hain (toh 10th power = 2^9). Dono ko saath rakho: 21 x 2^9!",
+        "missing_basics": [
+          {
+            "term": "AGP General Term Formula",
+            "explanation": "T_n = [a + (n - 1)d] * b * r^(n - 1), jahan a, d AP ke start aur difference hain, aur b, r GP ke start aur ratio hain."
+          }
+        ],
+        "real_life_example": "Compound-growth models jahan har saal ek linear bonus (AP) aur ek exponential multiplier (GP) saath badhte hain, wahan AGP terms use hote hain.",
+        "funny_example": "AGP ek aisa mashup hai jahan ek kachhua (AP, jo aaram se +2 add karta hai) ek rocket (GP, jo har step par x2 double hota hai) ki peeth par baitha hai!",
+        "exam_answer": "Correct Option: b) 21 x 2^9\n\nWorking:\n- AP part: 3, 5, 7, 9, ... => a = 3, d = 2.\n- GP part: 2^0, 2^1, 2^2, 2^3, ... => b = 1, r = 2.\n- General term: T_n = [a + (n - 1)d] * b * r^(n - 1).\n- For n = 10:\n  T_10 = [3 + (10 - 1)(2)] * 1 * 2^(10 - 1)\n       = (3 + 18) * 2^9 = 21 x 2^9 (= 10752).",
+        "key_points": [
+          "Har AGP term ko (AP term) x (GP term) mein split karo.",
+          "nth term formula: T_n = [a + (n - 1)d] * b * r^(n - 1).",
+          "Exponent dhyan se dekho: 2^0 se start hone par n = 10 ke liye power n - 1 = 9 hogi."
+        ],
+        "game_explanations": {
+          "g1": "AP part 3, 5, 7, 9 har step par 2 badh raha hai.",
+          "g2": "Term 1 mein 2^0 hai, Term 2 mein 2^1, ..., isliye Term 10 mein 2^(10-1) = 2^9 hoga.",
+          "g3": "False! Har AGP term, AP term aur GP term ka PRODUCT (multiplication) hota hai."
+        },
+        "voice_script": "Hey! Dekho, AGP ka 10th term nikalna bilkul simple hai. AGP bas do patterns ka combo hai: ek AP jismein same step add hota hai, aur ek GP jismein same ratio multiply hota hai. Yahan 3 times 2^0, 5 times 2^1, 7 times 2^2 ko split karo. Front numbers 3, 5, 7, 9 har baar +2 ho rahe hain, toh 10th number hoga 3 plus 9 into 2, yaani 21. Ab powers dekho: 2^0 se start hai, toh 10th term par 2^9 aayega, 2^10 nahi! Dono ko chipka do: 21 times 2^9. Samajh aaya? Mast!",
+        "ssml": "<speak>Hey! <break time=\"300ms\"/> Dekho, <prosody rate=\"92%\">AGP</prosody> ka 10th term nikalna bilkul simple hai. <break time=\"300ms\"/> AGP bas do patterns ka combo hai: ek <prosody rate=\"92%\">AP</prosody> jismein same step add hota hai, aur ek <prosody rate=\"92%\">GP</prosody> jismein same ratio multiply hota hai. <break time=\"300ms\"/> Yahan 3 times 2 to the 0, 5 times 2 to the 1, 7 times 2 to the 2 ko split karo. Front numbers 3, 5, 7, 9 har baar plus 2 ho rahe hain, toh 10th number hoga 3 plus 9 into 2, yaani 21. <break time=\"300ms\"/> Ab powers dekho: 2 to the 0 se start hai, toh 10th term par <prosody rate=\"92%\">2 to the 9</prosody> aayega, 2 to the 10 nahi! Dono ko chipka do: 21 times 2 to the 9. Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/cse-ch5-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch5-q2",
@@ -67,7 +147,9 @@
     "topic": "Finding T_7 Given AP & GP Parts",
     "order": 2,
     "marks": null,
-    "prerequisites": ["cse-ch5-q1"],
+    "prerequisites": [
+      "cse-ch5-q1"
+    ],
     "question": "The series 1, 8, 28, 80, ... is an AGP with AP part 1, 4, 7, 10, ... and GP part 1, 2, 4, 8, .... What is its 7th term?\na) 16 x 2^6\nb) 19 x 2^6\nc) 19 x 2^7\nd) 22 x 2^6",
     "simple_explanation": "Check the first 4 terms: 1x1=1, 4x2=8, 7x4=28, 10x8=80—spot on! Now find the 7th AP term (1 + 6(3) = 19) and 7th GP term (2^6), and multiply: 19 x 2^6 (= 1216)!",
     "missing_basics": [
@@ -89,7 +171,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "What is the 7th term of the AP 1, 4, 7, 10, ...? _____",
-        "acceptable_answers": ["19"],
+        "acceptable_answers": [
+          "19"
+        ],
         "hint": "1 + 6 * 3.",
         "explanation": "1 + (7 - 1) x 3 = 19."
       },
@@ -97,7 +181,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "What is the numerical value of 19 x 2^6?",
-        "options": ["608", "1216", "2432", "1024"],
+        "options": [
+          "608",
+          "1216",
+          "2432",
+          "1024"
+        ],
         "answer_index": 1,
         "explanation": "2^6 = 64, and 19 x 64 = 1216."
       },
@@ -112,7 +201,84 @@
     "video_file": "",
     "video_title": "Count n-1 Steps for T_7",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Terms 1, 8, 28, 80 factor into (1x1), (4x2), (7x4), (10x8), then step 6 hops forward to 19 x 2^6.\nVoiceover: Given 1, 8, 28, 80 with AP 1, 4, 7, 10 and GP 1, 2, 4, 8, find T_7. Take 6 steps from term 1! AP: 1 plus 6 times 3 equals 19. GP: 1 times 2 to the power 6. Multiply them: 19 times 2^6, or 1216!"
+    "video_script": "Visual: Terms 1, 8, 28, 80 factor into (1x1), (4x2), (7x4), (10x8), then step 6 hops forward to 19 x 2^6.\nVoiceover: Given 1, 8, 28, 80 with AP 1, 4, 7, 10 and GP 1, 2, 4, 8, find T_7. Take 6 steps from term 1! AP: 1 plus 6 times 3 equals 19. GP: 1 times 2 to the power 6. Multiply them: 19 times 2^6, or 1216!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Check the first 4 terms: 1x1=1, 4x2=8, 7x4=28, 10x8=80—spot on! Now find the 7th AP term (1 + 6(3) = 19) and 7th GP term (2^6), and multiply: 19 x 2^6 (= 1216)!",
+        "missing_basics": [
+          {
+            "term": "Index Alignment (n - 1)",
+            "explanation": "For the 7th term (n = 7), you take (7 - 1) = 6 steps of +d in the AP and 6 multiplications of x r in the GP."
+          }
+        ],
+        "real_life_example": "Algorithm time-analysis recurrences often produce terms like (3n - 2) * 2^(n-1) when counting work across tree levels.",
+        "funny_example": "For n = 7, remember you only take 6 steps from term 1—if you take 7 steps, you accidentally land on term 8!",
+        "exam_answer": "Correct Option: b) 19 x 2^6\n\nWorking:\n- AP part: 1, 4, 7, 10, ... => a = 1, d = 3.\n  7th AP term = 1 + (7 - 1)(3) = 1 + 18 = 19.\n- GP part: 1, 2, 4, 8, ... => b = 1, r = 2.\n  7th GP term = 1 x 2^(7 - 1) = 2^6.\n- Therefore T_7 = 19 x 2^6 (= 19 x 64 = 1216).",
+        "key_points": [
+          "AP parameters: a = 1, d = 3 => 7th term = 1 + 6(3) = 19.",
+          "GP parameters: b = 1, r = 2 => 7th term = 2^6.",
+          "T_7 = 19 x 2^6 = 1216."
+        ],
+        "game_explanations": {
+          "g1": "1 + (7 - 1) x 3 = 19.",
+          "g2": "2^6 = 64, and 19 x 64 = 1216.",
+          "g3": "True! Both the AP step count and GP exponent use n - 1 = 6."
+        },
+        "voice_script": "Let's see how to grab the 7th term of 1, 8, 28, 80. The question already hands us the two parts: AP is 1, 4, 7, 10 and GP is 1, 2, 4, 8. Quick check: 1 times 1 is 1, 4 times 2 is 8—matches! Now, here's the golden trick for n = 7: starting from term 1, you only take 6 steps, not 7! For the AP, 1 plus 6 times 3 gives 19. For the GP, 1 times 2 to the power 6. Multiply them together: 19 times 2^6, which is 1216. Got it? Nice and clean!",
+        "ssml": "<speak>Let's see how to grab the 7th term of 1, 8, 28, 80. <break time=\"300ms\"/> The question already hands us the two parts: <prosody rate=\"92%\">AP</prosody> is 1, 4, 7, 10 and <prosody rate=\"92%\">GP</prosody> is 1, 2, 4, 8. <break time=\"300ms\"/> Now, here's the golden trick for n equals 7: starting from term 1, you only take <prosody rate=\"92%\">6 steps</prosody>, not 7! <break time=\"300ms\"/> For the AP, 1 plus 6 times 3 gives 19. For the GP, 1 times 2 to the power 6. Multiply them together: <prosody rate=\"92%\">19 times 2 to the 6</prosody>, which is 1216. Got it? Nice and clean!</speak>",
+        "audio_file": "/audio/cse-ch5-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "पहले 4 terms चेक करो: 1x1=1, 4x2=8, 7x4=28, 10x8=80—बिल्कुल सही! अब 7th AP term निकालो (1 + 6(3) = 19) और 7th GP term (2^6), और दोनों को multiply कर दो: 19 x 2^6 (= 1216)!",
+        "missing_basics": [
+          {
+            "term": "Index Alignment (n - 1)",
+            "explanation": "7th term (n = 7) के लिए, आप AP में +d के (7 - 1) = 6 steps लेते हो और GP में x r के 6 multiplications करते हो।"
+          }
+        ],
+        "real_life_example": "Algorithm time-analysis recurrences में tree levels का काम गिनते समय अक्सर (3n - 2) * 2^(n-1) जैसे terms आते हैं।",
+        "funny_example": "n = 7 के लिए याद रखना कि term 1 से सिर्फ 6 कदम आगे बढ़ना है—अगर 7 कदम चल दिए, तो गलती से term 8 पर पहुँच जाओगे!",
+        "exam_answer": "सही विकल्प: b) 19 x 2^6\n\nहल:\n- AP हिस्सा: 1, 4, 7, 10, ... => a = 1, d = 3.\n  7th AP term = 1 + (7 - 1)(3) = 1 + 18 = 19.\n- GP हिस्सा: 1, 2, 4, 8, ... => b = 1, r = 2.\n  7th GP term = 1 x 2^(7 - 1) = 2^6.\n- इसलिए T_7 = 19 x 2^6 (= 19 x 64 = 1216).",
+        "key_points": [
+          "AP parameters: a = 1, d = 3 => 7th term = 1 + 6(3) = 19.",
+          "GP parameters: b = 1, r = 2 => 7th term = 2^6.",
+          "T_7 = 19 x 2^6 = 1216."
+        ],
+        "game_explanations": {
+          "g1": "1 + (7 - 1) x 3 = 19.",
+          "g2": "2^6 = 64, और 19 x 64 = 1216.",
+          "g3": "सही! AP के step count और GP के exponent दोनों में n - 1 = 6 लगता है।"
+        },
+        "voice_script": "चलो, 1, 8, 28, 80 का 7th term निकालते हैं। देखो, सवाल ने हमें AP और GP दोनों अलग करके दे दिए हैं: AP है 1, 4, 7, 10 और GP है 1, 2, 4, 8। अब एक जरूरी बात: जब n = 7 हो, तो पहले term से आगे सिर्फ 6 steps लेना, 7 नहीं! तो AP में 1 plus 6 गुना 3 हुआ 19। और GP में 1 गुना 2^6। दोनों को multiply करो: 19 times 2^6, यानी 1216। समझ आया? बिल्कुल आसान है!",
+        "ssml": "<speak>चलो, <break time=\"300ms\"/> 1, 8, 28, 80 का 7th term निकालते हैं। <break time=\"300ms\"/> देखो, सवाल ने हमें <prosody rate=\"92%\">AP</prosody> और <prosody rate=\"92%\">GP</prosody> दोनों अलग करके दे दिए हैं: AP है 1, 4, 7, 10 और GP है 1, 2, 4, 8। <break time=\"300ms\"/> अब एक जरूरी बात: जब n बराबर 7 हो, तो पहले term से आगे सिर्फ <prosody rate=\"92%\">6 steps</prosody> लेना, 7 नहीं! तो AP में 1 plus 6 गुना 3 हुआ 19। और GP में 1 गुना 2 to the 6। दोनों को multiply करो: <prosody rate=\"92%\">19 times 2 to the 6</prosody>, यानी 1216। समझ आया? बिल्कुल आसान है!</speak>",
+        "audio_file": "/audio/cse-ch5-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Pehle 4 terms check karo: 1x1=1, 4x2=8, 7x4=28, 10x8=80—bilkul sahi! Ab 7th AP term nikalo (1 + 6(3) = 19) aur 7th GP term (2^6), aur multiply kar do: 19 x 2^6 (= 1216)!",
+        "missing_basics": [
+          {
+            "term": "Index Alignment (n - 1)",
+            "explanation": "7th term (n = 7) ke liye, AP mein +d ke (7 - 1) = 6 steps aur GP mein x r ke 6 multiplications hote hain."
+          }
+        ],
+        "real_life_example": "Algorithm time-analysis recurrences mein tree levels ka work count karte waqt aksar (3n - 2) * 2^(n-1) jaise terms aate hain.",
+        "funny_example": "n = 7 ke liye yaad rakhna ki term 1 se sirf 6 steps chalna hai—agar 7 steps chal liye, toh galti se term 8 par pahunch jaoge!",
+        "exam_answer": "Correct Option: b) 19 x 2^6\n\nWorking:\n- AP part: 1, 4, 7, 10, ... => a = 1, d = 3.\n  7th AP term = 1 + (7 - 1)(3) = 1 + 18 = 19.\n- GP part: 1, 2, 4, 8, ... => b = 1, r = 2.\n  7th GP term = 1 x 2^(7 - 1) = 2^6.\n- Therefore T_7 = 19 x 2^6 (= 19 x 64 = 1216).",
+        "key_points": [
+          "AP parameters: a = 1, d = 3 => 7th term = 1 + 6(3) = 19.",
+          "GP parameters: b = 1, r = 2 => 7th term = 2^6.",
+          "T_7 = 19 x 2^6 = 1216."
+        ],
+        "game_explanations": {
+          "g1": "1 + (7 - 1) x 3 = 19.",
+          "g2": "2^6 = 64, aur 19 x 64 = 1216.",
+          "g3": "True! AP step count aur GP exponent dono mein n - 1 = 6 use hota hai."
+        },
+        "voice_script": "Dekho, 1, 8, 28, 80 ka 7th term nikalna hai. Question ne humein AP (1, 4, 7, 10) aur GP (1, 2, 4, 8) pehle hi de diya hai. Bas ek rule yaad rakho: n = 7 ke liye term 1 se sirf 6 steps aage jaana hai, 7 nahi! Toh AP mein 1 plus 6 into 3 hua 19. Aur GP mein 1 into 2^6. Dono ko multiply karo: 19 times 2^6, yaani 1216. Samajh aaya? Bahut badhiya!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> 1, 8, 28, 80 ka 7th term nikalna hai. <break time=\"300ms\"/> Question ne humein <prosody rate=\"92%\">AP</prosody> aur <prosody rate=\"92%\">GP</prosody> pehle hi de diya hai. Bas ek rule yaad rakho: n equals 7 ke liye term 1 se sirf <prosody rate=\"92%\">6 steps</prosody> aage jaana hai, 7 nahi! <break time=\"300ms\"/> Toh AP mein 1 plus 6 into 3 hua 19. Aur GP mein 1 into 2 to the 6. Dono ko multiply karo: <prosody rate=\"92%\">19 times 2 to the 6</prosody>, yaani 1216. Samajh aaya? Bahut badhiya!</speak>",
+        "audio_file": "/audio/cse-ch5-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch5-q3",
@@ -122,7 +288,9 @@
     "topic": "Factoring Out GP Part to Find a, d & T_5",
     "order": 3,
     "marks": null,
-    "prerequisites": ["cse-ch5-q2"],
+    "prerequisites": [
+      "cse-ch5-q2"
+    ],
     "question": "The sequence 6, 45, 216, 891, ... is an arithmetic-geometric progression whose geometric part starts at b = 3 and has common ratio r = 3. Split each term into its two parts, find a and d, and then find T_5.",
     "simple_explanation": "Since you know the GP part is 3, 9, 27, 81, just DIVIDE each big number by its GP piece! 6/3 = 2, 45/9 = 5, 216/27 = 8, 891/81 = 11. Look at 2, 5, 8, 11—that's an AP with a = 2 and d = 3! So the 5th term is 14 x 243 = 3402!",
     "missing_basics": [
@@ -144,7 +312,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "Dividing the 3rd term 216 by GP_3 = 27 gives the 3rd AP term _____.",
-        "acceptable_answers": ["8", "eight"],
+        "acceptable_answers": [
+          "8",
+          "eight"
+        ],
         "hint": "216 / 27 = ?",
         "explanation": "216 / 27 = 8."
       },
@@ -152,7 +323,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "What is the 5th term of the AP 2, 5, 8, 11, ...?",
-        "options": ["13", "14", "15", "17"],
+        "options": [
+          "13",
+          "14",
+          "15",
+          "17"
+        ],
         "answer_index": 1,
         "explanation": "11 + 3 = 14 (or 2 + 4*3 = 14)."
       },
@@ -167,7 +343,84 @@
     "video_file": "",
     "video_title": "Unmasking Hidden AP Terms by Dividing GP",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Sequence 6, 45, 216, 891 divides by 3, 9, 27, 81 to reveal 2, 5, 8, 11, then multiplies 14 * 243 = 3402.\nVoiceover: Stuck with big numbers like 6, 45, 216, 891? We're told the GP is 3, 9, 27, 81. Just divide each number by its GP piece! 6/3 is 2, 45/9 is 5, 216/27 is 8, 891/81 is 11. Boom—an easy AP starting at 2 with step 3! So the 5th term is 14 times 243, which equals 3402!"
+    "video_script": "Visual: Sequence 6, 45, 216, 891 divides by 3, 9, 27, 81 to reveal 2, 5, 8, 11, then multiplies 14 * 243 = 3402.\nVoiceover: Stuck with big numbers like 6, 45, 216, 891? We're told the GP is 3, 9, 27, 81. Just divide each number by its GP piece! 6/3 is 2, 45/9 is 5, 216/27 is 8, 891/81 is 11. Boom—an easy AP starting at 2 with step 3! So the 5th term is 14 times 243, which equals 3402!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Since you know the GP part is 3, 9, 27, 81, just DIVIDE each big number by its GP piece! 6/3 = 2, 45/9 = 5, 216/27 = 8, 891/81 = 11. Look at 2, 5, 8, 11—that's an AP with a = 2 and d = 3! So the 5th term is 14 x 243 = 3402!",
+        "missing_basics": [
+          {
+            "term": "Recovering the AP Part",
+            "explanation": "AP_n = T_n / GP_n. Dividing out the known GP leaves the hidden AP cleanly."
+          }
+        ],
+        "real_life_example": "Data analysts factor out known exponential growth (like inflation or compound interest) to reveal the hidden linear trend underneath.",
+        "funny_example": "Numbers like 6, 45, 216, 891 look terrifying in disguise—divide out 3, 9, 27, 81 and their mask falls off, revealing friendly 2, 5, 8, 11!",
+        "exam_answer": "GP part (b = 3, r = 3): 3, 9, 27, 81, 243, ...\n\nSplitting each term (AP_n = T_n / GP_n):\n- n = 1: 6 = 2 x 3   (AP = 2)\n- n = 2: 45 = 5 x 9  (AP = 5)\n- n = 3: 216 = 8 x 27 (AP = 8)\n- n = 4: 891 = 11 x 81 (AP = 11)\n\nAP part is 2, 5, 8, 11, ... => a = 2, d = 3.\nGeneral term: T_n = (3n - 1) x 3^n.\nFor n = 5: T_5 = (15 - 1) x 3^5 = 14 x 243 = 3402.",
+        "key_points": [
+          "Divide each term by GP_n (3, 9, 27, 81) to uncover the AP part (2, 5, 8, 11).",
+          "a = 2, d = 3, b = 3, r = 3.",
+          "T_5 = 14 x 243 = 3402."
+        ],
+        "game_explanations": {
+          "g1": "216 / 27 = 8.",
+          "g2": "11 + 3 = 14 (or 2 + 4*3 = 14).",
+          "g3": "True! Check n=1: 2*3=6; n=2: 5*9=45; n=5: 14*243=3402."
+        },
+        "voice_script": "Big numbers like 6, 45, 216, 891 can look intimidating at first. Let's see how to unmask them! We know the GP starts at 3 and multiplies by 3, so the GP pieces are 3, 9, 27, 81. Just divide each term by its GP piece: 6 over 3 is 2, 45 over 9 is 5, 216 over 27 is 8, and 891 over 81 is 11. Boom—out pops a friendly AP: 2, 5, 8, 11, with a equals 2 and d equals 3! So the 5th AP term is 14, and the 5th GP term is 243. Multiply them: 14 times 243 equals 3402. Got it? Smooth!",
+        "ssml": "<speak>Big numbers like 6, 45, 216, 891 can look intimidating at first. <break time=\"300ms\"/> Let's see how to unmask them! We know the <prosody rate=\"92%\">GP</prosody> pieces are 3, 9, 27, 81. <break time=\"300ms\"/> Just divide each term by its GP piece: 6 over 3 is 2, 45 over 9 is 5, 216 over 27 is 8, and 891 over 81 is 11. <break time=\"300ms\"/> Out pops a friendly <prosody rate=\"92%\">AP</prosody>: 2, 5, 8, 11, with a equals 2 and d equals 3! So the 5th term is 14 times 243, which equals <prosody rate=\"92%\">3402</prosody>. Got it? Smooth!</speak>",
+        "audio_file": "/audio/cse-ch5-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "चूँकि आपको पता है GP वाला हिस्सा 3, 9, 27, 81 है, बस हर बड़े नंबर को उसके GP हिस्से से DIVIDE कर दो! 6/3 = 2, 45/9 = 5, 216/27 = 8, 891/81 = 11। देखो 2, 5, 8, 11—यह एक AP है जहाँ a = 2 और d = 3 है! तो 5th term होगा 14 x 243 = 3402!",
+        "missing_basics": [
+          {
+            "term": "Recovering the AP Part",
+            "explanation": "AP_n = T_n / GP_n. जाने हुए GP से divide करने पर छुपा हुआ AP साफ बाहर आ जाता है।"
+          }
+        ],
+        "real_life_example": "Data analysts अक्सर जानी हुई exponential growth (जैसे inflation या compound interest) को factor out करके नीचे छुपा linear trend देखते हैं।",
+        "funny_example": "6, 45, 216, 891 जैसे नंबर देखने में डरावने लगते हैं—3, 9, 27, 81 से divide करते ही इनका मास्क उतर जाता है और प्यारे 2, 5, 8, 11 सामने आ जाते हैं!",
+        "exam_answer": "GP हिस्सा (b = 3, r = 3): 3, 9, 27, 81, 243, ...\n\nहर term को तोड़ने पर (AP_n = T_n / GP_n):\n- n = 1: 6 = 2 x 3   (AP = 2)\n- n = 2: 45 = 5 x 9  (AP = 5)\n- n = 3: 216 = 8 x 27 (AP = 8)\n- n = 4: 891 = 11 x 81 (AP = 11)\n\nAP हिस्सा है 2, 5, 8, 11, ... => a = 2, d = 3.\nGeneral term: T_n = (3n - 1) x 3^n.\nn = 5 के लिए: T_5 = (15 - 1) x 3^5 = 14 x 243 = 3402.",
+        "key_points": [
+          "हर term को GP_n (3, 9, 27, 81) से divide करके AP हिस्सा (2, 5, 8, 11) निकालो।",
+          "a = 2, d = 3, b = 3, r = 3.",
+          "T_5 = 14 x 243 = 3402."
+        ],
+        "game_explanations": {
+          "g1": "216 / 27 = 8.",
+          "g2": "11 + 3 = 14 (या 2 + 4*3 = 14).",
+          "g3": "सही! चेक करो n=1: 2*3=6; n=2: 5*9=45; n=5: 14*243=3402."
+        },
+        "voice_script": "6, 45, 216, 891 जैसे बड़े नंबर देखकर बिल्कुल मत घबराओ। देखो, हमें पहले से पता है कि GP 3 से शुरू होकर 3 से multiply हो रहा है—मतलब 3, 9, 27, 81। तो बस हर नंबर को उसके GP हिस्से से divide कर दो! 6 को 3 से किया तो 2, 45 को 9 से किया तो 5, 216 को 27 से 8, और 891 को 81 से 11। लो, छुपा हुआ AP बाहर आ गया: 2, 5, 8, 11, जहाँ a = 2 और d = 3 है! तो 5वाँ AP term हुआ 14, और GP term 243। दोनों को गुणा करो: 14 गुना 243 = 3402। समझ आया? बढ़िया!",
+        "ssml": "<speak>6, 45, 216, 891 जैसे बड़े नंबर देखकर बिल्कुल मत घबराओ। <break time=\"300ms\"/> देखो, हमें पता है कि <prosody rate=\"92%\">GP</prosody> के हिस्से हैं 3, 9, 27, 81। <break time=\"300ms\"/> तो बस हर नंबर को उसके GP हिस्से से <prosody rate=\"92%\">divide</prosody> कर दो! 6 को 3 से किया तो 2, 45 को 9 से 5, 216 को 27 से 8, और 891 को 81 से 11। <break time=\"300ms\"/> लो, छुपा हुआ <prosody rate=\"92%\">AP</prosody> बाहर आ गया: 2, 5, 8, 11! तो 5वाँ term हुआ 14 गुना 243, यानी <prosody rate=\"92%\">3402</prosody>। समझ आया? बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch5-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Kyunki aapko pata hai GP part 3, 9, 27, 81 hai, bas har bade number ko uske GP piece se DIVIDE kar do! 6/3 = 2, 45/9 = 5, 216/27 = 8, 891/81 = 11. Dekho 2, 5, 8, 11—ye ek AP hai jismein a = 2 aur d = 3 hai! Toh 5th term hoga 14 x 243 = 3402!",
+        "missing_basics": [
+          {
+            "term": "Recovering the AP Part",
+            "explanation": "AP_n = T_n / GP_n. Known GP ko divide karne se chhupa hua AP cleanly bahar aa jata hai."
+          }
+        ],
+        "real_life_example": "Data analysts known exponential growth (jaise inflation ya compound interest) ko factor out karke neeche ka linear trend nikalte hain.",
+        "funny_example": "6, 45, 216, 891 jaise numbers dekhne mein scary lagte hain—3, 9, 27, 81 se divide karte hi unka mask utar jata hai aur friendly 2, 5, 8, 11 dikh jaate hain!",
+        "exam_answer": "GP part (b = 3, r = 3): 3, 9, 27, 81, 243, ...\n\nSplitting each term (AP_n = T_n / GP_n):\n- n = 1: 6 = 2 x 3   (AP = 2)\n- n = 2: 45 = 5 x 9  (AP = 5)\n- n = 3: 216 = 8 x 27 (AP = 8)\n- n = 4: 891 = 11 x 81 (AP = 11)\n\nAP part is 2, 5, 8, 11, ... => a = 2, d = 3.\nGeneral term: T_n = (3n - 1) x 3^n.\nFor n = 5: T_5 = (15 - 1) x 3^5 = 14 x 243 = 3402.",
+        "key_points": [
+          "Har term ko GP_n (3, 9, 27, 81) se divide karke AP part (2, 5, 8, 11) nikalo.",
+          "a = 2, d = 3, b = 3, r = 3.",
+          "T_5 = 14 x 243 = 3402."
+        ],
+        "game_explanations": {
+          "g1": "216 / 27 = 8.",
+          "g2": "11 + 3 = 14 (ya 2 + 4*3 = 14).",
+          "g3": "True! Check n=1: 2*3=6; n=2: 5*9=45; n=5: 14*243=3402."
+        },
+        "voice_script": "Dekho, 6, 45, 216, 891 dekh kar tension mat lo. Humein GP pehle se pata hai: 3, 9, 27, 81. Bas har number ko uske GP piece se divide kar do! 6 by 3 hua 2, 45 by 9 hua 5, 216 by 27 hua 8, aur 891 by 81 hua 11. Boom—chhupa hua AP bahar aa gaya: 2, 5, 8, 11, jahan a = 2 aur d = 3 hai! Toh 5th AP term hoga 14, aur 5th GP term 243. Multiply karo: 14 into 243 = 3402. Samajh aaya? Easy!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> 6, 45, 216, 891 dekh kar tension mat lo. Humein <prosody rate=\"92%\">GP</prosody> pehle se pata hai: 3, 9, 27, 81. <break time=\"300ms\"/> Bas har number ko uske GP piece se <prosody rate=\"92%\">divide</prosody> kar do! 6 by 3 hua 2, 45 by 9 hua 5, 216 by 27 hua 8, aur 891 by 81 hua 11. <break time=\"300ms\"/> Chhupa hua <prosody rate=\"92%\">AP</prosody> bahar aa gaya: 2, 5, 8, 11! Toh 5th term hoga 14 into 243, yaani <prosody rate=\"92%\">3402</prosody>. Samajh aaya? Easy!</speak>",
+        "audio_file": "/audio/cse-ch5-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch5-q4",
@@ -177,7 +430,9 @@
     "topic": "Identifying a, d, b, r, Simplifying T_n & Finding T_6",
     "order": 4,
     "marks": null,
-    "prerequisites": ["cse-ch5-q1"],
+    "prerequisites": [
+      "cse-ch5-q1"
+    ],
     "question": "Consider the arithmetic-geometric progression 2 x 3, 6 x 9, 10 x 27, 14 x 81, ...\n(a) Identify a, d, b and r.\n(b) Write the general term T_n in its simplest form.\n(c) Find T_6.",
     "simple_explanation": "It's already split nicely for you! Left numbers 2, 6, 10, 14 jump by +4 (so a = 2, d = 4). Right numbers 3, 9, 27, 81 multiply by x3 (so b = 3, r = 3). Simplify [2 + 4(n-1)] = 4n - 2, and simplify 3 * 3^(n-1) = 3^n. So T_n = (4n - 2) * 3^n, and T_6 = 22 x 729 = 16038!",
     "missing_basics": [
@@ -199,7 +454,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "Simplifying 3 * 3^(n - 1) gives 3 to the power of _____.",
-        "acceptable_answers": ["n"],
+        "acceptable_answers": [
+          "n"
+        ],
         "hint": "Add exponents 1 + (n - 1).",
         "explanation": "3^1 * 3^(n-1) = 3^n."
       },
@@ -207,7 +464,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "What is (4n - 2) when n = 6?",
-        "options": ["20", "22", "24", "26"],
+        "options": [
+          "20",
+          "22",
+          "24",
+          "26"
+        ],
         "answer_index": 1,
         "explanation": "4(6) - 2 = 24 - 2 = 22."
       },
@@ -222,7 +484,84 @@
     "video_file": "",
     "video_title": "Don't Forget b When Simplifying T_n",
     "video_duration_seconds": 40,
-    "video_script": "Visual: 2*3, 6*9, 10*27, 14*81 highlights a=2, d=4, b=3, r=3, then merges 3 * 3^(n-1) into 3^n.\nVoiceover: Look at 2*3, 6*9, 10*27, 14*81. Left side is AP: starts at 2, adds 4. Right side is GP: starts at 3, multiplies by 3. Watch out—b is 3, not 1! Plug into T_n: (4n - 2) times 3 times 3^(n-1). Merge the threes into 3^n, so T_n = (4n - 2) * 3^n. Plug n=6: 22 times 729 equals 16,038!"
+    "video_script": "Visual: 2*3, 6*9, 10*27, 14*81 highlights a=2, d=4, b=3, r=3, then merges 3 * 3^(n-1) into 3^n.\nVoiceover: Look at 2*3, 6*9, 10*27, 14*81. Left side is AP: starts at 2, adds 4. Right side is GP: starts at 3, multiplies by 3. Watch out—b is 3, not 1! Plug into T_n: (4n - 2) times 3 times 3^(n-1). Merge the threes into 3^n, so T_n = (4n - 2) * 3^n. Plug n=6: 22 times 729 equals 16,038!",
+    "languages": {
+      "en": {
+        "simple_explanation": "It's already split nicely for you! Left numbers 2, 6, 10, 14 jump by +4 (so a = 2, d = 4). Right numbers 3, 9, 27, 81 multiply by x3 (so b = 3, r = 3). Simplify [2 + 4(n-1)] = 4n - 2, and simplify 3 * 3^(n-1) = 3^n. So T_n = (4n - 2) * 3^n, and T_6 = 22 x 729 = 16038!",
+        "missing_basics": [
+          {
+            "term": "Simplifying b * r^(n-1) when b = r",
+            "explanation": "Since 3 * 3^(n-1) = 3^1 * 3^(n-1) = 3^n, combining exponents makes T_n much cleaner."
+          }
+        ],
+        "real_life_example": "Combining exponents like 3 * 3^(n-1) = 3^n prevents off-by-one bugs when coding closed-form formulas in Python.",
+        "funny_example": "Notice b = 3 is NOT 1 here—don't blindly write 3^(n-1)! Three times 3^(n-1) combines into 3^n!",
+        "exam_answer": "(a) Parameters:\n    AP: 2, 6, 10, 14, ... => a = 2, d = 4.\n    GP: 3, 9, 27, 81, ... => b = 3, r = 3.\n\n(b) General term T_n:\n    T_n = [a + (n - 1)d] * b * r^(n - 1)\n        = [2 + 4(n - 1)] * 3 * 3^(n - 1)\n        = (4n - 2) * 3^n\n\n(c) For n = 6:\n    T_6 = (4(6) - 2) * 3^6 = 22 * 729 = 16038.",
+        "key_points": [
+          "a = 2, d = 4, b = 3, r = 3.",
+          "Simplify 3 * 3^(n-1) to 3^n and 2 + 4(n-1) to 4n - 2.",
+          "T_n = (4n - 2) * 3^n; T_6 = 22 * 729 = 16038."
+        ],
+        "game_explanations": {
+          "g1": "3^1 * 3^(n-1) = 3^n.",
+          "g2": "4(6) - 2 = 24 - 2 = 22.",
+          "g3": "False! The GP starts at 3 (3, 9, 27, 81), so b = 3 and r = 3."
+        },
+        "voice_script": "Let's see—this sequence is already split cleanly for us! On the left we have 2, 6, 10, 14, jumping by 4, so a is 2 and d is 4. On the right we have 3, 9, 27, 81, multiplying by 3, so b is 3 and r is 3. Watch out for one tiny trap: b is 3, not 1! When you write 3 times 3^(n-1), merge those exponents together into 3^n. And 2 plus 4(n-1) simplifies to 4n - 2. So T_n is (4n - 2) times 3^n. Plug in n = 6: 22 times 729 gives 16038. Got it? Awesome!",
+        "ssml": "<speak>Let's see, <break time=\"300ms\"/> this sequence is already split cleanly for us! On the left we have 2, 6, 10, 14, so a is 2 and d is 4. On the right we have 3, 9, 27, 81, so <prosody rate=\"92%\">b is 3 and r is 3</prosody>. <break time=\"300ms\"/> Watch out for one tiny trap: b is 3, not 1! When you write 3 times 3 to the n minus 1, merge those exponents into <prosody rate=\"92%\">3 to the n</prosody>. <break time=\"300ms\"/> So T_n is (4n minus 2) times 3 to the n. Plug in n equals 6: 22 times 729 gives <prosody rate=\"92%\">16038</prosody>. Got it? Awesome!</speak>",
+        "audio_file": "/audio/cse-ch5-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "यह तो पहले से ही अच्छे से बंटा हुआ है! बाएँ नंबर 2, 6, 10, 14 हर बार +4 बढ़ रहे हैं (तो a = 2, d = 4)। दाएँ नंबर 3, 9, 27, 81 हर बार x3 हो रहे हैं (तो b = 3, r = 3)। अब [2 + 4(n-1)] को 4n - 2 लिखो, और 3 * 3^(n-1) को जोड़कर 3^n बनाओ। तो T_n = (4n - 2) * 3^n, और T_6 = 22 x 729 = 16038!",
+        "missing_basics": [
+          {
+            "term": "Simplifying b * r^(n-1) when b = r",
+            "explanation": "क्योंकि 3 * 3^(n-1) = 3^1 * 3^(n-1) = 3^n होता है, exponents जोड़ने से T_n बहुत साफ दिखता है।"
+          }
+        ],
+        "real_life_example": "Python में closed-form formulas लिखते समय 3 * 3^(n-1) = 3^n जैसा simplification off-by-one bugs से बचाता है।",
+        "funny_example": "ध्यान दो यहाँ b = 3 है, 1 नहीं—गलती से सिर्फ 3^(n-1) मत लिख देना! 3 और 3^(n-1) मिलकर 3^n बन जाते हैं!",
+        "exam_answer": "(a) Parameters:\n    AP: 2, 6, 10, 14, ... => a = 2, d = 4.\n    GP: 3, 9, 27, 81, ... => b = 3, r = 3.\n\n(b) General term T_n:\n    T_n = [a + (n - 1)d] * b * r^(n - 1)\n        = [2 + 4(n - 1)] * 3 * 3^(n - 1)\n        = (4n - 2) * 3^n\n\n(c) n = 6 के लिए:\n    T_6 = (4(6) - 2) * 3^6 = 22 * 729 = 16038.",
+        "key_points": [
+          "a = 2, d = 4, b = 3, r = 3.",
+          "3 * 3^(n-1) को 3^n और 2 + 4(n-1) को 4n - 2 लिखो।",
+          "T_n = (4n - 2) * 3^n; T_6 = 22 * 729 = 16038."
+        ],
+        "game_explanations": {
+          "g1": "3^1 * 3^(n-1) = 3^n.",
+          "g2": "4(6) - 2 = 24 - 2 = 22.",
+          "g3": "गलत! GP 3 से शुरू होती है (3, 9, 27, 81), इसलिए b = 3 और r = 3 है।"
+        },
+        "voice_script": "देखो, यहाँ sequence पहले से ही दो हिस्सों में बंटा है! बाईं तरफ 2, 6, 10, 14 है—हर बार +4, मतलब a = 2 और d = 4। दाईं तरफ 3, 9, 27, 81 है—हर बार x3, मतलब b = 3 और r = 3। बस एक बात ध्यान रखना: यहाँ b की value 3 है, 1 नहीं! तो 3 गुना 3^(n-1) आपस में जुड़कर 3^n बन जाएगा। और आगे वाला हिस्सा 4n - 2 हो गया। बस n = 6 रखो: 22 गुना 729 = 16038। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> यहाँ sequence पहले से ही दो हिस्सों में बंटा है! बाईं तरफ 2, 6, 10, 14 है, मतलब a बराबर 2 और d बराबर 4। दाईं तरफ 3, 9, 27, 81 है, मतलब <prosody rate=\"92%\">b बराबर 3 और r बराबर 3</prosody>। <break time=\"300ms\"/> बस एक बात ध्यान रखना: यहाँ b की value 3 है, 1 नहीं! तो 3 गुना 3 to the n minus 1 जुड़कर <prosody rate=\"92%\">3 to the n</prosody> बन जाएगा। <break time=\"300ms\"/> बस n बराबर 6 रखो: 22 गुना 729 बराबर <prosody rate=\"92%\">16038</prosody>। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch5-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Ye toh pehle se hi neatly split hai! Left numbers 2, 6, 10, 14 har baar +4 ho rahe hain (toh a = 2, d = 4). Right numbers 3, 9, 27, 81 har baar x3 ho rahe hain (toh b = 3, r = 3). [2 + 4(n-1)] ko 4n - 2 likho, aur 3 * 3^(n-1) ko merge karke 3^n banao. Toh T_n = (4n - 2) * 3^n, aur T_6 = 22 x 729 = 16038!",
+        "missing_basics": [
+          {
+            "term": "Simplifying b * r^(n-1) when b = r",
+            "explanation": "Kyunki 3 * 3^(n-1) = 3^1 * 3^(n-1) = 3^n hota hai, exponents combine karne se T_n clean ho jata hai."
+          }
+        ],
+        "real_life_example": "Python mein closed-form formulas code karte waqt 3 * 3^(n-1) = 3^n jaisa simplification off-by-one bugs se bachata hai.",
+        "funny_example": "Dhyan do yahan b = 3 hai, 1 nahi—galti se sirf 3^(n-1) mat likh dena! 3 aur 3^(n-1) milkar 3^n ban jaate hain!",
+        "exam_answer": "(a) Parameters:\n    AP: 2, 6, 10, 14, ... => a = 2, d = 4.\n    GP: 3, 9, 27, 81, ... => b = 3, r = 3.\n\n(b) General term T_n:\n    T_n = [a + (n - 1)d] * b * r^(n - 1)\n        = [2 + 4(n - 1)] * 3 * 3^(n - 1)\n        = (4n - 2) * 3^n\n\n(c) For n = 6:\n    T_6 = (4(6) - 2) * 3^6 = 22 * 729 = 16038.",
+        "key_points": [
+          "a = 2, d = 4, b = 3, r = 3.",
+          "3 * 3^(n-1) ko 3^n aur 2 + 4(n-1) ko 4n - 2 simplify karo.",
+          "T_n = (4n - 2) * 3^n; T_6 = 22 * 729 = 16038."
+        ],
+        "game_explanations": {
+          "g1": "3^1 * 3^(n-1) = 3^n.",
+          "g2": "4(6) - 2 = 24 - 2 = 22.",
+          "g3": "False! GP 3 se start hoti hai (3, 9, 27, 81), isliye b = 3 aur r = 3 hai."
+        },
+        "voice_script": "Dekho, ye sequence pehle se split hai! Left side 2, 6, 10, 14 hai, matlab a = 2 aur d = 4. Right side 3, 9, 27, 81 hai, matlab b = 3 aur r = 3. Ek chhoti si galti se bachna: yahan b = 3 hai, 1 nahi! Toh 3 into 3^(n-1) merge hokar 3^n ban jayega. Aur left side 4n - 2 ban gaya. Ab n = 6 daalo: 22 into 729 = 16038. Samajh aaya? Zabardast!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> ye sequence pehle se split hai! Left side 2, 6, 10, 14 hai, matlab a = 2 aur d = 4. Right side 3, 9, 27, 81 hai, matlab <prosody rate=\"92%\">b = 3 aur r = 3</prosody>. <break time=\"300ms\"/> Ek chhoti si galti se bachna: yahan b = 3 hai, 1 nahi! Toh 3 into 3 to the n minus 1 merge hokar <prosody rate=\"92%\">3 to the n</prosody> ban jayega. <break time=\"300ms\"/> Ab n = 6 daalo: 22 into 729 = <prosody rate=\"92%\">16038</prosody>. Samajh aaya? Zabardast!</speak>",
+        "audio_file": "/audio/cse-ch5-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch5-q5",
@@ -232,7 +571,9 @@
     "topic": "Distinguishing an AGP from Non-AGP Sequences",
     "order": 5,
     "marks": null,
-    "prerequisites": ["cse-ch5-q1"],
+    "prerequisites": [
+      "cse-ch5-q1"
+    ],
     "question": "Which one of these sequences can NOT be written as (term of an AP) x (term of a GP) with a fixed common difference and a fixed common ratio?\na) 2x1, 4x3, 6x9, 8x27, ...\nb) 1x5, 3x25, 5x125, ...\nc) 1, 8, 27, 64, ... (the cubes)\nd) 7x2, 10x4, 13x8, ...",
     "simple_explanation": "Options a, b, and d are already written as (linear AP) x (exponential GP). Option c) 1, 8, 27, 64 is n^3 (cubes). Cubes grow polynomially—not exponentially—so no fixed ratio r can ever turn n^3 into (AP) x (GP)!",
     "missing_basics": [
@@ -254,7 +595,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "In option b) 1x5, 3x25, 5x125, ..., what are d and r?",
-        "options": ["d = 1, r = 5", "d = 2, r = 5", "d = 5, r = 2", "d = 2, r = 25"],
+        "options": [
+          "d = 1, r = 5",
+          "d = 2, r = 5",
+          "d = 5, r = 2",
+          "d = 2, r = 25"
+        ],
         "answer_index": 1,
         "explanation": "AP 1, 3, 5 has d = 2; GP 5, 25, 125 has r = 5."
       },
@@ -269,7 +615,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "In option d) 7x2, 10x4, 13x8, ..., the 4th term is 16 x _____.",
-        "acceptable_answers": ["16", "2^4"],
+        "acceptable_answers": [
+          "16",
+          "2^4"
+        ],
         "hint": "GP part is 2, 4, 8, ...",
         "explanation": "8 x 2 = 16, so 16 x 16 = 256."
       }
@@ -277,7 +626,84 @@
     "video_file": "",
     "video_title": "Spot the Fake AGP in 30 Seconds",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Four sequences checked side by side; a, b, d get green AP+GP checkmarks, while 1, 8, 27, 64 flashes 'n^3 polynomial - NOT AGP'.\nVoiceover: Which sequence is NOT an AGP? Look at the four choices: a, b, and d are already split into clean AP times GP pairs! Choice c is 1, 8, 27, 64—just the cubes n^3! Cubes grow polynomially, never exponentially, so no fixed AP difference and GP ratio can ever produce them. Choice c is the imposter!"
+    "video_script": "Visual: Four sequences checked side by side; a, b, d get green AP+GP checkmarks, while 1, 8, 27, 64 flashes 'n^3 polynomial - NOT AGP'.\nVoiceover: Which sequence is NOT an AGP? Look at the four choices: a, b, and d are already split into clean AP times GP pairs! Choice c is 1, 8, 27, 64—just the cubes n^3! Cubes grow polynomially, never exponentially, so no fixed AP difference and GP ratio can ever produce them. Choice c is the imposter!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Options a, b, and d are already written as (linear AP) x (exponential GP). Option c) 1, 8, 27, 64 is n^3 (cubes). Cubes grow polynomially—not exponentially—so no fixed ratio r can ever turn n^3 into (AP) x (GP)!",
+        "missing_basics": [
+          {
+            "term": "Exponential vs Polynomial Growth",
+            "explanation": "An AGP always contains a geometric factor r^(n-1) (unless r = 1, which is just an AP). Pure cubes n^3 have shrinking ratios (8, 3.375, 2.37...), never exponential growth."
+          }
+        ],
+        "real_life_example": "Algorithm complexity compares polynomial growth (n^3) against exponential/AGP growth (n * 2^n); recognizing which pattern fits data prevents bad runtime predictions.",
+        "funny_example": "1, 8, 27, 64 are just 1^3, 2^3, 3^3, 4^3 wearing no GP costume at all—ratios drop 8 -> 3.375 -> 2.37, totally failing the GP vibe check!",
+        "exam_answer": "Correct Option: c) 1, 8, 27, 64, ... (the cubes)\n\nExplanation:\n- a) AP 2,4,6,8 (d=2) x GP 1,3,9,27 (r=3) -> AGP.\n- b) AP 1,3,5 (d=2) x GP 5,25,125 (r=5) -> AGP.\n- d) AP 7,10,13 (d=3) x GP 2,4,8 (r=2) -> AGP.\n- c) T_n = n^3 grows polynomially, not as (a + (n-1)d)*b*r^(n-1) for any fixed d and r.",
+        "key_points": [
+          "Every AGP has a fixed AP difference d and fixed GP ratio r.",
+          "Options a, b, d all match (AP) x (GP).",
+          "Cubes n^3 (1, 8, 27, 64) grow polynomially and cannot be written as an AGP."
+        ],
+        "game_explanations": {
+          "g1": "AP 1, 3, 5 has d = 2; GP 5, 25, 125 has r = 5.",
+          "g2": "False! Dividing by 1, 2, 4, 8 gives 1, 4, 6.75, 8 (differences 3, 2.75, 1.25 — NOT constant!).",
+          "g3": "8 x 2 = 16, so 16 x 16 = 256."
+        },
+        "voice_script": "Let's see how to spot the fake AGP here! Look at options a, b, and d—they are all already written neatly as an AP times a GP. Now look at option c: 1, 8, 27, 64. Those are just cubes, n cubed! Cubes grow polynomially, not exponentially, so there is no fixed ratio r that can ever turn n cubed into an AGP. Option c is the imposter! Got it? Easy spot!",
+        "ssml": "<speak>Let's see how to spot the fake <prosody rate=\"92%\">AGP</prosody> here! <break time=\"300ms\"/> Look at options a, b, and d: they are all written neatly as an AP times a GP. <break time=\"300ms\"/> Now look at option c: 1, 8, 27, 64. Those are just <prosody rate=\"92%\">cubes, n cubed</prosody>! Cubes grow polynomially, not exponentially, so no fixed ratio r can ever make them an AGP. <break time=\"300ms\"/> Option c is the imposter! Got it? Easy spot!</speak>",
+        "audio_file": "/audio/cse-ch5-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Options a, b, और d तो पहले से ही (linear AP) x (exponential GP) के रूप में लिखे हैं। Option c) 1, 8, 27, 64 बस cubes (n^3) हैं। Cubes polynomial तरीके से बढ़ते हैं—exponentially नहीं—इसलिए कोई भी fixed ratio r इन्हें (AP) x (GP) में नहीं बदल सकता!",
+        "missing_basics": [
+          {
+            "term": "Exponential vs Polynomial Growth",
+            "explanation": "AGP में हमेशा एक geometric factor r^(n-1) होता है (जब तक r = 1 न हो, जो सिर्फ AP है)। Cubes n^3 के ratios घटते जाते हैं (8, 3.375, 2.37...), यह exponential growth नहीं है।"
+          }
+        ],
+        "real_life_example": "Algorithm complexity में polynomial growth (n^3) और exponential/AGP growth (n * 2^n) की तुलना की जाती है; सही pattern पहचानने से runtime का सही अंदाजा लगता है।",
+        "funny_example": "1, 8, 27, 64 तो बस 1^3, 2^3, 3^3, 4^3 हैं बिना किसी GP के—इनके ratios 8 -> 3.375 -> 2.37 गिरते जाते हैं, GP टेस्ट में फेल!",
+        "exam_answer": "सही विकल्प: c) 1, 8, 27, 64, ... (the cubes)\n\nव्याख्या:\n- a) AP 2,4,6,8 (d=2) x GP 1,3,9,27 (r=3) -> AGP.\n- b) AP 1,3,5 (d=2) x GP 5,25,125 (r=5) -> AGP.\n- d) AP 7,10,13 (d=3) x GP 2,4,8 (r=2) -> AGP.\n- c) T_n = n^3 polynomial तरीके से बढ़ता है, किसी fixed d और r के लिए (a + (n-1)d)*b*r^(n-1) के रूप में नहीं लिखा जा सकता।",
+        "key_points": [
+          "हर AGP में एक fixed AP difference d और fixed GP ratio r होता है।",
+          "Options a, b, d सब (AP) x (GP) से मेल खाते हैं।",
+          "Cubes n^3 (1, 8, 27, 64) polynomial हैं और AGP नहीं बन सकते।"
+        ],
+        "game_explanations": {
+          "g1": "AP 1, 3, 5 में d = 2 है; GP 5, 25, 125 में r = 5 है।",
+          "g2": "गलत! 1, 2, 4, 8 से divide करने पर 1, 4, 6.75, 8 मिलता है (differences 3, 2.75, 1.25 हैं—constant नहीं!)।",
+          "g3": "8 x 2 = 16, इसलिए 16 x 16 = 256."
+        },
+        "voice_script": "देखो, इसमें नकली AGP को कैसे पकड़ना है! Options a, b, और d तो साफ-साफ AP गुना GP के रूप में लिखे हुए हैं। अब option c को देखो: 1, 8, 27, 64। ये तो बस cubes हैं, यानी n^3! Cubes polynomial की तरह बढ़ते हैं, exponential की तरह नहीं, तो कोई भी fixed ratio r इन्हें AGP नहीं बना सकता। इसलिए option c ही अलग है! समझ आया? बिल्कुल साफ!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> इसमें नकली <prosody rate=\"92%\">AGP</prosody> को कैसे पकड़ना है! Options a, b, और d तो साफ-साफ AP गुना GP के रूप में लिखे हुए हैं। <break time=\"300ms\"/> अब option c को देखो: 1, 8, 27, 64। ये तो बस <prosody rate=\"92%\">cubes</prosody> हैं, यानी n cubed! Cubes polynomial की तरह बढ़ते हैं, exponential की तरह नहीं, तो कोई भी fixed ratio r इन्हें AGP नहीं बना सकता। <break time=\"300ms\"/> इसलिए option c ही अलग है! समझ आया? बिल्कुल साफ!</speak>",
+        "audio_file": "/audio/cse-ch5-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Options a, b, aur d pehle se hi (linear AP) x (exponential GP) form mein hain. Option c) 1, 8, 27, 64 bas cubes (n^3) hain. Cubes polynomially badhte hain—exponentially nahi—toh koi bhi fixed ratio r n^3 ko (AP) x (GP) mein nahi badal sakta!",
+        "missing_basics": [
+          {
+            "term": "Exponential vs Polynomial Growth",
+            "explanation": "Ek AGP mein hamesha geometric factor r^(n-1) hota hai (jab tak r = 1 na ho). Pure cubes n^3 ke ratios shrink hote hain (8, 3.375, 2.37...), exponential growth nahi."
+          }
+        ],
+        "real_life_example": "Algorithm complexity mein polynomial growth (n^3) aur exponential/AGP growth (n * 2^n) compare ki jaati hai; sahi pattern pehchanne se runtime predictions sahi rehti hain.",
+        "funny_example": "1, 8, 27, 64 bas 1^3, 2^3, 3^3, 4^3 hain bina kisi GP costume ke—ratios 8 -> 3.375 -> 2.37 girte hain, GP vibe check fail!",
+        "exam_answer": "Correct Option: c) 1, 8, 27, 64, ... (the cubes)\n\nExplanation:\n- a) AP 2,4,6,8 (d=2) x GP 1,3,9,27 (r=3) -> AGP.\n- b) AP 1,3,5 (d=2) x GP 5,25,125 (r=5) -> AGP.\n- d) AP 7,10,13 (d=3) x GP 2,4,8 (r=2) -> AGP.\n- c) T_n = n^3 grows polynomially, not as (a + (n-1)d)*b*r^(n-1) for any fixed d and r.",
+        "key_points": [
+          "Har AGP mein fixed AP difference d aur fixed GP ratio r hota hai.",
+          "Options a, b, d sab (AP) x (GP) match karte hain.",
+          "Cubes n^3 (1, 8, 27, 64) polynomially grow karte hain aur AGP nahi ban sakte."
+        ],
+        "game_explanations": {
+          "g1": "AP 1, 3, 5 mein d = 2 hai; GP 5, 25, 125 mein r = 5 hai.",
+          "g2": "False! 1, 2, 4, 8 se divide karne par 1, 4, 6.75, 8 aata hai (differences 3, 2.75, 1.25 — constant nahi!).",
+          "g3": "8 x 2 = 16, toh 16 x 16 = 256."
+        },
+        "voice_script": "Dekho, fake AGP ko pakadna bahut aasaan hai! Options a, b, aur d pehle se hi AP times GP form mein hain. Ab option c dekho: 1, 8, 27, 64. Ye toh bas cubes hain, n^3! Cubes polynomially badhte hain, exponentially nahi, toh koi bhi fixed ratio r inhein AGP nahi bana sakta. Option c hi imposter hai! Samajh aaya? Super easy!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> fake <prosody rate=\"92%\">AGP</prosody> ko pakadna bahut aasaan hai! Options a, b, aur d pehle se hi AP times GP form mein hain. <break time=\"300ms\"/> Ab option c dekho: 1, 8, 27, 64. Ye toh bas <prosody rate=\"92%\">cubes</prosody> hain, n cubed! Cubes polynomially badhte hain, exponentially nahi, toh koi bhi fixed ratio r inhein AGP nahi bana sakta. <break time=\"300ms\"/> Option c hi imposter hai! Samajh aaya? Super easy!</speak>",
+        "audio_file": "/audio/cse-ch5-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch5-q6",
@@ -287,7 +713,10 @@
     "topic": "Proving a Sequence Is an AGP",
     "order": 6,
     "marks": null,
-    "prerequisites": ["cse-ch5-q3", "cse-ch5-q5"],
+    "prerequisites": [
+      "cse-ch5-q3",
+      "cse-ch5-q5"
+    ],
     "question": "Show that the series 3, 20, 112, 576, ... is an arithmetic-geometric progression by writing each term as (AP term) x (GP term), and state a, d, b and r.",
     "simple_explanation": "How do you crack 3, 20, 112, 576? Look at the biggest powers of 2 or 4 hiding inside them: 20 = 5x4, 112 = 7x16, 576 = 9x64! Pull out 1, 4, 16, 64 (powers of 4) and you're left with 3, 5, 7, 9—constant difference +2! That proves it's an AGP!",
     "missing_basics": [
@@ -309,7 +738,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In 3, 20, 112, 576, ..., dividing 576 by 64 gives the AP term _____.",
-        "acceptable_answers": ["9", "nine"],
+        "acceptable_answers": [
+          "9",
+          "nine"
+        ],
         "hint": "3, 5, 7, ...",
         "explanation": "576 / 64 = 9."
       },
@@ -317,7 +749,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "Using T_n = (2n + 1) * 4^(n - 1), what is T_5?",
-        "options": ["11 x 256 = 2816", "9 x 256 = 2304", "11 x 64 = 704", "13 x 256 = 3328"],
+        "options": [
+          "11 x 256 = 2816",
+          "9 x 256 = 2304",
+          "11 x 64 = 704",
+          "13 x 256 = 3328"
+        ],
         "answer_index": 0,
         "explanation": "For n = 5, 2(5)+1 = 11 and 4^4 = 256, giving 2816."
       },
@@ -332,7 +769,84 @@
     "video_file": "",
     "video_title": "Cracking 3, 20, 112, 576 into AP x GP",
     "video_duration_seconds": 40,
-    "video_script": "Visual: 3, 20, 112, 576 split into (3x1), (5x4), (7x16), (9x64), highlighting +2 steps on the left and x4 on the right.\nVoiceover: How do you prove 3, 20, 112, 576 is an AGP? Spot the hidden powers of 4! Write 3 as 3x1, 20 as 5x4, 112 as 7x16, and 576 as 9x64. Look at the left factors: 3, 5, 7, 9—constant jump of +2! So a=3, d=2, b=1, r=4. Proven!"
+    "video_script": "Visual: 3, 20, 112, 576 split into (3x1), (5x4), (7x16), (9x64), highlighting +2 steps on the left and x4 on the right.\nVoiceover: How do you prove 3, 20, 112, 576 is an AGP? Spot the hidden powers of 4! Write 3 as 3x1, 20 as 5x4, 112 as 7x16, and 576 as 9x64. Look at the left factors: 3, 5, 7, 9—constant jump of +2! So a=3, d=2, b=1, r=4. Proven!",
+    "languages": {
+      "en": {
+        "simple_explanation": "How do you crack 3, 20, 112, 576? Look at the biggest powers of 2 or 4 hiding inside them: 20 = 5x4, 112 = 7x16, 576 = 9x64! Pull out 1, 4, 16, 64 (powers of 4) and you're left with 3, 5, 7, 9—constant difference +2! That proves it's an AGP!",
+        "missing_basics": [
+          {
+            "term": "Proving Constant Difference",
+            "explanation": "To prove a sequence is an AGP, factor out a GP r^(n-1) and explicitly show consecutive differences of the remaining quotients are equal."
+          }
+        ],
+        "real_life_example": "When benchmarking algorithms, factoring out a power of 4 (4^k) lets you check if the remaining coefficient grows linearly.",
+        "funny_example": "20, 112, 576 look like random lottery numbers until you divide by 1, 4, 16, 64—suddenly odd numbers 3, 5, 7, 9 pop right out!",
+        "exam_answer": "Test powers of 4 (b = 1, r = 4): 1, 4, 16, 64.\n- T_1 = 3 = 3 x 1\n- T_2 = 20 = 5 x 4\n- T_3 = 112 = 7 x 16\n- T_4 = 576 = 9 x 64\n\nCheck quotients: 3, 5, 7, 9.\nDifferences: 5 - 3 = 2, 7 - 5 = 2, 9 - 7 = 2 (constant!).\nHence the quotients form an AP with a = 3, d = 2, and the multipliers form a GP with b = 1, r = 4.\nGeneral term: T_n = (2n + 1) * 4^(n - 1) (next term T_5 = 11 x 256 = 2816).",
+        "key_points": [
+          "Factor out GP 1, 4, 16, 64 (b = 1, r = 4).",
+          "Remaining factors 3, 5, 7, 9 have constant difference d = 2 (AP with a = 3).",
+          "General term is T_n = (2n + 1) * 4^(n - 1)."
+        ],
+        "game_explanations": {
+          "g1": "576 / 64 = 9.",
+          "g2": "For n = 5, 2(5)+1 = 11 and 4^4 = 256, giving 2816.",
+          "g3": "True! Constant difference proves the remaining part is an AP."
+        },
+        "voice_script": "Let's see how to prove 3, 20, 112, 576 is an AGP. At first glance those numbers look random, right? Look closer for hidden powers of 4: 3 is 3 times 1, 20 is 5 times 4, 112 is 7 times 16, and 576 is 9 times 64. Now look at the left factors: 3, 5, 7, 9. Every step adds 2! That constant difference proves it's an AP with a = 3 and d = 2, multiplied by a GP with b = 1 and r = 4. Got it? Clean proof!",
+        "ssml": "<speak>Let's see how to prove 3, 20, 112, 576 is an <prosody rate=\"92%\">AGP</prosody>. <break time=\"300ms\"/> At first glance those numbers look random, right? Look closer for hidden <prosody rate=\"92%\">powers of 4</prosody>: 3 is 3 times 1, 20 is 5 times 4, 112 is 7 times 16, and 576 is 9 times 64. <break time=\"300ms\"/> Now look at the left factors: 3, 5, 7, 9. Every step adds 2! That constant difference proves a equals 3, d equals 2, b equals 1, and r equals 4. Got it? Clean proof!</speak>",
+        "audio_file": "/audio/cse-ch5-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "3, 20, 112, 576 को कैसे तोड़ें? इनमें छुपे 2 या 4 के सबसे बड़े powers देखो: 20 = 5x4, 112 = 7x16, 576 = 9x64! इनमें से 1, 4, 16, 64 (4 के powers) बाहर निकालो, तो बचता है 3, 5, 7, 9—हर बार +2 का constant difference! यही साबित करता है कि यह एक AGP है!",
+        "missing_basics": [
+          {
+            "term": "Proving Constant Difference",
+            "explanation": "किसी sequence को AGP साबित करने के लिए, एक GP r^(n-1) बाहर निकालो और दिखाओ कि बचे हुए quotients का अंतर बराबर है।"
+          }
+        ],
+        "real_life_example": "Algorithms को benchmark करते समय 4 की power (4^k) बाहर निकालने से पता चलता है कि बचा हुआ coefficient linearly बढ़ रहा है या नहीं।",
+        "funny_example": "20, 112, 576 देखने में लॉटरी के नंबर लगते हैं, जब तक आप इन्हें 1, 4, 16, 64 से divide नहीं करते—तुरंत 3, 5, 7, 9 बाहर आ जाते हैं!",
+        "exam_answer": "4 के powers चेक करें (b = 1, r = 4): 1, 4, 16, 64.\n- T_1 = 3 = 3 x 1\n- T_2 = 20 = 5 x 4\n- T_3 = 112 = 7 x 16\n- T_4 = 576 = 9 x 64\n\nQuotients देखें: 3, 5, 7, 9.\nअंतर: 5 - 3 = 2, 7 - 5 = 2, 9 - 7 = 2 (constant!).\nअतः quotients एक AP हैं जहाँ a = 3, d = 2, और multipliers एक GP हैं जहाँ b = 1, r = 4.\nGeneral term: T_n = (2n + 1) * 4^(n - 1) (अगला term T_5 = 11 x 256 = 2816).",
+        "key_points": [
+          "GP 1, 4, 16, 64 (b = 1, r = 4) को factor out करो।",
+          "बचे हुए factors 3, 5, 7, 9 में constant difference d = 2 है (AP जहाँ a = 3)।",
+          "General term है T_n = (2n + 1) * 4^(n - 1)."
+        ],
+        "game_explanations": {
+          "g1": "576 / 64 = 9.",
+          "g2": "n = 5 के लिए, 2(5)+1 = 11 और 4^4 = 256, जिससे 2816 मिलता है।",
+          "g3": "सही! Constant difference साबित करता है कि बचा हुआ हिस्सा AP है।"
+        },
+        "voice_script": "चलो साबित करते हैं कि 3, 20, 112, 576 एक AGP है। देखो, पहली नजर में ये नंबर अजीब लगते हैं, है ना? इनमें छुपे 4 के powers ढूंढो! 3 है 3 गुना 1, 20 है 5 गुना 4, 112 है 7 गुना 16, और 576 है 9 गुना 64। अब आगे वाले नंबर देखो: 3, 5, 7, 9—हर बार +2 बढ़ रहा है! बस यही constant difference साबित करता है कि a = 3, d = 2, b = 1 और r = 4 है। समझ आया? बिल्कुल पक्का proof!",
+        "ssml": "<speak>चलो साबित करते हैं कि 3, 20, 112, 576 एक <prosody rate=\"92%\">AGP</prosody> है। <break time=\"300ms\"/> देखो, इनमें छुपे <prosody rate=\"92%\">4 के powers</prosody> ढूंढो! 3 है 3 गुना 1, 20 है 5 गुना 4, 112 है 7 गुना 16, और 576 है 9 गुना 64। <break time=\"300ms\"/> अब आगे वाले नंबर देखो: 3, 5, 7, 9, हर बार plus 2 बढ़ रहा है! बस यही constant difference साबित करता है कि a बराबर 3, d बराबर 2, b बराबर 1 और r बराबर 4 है। समझ आया? बिल्कुल पक्का proof!</speak>",
+        "audio_file": "/audio/cse-ch5-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "3, 20, 112, 576 ko kaise crack karein? Inmein chhupe 2 ya 4 ke bade powers dekho: 20 = 5x4, 112 = 7x16, 576 = 9x64! 1, 4, 16, 64 (powers of 4) bahar nikalo toh bachta hai 3, 5, 7, 9—constant difference +2! Yahi prove karta hai ki ye AGP hai!",
+        "missing_basics": [
+          {
+            "term": "Proving Constant Difference",
+            "explanation": "Sequence ko AGP prove karne ke liye, GP r^(n-1) factor out karo aur dikhao ki bache hue quotients ka difference constant hai."
+          }
+        ],
+        "real_life_example": "Algorithms benchmark karte waqt 4 ki power (4^k) factor out karne se check hota hai ki bacha hua coefficient linearly grow kar raha hai ya nahi.",
+        "funny_example": "20, 112, 576 random lottery numbers lagte hain jab tak aap 1, 4, 16, 64 se divide na karo—turant odd numbers 3, 5, 7, 9 bahar aa jaate hain!",
+        "exam_answer": "Test powers of 4 (b = 1, r = 4): 1, 4, 16, 64.\n- T_1 = 3 = 3 x 1\n- T_2 = 20 = 5 x 4\n- T_3 = 112 = 7 x 16\n- T_4 = 576 = 9 x 64\n\nCheck quotients: 3, 5, 7, 9.\nDifferences: 5 - 3 = 2, 7 - 5 = 2, 9 - 7 = 2 (constant!).\nHence the quotients form an AP with a = 3, d = 2, and the multipliers form a GP with b = 1, r = 4.\nGeneral term: T_n = (2n + 1) * 4^(n - 1) (next term T_5 = 11 x 256 = 2816).",
+        "key_points": [
+          "GP 1, 4, 16, 64 (b = 1, r = 4) factor out karo.",
+          "Bache hue factors 3, 5, 7, 9 ka constant difference d = 2 hai (AP with a = 3).",
+          "General term hai T_n = (2n + 1) * 4^(n - 1)."
+        ],
+        "game_explanations": {
+          "g1": "576 / 64 = 9.",
+          "g2": "n = 5 ke liye, 2(5)+1 = 11 aur 4^4 = 256, jisse 2816 milta hai.",
+          "g3": "True! Constant difference prove karta hai ki bacha hua part AP hai."
+        },
+        "voice_script": "Dekho, 3, 20, 112, 576 ko AGP prove karna hai. Pehli nazar mein ye random lagte hain, hai na? Inmein chhupe 4 ke powers dhoondho: 3 = 3x1, 20 = 5x4, 112 = 7x16, aur 576 = 9x64. Ab left side dekho: 3, 5, 7, 9—har step par +2! Ye constant difference prove karta hai ki a = 3, d = 2, b = 1 aur r = 4 hai. Samajh aaya? Solid proof!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> 3, 20, 112, 576 ko <prosody rate=\"92%\">AGP</prosody> prove karna hai. Inmein chhupe <prosody rate=\"92%\">4 ke powers</prosody> dhoondho: 3 = 3 into 1, 20 = 5 into 4, 112 = 7 into 16, aur 576 = 9 into 64. <break time=\"300ms\"/> Ab left side dekho: 3, 5, 7, 9, har step par plus 2! Ye constant difference prove karta hai ki a = 3, d = 2, b = 1 aur r = 4 hai. Samajh aaya? Solid proof!</speak>",
+        "audio_file": "/audio/cse-ch5-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch5-q7",
@@ -342,7 +856,9 @@
     "topic": "Multiply-and-Subtract Method & Middle GP Simplification",
     "order": 7,
     "marks": null,
-    "prerequisites": ["cse-ch5-q1"],
+    "prerequisites": [
+      "cse-ch5-q1"
+    ],
     "question": "In the multiply-and-subtract method for finding the sum S_n of the first n terms of an AGP, we form S_n - r * S_n. What does the middle part of the result simplify to, and why is it easy to sum?",
     "simple_explanation": "When you line up S_n and r * S_n shifted one spot to the right and subtract, matching powers of r line up vertically! Each AP term minus the previous AP term is JUST the constant d! So the messy middle turns into a clean ordinary GP: dbr + dbr^2 + ... + dbr^(n-1), which you already know how to sum with the standard GP formula!",
     "missing_basics": [
@@ -364,7 +880,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "In (1 - r) S_n, how many terms are in the middle GP (dbr + dbr^2 + ... + dbr^(n-1))?",
-        "options": ["n", "n - 1", "n + 1", "2"],
+        "options": [
+          "n",
+          "n - 1",
+          "n + 1",
+          "2"
+        ],
         "answer_index": 1,
         "explanation": "Powers run from r^1 to r^(n-1), which is n - 1 terms."
       },
@@ -372,7 +893,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "Why does the AP coefficient vanish in the middle? Because [a + kd] - [a + (k-1)d] always equals _____.",
-        "acceptable_answers": ["d"],
+        "acceptable_answers": [
+          "d"
+        ],
         "hint": "Common difference of the AP.",
         "explanation": "Every matched pair differs by the constant AP step d."
       },
@@ -387,7 +910,84 @@
     "video_file": "",
     "video_title": "Why Shift-and-Subtract Crushes AGP Sums",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Row S_n above shifted row r*S_n; matching powers of r subtract vertically, turning AP weights into constant d*b*r + d*b*r^2...\nVoiceover: Why do we multiply an AGP sum by r and subtract? Watch the magic! Shift r*S_n one spot right so matching powers of r line up. Subtract vertically: each AP weight minus the one before it drops down to a constant d! So the entire middle collapses into a plain old GP of n-1 terms, which sums in one line!"
+    "video_script": "Visual: Row S_n above shifted row r*S_n; matching powers of r subtract vertically, turning AP weights into constant d*b*r + d*b*r^2...\nVoiceover: Why do we multiply an AGP sum by r and subtract? Watch the magic! Shift r*S_n one spot right so matching powers of r line up. Subtract vertically: each AP weight minus the one before it drops down to a constant d! So the entire middle collapses into a plain old GP of n-1 terms, which sums in one line!",
+    "languages": {
+      "en": {
+        "simple_explanation": "When you line up S_n and r * S_n shifted one spot to the right and subtract, matching powers of r line up vertically! Each AP term minus the previous AP term is JUST the constant d! So the messy middle turns into a clean ordinary GP: dbr + dbr^2 + ... + dbr^(n-1), which you already know how to sum with the standard GP formula!",
+        "missing_basics": [
+          {
+            "term": "Standard GP Sum Formula",
+            "explanation": "For first term A, ratio r != 1, and k terms: Sum = A * (1 - r^k) / (1 - r)."
+          }
+        ],
+        "real_life_example": "The exact same shift-and-subtract trick is used in signal processing and telescoping series to collapse messy weighted sums.",
+        "funny_example": "Think of S_n - r*S_n as aligning two trains where every car in the second train is 1 car behind—when you subtract, the growing AP weights cancel down to flat d!",
+        "exam_answer": "Forming (1 - r) S_n by shifting r * S_n one position right:\n(1 - r) S_n = a*b + (d*b*r + d*b*r^2 + ... + d*b*r^(n-1)) - [a + (n - 1)d] * b * r^n.\n\n- What the middle part simplifies to: A pure Geometric Progression (GP) of (n - 1) terms with first term d*b*r and common ratio r.\n- Why it is easy to sum: Subtracting matching powers r^k turns [a + k*d] - [a + (k-1)d] into the constant d, leaving a standard GP whose sum is d*b*r*(1 - r^(n-1)) / (1 - r).\n- Final formula (r != 1):\n  S_n = ab/(1-r) + dbr(1 - r^(n-1))/(1-r)^2 - [a+(n-1)d]br^n/(1-r).",
+        "key_points": [
+          "Multiply S_n by r, shift right by one term, and subtract.",
+          "The middle part collapses to a GP of (n - 1) terms with first term dbr and ratio r.",
+          "It is easy to sum using the standard GP sum formula."
+        ],
+        "game_explanations": {
+          "g1": "Powers run from r^1 to r^(n-1), which is n - 1 terms.",
+          "g2": "Every matched pair differs by the constant AP step d.",
+          "g3": "False! We divide by (1 - r), so it requires r != 1 (when r = 1, the series is just a simple AP)."
+        },
+        "voice_script": "Let's see why the multiply-and-subtract trick is so clever for summing an AGP. You write S_n on top, multiply it by r, and shift r times S_n one spot to the right. Now matching powers of r line up vertically! When you subtract, each AP coefficient minus the one before it collapses down to just the constant d! So that whole messy middle turns into a plain GP of n - 1 terms: dbr + dbr^2 and so on. And we already have a one-line formula to sum a GP! Got it? That's the magic!",
+        "ssml": "<speak>Let's see why the <prosody rate=\"92%\">multiply-and-subtract</prosody> trick is so clever for summing an AGP. <break time=\"300ms\"/> You write S_n on top, multiply it by r, and shift r times S_n one spot to the right. Now matching powers of r line up vertically! <break time=\"300ms\"/> When you subtract, each AP coefficient minus the one before it collapses down to just the <prosody rate=\"92%\">constant d</prosody>! So the whole middle turns into a plain <prosody rate=\"92%\">GP of n minus 1 terms</prosody>, which sums in one line. Got it? That's the magic!</speak>",
+        "audio_file": "/audio/cse-ch5-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "जब आप S_n और एक कदम दाएँ खिसके हुए r * S_n को ऊपर-नीचे रखकर घटाते हैं, तो r की एक जैसी powers सीध में आ जाती हैं! हर AP term में से पिछला AP term घटाने पर बस constant d बचता है! तो बीच का पूरा उलझा हिस्सा एक सीधी-सादी GP बन जाता है: dbr + dbr^2 + ... + dbr^(n-1), जिसे आप standard GP formula से आसानी से जोड़ सकते हैं!",
+        "missing_basics": [
+          {
+            "term": "Standard GP Sum Formula",
+            "explanation": "First term A, ratio r != 1, और k terms के लिए: Sum = A * (1 - r^k) / (1 - r)."
+          }
+        ],
+        "real_life_example": "यही shift-and-subtract तरीका signal processing और telescoping series में भारी weighted sums को छोटा करने के लिए काम आता है।",
+        "funny_example": "S_n - r*S_n को दो ट्रेनों की तरह समझो जहाँ दूसरी ट्रेन 1 डिब्बा पीछे खिसकी है—घटाते ही बढ़ते हुए AP weights कटकर सीधे d बन जाते हैं!",
+        "exam_answer": "r * S_n को एक स्थान दाएँ खिसकाकर (1 - r) S_n बनाने पर:\n(1 - r) S_n = a*b + (d*b*r + d*b*r^2 + ... + d*b*r^(n-1)) - [a + (n - 1)d] * b * r^n.\n\n- बीच का हिस्सा क्या बनता है: (n - 1) terms की एक शुद्ध GP, जिसका पहला term d*b*r और common ratio r है।\n- इसे जोड़ना आसान क्यों है: एक जैसी powers r^k घटाने पर [a + k*d] - [a + (k-1)d] constant d बन जाता है, जिससे standard GP बचती है जिसका जोड़ d*b*r*(1 - r^(n-1)) / (1 - r) है।\n- अंतिम सूत्र (r != 1):\n  S_n = ab/(1-r) + dbr(1 - r^(n-1))/(1-r)^2 - [a+(n-1)d]br^n/(1-r).",
+        "key_points": [
+          "S_n को r से multiply करो, एक term दाएँ shift करो, और घटा दो।",
+          "बीच का हिस्सा (n - 1) terms की GP बन जाता है जिसका पहला term dbr और ratio r है।",
+          "Standard GP sum formula से इसे जोड़ना बहुत आसान है।"
+        ],
+        "game_explanations": {
+          "g1": "Powers r^1 से r^(n-1) तक जाती हैं, यानी कुल n - 1 terms।",
+          "g2": "हर जोड़ी में सिर्फ constant AP step d का अंतर होता है।",
+          "g3": "गलत! हम (1 - r) से divide करते हैं, इसलिए r != 1 होना जरूरी है (जब r = 1 हो, तो series सिर्फ एक AP होती है)।"
+        },
+        "voice_script": "देखो, AGP का sum निकालने के लिए यह multiply-and-subtract तरीका कमाल का क्यों है! ऊपर S_n लिखो, फिर r*S_n को एक कदम दाईं तरफ खिसकाकर नीचे लिखो। अब r की बराबर powers एक सीध में आ गईं! जैसे ही घटाओगे, हर AP वाले हिस्से में से पिछला AP घटकर सिर्फ constant d बचेगा। तो बीच का पूरा हिस्सा (n - 1) terms की एक सीधी GP बन जाता है। और GP का sum तो एक सेकंड में निकलता है! समझ आया? यही तो असली ट्रिक है!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> AGP का sum निकालने के लिए यह <prosody rate=\"92%\">multiply-and-subtract</prosody> तरीका कमाल का क्यों है! ऊपर S_n लिखो, फिर r times S_n को एक कदम दाईं तरफ खिसकाकर नीचे लिखो। <break time=\"300ms\"/> जैसे ही घटाओगे, हर AP वाले हिस्से में से पिछला AP घटकर सिर्फ <prosody rate=\"92%\">constant d</prosody> बचेगा। तो बीच का पूरा हिस्सा <prosody rate=\"92%\">n minus 1 terms की GP</prosody> बन जाता है। समझ आया? यही तो असली ट्रिक है!</speak>",
+        "audio_file": "/audio/cse-ch5-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Jab aap S_n aur ek step right shift kiye hue r * S_n ko upar-neeche rakhkar subtract karte ho, toh r ki matching powers vertically line up ho jaati hain! Har AP term minus pichhla AP term sirf constant d hota hai! Toh beech ka messy part ek clean GP ban jata hai: dbr + dbr^2 + ... + dbr^(n-1), jise standard GP formula se sum karna aasaan hai!",
+        "missing_basics": [
+          {
+            "term": "Standard GP Sum Formula",
+            "explanation": "First term A, ratio r != 1, aur k terms ke liye: Sum = A * (1 - r^k) / (1 - r)."
+          }
+        ],
+        "real_life_example": "Exact yahi shift-and-subtract trick signal processing aur telescoping series mein weighted sums ko collapse karne ke kaam aati hai.",
+        "funny_example": "S_n - r*S_n ko do trains ki tarah socho jahan second train 1 dabba peeche hai—subtract karte hi badhte hue AP weights cut kar flat d ban jaate hain!",
+        "exam_answer": "Forming (1 - r) S_n by shifting r * S_n one position right:\n(1 - r) S_n = a*b + (d*b*r + d*b*r^2 + ... + d*b*r^(n-1)) - [a + (n - 1)d] * b * r^n.\n\n- Middle part kya banta hai: (n - 1) terms ki ek pure GP jiska first term d*b*r aur common ratio r hai.\n- Sum karna easy kyun hai: Matching powers r^k subtract karne par [a + k*d] - [a + (k-1)d] constant d ban jata hai, jisse standard GP milti hai: d*b*r*(1 - r^(n-1)) / (1 - r).\n- Final formula (r != 1):\n  S_n = ab/(1-r) + dbr(1 - r^(n-1))/(1-r)^2 - [a+(n-1)d]br^n/(1-r).",
+        "key_points": [
+          "S_n ko r se multiply karo, ek term right shift karo, aur subtract karo.",
+          "Middle part (n - 1) terms ki GP mein collapse hota hai jiska first term dbr aur ratio r hai.",
+          "Standard GP sum formula se sum karna super easy hai."
+        ],
+        "game_explanations": {
+          "g1": "Powers r^1 se r^(n-1) tak chalti hain, yaani n - 1 terms.",
+          "g2": "Har matched pair mein sirf constant AP step d ka difference hota hai.",
+          "g3": "False! Hum (1 - r) se divide karte hain, toh r != 1 hona chahiye (r = 1 par series sirf AP hoti hai)."
+        },
+        "voice_script": "Dekho, AGP sum karne ke liye multiply-and-subtract trick itni smart kyun hai! S_n ke neeche r*S_n ko ek step right shift karke likho. Matching powers of r line up ho gayin! Subtract karte hi har AP weight minus pichhla AP weight sirf constant d ban jata hai. Toh poora middle part (n - 1) terms ki ek plain GP ban jata hai, jiska sum hum ek line mein nikal sakte hain. Samajh aaya? Bahut sahi!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> AGP sum karne ke liye <prosody rate=\"92%\">multiply-and-subtract</prosody> trick itni smart kyun hai! S_n ke neeche r times S_n ko ek step right shift karke likho. <break time=\"300ms\"/> Subtract karte hi har AP weight minus pichhla AP weight sirf <prosody rate=\"92%\">constant d</prosody> ban jata hai. Toh poora middle part <prosody rate=\"92%\">n minus 1 terms ki GP</prosody> ban jata hai. Samajh aaya? Bahut sahi!</speak>",
+        "audio_file": "/audio/cse-ch5-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch5-q8",
@@ -397,7 +997,9 @@
     "topic": "Finite AGP Sum via Multiply-and-Subtract",
     "order": 8,
     "marks": null,
-    "prerequisites": ["cse-ch5-q7"],
+    "prerequisites": [
+      "cse-ch5-q7"
+    ],
     "question": "Find the sum S = 1*2 + 2*2^2 + 3*2^3 + ... + 6*2^6 using the multiply-and-subtract method, and check your answer by direct addition.",
     "simple_explanation": "Here r = 2. Multiply S by 2 and shift one spot right, then subtract S - 2S = -S! Every middle coefficient drops to (k - (k-1)) = 1, giving the simple GP 2 + 2^2 + 2^3 + 2^4 + 2^5 + 2^6 = 126, minus the stray last term 6*2^7 = 768. So -S = 126 - 768 = -642, meaning S = 642!",
     "missing_basics": [
@@ -420,7 +1022,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "What is the value of S = 1*2 + 2*2^2 + ... + 6*2^6? _____",
-        "acceptable_answers": ["642"],
+        "acceptable_answers": [
+          "642"
+        ],
         "hint": "768 - 126.",
         "explanation": "S = 642."
       },
@@ -428,7 +1032,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "In S - 2S, what is the stray last term left over on the right?",
-        "options": ["-6 * 2^6", "-6 * 2^7", "+6 * 2^7", "-7 * 2^6"],
+        "options": [
+          "-6 * 2^6",
+          "-6 * 2^7",
+          "+6 * 2^7",
+          "-7 * 2^6"
+        ],
         "answer_index": 1,
         "explanation": "2S shifts 6*2^6 to 6*2^7, and subtracting 2S makes it -6*2^7 = -768."
       },
@@ -443,7 +1052,87 @@
     "video_file": "",
     "video_title": "Worked Finite AGP Sum (Answer = 642)",
     "video_duration_seconds": 50,
-    "video_script": "Visual: S and shifted 2S align term by term; subtraction leaves 126 - 768 = -642, flipping signs to S = 642.\nVoiceover: Let's sum 1*2 + 2*2^2 + ... + 6*2^6! Multiply by ratio 2 and shift one step right. Subtract: S minus 2S is -S. On the right, every coefficient drops to 1, leaving 2 + 4 + 8 + 16 + 32 + 64—that's 126—minus the leftover tail 6 times 128, which is 768. 126 minus 768 is -642, so S = 642!"
+    "video_script": "Visual: S and shifted 2S align term by term; subtraction leaves 126 - 768 = -642, flipping signs to S = 642.\nVoiceover: Let's sum 1*2 + 2*2^2 + ... + 6*2^6! Multiply by ratio 2 and shift one step right. Subtract: S minus 2S is -S. On the right, every coefficient drops to 1, leaving 2 + 4 + 8 + 16 + 32 + 64—that's 126—minus the leftover tail 6 times 128, which is 768. 126 minus 768 is -642, so S = 642!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Here r = 2. Multiply S by 2 and shift one spot right, then subtract S - 2S = -S! Every middle coefficient drops to (k - (k-1)) = 1, giving the simple GP 2 + 2^2 + 2^3 + 2^4 + 2^5 + 2^6 = 126, minus the stray last term 6*2^7 = 768. So -S = 126 - 768 = -642, meaning S = 642!",
+        "missing_basics": [
+          {
+            "term": "Sum of Powers of 2",
+            "explanation": "2 + 4 + 8 + 16 + 32 + 64 = 2^7 - 2 = 128 - 2 = 126."
+          }
+        ],
+        "real_life_example": "Summing n * 2^n appears in heap-construction analysis and binary tree level-cost proofs.",
+        "funny_example": "Don't forget the minus sign on the left! Since r = 2, S - 2S is NEGATIVE S (-S), and the stray tail -768 is negative too—two negatives cancel cleanly to +642!",
+        "exam_answer": "Let S = 1*2 + 2*2^2 + 3*2^3 + 4*2^4 + 5*2^5 + 6*2^6.\nMultiply by r = 2:\n2S =       1*2^2 + 2*2^3 + 3*2^4 + 4*2^5 + 5*2^6 + 6*2^7.\n\nSubtract (S - 2S):\n-S = (2 + 2^2 + 2^3 + 2^4 + 2^5 + 2^6) - 6*2^7\n   = 2(2^6 - 1)/(2 - 1) - 6(128)\n   = 126 - 768 = -642\n=> S = 642.\n\nDirect addition check:\n2 + 8 + 24 + 64 + 160 + 384 = 642 (Matches!).",
+        "key_points": [
+          "Multiply S by r = 2 and subtract shifted 2S from S.",
+          "Middle GP sum 2 + 4 + 8 + 16 + 32 + 64 = 126.",
+          "-S = 126 - 768 = -642 => S = 642.",
+          "Direct addition check: 2 + 8 + 24 + 64 + 160 + 384 = 642."
+        ],
+        "game_explanations": {
+          "g1": "S = 642.",
+          "g2": "2S shifts 6*2^6 to 6*2^7, and subtracting 2S makes it -6*2^7 = -768.",
+          "g3": "True! 2 + 4 + 8 + 16 + 32 + 64 = 126."
+        },
+        "voice_script": "Let's put that shift-and-subtract trick into action! We want S = 1*2 + 2*2^2 + ... + 6*2^6. Here r is 2, so write 2S shifted one spot right and subtract: S minus 2S gives negative S on the left. On the right, every middle coefficient drops to 1, leaving 2 + 4 + 8 + 16 + 32 + 64, which is 126, minus the stray tail 6 times 128, which is 768. So negative S equals 126 minus 768, that's negative 642. Flip both signs: S equals 642! Got it? You nailed it!",
+        "ssml": "<speak>Let's put that shift-and-subtract trick into action! <break time=\"300ms\"/> We want S equals 1 times 2 plus 2 times 2 squared up to 6 times 2 to the 6. Here r is 2, so subtract S minus 2S, giving <prosody rate=\"92%\">negative S</prosody> on the left. <break time=\"300ms\"/> On the right, the middle GP sums to <prosody rate=\"92%\">126</prosody>, minus the stray tail 6 times 128, which is 768. <break time=\"300ms\"/> Negative S equals minus 642, so <prosody rate=\"92%\">S equals 642</prosody>! Got it? You nailed it!</speak>",
+        "audio_file": "/audio/cse-ch5-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "यहाँ r = 2 है। S को 2 से multiply करके एक स्थान दाएँ खिसकाओ, फिर घटाओ S - 2S = -S! बीच का हर coefficient घटकर 1 हो जाता है, जिससे आसान GP 2 + 2^2 + 2^3 + 2^4 + 2^5 + 2^6 = 126 बचती है, और आखिर में बचता है -6*2^7 = -768। तो -S = 126 - 768 = -642, यानी S = 642!",
+        "missing_basics": [
+          {
+            "term": "Sum of Powers of 2",
+            "explanation": "2 + 4 + 8 + 16 + 32 + 64 = 2^7 - 2 = 128 - 2 = 126."
+          }
+        ],
+        "real_life_example": "n * 2^n का sum heap-construction analysis और binary tree level-cost proofs में आता है।",
+        "funny_example": "बाईं तरफ minus sign मत भूल जाना! क्योंकि r = 2 है, S - 2S से NEGATIVE S (-S) आता है, और आखिर का -768 भी negative है—दोनों minus कटकर +642 दे देते हैं!",
+        "exam_answer": "मान लें S = 1*2 + 2*2^2 + 3*2^3 + 4*2^4 + 5*2^5 + 6*2^6.\nr = 2 से गुणा करने पर:\n2S =       1*2^2 + 2*2^3 + 3*2^4 + 4*2^5 + 5*2^6 + 6*2^7.\n\nघटाने पर (S - 2S):\n-S = (2 + 2^2 + 2^3 + 2^4 + 2^5 + 2^6) - 6*2^7\n   = 2(2^6 - 1)/(2 - 1) - 6(128)\n   = 126 - 768 = -642\n=> S = 642.\n\nसीधा जोड़कर जाँच:\n2 + 8 + 24 + 64 + 160 + 384 = 642 (बिल्कुल सही!).",
+        "key_points": [
+          "S को r = 2 से multiply करो और खिसकाए हुए 2S को S से घटाओ।",
+          "बीच की GP का जोड़ 2 + 4 + 8 + 16 + 32 + 64 = 126.",
+          "-S = 126 - 768 = -642 => S = 642.",
+          "सीधी जाँच: 2 + 8 + 24 + 64 + 160 + 384 = 642."
+        ],
+        "game_explanations": {
+          "g1": "S = 642.",
+          "g2": "2S में 6*2^6 खिसककर 6*2^7 बन जाता है, और घटाने पर -6*2^7 = -768 आता है।",
+          "g3": "सही! 2 + 4 + 8 + 16 + 32 + 64 = 126."
+        },
+        "voice_script": "चलो अब shift-and-subtract ट्रिक को एक असली सवाल पर लगाते हैं! हमें S = 1*2 + 2*2^2 + ... + 6*2^6 निकालना है। यहाँ r = 2 है, तो 2S को एक कदम दाईं ओर खिसकाकर S में से घटाओ। बाईं तरफ बचेगा minus S। दाईं तरफ बीच के सारे हिस्से 2 + 4 + 8 + 16 + 32 + 64 बन जाएँगे, जिनका जोड़ है 126, और आखिरी बचा हुआ term होगा minus 6 गुना 128, यानी minus 768। तो minus S = 126 - 768 = minus 642। दोनों तरफ minus काट दो: S = 642! समझ आया? कमाल कर दिया!",
+        "ssml": "<speak>चलो अब shift-and-subtract ट्रिक को एक असली सवाल पर लगाते हैं! <break time=\"300ms\"/> यहाँ r बराबर 2 है, तो 2S को एक कदम दाईं ओर खिसकाकर S में से घटाओ। बाईं तरफ बचेगा <prosody rate=\"92%\">minus S</prosody>। <break time=\"300ms\"/> दाईं तरफ बीच की GP का जोड़ है <prosody rate=\"92%\">126</prosody>, और आखिरी बचा हुआ term है minus 768। <break time=\"300ms\"/> तो minus S बराबर minus 642, यानी <prosody rate=\"92%\">S बराबर 642</prosody>! समझ आया? कमाल कर दिया!</speak>",
+        "audio_file": "/audio/cse-ch5-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Yahan r = 2 hai. S ko 2 se multiply karke ek step right shift karo, phir subtract karo S - 2S = -S! Har middle coefficient 1 ho jata hai, jisse simple GP 2 + 2^2 + 2^3 + 2^4 + 2^5 + 2^6 = 126 milti hai, minus stray last term 6*2^7 = 768. Toh -S = 126 - 768 = -642, yaani S = 642!",
+        "missing_basics": [
+          {
+            "term": "Sum of Powers of 2",
+            "explanation": "2 + 4 + 8 + 16 + 32 + 64 = 2^7 - 2 = 128 - 2 = 126."
+          }
+        ],
+        "real_life_example": "n * 2^n ko sum karna heap-construction analysis aur binary tree level-cost proofs mein aata hai.",
+        "funny_example": "Left side par minus sign mat bhoolna! Kyunki r = 2 hai, S - 2S NEGATIVE S (-S) hota hai, aur stray tail -768 bhi negative hai—do negatives cancel hokar +642 dete hain!",
+        "exam_answer": "Let S = 1*2 + 2*2^2 + 3*2^3 + 4*2^4 + 5*2^5 + 6*2^6.\nMultiply by r = 2:\n2S =       1*2^2 + 2*2^3 + 3*2^4 + 4*2^5 + 5*2^6 + 6*2^7.\n\nSubtract (S - 2S):\n-S = (2 + 2^2 + 2^3 + 2^4 + 2^5 + 2^6) - 6*2^7\n   = 2(2^6 - 1)/(2 - 1) - 6(128)\n   = 126 - 768 = -642\n=> S = 642.\n\nDirect addition check:\n2 + 8 + 24 + 64 + 160 + 384 = 642 (Matches!).",
+        "key_points": [
+          "S ko r = 2 se multiply karo aur shifted 2S ko S se subtract karo.",
+          "Middle GP sum 2 + 4 + 8 + 16 + 32 + 64 = 126.",
+          "-S = 126 - 768 = -642 => S = 642.",
+          "Direct addition check: 2 + 8 + 24 + 64 + 160 + 384 = 642."
+        ],
+        "game_explanations": {
+          "g1": "S = 642.",
+          "g2": "2S mein 6*2^6 shift hokar 6*2^7 banta hai, aur subtract karne par -6*2^7 = -768 aata hai.",
+          "g3": "True! 2 + 4 + 8 + 16 + 32 + 64 = 126."
+        },
+        "voice_script": "Chalo ab shift-and-subtract trick ko is question par apply karte hain! Yahan r = 2 hai, toh 2S ko ek step right shift karke S mein se subtract karo. Left mein bachega -S. Right mein middle GP 2 + 4 + 8 + 16 + 32 + 64 banegi, jo 126 hoti hai, aur end mein bachega -6 into 128, yaani -768. Toh -S = 126 - 768 = -642. Dono sides ka minus hatao: S = 642! Samajh aaya? Mast!",
+        "ssml": "<speak>Chalo ab shift-and-subtract trick ko is question par apply karte hain! <break time=\"300ms\"/> Yahan r = 2 hai, toh 2S ko ek step right shift karke S mein se subtract karo. Left mein bachega <prosody rate=\"92%\">minus S</prosody>. <break time=\"300ms\"/> Right mein middle GP ka sum <prosody rate=\"92%\">126</prosody> hota hai, aur end mein bachega minus 768. <break time=\"300ms\"/> Toh minus S = minus 642, yaani <prosody rate=\"92%\">S = 642</prosody>! Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/cse-ch5-q8/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch5-q9",
@@ -453,7 +1142,9 @@
     "topic": "Infinite AGP Sum & Convergence Condition |x| < 1",
     "order": 9,
     "marks": null,
-    "prerequisites": ["cse-ch5-q7"],
+    "prerequisites": [
+      "cse-ch5-q7"
+    ],
     "question": "Find the sum to infinity of the series 1 + 3x + 5x^2 + 7x^3 + ... for x = 1/2. State the condition needed for the sum to exist.",
     "simple_explanation": "When an AGP goes on forever, the stray last term disappears ONLY if |r| < 1 (here |x| < 1, so x^n shrinks to 0!). Then the infinite sum formula is super clean: S_inf = ab / (1 - r) + dbr / (1 - r)^2. Plug in a=1, d=2, b=1, r=1/2: 1/(1/2) + 2(1/2)/(1/2)^2 = 2 + 4 = 6!",
     "missing_basics": [
@@ -475,7 +1166,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "For 1 + 3x + 5x^2 + 7x^3 + ... at x = 1/2, the sum to infinity is _____.",
-        "acceptable_answers": ["6", "six"],
+        "acceptable_answers": [
+          "6",
+          "six"
+        ],
         "hint": "2 + 4 = ?",
         "explanation": "1/(1/2) + 1/(1/4) = 2 + 4 = 6."
       },
@@ -483,7 +1177,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "What condition on x is required for the infinite sum to exist?",
-        "options": ["x > 1", "|x| < 1", "x = 1", "x >= 0"],
+        "options": [
+          "x > 1",
+          "|x| < 1",
+          "x = 1",
+          "x >= 0"
+        ],
         "answer_index": 1,
         "explanation": "Geometric ratio x must satisfy |x| < 1 so higher terms shrink to 0."
       },
@@ -498,6 +1197,83 @@
     "video_file": "",
     "video_title": "Infinite AGP Sum & Why |x| < 1",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Partial sums 1, 2.5, 3.75, 4.625, 5.1875 curve up smoothly toward the horizontal dashed line at y = 6.\nVoiceover: Can an infinite sum 1 + 3x + 5x^2 + ... equal a neat finite number? Yes, IF |x| is less than 1, so the tail shrinks to zero! Plug into the infinite AGP formula: ab/(1-r) + dbr/(1-r)^2. Here a=1, d=2, b=1, r=1/2. First piece is 1 over 1/2 = 2. Second piece is 1 over 1/4 = 4. Total sum: 6!"
+    "video_script": "Visual: Partial sums 1, 2.5, 3.75, 4.625, 5.1875 curve up smoothly toward the horizontal dashed line at y = 6.\nVoiceover: Can an infinite sum 1 + 3x + 5x^2 + ... equal a neat finite number? Yes, IF |x| is less than 1, so the tail shrinks to zero! Plug into the infinite AGP formula: ab/(1-r) + dbr/(1-r)^2. Here a=1, d=2, b=1, r=1/2. First piece is 1 over 1/2 = 2. Second piece is 1 over 1/4 = 4. Total sum: 6!",
+    "languages": {
+      "en": {
+        "simple_explanation": "When an AGP goes on forever, the stray last term disappears ONLY if |r| < 1 (here |x| < 1, so x^n shrinks to 0!). Then the infinite sum formula is super clean: S_inf = ab / (1 - r) + dbr / (1 - r)^2. Plug in a=1, d=2, b=1, r=1/2: 1/(1/2) + 2(1/2)/(1/2)^2 = 2 + 4 = 6!",
+        "missing_basics": [
+          {
+            "term": "Infinite AGP Convergence",
+            "explanation": "Requires |r| < 1 so both r^n -> 0 and n * r^n -> 0 as n -> infinity."
+          }
+        ],
+        "real_life_example": "Expected number of trials or discounted reward sums in Reinforcement Learning (gamma < 1) use this exact infinite AGP formula.",
+        "funny_example": "If |x| >= 1, the terms explode to infinity like compound debt! Only when |x| < 1 (like x = 1/2) do the shrinking powers beat the growing 1, 3, 5, 7—settling smoothly to 6!",
+        "exam_answer": "Parameters: a = 1, d = 2, b = 1, r = x.\n\nCondition for infinite sum to exist:\n- |x| < 1 (so x^n -> 0 and (2n - 1)x^n -> 0 as n -> infinity).\n\nFormula:\nS_inf = ab / (1 - r) + dbr / (1 - r)^2\n      = 1 / (1 - x) + 2x / (1 - x)^2\n\nFor x = 1/2 (satisfies |1/2| < 1):\nS_inf = 1 / (1 - 1/2) + 2(1/2) / (1 - 1/2)^2\n      = 1 / (1/2) + 1 / (1/4) = 2 + 4 = 6.",
+        "key_points": [
+          "Infinite AGP exists ONLY when |r| < 1 (here |x| < 1).",
+          "Formula: S_inf = ab/(1 - r) + dbr/(1 - r)^2.",
+          "For 1 + 3x + 5x^2 + ... at x = 1/2: 2 + 4 = 6."
+        ],
+        "game_explanations": {
+          "g1": "1/(1/2) + 1/(1/4) = 2 + 4 = 6.",
+          "g2": "Geometric ratio x must satisfy |x| < 1 so higher terms shrink to 0.",
+          "g3": "False! Since |2| >= 1, terms grow without bound and the series diverges."
+        },
+        "voice_script": "Let's see what happens when an AGP goes on forever! Can 1 + 3x + 5x^2 + ... actually add up to a neat finite number? Yes, but ONLY if the absolute value of x is strictly less than 1, so the tail shrinks to zero! When |r| is less than 1, the formula simplifies to ab over (1 - r) plus dbr over (1 - r)^2. Plug in a = 1, d = 2, b = 1, and r = 1/2. The first part is 1 over 1/2, which is 2. The second part is 1 over 1/4, which is 4. Add them: 2 plus 4 equals 6! Got it? Nice finish to AGPs!",
+        "ssml": "<speak>Let's see what happens when an AGP goes on forever! <break time=\"300ms\"/> Can 1 plus 3x plus 5x squared add up to a finite number? Yes, but ONLY if <prosody rate=\"92%\">|x| is less than 1</prosody>, so the tail shrinks to zero! <break time=\"300ms\"/> The infinite formula is <prosody rate=\"92%\">ab over (1 minus r) plus dbr over (1 minus r) squared</prosody>. <break time=\"300ms\"/> Plug in a=1, d=2, b=1, and r=1/2: we get 2 plus 4, which equals <prosody rate=\"92%\">6</prosody>! Got it? Nice finish to AGPs!</speak>",
+        "audio_file": "/audio/cse-ch5-q9/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "जब कोई AGP infinity तक जाता है, तो आखिरी बचा हुआ term तभी गायब होता है जब |r| < 1 हो (यहाँ |x| < 1, ताकि x^n घटकर 0 हो जाए!)। तब infinite sum का formula बहुत साफ है: S_inf = ab / (1 - r) + dbr / (1 - r)^2। अब a=1, d=2, b=1, r=1/2 रखो: 1/(1/2) + 2(1/2)/(1/2)^2 = 2 + 4 = 6!",
+        "missing_basics": [
+          {
+            "term": "Infinite AGP Convergence",
+            "explanation": "इसके लिए |r| < 1 जरूरी है ताकि n -> infinity होने पर r^n -> 0 और n * r^n -> 0 हो जाए।"
+          }
+        ],
+        "real_life_example": "Reinforcement Learning (gamma < 1) में expected trials या discounted reward sums में यही infinite AGP formula इस्तेमाल होता है।",
+        "funny_example": "अगर |x| >= 1 हो, तो terms कर्ज की तरह infinity तक बढ़ जाएँगे! सिर्फ |x| < 1 (जैसे x = 1/2) होने पर ही घटती powers, बढ़ते 1, 3, 5, 7 को हराकर आराम से 6 पर रुकती हैं!",
+        "exam_answer": "Parameters: a = 1, d = 2, b = 1, r = x.\n\nInfinite sum होने की शर्त:\n- |x| < 1 (ताकि n -> infinity पर x^n -> 0 और (2n - 1)x^n -> 0 हो जाए)।\n\nFormula:\nS_inf = ab / (1 - r) + dbr / (1 - r)^2\n      = 1 / (1 - x) + 2x / (1 - x)^2\n\nx = 1/2 के लिए (|1/2| < 1 सही है):\nS_inf = 1 / (1 - 1/2) + 2(1/2) / (1 - 1/2)^2\n      = 1 / (1/2) + 1 / (1/4) = 2 + 4 = 6.",
+        "key_points": [
+          "Infinite AGP तभी exist करता है जब |r| < 1 (यहाँ |x| < 1)।",
+          "Formula: S_inf = ab/(1 - r) + dbr/(1 - r)^2.",
+          "1 + 3x + 5x^2 + ... में x = 1/2 पर: 2 + 4 = 6."
+        ],
+        "game_explanations": {
+          "g1": "1/(1/2) + 1/(1/4) = 2 + 4 = 6.",
+          "g2": "Geometric ratio x के लिए |x| < 1 होना जरूरी है ताकि आगे के terms 0 की तरफ घटें।",
+          "g3": "गलत! क्योंकि |2| >= 1 है, terms लगातार बढ़ते जाएँगे और series diverge हो जाएगी।"
+        },
+        "voice_script": "देखो, जब कोई AGP अनंत यानी infinity तक चलता है, तो क्या उसका जोड़ एक पक्का नंबर आ सकता है? हाँ, लेकिन सिर्फ एक शर्त पर: |x| की value 1 से छोटी होनी चाहिए, ताकि आखिरी वाला हिस्सा घटकर 0 हो जाए! जब |r| < 1 हो, तो formula बन जाता है ab / (1 - r) + dbr / (1 - r)^2। यहाँ a=1, d=2, b=1 और r=1/2 रखो। पहला हिस्सा हुआ 1 बटे 1/2 यानी 2। दूसरा हिस्सा हुआ 1 बटे 1/4 यानी 4। दोनों को जोड़ो: 2 + 4 = 6! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> जब कोई AGP <prosody rate=\"92%\">infinity</prosody> तक चलता है, तो उसका जोड़ एक पक्का नंबर तभी आ सकता है जब <prosody rate=\"92%\">|x| की value 1 से छोटी</prosody> हो! <break time=\"300ms\"/> तब formula बनता है <prosody rate=\"92%\">ab over (1 minus r) plus dbr over (1 minus r) squared</prosody>। <break time=\"300ms\"/> यहाँ a=1, d=2, b=1 और r=1/2 रखने पर हमें मिलता है 2 plus 4, यानी <prosody rate=\"92%\">6</prosody>! समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch5-q9/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Jab AGP forever chalta hai, toh stray last term SIRF tab gayab hota hai jab |r| < 1 ho (yahan |x| < 1, taaki x^n shrink hokar 0 ho jaye!). Tab infinite sum formula super clean hota hai: S_inf = ab / (1 - r) + dbr / (1 - r)^2. a=1, d=2, b=1, r=1/2 daalo: 1/(1/2) + 2(1/2)/(1/2)^2 = 2 + 4 = 6!",
+        "missing_basics": [
+          {
+            "term": "Infinite AGP Convergence",
+            "explanation": "Iske liye |r| < 1 chahiye taaki n -> infinity par r^n -> 0 aur n * r^n -> 0 ho jaye."
+          }
+        ],
+        "real_life_example": "Reinforcement Learning (gamma < 1) mein expected trials ya discounted reward sums mein exact yahi infinite AGP formula use hota hai.",
+        "funny_example": "Agar |x| >= 1 ho, toh terms compound debt ki tarah infinity tak explode ho jaate hain! Sirf |x| < 1 (jaise x = 1/2) par shrinking powers badhte 1, 3, 5, 7 ko hara kar 6 par settle hoti hain!",
+        "exam_answer": "Parameters: a = 1, d = 2, b = 1, r = x.\n\nCondition for infinite sum to exist:\n- |x| < 1 (so x^n -> 0 and (2n - 1)x^n -> 0 as n -> infinity).\n\nFormula:\nS_inf = ab / (1 - r) + dbr / (1 - r)^2\n      = 1 / (1 - x) + 2x / (1 - x)^2\n\nFor x = 1/2 (satisfies |1/2| < 1):\nS_inf = 1 / (1 - 1/2) + 2(1/2) / (1 - 1/2)^2\n      = 1 / (1/2) + 1 / (1/4) = 2 + 4 = 6.",
+        "key_points": [
+          "Infinite AGP SIRF tab exist karta hai jab |r| < 1 (yahan |x| < 1).",
+          "Formula: S_inf = ab/(1 - r) + dbr/(1 - r)^2.",
+          "1 + 3x + 5x^2 + ... at x = 1/2: 2 + 4 = 6."
+        ],
+        "game_explanations": {
+          "g1": "1/(1/2) + 1/(1/4) = 2 + 4 = 6.",
+          "g2": "Geometric ratio x ke liye |x| < 1 hona zaroori hai taaki higher terms 0 par shrink hon.",
+          "g3": "False! Kyunki |2| >= 1 hai, terms badhte jaayenge aur series diverge karegi."
+        },
+        "voice_script": "Dekho, jab koi AGP infinity tak jaata hai, toh kya uska sum ek finite number aa sakta hai? Haan, par sirf ek condition par: |x| should be less than 1, taaki tail shrink hokar zero ho jaye! Jab |r| < 1 ho, formula hota hai ab / (1 - r) + dbr / (1 - r)^2. Yahan a=1, d=2, b=1 aur r=1/2 daalo. Pehla part 1 by 1/2 yaani 2, aur doosra part 1 by 1/4 yaani 4. Total sum: 2 + 4 = 6! Samajh aaya? AGP chapter complete!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> jab koi AGP <prosody rate=\"92%\">infinity</prosody> tak jaata hai, toh uska sum finite tabhi aata hai jab <prosody rate=\"92%\">|x| is less than 1</prosody>! <break time=\"300ms\"/> Formula hota hai <prosody rate=\"92%\">ab over (1 minus r) plus dbr over (1 minus r) squared</prosody>. <break time=\"300ms\"/> Yahan a=1, d=2, b=1 aur r=1/2 daalne par milta hai 2 plus 4, yaani <prosody rate=\"92%\">6</prosody>! Samajh aaya? AGP chapter complete!</speak>",
+        "audio_file": "/audio/cse-ch5-q9/hinglish.mp3"
+      }
+    }
   }
 ]

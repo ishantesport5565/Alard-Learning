@@ -43,9 +43,18 @@
         "type": "match",
         "prompt": "Match each property of * on S to its condition",
         "pairs": [
-          { "left": "Closed", "right": "a * b in S" },
-          { "left": "Commutative", "right": "a * b = b * a" },
-          { "left": "Associative", "right": "(a * b) * c = a * (b * c)" }
+          {
+            "left": "Closed",
+            "right": "a * b in S"
+          },
+          {
+            "left": "Commutative",
+            "right": "a * b = b * a"
+          },
+          {
+            "left": "Associative",
+            "right": "(a * b) * c = a * (b * c)"
+          }
         ],
         "explanation": "Each property tests a distinct algebraic rule."
       },
@@ -60,7 +69,84 @@
     "video_file": "",
     "video_title": "The Fence Rule: Closure Property",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Fence labeled S={0,1,2}. Plain 2+2=4 jumps outside (NOT closed); (2+2) mod 3 = 1 bounces right back inside (CLOSED).\nVoiceover: What does it mean for an operation to be 'closed' on a set S? Think of S as a fenced yard! Pick any a and b inside S: if a * b ALWAYS lands back inside the yard, it's closed! On {0, 1, 2}, plain addition isn't closed because 2 + 2 = 4 jumps outside. Add mod 3? Every answer stays 0, 1, or 2—100% closed!"
+    "video_script": "Visual: Fence labeled S={0,1,2}. Plain 2+2=4 jumps outside (NOT closed); (2+2) mod 3 = 1 bounces right back inside (CLOSED).\nVoiceover: What does it mean for an operation to be 'closed' on a set S? Think of S as a fenced yard! Pick any a and b inside S: if a * b ALWAYS lands back inside the yard, it's closed! On {0, 1, 2}, plain addition isn't closed because 2 + 2 = 4 jumps outside. Add mod 3? Every answer stays 0, 1, or 2—100% closed!",
+    "languages": {
+      "en": {
+        "simple_explanation": "'Closed' means you NEVER fall outside the set S! Pick any two elements a and b from S and combine them with *: if the answer ALWAYS lands back inside S, the operation is closed on S.",
+        "missing_basics": [
+          {
+            "term": "Closure vs Commutative vs Identity",
+            "explanation": "Closed: stays inside S. Commutative: a*b = b*a. Identity: a*e = e*a = a."
+          }
+        ],
+        "real_life_example": "Clock arithmetic (mod 12) is closed on {0..11}: adding any two hours mod 12 always lands back on {0..11}. Plain addition on {0, 1, 2} is NOT closed because 2 + 2 = 4 leaves the set!",
+        "funny_example": "Closure is like a fenced playground S: as long as every combination a * b stays inside the fence, it's closed! Jump over the fence (like 2 + 2 = 4 outside {0,1,2}) and closure breaks!",
+        "exam_answer": "Correct Option: b) a * b in S for all a, b in S\n\nExplanation:\n- A binary operation * on S is a mapping S x S -> S, meaning for every ordered pair (a, b) in S x S, the result a * b must belong to S (closure property).\n- Option a) defines commutativity; c) identity; d) invertibility.",
+        "key_points": [
+          "Closure: for every a, b in S, a * b stays inside S.",
+          "Example: + mod 3 is closed on {0, 1, 2}; ordinary + is NOT closed on {0, 1, 2}.",
+          "a * b = b * a is commutativity, not closure."
+        ],
+        "game_explanations": {
+          "g1": "One counterexample (2 - 5 = -3) outside the set breaks closure!",
+          "g2": "Each property tests a distinct algebraic rule.",
+          "g3": "True! (a + b) mod 3 always yields 0, 1, or 2."
+        },
+        "voice_script": "Hey! Let's see what 'closed' really means for a binary operation on a set S. Picture S as a fenced playground. Pick any two elements a and b inside S and combine them using star. If the answer ALWAYS lands right back inside the fence, then the operation is closed! On {0, 1, 2}, plain addition isn't closed because 2 + 2 = 4 jumps outside the fence. But addition mod 3? Every answer stays 0, 1, or 2—so it's closed! Got it? Easy!",
+        "ssml": "<speak>Hey! <break time=\"300ms\"/> Let's see what <prosody rate=\"92%\">closed</prosody> means for a binary operation on a set S. <break time=\"300ms\"/> Picture S as a fenced playground. Pick any a and b in S: if <prosody rate=\"92%\">a star b is always in S</prosody>, it's closed! <break time=\"300ms\"/> On {0, 1, 2}, plain addition jumps outside with 2 plus 2 equals 4, while addition mod 3 stays inside! Got it? Easy!</speak>",
+        "audio_file": "/audio/cse-ch7-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "'Closed' का मतलब है कि आप कभी भी set S से बाहर नहीं गिरते! S में से कोई भी दो elements a और b उठाओ और उन्हें * से जोड़ो: अगर जवाब हमेशा S के अंदर ही आता है, तो वह operation S पर closed है।",
+        "missing_basics": [
+          {
+            "term": "Closure vs Commutative vs Identity",
+            "explanation": "Closed: S के अंदर रहना। Commutative: a*b = b*a. Identity: a*e = e*a = a."
+          }
+        ],
+        "real_life_example": "घड़ी का हिसाब (mod 12) {0..11} पर closed है: कोई भी दो घंटे mod 12 जोड़ने पर जवाब {0..11} में ही आता है। {0, 1, 2} पर सीधा जोड़ closed नहीं है क्योंकि 2 + 2 = 4 set से बाहर चला जाता है!",
+        "funny_example": "Closure एक बाड़ लगे खेल के मैदान S जैसा है: जब तक हर a * b बाड़ के अंदर रहता है, वह closed है! बाड़ के बाहर कूदे (जैसे 2 + 2 = 4) तो closure टूट गया!",
+        "exam_answer": "सही विकल्प: b) a * b in S for all a, b in S\n\nव्याख्या:\n- S पर एक binary operation * का मतलब S x S -> S है, यानी हर ordered pair (a, b) के लिए नतीजा a * b भी S में ही होना चाहिए (closure property)।\n- Option a) commutativity बताता है; c) identity; d) invertibility.",
+        "key_points": [
+          "Closure: हर a, b in S के लिए a * b भी S के अंदर रहे।",
+          "उदाहरण: + mod 3 {0, 1, 2} पर closed है; साधारण + {0, 1, 2} पर closed नहीं है।",
+          "a * b = b * a commutativity है, closure नहीं।"
+        ],
+        "game_explanations": {
+          "g1": "एक भी counterexample (2 - 5 = -3) जो set के बाहर हो, closure तोड़ देता है!",
+          "g2": "हर property एक अलग algebraic नियम चेक करती है।",
+          "g3": "सही! (a + b) mod 3 हमेशा 0, 1, या 2 ही देता है।"
+        },
+        "voice_script": "चलो समझते हैं कि किसी binary operation के 'closed' होने का क्या मतलब है। देखो, set S को एक चारदीवारी वाला मैदान मानो। मैदान के अंदर से कोई भी दो नंबर a और b उठाओ और उन पर operation * लगाओ। अगर जवाब हमेशा उसी चारदीवारी के अंदर आता है, तो वह closed है! जैसे {0, 1, 2} पर सीधा जोड़ closed नहीं है क्योंकि 2 + 2 = 4 बाहर चला जाता है। लेकिन mod 3 वाला जोड़ हमेशा 0, 1, या 2 ही देगा—मतलब पक्का closed! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>चलो समझते हैं कि किसी binary operation के <prosody rate=\"92%\">closed</prosody> होने का क्या मतलब है। <break time=\"300ms\"/> set S को एक चारदीवारी वाला मैदान मानो। अंदर से कोई भी दो नंबर a और b उठाओ। <break time=\"300ms\"/> अगर <prosody rate=\"92%\">a star b हमेशा S के अंदर</prosody> आता है, तो वह closed है! जैसे {0, 1, 2} पर mod 3 वाला जोड़ हमेशा 0, 1, या 2 ही देगा। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch7-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "'Closed' ka matlab hai aap kabhi set S ke bahar nahi girte! S mein se koi bhi do elements a aur b uthao aur unhein * se combine karo: agar answer HAMESHA S ke andar hi aata hai, toh operation S par closed hai.",
+        "missing_basics": [
+          {
+            "term": "Closure vs Commutative vs Identity",
+            "explanation": "Closed: S ke andar rehna. Commutative: a*b = b*a. Identity: a*e = e*a = a."
+          }
+        ],
+        "real_life_example": "Clock arithmetic (mod 12) {0..11} par closed hai: koi bhi do hours mod 12 add karne par answer {0..11} mein hi aata hai. {0, 1, 2} par plain addition closed NAHI hai kyunki 2 + 2 = 4 bahar chala jata hai!",
+        "funny_example": "Closure ek fenced playground S jaisa hai: jab tak har a * b fence ke andar rehta hai, wo closed hai! Fence ke bahar koode (jaise 2 + 2 = 4) toh closure toot gaya!",
+        "exam_answer": "Correct Option: b) a * b in S for all a, b in S\n\nExplanation:\n- S par binary operation * ek mapping S x S -> S hai, yaani har (a, b) ke liye result a * b bhi S mein hona chahiye (closure property).\n- Option a) commutativity; c) identity; d) invertibility define karta hai.",
+        "key_points": [
+          "Closure: har a, b in S ke liye a * b S ke andar rehna chahiye.",
+          "Example: + mod 3 {0, 1, 2} par closed hai; ordinary + closed NAHI hai.",
+          "a * b = b * a commutativity hai, closure nahi."
+        ],
+        "game_explanations": {
+          "g1": "Ek counterexample (2 - 5 = -3) jo set ke bahar hai, closure break kar deta hai!",
+          "g2": "Har property ek alag algebraic rule test karti hai.",
+          "g3": "True! (a + b) mod 3 hamesha 0, 1, ya 2 hi deta hai."
+        },
+        "voice_script": "Dekho, binary operation ka 'closed' hona bilkul simple hai. Set S ko ek fenced playground samjho. S ke andar se koi bhi do elements a aur b uthao aur * lagao. Agar result HAMESHA fence ke andar hi aaye, toh operation closed hai! {0, 1, 2} par normal addition closed nahi hai kyunki 2 + 2 = 4 bahar chala gaya. Par addition mod 3 hamesha 0, 1, ya 2 dega—100% closed! Samajh aaya? Easy!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> binary operation ka <prosody rate=\"92%\">closed</prosody> hona bilkul simple hai. Set S ko ek fenced playground samjho. <break time=\"300ms\"/> Agar <prosody rate=\"92%\">a star b hamesha S ke andar</prosody> aaye, toh operation closed hai! {0, 1, 2} par addition mod 3 hamesha 0, 1, ya 2 dega—100% closed! Samajh aaya? Easy!</speak>",
+        "audio_file": "/audio/cse-ch7-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch7-q2",
@@ -70,7 +156,10 @@
     "topic": "Counting Binary Operations on a 2-Element Set",
     "order": 2,
     "marks": null,
-    "prerequisites": ["cse-ch6-q1", "cse-ch7-q1"],
+    "prerequisites": [
+      "cse-ch6-q1",
+      "cse-ch7-q1"
+    ],
     "question": "How many different binary operations can be defined on a set with exactly 2 elements?\na) 4\nb) 8\nc) 16\nd) 32",
     "simple_explanation": "A binary operation on a 2-element set S has a 2x2 table with 4 cells: (a,a), (a,b), (b,a), (b,b). To stay closed in S, each of those 4 cells has 2 choices! Total ways to fill the 4 cells = 2 x 2 x 2 x 2 = 2^4 = 16!",
     "missing_basics": [
@@ -92,7 +181,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "On a set with 2 elements, S x S has _____ ordered pairs.",
-        "acceptable_answers": ["4", "four"],
+        "acceptable_answers": [
+          "4",
+          "four"
+        ],
         "hint": "2 x 2 = ?",
         "explanation": "|S x S| = 2 x 2 = 4 pairs."
       },
@@ -100,7 +192,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "In general, how many binary operations exist on a set of n elements?",
-        "options": ["n^2", "2^n", "n^(n^2)", "n!"],
+        "options": [
+          "n^2",
+          "2^n",
+          "n^(n^2)",
+          "n!"
+        ],
         "answer_index": 2,
         "explanation": "n^2 pairs with n choices each gives n^(n^2)."
       },
@@ -115,7 +212,84 @@
     "video_file": "",
     "video_title": "Why 2 Elements Give 16 Binary Operations",
     "video_duration_seconds": 35,
-    "video_script": "Visual: 2x2 operation table with 4 empty boxes; each box flips between 2 choices, multiplying 2*2*2*2 = 16.\nVoiceover: How many binary operations fit on a 2-element set? Build its operation table! Two inputs mean 2 times 2 = 4 slots in the table. Each slot can pick either of the 2 elements to stay closed. That's 2 times 2 times 2 times 2—2 to the power 4 = 16! That's literally why there are 16 two-input boolean logic gates!"
+    "video_script": "Visual: 2x2 operation table with 4 empty boxes; each box flips between 2 choices, multiplying 2*2*2*2 = 16.\nVoiceover: How many binary operations fit on a 2-element set? Build its operation table! Two inputs mean 2 times 2 = 4 slots in the table. Each slot can pick either of the 2 elements to stay closed. That's 2 times 2 times 2 times 2—2 to the power 4 = 16! That's literally why there are 16 two-input boolean logic gates!",
+    "languages": {
+      "en": {
+        "simple_explanation": "A binary operation on a 2-element set S has a 2x2 table with 4 cells: (a,a), (a,b), (b,a), (b,b). To stay closed in S, each of those 4 cells has 2 choices! Total ways to fill the 4 cells = 2 x 2 x 2 x 2 = 2^4 = 16!",
+        "missing_basics": [
+          {
+            "term": "General Count: n^(n^2)",
+            "explanation": "On a set of n elements, there are n^2 ordered pairs, and n choices for each pair's output -> n^(n^2) binary operations."
+          }
+        ],
+        "real_life_example": "In digital logic, there are 2^4 = 16 possible 2-input boolean gates (AND, OR, XOR, NAND, etc.) on the 2-element set {0, 1}!",
+        "funny_example": "Why are there 16 two-input logic gates on {0, 1}? Because the truth table has 4 rows and each row picks 0 or 1: 2^4 = 16!",
+        "exam_answer": "Correct Option: c) 16\n\nWorking:\n- Let |S| = n = 2.\n- Number of ordered pairs in S x S = 2 x 2 = 4.\n- For each of the 4 pairs, there are 2 possible outputs in S.\n- Total binary operations = 2^(2^2) = 2^4 = 16.\n- In general, on an n-element set, there are n^(n^2) binary operations.",
+        "key_points": [
+          "A binary operation is a function S x S -> S.",
+          "A 2-element set has 2 x 2 = 4 input pairs, each with 2 output choices.",
+          "Total = 2^4 = 16 (general formula: n^(n^2))."
+        ],
+        "game_explanations": {
+          "g1": "|S x S| = 2 x 2 = 4 pairs.",
+          "g2": "n^2 pairs with n choices each gives n^(n^2).",
+          "g3": "True! Each truth table fills 4 output bits."
+        },
+        "voice_script": "Let's see how many binary operations you can build on a 2-element set. Think of its 2-by-2 operation table—it has 4 empty slots: (a, a), (a, b), (b, a), and (b, b). To keep the operation closed, each of those 4 slots can pick either of the 2 elements. So you have 2 choices, times 2, times 2, times 2—that's 2 to the power 4, which equals 16! That's actually why there are 16 two-input boolean logic gates. Got it? Neat!",
+        "ssml": "<speak>Let's see how many binary operations you can build on a 2-element set. <break time=\"300ms\"/> Its 2-by-2 operation table has <prosody rate=\"92%\">4 empty slots</prosody>. Each slot can pick either of the 2 elements. <break time=\"300ms\"/> So total operations equal 2 times 2 times 2 times 2, or <prosody rate=\"92%\">2 to the 4 equals 16</prosody>! Got it? Neat!</speak>",
+        "audio_file": "/audio/cse-ch7-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "2-element set S पर एक binary operation के लिए 2x2 की टेबल में 4 खाने होते हैं: (a,a), (a,b), (b,a), (b,b)। S में closed रहने के लिए इन चारों खानों में से हर एक के पास 2 विकल्प हैं! तो 4 खानों को भरने के कुल तरीके = 2 x 2 x 2 x 2 = 2^4 = 16!",
+        "missing_basics": [
+          {
+            "term": "General Count: n^(n^2)",
+            "explanation": "n elements वाले set पर n^2 ordered pairs होते हैं, और हर pair के output के लिए n विकल्प -> n^(n^2) binary operations."
+          }
+        ],
+        "real_life_example": "Digital logic में {0, 1} पर कुल 2^4 = 16 दो-input boolean gates (AND, OR, XOR, NAND आदि) संभव हैं!",
+        "funny_example": "{0, 1} पर 16 दो-input logic gates क्यों होते हैं? क्योंकि truth table में 4 rows होती हैं और हर row 0 या 1 चुनती है: 2^4 = 16!",
+        "exam_answer": "सही विकल्प: c) 16\n\nहल:\n- मान लें |S| = n = 2.\n- S x S में ordered pairs की संख्या = 2 x 2 = 4.\n- इन 4 pairs में से हर एक के लिए S में 2 संभावित outputs हैं।\n- कुल binary operations = 2^(2^2) = 2^4 = 16.\n- सामान्य तौर पर, n-element set पर n^(n^2) binary operations होते हैं।",
+        "key_points": [
+          "Binary operation एक function S x S -> S है।",
+          "2-element set में 2 x 2 = 4 input pairs होते हैं, हर एक के पास 2 output choices।",
+          "कुल = 2^4 = 16 (सामान्य सूत्र: n^(n^2))."
+        ],
+        "game_explanations": {
+          "g1": "|S x S| = 2 x 2 = 4 pairs.",
+          "g2": "n^2 pairs और हर एक के लिए n choices से n^(n^2) मिलता है।",
+          "g3": "सही! हर truth table 4 output bits भरती है।"
+        },
+        "voice_script": "देखो, अगर किसी set में सिर्फ 2 elements हों, तो उस पर कितने अलग binary operations बन सकते हैं? इसकी 2x2 की टेबल बनाओ—उसमें कुल 4 खाली खाने होंगे। Closed रहने के लिए हर खाने में आप उन 2 में से कोई भी element भर सकते हो। यानी 2 गुना 2 गुना 2 गुना 2, बराबर 2^4 = 16! यही वजह है कि digital logic में 16 तरह के 2-input gates होते हैं। समझ आया? बहुत अच्छा!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> अगर किसी set में सिर्फ 2 elements हों, तो उस पर कितने binary operations बन सकते हैं? <break time=\"300ms\"/> इसकी 2x2 की टेबल में <prosody rate=\"92%\">4 खाली खाने</prosody> होंगे, और हर खाने में 2 विकल्प हैं। तो कुल तरीके हुए 2 गुना 2 गुना 2 गुना 2, यानी <prosody rate=\"92%\">16</prosody>! समझ आया? बहुत अच्छा!</speak>",
+        "audio_file": "/audio/cse-ch7-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "2-element set S par binary operation ki 2x2 table mein 4 cells hote hain: (a,a), (a,b), (b,a), (b,b). S mein closed rehne ke liye har cell ke paas 2 choices hain! Total ways = 2 x 2 x 2 x 2 = 2^4 = 16!",
+        "missing_basics": [
+          {
+            "term": "General Count: n^(n^2)",
+            "explanation": "n elements ke set par n^2 ordered pairs hote hain, aur har pair ke output ke liye n choices -> n^(n^2) binary operations."
+          }
+        ],
+        "real_life_example": "Digital logic mein {0, 1} par 2^4 = 16 possible 2-input boolean gates (AND, OR, XOR, NAND, etc.) hote hain!",
+        "funny_example": "{0, 1} par 16 two-input logic gates kyun hote hain? Kyunki truth table mein 4 rows hoti hain aur har row 0 ya 1 pick karti hai: 2^4 = 16!",
+        "exam_answer": "Correct Option: c) 16\n\nWorking:\n- Let |S| = n = 2.\n- Number of ordered pairs in S x S = 2 x 2 = 4.\n- Har 4 pairs ke liye S mein 2 possible outputs hain.\n- Total binary operations = 2^(2^2) = 2^4 = 16.\n- General formula: n^(n^2).",
+        "key_points": [
+          "Binary operation ek function S x S -> S hai.",
+          "2-element set mein 2 x 2 = 4 input pairs hote hain, har ek ke 2 output choices.",
+          "Total = 2^4 = 16 (general formula: n^(n^2))."
+        ],
+        "game_explanations": {
+          "g1": "|S x S| = 2 x 2 = 4 pairs.",
+          "g2": "n^2 pairs with n choices each gives n^(n^2).",
+          "g3": "True! Har truth table 4 output bits fill karti hai."
+        },
+        "voice_script": "Dekho, 2-element set par kitne binary operations ban sakte hain? Iski 2x2 table banao—usmein 4 empty slots honge. Closed rehne ke liye har slot mein 2 choices hain. Toh total ways hue 2 x 2 x 2 x 2, yaani 2^4 = 16! Isiliye digital logic mein 16 two-input boolean gates hote hain. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> 2-element set par kitne binary operations ban sakte hain? <break time=\"300ms\"/> Iski 2x2 table mein <prosody rate=\"92%\">4 empty slots</prosody> honge, aur har slot mein 2 choices hain. Toh total ways hue 2 into 2 into 2 into 2, yaani <prosody rate=\"92%\">16</prosody>! Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/cse-ch7-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch7-q3",
@@ -125,7 +299,9 @@
     "topic": "Testing Closure, Commutativity, Associativity & Identity on Z",
     "order": 3,
     "marks": null,
-    "prerequisites": ["cse-ch7-q1"],
+    "prerequisites": [
+      "cse-ch7-q1"
+    ],
     "question": "An operation on the integers Z is defined by a * b = ab + 1. Test whether it is (i) closed on Z, (ii) commutative, (iii) associative, and (iv) has a two-sided identity element in Z. Give a counterexample wherever a property fails.",
     "simple_explanation": "Test each rule cleanly! Closed? Yes, integer x integer + 1 is always an integer. Commutative? Yes, ab + 1 = ba + 1. Associative? Watch out: (1*2)*3 = 3*3 = 10, while 1*(2*3) = 1*7 = 8—NOT equal! Identity? We'd need ae + 1 = a for ALL integers, which fails at a = 0 (0*e + 1 = 1 != 0)!",
     "missing_basics": [
@@ -147,7 +323,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "For a * b = ab + 1, what is (1 * 2) * 3? _____",
-        "acceptable_answers": ["10", "ten"],
+        "acceptable_answers": [
+          "10",
+          "ten"
+        ],
         "hint": "First 1*2 = 3, then 3*3 = ?",
         "explanation": "1*2 = 3, then 3*3 = 9 + 1 = 10."
       },
@@ -155,7 +334,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "For a * b = ab + 1, what is 1 * (2 * 3)? _____",
-        "acceptable_answers": ["8", "eight"],
+        "acceptable_answers": [
+          "8",
+          "eight"
+        ],
         "hint": "First 2*3 = 7, then 1*7 = ?",
         "explanation": "2*3 = 7, then 1*7 = 7 + 1 = 8."
       },
@@ -170,7 +352,84 @@
     "video_file": "",
     "video_title": "Testing a*b = ab + 1 for All 4 Properties",
     "video_duration_seconds": 50,
-    "video_script": "Visual: 4 checkboxes: Closed (check), Commutative (check), Associative (X: 10 != 8), Identity (X: 0*e+1 = 1 != 0).\nVoiceover: Let's test a * b = ab + 1 on integers! One: closed? Integer times integer plus 1 is an integer—yes! Two: commutative? ab + 1 equals ba + 1—yes! Three: associative? Plug 1, 2, 3! Left-first: (1*2)*3 = 3*3 = 10. Right-first: 1*(2*3) = 1*7 = 8. 10 isn't 8—fails! Four: identity? We need ae + 1 = a for ALL integers. Try a = 0: 1 = 0, impossible! No identity!"
+    "video_script": "Visual: 4 checkboxes: Closed (check), Commutative (check), Associative (X: 10 != 8), Identity (X: 0*e+1 = 1 != 0).\nVoiceover: Let's test a * b = ab + 1 on integers! One: closed? Integer times integer plus 1 is an integer—yes! Two: commutative? ab + 1 equals ba + 1—yes! Three: associative? Plug 1, 2, 3! Left-first: (1*2)*3 = 3*3 = 10. Right-first: 1*(2*3) = 1*7 = 8. 10 isn't 8—fails! Four: identity? We need ae + 1 = a for ALL integers. Try a = 0: 1 = 0, impossible! No identity!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Test each rule cleanly! Closed? Yes, integer x integer + 1 is always an integer. Commutative? Yes, ab + 1 = ba + 1. Associative? Watch out: (1*2)*3 = 3*3 = 10, while 1*(2*3) = 1*7 = 8—NOT equal! Identity? We'd need ae + 1 = a for ALL integers, which fails at a = 0 (0*e + 1 = 1 != 0)!",
+        "missing_basics": [
+          {
+            "term": "Two-Sided Identity Element e",
+            "explanation": "A SINGLE fixed element e in the set such that a * e = e * a = a for EVERY a in the set (e cannot depend on a!)."
+          }
+        ],
+        "real_life_example": "Testing algebraic properties like associativity tells compilers and parallel databases whether operations can safely be re-grouped across threads.",
+        "funny_example": "Watch out when solving ae + 1 = a: even if someone tries e = (a - 1)/a, an identity element isn't allowed to change outfits for every a—and at a = 0 you'd divide by zero!",
+        "exam_answer": "For a * b = ab + 1 on Z:\n\n(i) Closed on Z: YES.\n    If a, b in Z, then ab is an integer and ab + 1 is an integer.\n\n(ii) Commutative: YES.\n     a * b = ab + 1 = ba + 1 = b * a for all a, b in Z.\n\n(iii) Associative: NO.\n      Counterexample (a = 1, b = 2, c = 3):\n      (1 * 2) * 3 = (1(2) + 1) * 3 = 3 * 3 = 3(3) + 1 = 10.\n      1 * (2 * 3) = 1 * (2(3) + 1) = 1 * 7 = 1(7) + 1 = 8.\n      Since 10 != 8, * is NOT associative.\n\n(iv) Identity element in Z: NO.\n     An identity e must satisfy a * e = a => ae + 1 = a for all a in Z.\n     Counterexample: for a = 0, 0(e) + 1 = 1 != 0 (and for a = 2, 2e + 1 = 2 gives e = 1/2 not in Z).\n     Hence no identity exists in Z.",
+        "key_points": [
+          "Closed & Commutative: both YES on Z.",
+          "Associative: NO — counterexample (1 * 2) * 3 = 10 != 1 * (2 * 3) = 8.",
+          "Identity: NO — ae + 1 = a fails for a = 0 (1 != 0) and gives 1/2 not in Z for a = 2."
+        ],
+        "game_explanations": {
+          "g1": "1*2 = 3, then 3*3 = 9 + 1 = 10.",
+          "g2": "2*3 = 7, then 1*7 = 7 + 1 = 8.",
+          "g3": "True! Since ab = ba, ab + 1 = ba + 1."
+        },
+        "voice_script": "Let's test a star b equals ab + 1 on the integers, one property at a time! First, closed? Integer times integer plus 1 is always an integer—yes! Second, commutative? ab + 1 equals ba + 1—yes! Third, associative? Let's plug in 1, 2, 3. Left-first gives (1*2)*3 = 3*3 = 10. Right-first gives 1*(2*3) = 1*7 = 8. Since 10 isn't 8, associativity fails! Fourth, identity? We'd need ae + 1 = a for ALL integers. Try a = 0: 1 = 0, impossible! So no identity exists. Got it? Clean checklist!",
+        "ssml": "<speak>Let's test a star b equals ab plus 1 on the integers! <break time=\"300ms\"/> Closed? Yes. Commutative? Yes, ab plus 1 equals ba plus 1. <break time=\"300ms\"/> Associative? Try 1, 2, 3: <prosody rate=\"92%\">(1 star 2) star 3 equals 10</prosody>, while <prosody rate=\"92%\">1 star (2 star 3) equals 8</prosody>. Fails! <break time=\"300ms\"/> Identity? Try a equals 0: 0 times e plus 1 equals 1, not 0. Fails! Got it? Clean checklist!</speak>",
+        "audio_file": "/audio/cse-ch7-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "हर नियम को आराम से चेक करो! Closed? हाँ, integer x integer + 1 हमेशा integer होता है। Commutative? हाँ, ab + 1 = ba + 1। Associative? ध्यान दो: (1*2)*3 = 3*3 = 10, जबकि 1*(2*3) = 1*7 = 8—बराबर नहीं! Identity? सभी integers के लिए ae + 1 = a चाहिए, जो a = 0 पर फेल हो जाता है (0*e + 1 = 1 != 0)!",
+        "missing_basics": [
+          {
+            "term": "Two-Sided Identity Element e",
+            "explanation": "Set में एक अकेला fixed element e ऐसा कि हर a के लिए a * e = e * a = a हो (e, a के हिसाब से बदल नहीं सकता!)।"
+          }
+        ],
+        "real_life_example": "Associativity जैसी algebraic properties चेक करने से compilers और parallel databases को पता चलता है कि operations को threads में अलग-अलग ग्रुप किया जा सकता है या नहीं।",
+        "funny_example": "ae + 1 = a हल करते समय सावधान: कोई e = (a - 1)/a लिख भी दे, तो identity हर a के लिए कपड़े नहीं बदल सकती—और a = 0 पर तो zero से divide हो जाएगा!",
+        "exam_answer": "Z पर a * b = ab + 1 के लिए:\n\n(i) Z पर Closed: हाँ।\n    यदि a, b in Z, तो ab एक integer है और ab + 1 भी एक integer है।\n\n(ii) Commutative: हाँ।\n     सभी a, b in Z के लिए a * b = ab + 1 = ba + 1 = b * a.\n\n(iii) Associative: नहीं।\n      Counterexample (a = 1, b = 2, c = 3):\n      (1 * 2) * 3 = (1(2) + 1) * 3 = 3 * 3 = 3(3) + 1 = 10.\n      1 * (2 * 3) = 1 * (2(3) + 1) = 1 * 7 = 1(7) + 1 = 8.\n      चूँकि 10 != 8, * associative नहीं है।\n\n(iv) Z में Identity element: नहीं।\n     Identity e के लिए सभी a in Z पर a * e = a => ae + 1 = a होना चाहिए।\n     Counterexample: a = 0 पर 0(e) + 1 = 1 != 0 (और a = 2 पर 2e + 1 = 2 से e = 1/2 आता है जो Z में नहीं है)।\n     अतः Z में कोई identity नहीं है।",
+        "key_points": [
+          "Closed और Commutative: दोनों Z पर हाँ।",
+          "Associative: नहीं — counterexample (1 * 2) * 3 = 10 != 1 * (2 * 3) = 8.",
+          "Identity: नहीं — ae + 1 = a, a = 0 पर फेल (1 != 0) और a = 2 पर 1/2 देता है जो Z में नहीं है।"
+        ],
+        "game_explanations": {
+          "g1": "1*2 = 3, फिर 3*3 = 9 + 1 = 10.",
+          "g2": "2*3 = 7, फिर 1*7 = 7 + 1 = 8.",
+          "g3": "सही! चूँकि ab = ba, इसलिए ab + 1 = ba + 1."
+        },
+        "voice_script": "चलो integers पर a * b = ab + 1 के चारों नियम चेक करते हैं! पहला, closed? Integer गुना integer plus 1 हमेशा integer ही होगा—हाँ! दूसरा, commutative? ab + 1 और ba + 1 बराबर हैं—हाँ! तीसरा, associative? 1, 2, 3 रखकर देखो। बाईं तरफ से (1*2)*3 = 3*3 = 10। दाईं तरफ से 1*(2*3) = 1*7 = 8। 10 और 8 बराबर नहीं हैं—फेल! चौथा, identity? सभी integers पर ae + 1 = a चाहिए। a = 0 रखो तो 1 = 0 आएगा, जो नामुमकिन है—फेल! समझ आया? बिल्कुल साफ!",
+        "ssml": "<speak>चलो integers पर a star b बराबर ab plus 1 के चारों नियम चेक करते हैं! <break time=\"300ms\"/> Closed? हाँ। Commutative? हाँ। <break time=\"300ms\"/> Associative? 1, 2, 3 रखो: <prosody rate=\"92%\">(1 star 2) star 3 बराबर 10</prosody>, जबकि <prosody rate=\"92%\">1 star (2 star 3) बराबर 8</prosody>। फेल! <break time=\"300ms\"/> Identity? a बराबर 0 पर 1 बराबर 0 आता है, नामुमकिन! फेल! समझ आया? बिल्कुल साफ!</speak>",
+        "audio_file": "/audio/cse-ch7-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Har rule cleanly test karo! Closed? Yes, integer x integer + 1 hamesha integer hota hai. Commutative? Yes, ab + 1 = ba + 1. Associative? Dhyan do: (1*2)*3 = 3*3 = 10, jabki 1*(2*3) = 1*7 = 8—equal NAHI! Identity? Saare integers ke liye ae + 1 = a chahiye, jo a = 0 par fail hota hai (0*e + 1 = 1 != 0)!",
+        "missing_basics": [
+          {
+            "term": "Two-Sided Identity Element e",
+            "explanation": "Set mein ek SINGLE fixed element e jisse har a ke liye a * e = e * a = a ho (e, a par depend nahi kar sakta!)."
+          }
+        ],
+        "real_life_example": "Associativity jaise algebraic properties test karne se compilers aur parallel databases ko pata chalta hai ki operations ko threads mein re-group kar sakte hain ya nahi.",
+        "funny_example": "ae + 1 = a solve karte waqt dhyan rakhna: koi e = (a - 1)/a try bhi kare, par identity element har a ke liye outfit change nahi kar sakta—aur a = 0 par zero se divide hoga!",
+        "exam_answer": "For a * b = ab + 1 on Z:\n\n(i) Closed on Z: YES.\n    a, b in Z => ab + 1 bhi integer hai.\n\n(ii) Commutative: YES.\n     a * b = ab + 1 = ba + 1 = b * a.\n\n(iii) Associative: NO.\n      Counterexample (a = 1, b = 2, c = 3):\n      (1 * 2) * 3 = 3 * 3 = 10.\n      1 * (2 * 3) = 1 * 7 = 8.\n      Kyunki 10 != 8, * associative NAHI hai.\n\n(iv) Identity element in Z: NO.\n     Identity e ke liye ae + 1 = a sab a in Z par true hona chahiye.\n     Counterexample: a = 0 par 1 != 0 (aur a = 2 par e = 1/2 not in Z).\n     So no identity exists in Z.",
+        "key_points": [
+          "Closed & Commutative: dono YES on Z.",
+          "Associative: NO — counterexample (1 * 2) * 3 = 10 != 1 * (2 * 3) = 8.",
+          "Identity: NO — ae + 1 = a, a = 0 par fail (1 != 0) aur a = 2 par 1/2 deta hai jo Z mein nahi."
+        ],
+        "game_explanations": {
+          "g1": "1*2 = 3, phir 3*3 = 9 + 1 = 10.",
+          "g2": "2*3 = 7, phir 1*7 = 7 + 1 = 8.",
+          "g3": "True! Kyunki ab = ba, ab + 1 = ba + 1."
+        },
+        "voice_script": "Dekho, integers par a * b = ab + 1 ke chaar rules test karte hain! Pehla, closed? Integer into integer plus 1 hamesha integer hai—Yes! Doosra, commutative? ab + 1 = ba + 1—Yes! Teesra, associative? 1, 2, 3 daal kar dekho. (1*2)*3 = 3*3 = 10, par 1*(2*3) = 1*7 = 8. 10 != 8, fail! Chautha, identity? ae + 1 = a sab integers par chahiye. a = 0 daalo: 1 = 0, impossible! Fail! Samajh aaya? Solid!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> integers par a star b equals ab plus 1 ke chaar rules test karte hain! Closed? Yes. Commutative? Yes. <break time=\"300ms\"/> Associative? 1, 2, 3 daalo: <prosody rate=\"92%\">(1 star 2) star 3 = 10</prosody>, par <prosody rate=\"92%\">1 star (2 star 3) = 8</prosody>. Fail! <break time=\"300ms\"/> Identity? a = 0 par 1 = 0, impossible! Fail! Samajh aaya? Solid!</speak>",
+        "audio_file": "/audio/cse-ch7-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch7-q4",
@@ -180,7 +439,9 @@
     "topic": "Cayley Table, Identity & Inverses for Addition Modulo 4",
     "order": 4,
     "marks": null,
-    "prerequisites": ["cse-ch7-q1"],
+    "prerequisites": [
+      "cse-ch7-q1"
+    ],
     "question": "On the set S = {0, 1, 2, 3}, consider addition modulo 4, written a (+) b = (a + b) mod 4.\n(a) Write out the 4x4 Cayley (operation) table.\n(b) Identify the identity element.\n(c) Find the inverse of each element of S.",
     "simple_explanation": "Addition mod 4 is just clock math on a 4-hour clock {0, 1, 2, 3}! Anything hitting 4 wraps back to 0, 5 wraps to 1, 6 to 2. Look for the row that repeats the header [0, 1, 2, 3] unchanged—that's 0, your identity! And an element's inverse is whatever brings it back to 0: 1+3=0, 2+2=0, 3+1=0!",
     "missing_basics": [
@@ -203,10 +464,22 @@
         "type": "match",
         "prompt": "Match each element in {0, 1, 2, 3} to its inverse under (+ mod 4)",
         "pairs": [
-          { "left": "0", "right": "0" },
-          { "left": "1", "right": "3" },
-          { "left": "2", "right": "2" },
-          { "left": "3", "right": "1" }
+          {
+            "left": "0",
+            "right": "0"
+          },
+          {
+            "left": "1",
+            "right": "3"
+          },
+          {
+            "left": "2",
+            "right": "2"
+          },
+          {
+            "left": "3",
+            "right": "1"
+          }
         ],
         "explanation": "Every pair sums to 0 or 4, which is 0 mod 4."
       },
@@ -214,7 +487,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "In addition modulo 4, (3 + 3) mod 4 = _____.",
-        "acceptable_answers": ["2", "two"],
+        "acceptable_answers": [
+          "2",
+          "two"
+        ],
         "hint": "6 divided by 4 leaves remainder...",
         "explanation": "6 mod 4 = 2."
       },
@@ -229,7 +505,84 @@
     "video_file": "",
     "video_title": "4-Hour Clock Math: Cayley Table & Inverses",
     "video_duration_seconds": 45,
-    "video_script": "Visual: 4-hour clock {0, 1, 2, 3} fills the 4x4 Cayley table; row 0 highlights identity 0, then 0s in every row highlight inverse pairs.\nVoiceover: Addition mod 4 is just a 4-hour clock! Fill the 4x4 table by taking remainders after dividing by 4. Which element leaves everything unchanged? Look at row 0: [0, 1, 2, 3]—so identity is 0! Now find each inverse by spotting 0 in each row: 0 pairs with 0, 1 pairs with 3, 2 pairs with itself (2+2=4 -> 0), and 3 pairs with 1!"
+    "video_script": "Visual: 4-hour clock {0, 1, 2, 3} fills the 4x4 Cayley table; row 0 highlights identity 0, then 0s in every row highlight inverse pairs.\nVoiceover: Addition mod 4 is just a 4-hour clock! Fill the 4x4 table by taking remainders after dividing by 4. Which element leaves everything unchanged? Look at row 0: [0, 1, 2, 3]—so identity is 0! Now find each inverse by spotting 0 in each row: 0 pairs with 0, 1 pairs with 3, 2 pairs with itself (2+2=4 -> 0), and 3 pairs with 1!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Addition mod 4 is just clock math on a 4-hour clock {0, 1, 2, 3}! Anything hitting 4 wraps back to 0, 5 wraps to 1, 6 to 2. Look for the row that repeats the header [0, 1, 2, 3] unchanged—that's 0, your identity! And an element's inverse is whatever brings it back to 0: 1+3=0, 2+2=0, 3+1=0!",
+        "missing_basics": [
+          {
+            "term": "Reading Identity & Inverses from a Cayley Table",
+            "explanation": "Identity e has row e matching the top header exactly. Element a's inverse is the partner b where entry (a, b) equals e."
+          }
+        ],
+        "real_life_example": "Modular arithmetic powers cryptography, circular buffers in operating systems, and hash tables.",
+        "funny_example": "On a 4-hour clock, 2 + 2 = 0 (2 is its own inverse!), while 1 and 3 are best buddies that cancel each other back to 0!",
+        "exam_answer": "(a) 4x4 Cayley Table for (a + b) mod 4:\n  + | 0  1  2  3\n  --+-----------\n  0 | 0  1  2  3\n  1 | 1  2  3  0\n  2 | 2  3  0  1\n  3 | 3  0  1  2\n\n(b) Identity element:\n    e = 0 (since a (+) 0 = 0 (+) a = a for all a in S).\n\n(c) Inverses (a (+) a^-1 = 0):\n    - 0^-1 = 0 (0 + 0 = 0 mod 4)\n    - 1^-1 = 3 (1 + 3 = 4 = 0 mod 4)\n    - 2^-1 = 2 (2 + 2 = 4 = 0 mod 4)\n    - 3^-1 = 1 (3 + 1 = 4 = 0 mod 4)",
+        "key_points": [
+          "Cayley table row 0 matches the header [0, 1, 2, 3], so identity e = 0.",
+          "Find where 0 sits in each row to read off inverses.",
+          "Inverses in Z_4: 0^-1 = 0, 1^-1 = 3, 2^-1 = 2, 3^-1 = 1."
+        ],
+        "game_explanations": {
+          "g1": "Every pair sums to 0 or 4, which is 0 mod 4.",
+          "g2": "6 mod 4 = 2.",
+          "g3": "True! (2 + 2) mod 4 = 0 (the identity)."
+        },
+        "voice_script": "Let's see how addition modulo 4 works—just picture a tiny 4-hour clock with numbers 0, 1, 2, 3! Whenever a sum hits 4, it wraps back to 0; 5 wraps to 1, 6 wraps to 2. Fill out the 4-by-4 Cayley table that way. Now, how do you spot the identity? Look for the row that copies the top header [0, 1, 2, 3] unchanged—that's row 0, so e equals 0! To find each element's inverse, just spot where 0 sits in its row: 0 pairs with 0, 1 pairs with 3, 2 pairs with itself, and 3 pairs with 1. Got it? Clockwork!",
+        "ssml": "<speak>Let's see how <prosody rate=\"92%\">addition modulo 4</prosody> works—just picture a 4-hour clock with 0, 1, 2, 3! <break time=\"300ms\"/> In the 4-by-4 Cayley table, row 0 matches the header unchanged, so <prosody rate=\"92%\">identity e equals 0</prosody>. <break time=\"300ms\"/> To find inverses, spot the 0 in each row: 0 pairs with 0, 1 with 3, 2 with 2, and 3 with 1. Got it? Clockwork!</speak>",
+        "audio_file": "/audio/cse-ch7-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Addition mod 4 बस एक 4-घंटे की घड़ी {0, 1, 2, 3} जैसा हिसाब है! 4 पर पहुँचते ही वापस 0 आ जाता है, 5 पर 1, 6 पर 2। वह row देखो जो ऊपर के header [0, 1, 2, 3] को बिना बदले दोहराती है—वह 0 है, आपकी identity! और किसी element का inverse वह साथी है जो उसे वापस 0 पर ला दे: 1+3=0, 2+2=0, 3+1=0!",
+        "missing_basics": [
+          {
+            "term": "Reading Identity & Inverses from a Cayley Table",
+            "explanation": "Identity e की row ऊपर के header से बिल्कुल मेल खाती है। Element a का inverse वह b है जहाँ (a, b) पर e लिखा हो।"
+          }
+        ],
+        "real_life_example": "Modular arithmetic cryptography, operating systems के circular buffers, और hash tables की रीढ़ है।",
+        "funny_example": "4-घंटे की घड़ी में 2 + 2 = 0 (2 खुद अपना inverse है!), जबकि 1 और 3 पक्के दोस्त हैं जो मिलकर 0 बन जाते हैं!",
+        "exam_answer": "(a) (a + b) mod 4 के लिए 4x4 Cayley Table:\n  + | 0  1  2  3\n  --+-----------\n  0 | 0  1  2  3\n  1 | 1  2  3  0\n  2 | 2  3  0  1\n  3 | 3  0  1  2\n\n(b) Identity element:\n    e = 0 (क्योंकि सभी a in S के लिए a (+) 0 = 0 (+) a = a).\n\n(c) Inverses (a (+) a^-1 = 0):\n    - 0^-1 = 0 (0 + 0 = 0 mod 4)\n    - 1^-1 = 3 (1 + 3 = 4 = 0 mod 4)\n    - 2^-1 = 2 (2 + 2 = 4 = 0 mod 4)\n    - 3^-1 = 1 (3 + 1 = 4 = 0 mod 4)",
+        "key_points": [
+          "Cayley table की row 0 header [0, 1, 2, 3] से मेल खाती है, इसलिए identity e = 0.",
+          "Inverses देखने के लिए हर row में 0 ढूंढो।",
+          "Z_4 में inverses: 0^-1 = 0, 1^-1 = 3, 2^-1 = 2, 3^-1 = 1."
+        ],
+        "game_explanations": {
+          "g1": "हर जोड़ी का जोड़ 0 या 4 है, जो mod 4 में 0 होता है।",
+          "g2": "6 mod 4 = 2.",
+          "g3": "सही! (2 + 2) mod 4 = 0 (identity)."
+        },
+        "voice_script": "देखो, addition mod 4 को एक 4-घंटे की घड़ी समझो जिस पर 0, 1, 2, 3 लिखा है! जैसे ही जोड़ 4 पर पहुँचता है, वापस 0 हो जाता है; 5 मतलब 1, 6 मतलब 2। अब 4x4 की Cayley table में identity कैसे देखें? जिस row में ऊपर वाला [0, 1, 2, 3] बिना बदले दिख जाए, वही identity है—यानी 0! और inverse निकालने के लिए हर row में 0 ढूंढो: 0 का साथी 0, 1 का 3, 2 का खुद 2, और 3 का 1। समझ आया? बिल्कुल घड़ी जैसा!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">addition mod 4</prosody> को एक 4-घंटे की घड़ी समझो! <break time=\"300ms\"/> Cayley table में row 0 बिना बदले header जैसी है, तो <prosody rate=\"92%\">identity e बराबर 0</prosody>। <break time=\"300ms\"/> Inverse के लिए हर row में 0 ढूंढो: 0 का 0, 1 का 3, 2 का 2, और 3 का 1। समझ आया? बिल्कुल घड़ी जैसा!</speak>",
+        "audio_file": "/audio/cse-ch7-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Addition mod 4 bas 4-hour clock {0, 1, 2, 3} par clock math hai! 4 hit karte hi 0 par wrap hota hai, 5 par 1, 6 par 2. Wo row dekho jo header [0, 1, 2, 3] ko unchanged repeat karti hai—wo 0 hai, aapki identity! Aur inverse wo partner hai jo 0 par wapas le aaye: 1+3=0, 2+2=0, 3+1=0!",
+        "missing_basics": [
+          {
+            "term": "Reading Identity & Inverses from a Cayley Table",
+            "explanation": "Identity e ki row top header se exact match karti hai. Element a ka inverse wo b hai jahan entry (a, b) = e ho."
+          }
+        ],
+        "real_life_example": "Modular arithmetic cryptography, OS ke circular buffers, aur hash tables ko power karta hai.",
+        "funny_example": "4-hour clock par 2 + 2 = 0 (2 khud apna inverse hai!), jabki 1 aur 3 best buddies hain jo milkar 0 ho jaate hain!",
+        "exam_answer": "(a) 4x4 Cayley Table for (a + b) mod 4:\n  + | 0  1  2  3\n  --+-----------\n  0 | 0  1  2  3\n  1 | 1  2  3  0\n  2 | 2  3  0  1\n  3 | 3  0  1  2\n\n(b) Identity element:\n    e = 0.\n\n(c) Inverses (a (+) a^-1 = 0):\n    - 0^-1 = 0, 1^-1 = 3, 2^-1 = 2, 3^-1 = 1.",
+        "key_points": [
+          "Cayley table row 0 header [0, 1, 2, 3] se match karti hai, toh identity e = 0.",
+          "Inverses padhne ke liye har row mein 0 dhoondho.",
+          "Inverses in Z_4: 0^-1 = 0, 1^-1 = 3, 2^-1 = 2, 3^-1 = 1."
+        ],
+        "game_explanations": {
+          "g1": "Har pair ka sum 0 ya 4 hai, jo 0 mod 4 hota hai.",
+          "g2": "6 mod 4 = 2.",
+          "g3": "True! (2 + 2) mod 4 = 0 (identity)."
+        },
+        "voice_script": "Dekho, addition mod 4 ek 4-hour clock jaisa hai: {0, 1, 2, 3}! 4 par pahunchte hi 0 par wrap hota hai. 4x4 Cayley table mein row 0 top header [0, 1, 2, 3] ko exact repeat karti hai, toh identity e = 0! Ab inverse nikalne ke liye har row mein 0 dhoondho: 0 ka inverse 0, 1 ka 3, 2 ka khud 2, aur 3 ka 1. Samajh aaya? Clockwork!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">addition mod 4</prosody> ek 4-hour clock jaisa hai! <break time=\"300ms\"/> Cayley table mein row 0 header ko repeat karti hai, toh <prosody rate=\"92%\">identity e = 0</prosody>. <break time=\"300ms\"/> Inverse ke liye har row mein 0 dhoondho: 0 ka 0, 1 ka 3, 2 ka 2, aur 3 ka 1. Samajh aaya? Clockwork!</speak>",
+        "audio_file": "/audio/cse-ch7-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch7-q5",
@@ -281,7 +634,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "In a function f: A -> B, A is called the _____ and B is called the codomain.",
-        "acceptable_answers": ["domain"],
+        "acceptable_answers": [
+          "domain"
+        ],
         "hint": "Set of all inputs.",
         "explanation": "A is the domain of f."
       }
@@ -289,7 +644,84 @@
     "video_file": "",
     "video_title": "2 Golden Rules for Valid Functions",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Arrow diagrams test options a (1 splits -> X), b (3 has no arrow -> X), d (backwards -> X), c (1->a, 2->a, 3->b -> Check!).\nVoiceover: What makes a set of pairs a valid function from A={1,2,3} to B={a,b}? Two rules for every input in A: no skipping, and no splitting! Option a splits 1 to both a and b—out! Option b skips 3—out! Option d goes backwards from B to A—out! Option c maps 1->a, 2->a, 3->b. Two inputs sharing 'a' is totally fine!"
+    "video_script": "Visual: Arrow diagrams test options a (1 splits -> X), b (3 has no arrow -> X), d (backwards -> X), c (1->a, 2->a, 3->b -> Check!).\nVoiceover: What makes a set of pairs a valid function from A={1,2,3} to B={a,b}? Two rules for every input in A: no skipping, and no splitting! Option a splits 1 to both a and b—out! Option b skips 3—out! Option d goes backwards from B to A—out! Option c maps 1->a, 2->a, 3->b. Two inputs sharing 'a' is totally fine!",
+    "languages": {
+      "en": {
+        "simple_explanation": "A valid function from A to B must follow TWO strict rules for EVERY input in A: (1) every element of A must appear as an input (no lazy inputs skipped!), and (2) each input in A gets ONLY ONE output in B (no splitting in two!). Option c) hits 1, 2, and 3 once each and maps into B!",
+        "missing_basics": [
+          {
+            "term": "Two Rules of a Function f: A -> B",
+            "explanation": "Every a in A has (1) at least one output and (2) at most one output in B. Two different inputs CAN share the same output!"
+          }
+        ],
+        "real_life_example": "A student roll-number lookup must assign EVERY roll number to ONE student name—missing a roll number or giving one roll number two names breaks the function.",
+        "funny_example": "Think of A as people and B as seats: in option a), person 1 tries sitting in TWO seats at once—impossible! In option b), person 3 is left standing—illegal! Option c) lets 1 and 2 share seat 'a'—sharing outputs IS totally fine for functions!",
+        "exam_answer": "Correct Option: c) {(1, a), (2, a), (3, b)}\n\nWhy each other option fails:\n- a) Fails uniqueness: input 1 maps to two outputs (a and b).\n- b) Fails total domain coverage: input 3 in A has no output.\n- d) Wrong direction: maps from B to A instead of A to B.\n- c) Every element of A = {1, 2, 3} appears once with a valid output in B = {a, b}.",
+        "key_points": [
+          "Every element of domain A must appear as the first coordinate EXACTLY ONCE.",
+          "One input CANNOT map to two different outputs (rules out a).",
+          "Two different inputs CAN map to the same output (so c is valid!)."
+        ],
+        "game_explanations": {
+          "g1": "Every element of domain A must have an assigned output.",
+          "g2": "True! In {(1, a), (2, a), (3, b)}, both 1 and 2 map to 'a', which is completely valid.",
+          "g3": "A is the domain of f."
+        },
+        "voice_script": "Let's see the two golden rules that make a valid function from A = {1, 2, 3} to B = {a, b}. Rule 1: no skipping—every input in A must have an output. Rule 2: no splitting—one input cannot point to two different outputs. Now check the options: option a splits 1 to both a and b, so it's out! Option b skips 3 completely, out! Option d goes backwards from B to A, out! That leaves option c: {(1, a), (2, a), (3, b)}. Two inputs sharing output 'a' is totally legal! Got it? Solid!",
+        "ssml": "<speak>Let's see the two golden rules for a <prosody rate=\"92%\">valid function</prosody> from A to B. <break time=\"300ms\"/> Rule 1: <prosody rate=\"92%\">no skipping</prosody> any element in A. Rule 2: <prosody rate=\"92%\">no splitting</prosody> one input to two outputs. <break time=\"300ms\"/> Option c maps 1 to a, 2 to a, and 3 to b—sharing an output is totally fine! Got it? Solid!</speak>",
+        "audio_file": "/audio/cse-ch7-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "A से B तक एक valid function के लिए A के हर input पर दो सख्त नियम लागू होते हैं: (1) A का हर element input के रूप में आना चाहिए (कोई छूटे नहीं!), और (2) A के हर input को B में सिर्फ एक ही output मिले (दो हिस्सों में न बंटे!)। Option c) में 1, 2, 3 तीनों एक-एक बार आते हैं और B में map होते हैं!",
+        "missing_basics": [
+          {
+            "term": "Two Rules of a Function f: A -> B",
+            "explanation": "A के हर a के लिए B में (1) कम से कम एक और (2) ज़्यादा से ज़्यादा एक output होना चाहिए। दो अलग inputs का एक ही output हो सकता है!"
+          }
+        ],
+        "real_life_example": "Student roll-number lookup में हर roll number को ठीक एक छात्र का नाम मिलना चाहिए—कोई roll number छूटना या दो नाम मिलना गलत है।",
+        "funny_example": "A को लोग और B को सीट मानो: option a) में व्यक्ति 1 एक साथ दो सीटों पर बैठने की कोशिश कर रहा है—नामुमकिन! Option b) में व्यक्ति 3 खड़ा रह गया—गलत! Option c) में 1 और 2 एक ही सीट 'a' साझा कर रहे हैं—functions में output share करना बिल्कुल चलता है!",
+        "exam_answer": "सही विकल्प: c) {(1, a), (2, a), (3, b)}\n\nबाकी options क्यों गलत हैं:\n- a) Uniqueness फेल: input 1 दो outputs (a और b) पर जाता है।\n- b) Domain coverage फेल: A का 3 किसी output से नहीं जुड़ा।\n- d) उल्टी दिशा: A से B की जगह B से A map करता है।\n- c) A = {1, 2, 3} का हर element एक बार आकर B = {a, b} में जुड़ता है।",
+        "key_points": [
+          "Domain A का हर element पहले स्थान पर ठीक एक बार आना चाहिए।",
+          "एक input दो अलग outputs पर नहीं जा सकता (a गलत)।",
+          "दो अलग inputs एक ही output पर जा सकते हैं (इसलिए c सही है!)।"
+        ],
+        "game_explanations": {
+          "g1": "Domain A के हर element का एक तय output होना जरूरी है।",
+          "g2": "सही! {(1, a), (2, a), (3, b)} में 1 और 2 दोनों 'a' पर जाते हैं, जो बिल्कुल सही है।",
+          "g3": "A को f का domain कहते हैं।"
+        },
+        "voice_script": "चलो देखते हैं कि A = {1, 2, 3} से B = {a, b} तक एक valid function बनने के दो पक्के नियम क्या हैं। नियम 1: A का कोई भी element छूटना नहीं चाहिए। नियम 2: एक input दो अलग outputs पर नहीं जा सकता। अब विकल्प देखो: a में 1 दो जगह बंट गया—बाहर! b में 3 छूट गया—बाहर! d उल्टा B से A जा रहा है—बाहर! बचा c: {(1, a), (2, a), (3, b)}। दो अलग inputs का एक ही 'a' पर जाना बिल्कुल सही है! समझ आया? बहुत अच्छा!",
+        "ssml": "<speak>चलो देखते हैं कि <prosody rate=\"92%\">valid function</prosody> बनने के दो पक्के नियम क्या हैं। <break time=\"300ms\"/> नियम 1: A का <prosody rate=\"92%\">कोई element छूटे नहीं</prosody>। नियम 2: <prosody rate=\"92%\">एक input दो outputs पर न जाए</prosody>। <break time=\"300ms\"/> Option c में 1, 2, 3 तीनों एक-एक बार आते हैं—1 और 2 का 'a' share करना बिल्कुल सही है! समझ आया? बहुत अच्छा!</speak>",
+        "audio_file": "/audio/cse-ch7-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "A se B tak valid function ke liye A ke har input par DO strict rules lagte hain: (1) A ka har element aana chahiye (koi skip na ho!), aur (2) har input ko B mein SIRF EK output mile (split na ho!). Option c) mein 1, 2, 3 ek-ek baar aate hain aur B mein map hote hain!",
+        "missing_basics": [
+          {
+            "term": "Two Rules of a Function f: A -> B",
+            "explanation": "Har a in A ke paas B mein (1) kam se kam ek aur (2) zyada se zyada ek output hona chahiye. Do alag inputs same output share kar sakte hain!"
+          }
+        ],
+        "real_life_example": "Student roll-number lookup mein har roll number ko EK student name assign hona chahiye—roll number miss hona ya do naam milna function tod deta hai.",
+        "funny_example": "A ko log aur B ko seats samjho: option a) mein person 1 do seats par ek saath baith raha hai—impossible! Option b) mein person 3 khada hai—illegal! Option c) mein 1 aur 2 seat 'a' share kar rahe hain—outputs share karna functions mein totally fine hai!",
+        "exam_answer": "Correct Option: c) {(1, a), (2, a), (3, b)}\n\nWhy others fail:\n- a) Input 1 do outputs (a, b) par map hota hai.\n- b) Input 3 in A ka koi output nahi hai.\n- d) B se A map karta hai, A se B nahi.\n- c) A ka har element ek baar B mein map hota hai.",
+        "key_points": [
+          "Domain A ka har element first coordinate mein EXACTLY ONCE aana chahiye.",
+          "Ek input do alag outputs par nahi ja sakta (rules out a).",
+          "Do alag inputs same output par ja sakte hain (so c is valid!)."
+        ],
+        "game_explanations": {
+          "g1": "Domain A ke har element ka assigned output hona zaroori hai.",
+          "g2": "True! {(1, a), (2, a), (3, b)} mein 1 aur 2 dono 'a' par jaate hain, jo bilkul valid hai.",
+          "g3": "A ko f ka domain kehte hain."
+        },
+        "voice_script": "Dekho, A = {1, 2, 3} se B = {a, b} tak valid function ke do golden rules hain. Rule 1: no skipping—A ka har element cover hona chahiye. Rule 2: no splitting—ek input do outputs par nahi ja sakta. Option a mein 1 split ho gaya—out! Option b mein 3 skip ho gaya—out! Option d ulta B se A ja raha hai—out! Bacha option c: {(1, a), (2, a), (3, b)}. Do inputs ka 'a' share karna bilkul legal hai! Samajh aaya? Solid!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> <prosody rate=\"92%\">valid function</prosody> ke do golden rules hain. Rule 1: <prosody rate=\"92%\">no skipping</prosody>. Rule 2: <prosody rate=\"92%\">no splitting</prosody>. <break time=\"300ms\"/> Option c mein 1, 2, 3 teeno cover hain aur output share karna bilkul legal hai! Samajh aaya? Solid!</speak>",
+        "audio_file": "/audio/cse-ch7-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch7-q6",
@@ -299,7 +731,9 @@
     "topic": "Definition of Surjective (Onto) Function",
     "order": 6,
     "marks": null,
-    "prerequisites": ["cse-ch7-q5"],
+    "prerequisites": [
+      "cse-ch7-q5"
+    ],
     "question": "A function f: A -> B is surjective (onto) if:\na) distinct inputs in A always have distinct outputs in B\nb) every element of B is the image f(a) of at least one a in A\nc) |A| <= |B|\nd) f(a) = a for all a in A",
     "simple_explanation": "'Surjective' (onto) checks the target box B: is EVERY single element of B hit by at least one arrow from A? In short, Range(f) == Codomain B—no leftover lonely targets in B!",
     "missing_basics": [
@@ -322,9 +756,18 @@
         "type": "match",
         "prompt": "Match each mapping type to its definition",
         "pairs": [
-          { "left": "Injective (one-to-one)", "right": "No two inputs share an output" },
-          { "left": "Surjective (onto)", "right": "Every output in B is hit" },
-          { "left": "Bijective", "right": "Both injective and surjective" }
+          {
+            "left": "Injective (one-to-one)",
+            "right": "No two inputs share an output"
+          },
+          {
+            "left": "Surjective (onto)",
+            "right": "Every output in B is hit"
+          },
+          {
+            "left": "Bijective",
+            "right": "Both injective and surjective"
+          }
         ],
         "explanation": "Injective avoids collisions; surjective avoids empty targets; bijective does both."
       },
@@ -352,7 +795,84 @@
     "video_file": "",
     "video_title": "Injective vs Surjective in 35 Seconds",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Left arrows hit every element of B with one collision (Surjective, NOT injective); right arrows avoid collisions but leave one target empty (Injective, NOT surjective).\nVoiceover: Never mix up injective and surjective! Injective means 'no collisions'—different inputs never share an output. Surjective means 'no leftovers'—EVERY element in codomain B gets hit at least once, so Range equals Codomain! Hit both rules at once and you've got a bijection!"
+    "video_script": "Visual: Left arrows hit every element of B with one collision (Surjective, NOT injective); right arrows avoid collisions but leave one target empty (Injective, NOT surjective).\nVoiceover: Never mix up injective and surjective! Injective means 'no collisions'—different inputs never share an output. Surjective means 'no leftovers'—EVERY element in codomain B gets hit at least once, so Range equals Codomain! Hit both rules at once and you've got a bijection!",
+    "languages": {
+      "en": {
+        "simple_explanation": "'Surjective' (onto) checks the target box B: is EVERY single element of B hit by at least one arrow from A? In short, Range(f) == Codomain B—no leftover lonely targets in B!",
+        "missing_basics": [
+          {
+            "term": "Injective vs Surjective vs Bijective",
+            "explanation": "Injective (1-to-1): no target hit twice. Surjective (onto): every target hit at least once. Bijective: BOTH injective and surjective."
+          }
+        ],
+        "real_life_example": "A cinema seat assignment is 'onto' (surjective) when every seat in the hall is occupied; it's '1-to-1' (injective) when no two people share a seat.",
+        "funny_example": "Think of B as party snacks: 'surjective (onto)' means NO snack gets left untouched on the table—everyone in B gets picked at least once!",
+        "exam_answer": "Correct Option: b) every element of B is the image f(a) of at least one a in A\n\nExplanation:\n- Surjective (onto) means Range(f) = Codomain B (every b in B has a pre-image a in A with f(a) = b).\n- Option a) defines INJECTIVE (one-to-one).\n- Option d) defines the identity function.",
+        "key_points": [
+          "Surjective (onto): every b in B is hit at least once (Range = Codomain).",
+          "Injective (one-to-one): distinct inputs give distinct outputs (no collisions).",
+          "For finite surjective functions, |A| >= |B|."
+        ],
+        "game_explanations": {
+          "g1": "Injective avoids collisions; surjective avoids empty targets; bijective does both.",
+          "g2": "False! Surjective requires ALL elements of B to be in the range.",
+          "g3": "Both x and y are hit, so f is surjective (though not injective since f(1)=f(3)=x)."
+        },
+        "voice_script": "Let's make sure you never mix up injective and surjective! Injective means 'no collisions'—different inputs never share the same output. Surjective, or 'onto', checks the target box B and asks: 'No leftovers?' Every single element of B must be hit by at least one arrow from A, meaning Range equals Codomain! Hit both rules at once and you get a bijection. Got it? Super clear!",
+        "ssml": "<speak>Let's make sure you never mix up <prosody rate=\"92%\">injective</prosody> and <prosody rate=\"92%\">surjective</prosody>! <break time=\"300ms\"/> Injective means no collisions. Surjective, or onto, means <prosody rate=\"92%\">no leftovers in B</prosody>: every element of B is hit at least once, so Range equals Codomain! Got it? Super clear!</speak>",
+        "audio_file": "/audio/cse-ch7-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "'Surjective' (onto) का मतलब target box B को चेक करना है: क्या B का हर एक element A के कम से कम एक तीर से जुड़ा है? सीधे शब्दों में, Range(f) == Codomain B—B में कोई भी अकेला खाली न छूटे!",
+        "missing_basics": [
+          {
+            "term": "Injective vs Surjective vs Bijective",
+            "explanation": "Injective (1-to-1): कोई target दो बार न चुने। Surjective (onto): हर target कम से कम एक बार चुना जाए। Bijective: दोनों एक साथ।"
+          }
+        ],
+        "real_life_example": "सिनेमा हॉल में हर सीट भरी होना 'onto' (surjective) है; और किसी भी एक सीट पर दो लोग न बैठना '1-to-1' (injective) है।",
+        "funny_example": "B को पार्टी के स्नैक्स समझो: 'surjective (onto)' का मतलब है टेबल पर एक भी स्नैक बिना छुए नहीं बचना चाहिए—B का हर आइटम कम से कम एक बार उठाया जाए!",
+        "exam_answer": "सही विकल्प: b) every element of B is the image f(a) of at least one a in A\n\nव्याख्या:\n- Surjective (onto) का अर्थ है Range(f) = Codomain B (B के हर b के लिए A में कोई a है जहाँ f(a) = b).\n- Option a) INJECTIVE (one-to-one) की परिभाषा है।\n- Option d) identity function की परिभाषा है।",
+        "key_points": [
+          "Surjective (onto): B का हर b कम से कम एक बार आए (Range = Codomain).",
+          "Injective (one-to-one): अलग inputs के अलग outputs हों (कोई टक्कर नहीं)।",
+          "Finite surjective functions के लिए |A| >= |B|."
+        ],
+        "game_explanations": {
+          "g1": "Injective टक्कर रोकता है; surjective खाली target रोकता है; bijective दोनों करता है।",
+          "g2": "गलत! Surjective के लिए B के सभी elements का range में होना जरूरी है।",
+          "g3": "x और y दोनों hit होते हैं, इसलिए f surjective है (हालाँकि injective नहीं क्योंकि f(1)=f(3)=x)।"
+        },
+        "voice_script": "देखो, injective और surjective में कभी कन्फ्यूज मत होना! Injective का मतलब है 'कोई टक्कर नहीं'—अलग inputs एक ही output पर नहीं जाएँगे। वहीं Surjective (जिसे onto भी कहते हैं) का मतलब है 'B में कोई खाली न बचे'—B का हर एक element कम से कम एक बार जरूर चुना जाए, यानी Range और Codomain बराबर हों! और जब दोनों नियम पूरे हों, तो उसे Bijective कहते हैं। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">injective</prosody> और <prosody rate=\"92%\">surjective</prosody> में कभी कन्फ्यूज मत होना! <break time=\"300ms\"/> Injective मतलब कोई टक्कर नहीं। Surjective मतलब <prosody rate=\"92%\">B में कोई खाली न बचे</prosody>—Range और Codomain बराबर हों! समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch7-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "'Surjective' (onto) target box B check karta hai: kya B ka HAR ek element A ke kam se kam ek arrow se hit hua hai? Short mein, Range(f) == Codomain B—B mein koi lonely target na bache!",
+        "missing_basics": [
+          {
+            "term": "Injective vs Surjective vs Bijective",
+            "explanation": "Injective (1-to-1): koi target do baar hit na ho. Surjective (onto): har target kam se kam ek baar hit ho. Bijective: DONO."
+          }
+        ],
+        "real_life_example": "Cinema hall ki har seat occupied hona 'onto' (surjective) hai; aur kisi seat par do log na baithna '1-to-1' (injective) hai.",
+        "funny_example": "B ko party snacks samjho: 'surjective (onto)' matlab table par koi snack untouched nahi rehna chahiye—B ka har item kam se kam ek baar pick ho!",
+        "exam_answer": "Correct Option: b) every element of B is the image f(a) of at least one a in A\n\nExplanation:\n- Surjective (onto) matlab Range(f) = Codomain B.\n- Option a) INJECTIVE define karta hai.\n- Option d) identity function define karta hai.",
+        "key_points": [
+          "Surjective (onto): B ka har b kam se kam ek baar hit ho (Range = Codomain).",
+          "Injective (one-to-one): distinct inputs -> distinct outputs (no collisions).",
+          "Finite surjective functions ke liye |A| >= |B|."
+        ],
+        "game_explanations": {
+          "g1": "Injective collisions rokta hai; surjective empty targets rokta hai; bijective dono karta hai.",
+          "g2": "False! Surjective ke liye B ke SAARE elements range mein hone chahiye.",
+          "g3": "x aur y dono hit hue hain, toh f surjective hai (par injective nahi kyunki f(1)=f(3)=x)."
+        },
+        "voice_script": "Dekho, injective aur surjective mein kabhi confuse mat hona! Injective matlab 'no collisions'—alag inputs same output par nahi jaate. Surjective (ya onto) matlab 'no leftovers'—B ka har ek element kam se kam ek baar hit hona chahiye, yaani Range = Codomain! Dono rules ek saath poore hon toh Bijection ban jata hai. Samajh aaya? Crystal clear!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">injective</prosody> aur <prosody rate=\"92%\">surjective</prosody> mein kabhi confuse mat hona! <break time=\"300ms\"/> Injective matlab no collisions. Surjective matlab <prosody rate=\"92%\">no leftovers in B</prosody>—Range equals Codomain! Samajh aaya? Crystal clear!</speak>",
+        "audio_file": "/audio/cse-ch7-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch7-q7",
@@ -362,7 +882,9 @@
     "topic": "Domain, Codomain, Range & Classifying f",
     "order": 7,
     "marks": null,
-    "prerequisites": ["cse-ch7-q6"],
+    "prerequisites": [
+      "cse-ch7-q6"
+    ],
     "question": "Let A = {1, 2, 3, 4} and B = {a, b, c}, and define f: A -> B by f(1) = a, f(2) = b, f(3) = a, f(4) = c.\n(a) State the domain, codomain and range of f.\n(b) Decide whether f is injective, surjective, or bijective, giving clear reasons.",
     "simple_explanation": "Domain is input set A = {1,2,3,4}; Codomain is target box B = {a,b,c}; Range is the outputs actually hit = {a,b,c}. Since 1 and 3 BOTH map to 'a', it fails injective! Since every element of B (a, b, c) got hit, it IS surjective! Because it's not injective, it is NOT bijective.",
     "missing_basics": [
@@ -405,7 +927,11 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "A function that is both injective and surjective is called _____.",
-        "acceptable_answers": ["bijective", "a bijection", "bijection"],
+        "acceptable_answers": [
+          "bijective",
+          "a bijection",
+          "bijection"
+        ],
         "hint": "One-to-one correspondence.",
         "explanation": "Bijective = Injective + Surjective."
       }
@@ -413,7 +939,87 @@
     "video_file": "",
     "video_title": "4 Inputs into 3 Outputs: Classify f Fast",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Arrow map from {1,2,3,4} to {a,b,c} shows 1 and 3 colliding at 'a', while all of a, b, c receive arrows.\nVoiceover: Look at f mapping {1, 2, 3, 4} to {a, b, c}. Domain is {1, 2, 3, 4}, codomain is {a, b, c}, and range is also {a, b, c}. Is it injective? Nope—1 and 3 both point to 'a', collision! Is it surjective? Yes—a, b, and c are all hit, so range equals codomain! Bijective? No, because it failed injective."
+    "video_script": "Visual: Arrow map from {1,2,3,4} to {a,b,c} shows 1 and 3 colliding at 'a', while all of a, b, c receive arrows.\nVoiceover: Look at f mapping {1, 2, 3, 4} to {a, b, c}. Domain is {1, 2, 3, 4}, codomain is {a, b, c}, and range is also {a, b, c}. Is it injective? Nope—1 and 3 both point to 'a', collision! Is it surjective? Yes—a, b, and c are all hit, so range equals codomain! Bijective? No, because it failed injective.",
+    "languages": {
+      "en": {
+        "simple_explanation": "Domain is input set A = {1,2,3,4}; Codomain is target box B = {a,b,c}; Range is the outputs actually hit = {a,b,c}. Since 1 and 3 BOTH map to 'a', it fails injective! Since every element of B (a, b, c) got hit, it IS surjective! Because it's not injective, it is NOT bijective.",
+        "missing_basics": [
+          {
+            "term": "Codomain vs Range",
+            "explanation": "Codomain is the declared target set B; Range is the subset of B actually reached by f."
+          }
+        ],
+        "real_life_example": "A hash function mapping 4 keys to 3 buckets MUST collide at least once (Pigeonhole Principle), so it can never be injective—though it can still fill all 3 buckets (surjective).",
+        "funny_example": "4 students squeezing into 3 chairs: by sheer common sense (Pigeonhole Principle!), at least two people have to share a chair—so injective is impossible!",
+        "exam_answer": "(a) Domain = A = {1, 2, 3, 4}\n    Codomain = B = {a, b, c}\n    Range = {f(1), f(2), f(3), f(4)} = {a, b, c}\n\n(b) Classification:\n    - Injective? NO, because distinct inputs 1 != 3 produce the same output f(1) = f(3) = a.\n    - Surjective? YES, because Range(f) = {a, b, c} = Codomain B (every element of B has a pre-image).\n    - Bijective? NO, because it is not injective (a bijection must be both injective and surjective).",
+        "key_points": [
+          "Domain = {1,2,3,4}, Codomain = {a,b,c}, Range = {a,b,c}.",
+          "Not injective since f(1) = f(3) = a.",
+          "Surjective since Range equals Codomain.",
+          "Not bijective (needs both)."
+        ],
+        "game_explanations": {
+          "g1": "Two distinct inputs (1 and 3) collide on output 'a'.",
+          "g2": "True! All three elements a, b, c in B are reached, making f surjective.",
+          "g3": "Bijective = Injective + Surjective."
+        },
+        "voice_script": "Let's classify this function step by step! We map {1, 2, 3, 4} into {a, b, c}. So Domain is {1, 2, 3, 4}, Codomain is {a, b, c}, and since a, b, and c are all hit, Range is also {a, b, c}. Now test injective: nope! 1 and 3 both collide at 'a'. Next test surjective: yes! Every single element of B got hit, so Range equals Codomain. Finally, bijective? No, because it failed injective! Got it? Nice work!",
+        "ssml": "<speak>Let's classify this function step by step! <break time=\"300ms\"/> Domain is {1, 2, 3, 4}, Codomain is {a, b, c}, and Range is also {a, b, c}. <break time=\"300ms\"/> Injective? <prosody rate=\"92%\">No</prosody>, because 1 and 3 collide at 'a'. Surjective? <prosody rate=\"92%\">Yes</prosody>, because Range equals Codomain. Bijective? No, since it's not injective. Got it? Nice work!</speak>",
+        "audio_file": "/audio/cse-ch7-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Domain है input set A = {1,2,3,4}; Codomain है target box B = {a,b,c}; Range है वे outputs जो सच में मिले = {a,b,c}। चूँकि 1 और 3 दोनों 'a' पर जाते हैं, यह injective नहीं है! चूँकि B के सभी elements (a, b, c) चुने गए, यह surjective है! और injective न होने के कारण यह bijective नहीं है।",
+        "missing_basics": [
+          {
+            "term": "Codomain vs Range",
+            "explanation": "Codomain पूरा घोषित target set B है; Range, B का वह हिस्सा है जहाँ f सच में पहुँचता है।"
+          }
+        ],
+        "real_life_example": "4 keys को 3 buckets में डालने वाला hash function कम से कम एक बार जरूर टकराएगा (Pigeonhole Principle), इसलिए यह injective नहीं हो सकता—भले ही तीनों buckets भर दें (surjective)।",
+        "funny_example": "4 छात्र और 3 कुर्सियाँ: सीधी सी बात है (Pigeonhole Principle!), कम से कम दो लोगों को एक कुर्सी शेयर करनी पड़ेगी—इसलिए injective नामुमकिन है!",
+        "exam_answer": "(a) Domain = A = {1, 2, 3, 4}\n    Codomain = B = {a, b, c}\n    Range = {f(1), f(2), f(3), f(4)} = {a, b, c}\n\n(b) वर्गीकरण:\n    - Injective? नहीं, क्योंकि अलग inputs 1 != 3 एक ही output f(1) = f(3) = a देते हैं।\n    - Surjective? हाँ, क्योंकि Range(f) = {a, b, c} = Codomain B (B के हर element का pre-image है)।\n    - Bijective? नहीं, क्योंकि यह injective नहीं है (bijection के लिए दोनों जरूरी हैं)।",
+        "key_points": [
+          "Domain = {1,2,3,4}, Codomain = {a,b,c}, Range = {a,b,c}.",
+          "Injective नहीं क्योंकि f(1) = f(3) = a.",
+          "Surjective है क्योंकि Range और Codomain बराबर हैं।",
+          "Bijective नहीं (दोनों चाहिए)।"
+        ],
+        "game_explanations": {
+          "g1": "दो अलग inputs (1 और 3) output 'a' पर टकराते हैं।",
+          "g2": "सही! B के तीनों elements a, b, c तक पहुँच है, इसलिए f surjective है।",
+          "g3": "Bijective = Injective + Surjective."
+        },
+        "voice_script": "चलो इस function को फटाफट classify करते हैं! यहाँ A = {1, 2, 3, 4} और B = {a, b, c} है। तो Domain हुआ {1, 2, 3, 4}, Codomain हुआ {a, b, c}, और Range भी {a, b, c} है। अब चेक करो: क्या यह injective है? नहीं, क्योंकि 1 और 3 दोनों 'a' पर टकरा गए! क्या यह surjective है? हाँ, क्योंकि a, b, c तीनों hit हो गए—Range और Codomain बराबर! तो क्या यह bijective है? नहीं, क्योंकि injective फेल हो गया। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>चलो इस function को फटाफट classify करते हैं! <break time=\"300ms\"/> Domain है {1, 2, 3, 4}, Codomain है {a, b, c}, और Range भी {a, b, c} है। <break time=\"300ms\"/> Injective? <prosody rate=\"92%\">नहीं</prosody>, क्योंकि 1 और 3 'a' पर टकरा गए! Surjective? <prosody rate=\"92%\">हाँ</prosody>, क्योंकि Range और Codomain बराबर हैं। Bijective? नहीं। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch7-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Domain hai input set A = {1,2,3,4}; Codomain hai target box B = {a,b,c}; Range hai wo outputs jo actually hit hue = {a,b,c}. Kyunki 1 aur 3 DONO 'a' par map hote hain, ye injective NAHI hai! Kyunki B ka har element (a, b, c) hit hua, ye surjective HAI! Injective nahi hone se ye bijective NAHI hai.",
+        "missing_basics": [
+          {
+            "term": "Codomain vs Range",
+            "explanation": "Codomain declared target set B hai; Range B ka wo subset hai jo actually reach hota hai."
+          }
+        ],
+        "real_life_example": "4 keys ko 3 buckets mein map karne wala hash function kam se kam ek baar collide karega (Pigeonhole Principle), toh wo injective nahi ho sakta—par teeno buckets fill karke surjective ho sakta hai.",
+        "funny_example": "4 students aur 3 chairs: common sense (Pigeonhole Principle!) se kam se kam do logon ko chair share karni padegi—toh injective impossible hai!",
+        "exam_answer": "(a) Domain = A = {1, 2, 3, 4}, Codomain = B = {a, b, c}, Range = {a, b, c}.\n\n(b) Classification:\n    - Injective? NO (f(1) = f(3) = a).\n    - Surjective? YES (Range = Codomain).\n    - Bijective? NO (not injective).",
+        "key_points": [
+          "Domain = {1,2,3,4}, Codomain = {a,b,c}, Range = {a,b,c}.",
+          "Injective nahi kyunki f(1) = f(3) = a.",
+          "Surjective hai kyunki Range equals Codomain.",
+          "Bijective nahi (dono chahiye)."
+        ],
+        "game_explanations": {
+          "g1": "Do alag inputs (1 aur 3) output 'a' par collide karte hain.",
+          "g2": "True! B ke teeno elements a, b, c reach hue hain, toh f surjective hai.",
+          "g3": "Bijective = Injective + Surjective."
+        },
+        "voice_script": "Chalo is function ko classify karte hain! Domain hai {1, 2, 3, 4}, Codomain hai {a, b, c}, aur Range bhi {a, b, c} hai. Injective? Nahi, kyunki 1 aur 3 dono 'a' par collide ho rahe hain! Surjective? Haan, kyunki a, b, c teeno hit hue—Range = Codomain! Bijective? Nahi, kyunki injective fail ho gaya. Samajh aaya? Easy!",
+        "ssml": "<speak>Chalo is function ko classify karte hain! <break time=\"300ms\"/> Domain hai {1, 2, 3, 4}, Codomain hai {a, b, c}, aur Range bhi {a, b, c}. <break time=\"300ms\"/> Injective? <prosody rate=\"92%\">Nahi</prosody>, kyunki 1 aur 3 'a' par collide hue! Surjective? <prosody rate=\"92%\">Haan</prosody>, Range equals Codomain. Bijective? Nahi. Samajh aaya? Easy!</speak>",
+        "audio_file": "/audio/cse-ch7-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch7-q8",
@@ -423,7 +1029,9 @@
     "topic": "Evaluating Composite Function (f o g)(2)",
     "order": 8,
     "marks": null,
-    "prerequisites": ["cse-ch7-q5"],
+    "prerequisites": [
+      "cse-ch7-q5"
+    ],
     "question": "Let f, g: R -> R be given by f(x) = 2x + 3 and g(x) = x^2 - 1. What is (f o g)(2)?\na) 48\nb) 9\nc) 15\nd) 7",
     "simple_explanation": "(f o g)(2) means f(g(2))—work from the INSIDE OUT! First plug 2 into g: g(2) = 2^2 - 1 = 3. Now plug that 3 into f: f(3) = 2(3) + 3 = 9! Notice 48 is the trap if you do g(f(2)) backwards!",
     "missing_basics": [
@@ -445,7 +1053,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "For f(x) = 2x + 3 and g(x) = x^2 - 1, what is (g o f)(2)? _____",
-        "acceptable_answers": ["48"],
+        "acceptable_answers": [
+          "48"
+        ],
         "hint": "Evaluate f(2) first, then plug into g.",
         "explanation": "f(2) = 7, then g(7) = 49 - 1 = 48."
       },
@@ -460,7 +1070,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "In (f o g)(2), what is the intermediate value g(2)?",
-        "options": ["7", "3", "9", "5"],
+        "options": [
+          "7",
+          "3",
+          "9",
+          "5"
+        ],
         "answer_index": 1,
         "explanation": "2^2 - 1 = 3."
       }
@@ -468,7 +1083,84 @@
     "video_file": "",
     "video_title": "Inside-Out Rule for (f o g)(2)",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Pipeline machine: 2 enters g (outputs 3), then 3 enters f (outputs 9), contrasted with reverse f->g outputting 48.\nVoiceover: How do you evaluate (f o g)(2)? Read it inside out: f of g of 2! First drop 2 into g: 2 squared minus 1 equals 3. Next drop that 3 into f: 2 times 3 plus 3 equals 9! Watch out for choice a) 48—that's (g o f)(2) in reverse!"
+    "video_script": "Visual: Pipeline machine: 2 enters g (outputs 3), then 3 enters f (outputs 9), contrasted with reverse f->g outputting 48.\nVoiceover: How do you evaluate (f o g)(2)? Read it inside out: f of g of 2! First drop 2 into g: 2 squared minus 1 equals 3. Next drop that 3 into f: 2 times 3 plus 3 equals 9! Watch out for choice a) 48—that's (g o f)(2) in reverse!",
+    "languages": {
+      "en": {
+        "simple_explanation": "(f o g)(2) means f(g(2))—work from the INSIDE OUT! First plug 2 into g: g(2) = 2^2 - 1 = 3. Now plug that 3 into f: f(3) = 2(3) + 3 = 9! Notice 48 is the trap if you do g(f(2)) backwards!",
+        "missing_basics": [
+          {
+            "term": "Function Composition (f o g)(x)",
+            "explanation": "(f o g)(x) = f(g(x)): apply g (rightmost) FIRST, then feed its output into f (leftmost)."
+          }
+        ],
+        "real_life_example": "In Python or math pipelines, tax(discount(price)) applies discount first and tax second—reversing the order changes the bill!",
+        "funny_example": "The little circle 'o' in (f o g)(2) means 'f OF g OF 2': feed 2 to g first (it spits out 3), then hand 3 to f (it spits out 9). Doing f first gives 48—classic trap!",
+        "exam_answer": "Correct Option: b) 9\n\nWorking:\n- (f o g)(2) = f(g(2)).\n- Step 1: g(2) = 2^2 - 1 = 4 - 1 = 3.\n- Step 2: f(3) = 2(3) + 3 = 6 + 3 = 9.\n- Trap check: (g o f)(2) = g(f(2)) = g(7) = 7^2 - 1 = 48 (Option a).",
+        "key_points": [
+          "(f o g)(x) = f(g(x)) — evaluate the inner/right function g first.",
+          "g(2) = 3, then f(3) = 9.",
+          "Order matters: (g o f)(2) = 48 != 9."
+        ],
+        "game_explanations": {
+          "g1": "f(2) = 7, then g(7) = 49 - 1 = 48.",
+          "g2": "False! (f o g)(x) = f(g(x)) applies g first, then f.",
+          "g3": "2^2 - 1 = 3."
+        },
+        "voice_script": "Let's see how to evaluate (f o g)(2) without falling for the classic reverse trap! Read it from the inside out: f of g of 2. That means g goes FIRST! Drop 2 into g: 2 squared minus 1 equals 3. Now hand that 3 to f: 2 times 3 plus 3 equals 9! Watch out for option a) 48—that's what you get if you do f first and g second. Always go inside out! Got it? Nice!",
+        "ssml": "<speak>Let's see how to evaluate <prosody rate=\"92%\">(f o g)(2)</prosody>! <break time=\"300ms\"/> Read it from the <prosody rate=\"92%\">inside out</prosody>: f of g of 2, so g goes first! <break time=\"300ms\"/> g(2) is 2 squared minus 1, which equals 3. Now plug 3 into f: 2 times 3 plus 3 equals <prosody rate=\"92%\">9</prosody>! Watch out for 48—that's backwards. Got it? Nice!</speak>",
+        "audio_file": "/audio/cse-ch7-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "(f o g)(2) का मतलब है f(g(2))—अंदर से बाहर की तरफ काम करो! पहले 2 को g में रखो: g(2) = 2^2 - 1 = 3। अब इस 3 को f में रखो: f(3) = 2(3) + 3 = 9! ध्यान रहे 48 वह जाल है जो उल्टा g(f(2)) करने पर आता है!",
+        "missing_basics": [
+          {
+            "term": "Function Composition (f o g)(x)",
+            "explanation": "(f o g)(x) = f(g(x)): पहले दायाँ function g लगाओ, फिर उसका output बाएँ function f में डालो।"
+          }
+        ],
+        "real_life_example": "Python या billing में tax(discount(price)) पहले discount लगाता है और फिर tax—क्रम बदलने से बिल बदल जाता है!",
+        "funny_example": "(f o g)(2) का 'o' मतलब 'f OF g OF 2': पहले 2 को g को दो (वह 3 देगा), फिर 3 को f को दो (वह 9 देगा)। पहले f लगाने पर 48 आता है—पुराना जाल!",
+        "exam_answer": "सही विकल्प: b) 9\n\nहल:\n- (f o g)(2) = f(g(2)).\n- Step 1: g(2) = 2^2 - 1 = 4 - 1 = 3.\n- Step 2: f(3) = 2(3) + 3 = 6 + 3 = 9.\n- जाल की जाँच: (g o f)(2) = g(f(2)) = g(7) = 7^2 - 1 = 48 (Option a).",
+        "key_points": [
+          "(f o g)(x) = f(g(x)) — पहले अंदर/दाएँ वाले g को हल करो।",
+          "g(2) = 3, फिर f(3) = 9.",
+          "क्रम मायने रखता है: (g o f)(2) = 48 != 9."
+        ],
+        "game_explanations": {
+          "g1": "f(2) = 7, फिर g(7) = 49 - 1 = 48.",
+          "g2": "गलत! (f o g)(x) = f(g(x)) पहले g लगाता है, फिर f.",
+          "g3": "2^2 - 1 = 3."
+        },
+        "voice_script": "देखो, (f o g)(2) को हमेशा अंदर से बाहर की तरफ पढ़ो: f of g of 2! यानी पहले g काम करेगा। 2 को g में डालो: 2 का square माइनस 1 बराबर 3। अब उस 3 को f में डालो: 2 गुना 3 प्लस 3 बराबर 9! Option a में 48 दिया है—वह उल्टा करने पर आता है, उस जाल में मत फँसना। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">(f o g)(2)</prosody> को हमेशा <prosody rate=\"92%\">अंदर से बाहर</prosody> की तरफ पढ़ो! <break time=\"300ms\"/> पहले g(2) निकालो: 2 का square minus 1 बराबर 3। <break time=\"300ms\"/> अब 3 को f में डालो: 2 गुना 3 plus 3 बराबर <prosody rate=\"92%\">9</prosody>! 48 वाले जाल में मत फँसना। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch7-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "(f o g)(2) ka matlab hai f(g(2))—ANDAR SE BAHAR kaam karo! Pehle 2 ko g mein daalo: g(2) = 2^2 - 1 = 3. Ab us 3 ko f mein daalo: f(3) = 2(3) + 3 = 9! 48 wo trap hai jo ulta g(f(2)) karne par aata hai!",
+        "missing_basics": [
+          {
+            "term": "Function Composition (f o g)(x)",
+            "explanation": "(f o g)(x) = f(g(x)): pehle g (rightmost) apply karo, phir uska output f (leftmost) mein daalo."
+          }
+        ],
+        "real_life_example": "Python ya math pipelines mein tax(discount(price)) pehle discount lagata hai aur phir tax—order badalne se bill badal jata hai!",
+        "funny_example": "(f o g)(2) ka 'o' matlab 'f OF g OF 2': pehle 2 ko g mein daalo (3 milega), phir 3 ko f mein daalo (9 milega). Pehle f karne par 48 aata hai—classic trap!",
+        "exam_answer": "Correct Option: b) 9\n\nWorking:\n- (f o g)(2) = f(g(2)).\n- Step 1: g(2) = 2^2 - 1 = 3.\n- Step 2: f(3) = 2(3) + 3 = 9.\n- Trap: (g o f)(2) = 48.",
+        "key_points": [
+          "(f o g)(x) = f(g(x)) — pehle inner/right function g evaluate karo.",
+          "g(2) = 3, phir f(3) = 9.",
+          "Order matters: (g o f)(2) = 48 != 9."
+        ],
+        "game_explanations": {
+          "g1": "f(2) = 7, phir g(7) = 49 - 1 = 48.",
+          "g2": "False! (f o g)(x) = f(g(x)) pehle g apply karta hai, phir f.",
+          "g3": "2^2 - 1 = 3."
+        },
+        "voice_script": "Dekho, (f o g)(2) ko hamesha inside out padho: f of g of 2! Matlab pehle g chalega. g(2) nikalo: 2^2 - 1 = 3. Ab us 3 ko f mein daalo: 2(3) + 3 = 9! Option a) 48 reverse karne ka trap hai, usse bachna. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">(f o g)(2)</prosody> ko hamesha <prosody rate=\"92%\">inside out</prosody> padho! <break time=\"300ms\"/> Pehle g(2) = 3 nikalo, phir f(3) = <prosody rate=\"92%\">9</prosody>! 48 reverse karne ka trap hai, usse bachna. Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/cse-ch7-q8/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch7-q9",
@@ -478,7 +1170,9 @@
     "topic": "Symbolic Composition & Finding Inverse f^-1(x)",
     "order": 9,
     "marks": null,
-    "prerequisites": ["cse-ch7-q8"],
+    "prerequisites": [
+      "cse-ch7-q8"
+    ],
     "question": "Let f, g: R -> R be defined by f(x) = 3x - 4 and g(x) = x + 2.\n(a) Find formulas for (f o g)(x) and (g o f)(x).\n(b) Find the inverse function f^-1(x) and verify that (f o f^-1)(x) = x.",
     "simple_explanation": "For (f o g)(x), replace every x in f with the whole formula (x + 2): 3(x + 2) - 4 = 3x + 2. To find f's inverse f^-1(x), set y = 3x - 4 and solve back for x: add 4 then divide by 3, giving f^-1(x) = (x + 4)/3! Plug it back into f and the 3s and 4s cancel right back to x!",
     "missing_basics": [
@@ -501,7 +1195,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "With f(x) = 3x - 4 and g(x) = x + 2, what is (f o g)(x)?",
-        "options": ["3x - 2", "3x + 2", "3x + 6", "3x - 6"],
+        "options": [
+          "3x - 2",
+          "3x + 2",
+          "3x + 6",
+          "3x - 6"
+        ],
         "answer_index": 1,
         "explanation": "3(x + 2) - 4 = 3x + 6 - 4 = 3x + 2."
       },
@@ -509,7 +1208,11 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "If f^-1(x) = (x + 4) / 3, what is f^-1(11)? _____",
-        "acceptable_answers": ["5", "5.0", "five"],
+        "acceptable_answers": [
+          "5",
+          "5.0",
+          "five"
+        ],
         "hint": "(11 + 4) / 3.",
         "explanation": "15 / 3 = 5 (and indeed f(5) = 3(5) - 4 = 11!)."
       },
@@ -524,6 +1227,86 @@
     "video_file": "",
     "video_title": "Composition Formulas & Undoing f(x) for f^-1",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Equation y = 3x - 4 solves backward to x = (y+4)/3, then f(f^-1(x)) cancels 3s and 4s down to x.\nVoiceover: Two must-know skills! First, (f o g)(x): plug all of g(x) = x + 2 into f's x slot: 3(x + 2) - 4 gives 3x + 2. Swap to (g o f)(x) and you get 3x - 2. Second, find f inverse! Write y = 3x - 4. Add 4 to both sides, divide by 3: f^-1(x) = (x + 4)/3. Plug it back into f—the 3s and 4s cancel right back to x!"
+    "video_script": "Visual: Equation y = 3x - 4 solves backward to x = (y+4)/3, then f(f^-1(x)) cancels 3s and 4s down to x.\nVoiceover: Two must-know skills! First, (f o g)(x): plug all of g(x) = x + 2 into f's x slot: 3(x + 2) - 4 gives 3x + 2. Swap to (g o f)(x) and you get 3x - 2. Second, find f inverse! Write y = 3x - 4. Add 4 to both sides, divide by 3: f^-1(x) = (x + 4)/3. Plug it back into f—the 3s and 4s cancel right back to x!",
+    "languages": {
+      "en": {
+        "simple_explanation": "For (f o g)(x), replace every x in f with the whole formula (x + 2): 3(x + 2) - 4 = 3x + 2. To find f's inverse f^-1(x), set y = 3x - 4 and solve back for x: add 4 then divide by 3, giving f^-1(x) = (x + 4)/3! Plug it back into f and the 3s and 4s cancel right back to x!",
+        "missing_basics": [
+          {
+            "term": "3-Step Inverse Recipe",
+            "explanation": "1. Write y = f(x). 2. Solve for x in terms of y. 3. Replace y with x to get f^-1(x)."
+          }
+        ],
+        "real_life_example": "Converting Celsius to Fahrenheit is f(C); converting Fahrenheit back to Celsius is its inverse f^-1(F)!",
+        "funny_example": "Finding f^-1 is just undressing the operations in reverse order: f multiplies by 3 then subtracts 4, so f^-1 adds 4 first then divides by 3!",
+        "exam_answer": "Given f(x) = 3x - 4 and g(x) = x + 2.\n\n(a) Composite formulas:\n    - (f o g)(x) = f(g(x)) = f(x + 2) = 3(x + 2) - 4 = 3x + 6 - 4 = 3x + 2.\n    - (g o f)(x) = g(f(x)) = g(3x - 4) = (3x - 4) + 2 = 3x - 2.\n\n(b) Inverse of f:\n    Set y = 3x - 4\n    => y + 4 = 3x\n    => x = (y + 4) / 3\n    Thus f^-1(x) = (x + 4) / 3.\n\n    Verification:\n    (f o f^-1)(x) = f((x + 4) / 3) = 3 * ((x + 4) / 3) - 4 = (x + 4) - 4 = x.",
+        "key_points": [
+          "(f o g)(x) = 3(x + 2) - 4 = 3x + 2.",
+          "(g o f)(x) = (3x - 4) + 2 = 3x - 2.",
+          "Inverse f^-1(x) = (x + 4) / 3 (undo -4 then undo x3).",
+          "Check: f(f^-1(x)) = 3((x+4)/3) - 4 = x."
+        ],
+        "game_explanations": {
+          "g1": "3(x + 2) - 4 = 3x + 6 - 4 = 3x + 2.",
+          "g2": "15 / 3 = 5 (and indeed f(5) = 3(5) - 4 = 11!).",
+          "g3": "False! You undo operations in reverse order: first add 4, then divide all of it by 3: (x + 4)/3."
+        },
+        "voice_script": "Let's wrap up with two must-know skills: symbolic composition and finding an inverse! First, for (f o g)(x), plug the entire formula g(x) = x + 2 into f's x slot: 3(x + 2) - 4 gives 3x + 2. Flip it to (g o f)(x) and you get 3x - 2. Second, to find f inverse, write y = 3x - 4 and undo the steps in reverse: add 4 to both sides, then divide by 3, giving (x + 4) / 3. Plug it back into f and everything cancels cleanly back to x! Got it? Great finish!",
+        "ssml": "<speak>Let's wrap up with <prosody rate=\"92%\">symbolic composition</prosody> and <prosody rate=\"92%\">inverses</prosody>! <break time=\"300ms\"/> Plug x plus 2 into f to get (f o g)(x) equals 3x plus 2, while (g o f)(x) equals 3x minus 2. <break time=\"300ms\"/> For f inverse, solve y equals 3x minus 4 for x: add 4, then divide by 3, giving <prosody rate=\"92%\">(x plus 4) over 3</prosody>. Got it? Great finish!</speak>",
+        "audio_file": "/audio/cse-ch7-q9/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "(f o g)(x) के लिए, f में हर x की जगह पूरा (x + 2) रखो: 3(x + 2) - 4 = 3x + 2। Inverse f^-1(x) निकालने के लिए y = 3x - 4 मानो और x के लिए हल करो: पहले 4 जोड़ो फिर 3 से भाग दो, यानी f^-1(x) = (x + 4)/3! इसे वापस f में रखोगे तो 3 और 4 कटकर वापस x आ जाएगा!",
+        "missing_basics": [
+          {
+            "term": "3-Step Inverse Recipe",
+            "explanation": "1. y = f(x) लिखो। 2. y के पदों में x निकालो। 3. y को x से बदलकर f^-1(x) पाओ।"
+          }
+        ],
+        "real_life_example": "Celsius से Fahrenheit बदलना f(C) है; और Fahrenheit से वापस Celsius बदलना उसका inverse f^-1(F) है!",
+        "funny_example": "f^-1 निकालना उल्टे क्रम में कपड़े उतारने जैसा है: f पहले 3 से गुणा करता है फिर 4 घटाता है, तो f^-1 पहले 4 जोड़ेगा और फिर 3 से भाग देगा!",
+        "exam_answer": "दिया है f(x) = 3x - 4 और g(x) = x + 2.\n\n(a) Composite formulas:\n    - (f o g)(x) = f(g(x)) = f(x + 2) = 3(x + 2) - 4 = 3x + 6 - 4 = 3x + 2.\n    - (g o f)(x) = g(f(x)) = g(3x - 4) = (3x - 4) + 2 = 3x - 2.\n\n(b) f का Inverse:\n    मान लें y = 3x - 4\n    => y + 4 = 3x\n    => x = (y + 4) / 3\n    अतः f^-1(x) = (x + 4) / 3.\n\n    जाँच:\n    (f o f^-1)(x) = f((x + 4) / 3) = 3 * ((x + 4) / 3) - 4 = (x + 4) - 4 = x.",
+        "key_points": [
+          "(f o g)(x) = 3(x + 2) - 4 = 3x + 2.",
+          "(g o f)(x) = (3x - 4) + 2 = 3x - 2.",
+          "Inverse f^-1(x) = (x + 4) / 3 (पहले +4 फिर /3).",
+          "जाँच: f(f^-1(x)) = 3((x+4)/3) - 4 = x."
+        ],
+        "game_explanations": {
+          "g1": "3(x + 2) - 4 = 3x + 6 - 4 = 3x + 2.",
+          "g2": "15 / 3 = 5 (और f(5) = 3(5) - 4 = 11!).",
+          "g3": "गलत! Operations को उल्टे क्रम में हटाते हैं: पहले 4 जोड़ो, फिर पूरे को 3 से भाग दो: (x + 4)/3."
+        },
+        "voice_script": "चलो दो जरूरी बातें एक साथ सीखते हैं: formula composition और inverse निकालना! पहले (f o g)(x) के लिए f के x में पूरा x + 2 रखो: 3(x + 2) - 4 से मिलेगा 3x + 2। उल्टा (g o f)(x) करोगे तो मिलेगा 3x - 2। अब inverse के लिए y = 3x - 4 लिखो और उल्टा चलो: पहले 4 जोड़ो, फिर 3 से भाग दो—मतलब f^-1(x) = (x + 4) / 3। इसे वापस f में रखोगे तो सब कटकर x आ जाएगा! समझ आया? शानदार!",
+        "ssml": "<speak>चलो दो जरूरी बातें एक साथ सीखते हैं: <prosody rate=\"92%\">formula composition</prosody> और <prosody rate=\"92%\">inverse</prosody>! <break time=\"300ms\"/> (f o g)(x) हुआ 3x plus 2, और (g o f)(x) हुआ 3x minus 2। <break time=\"300ms\"/> Inverse के लिए y बराबर 3x minus 4 से x निकालो: पहले 4 जोड़ो, फिर 3 से भाग दो, यानी <prosody rate=\"92%\">(x plus 4) बटे 3</prosody>। समझ आया? शानदार!</speak>",
+        "audio_file": "/audio/cse-ch7-q9/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "(f o g)(x) ke liye f ke har x ko (x + 2) se replace karo: 3(x + 2) - 4 = 3x + 2. Inverse f^-1(x) ke liye y = 3x - 4 likho aur x ke liye solve karo: pehle 4 add karo phir 3 se divide karo, yaani f^-1(x) = (x + 4)/3! Wapas f mein daalne par sab cancel hokar x aa jayega!",
+        "missing_basics": [
+          {
+            "term": "3-Step Inverse Recipe",
+            "explanation": "1. y = f(x) likho. 2. x ko y ke terms mein solve karo. 3. y ko x se replace karke f^-1(x) pao."
+          }
+        ],
+        "real_life_example": "Celsius ko Fahrenheit mein badalna f(C) hai; Fahrenheit ko wapas Celsius mein badalna uska inverse f^-1(F) hai!",
+        "funny_example": "f^-1 nikalna reverse order mein operations undo karne jaisa hai: f pehle 3 se multiply karta hai phir 4 subtract karta hai, toh f^-1 pehle 4 add karega phir 3 se divide!",
+        "exam_answer": "Given f(x) = 3x - 4, g(x) = x + 2.\n\n(a) (f o g)(x) = 3x + 2; (g o f)(x) = 3x - 2.\n(b) f^-1(x) = (x + 4) / 3, and f(f^-1(x)) = x.",
+        "key_points": [
+          "(f o g)(x) = 3(x + 2) - 4 = 3x + 2.",
+          "(g o f)(x) = (3x - 4) + 2 = 3x - 2.",
+          "Inverse f^-1(x) = (x + 4) / 3 (undo -4 then undo x3).",
+          "Check: f(f^-1(x)) = 3((x+4)/3) - 4 = x."
+        ],
+        "game_explanations": {
+          "g1": "3(x + 2) - 4 = 3x + 6 - 4 = 3x + 2.",
+          "g2": "15 / 3 = 5 (aur f(5) = 3(5) - 4 = 11!).",
+          "g3": "False! Operations reverse order mein undo hote hain: pehle 4 add karo, phir poore ko 3 se divide: (x + 4)/3."
+        },
+        "voice_script": "Chalo do must-know skills dekhte hain: symbolic composition aur inverse! Pehle (f o g)(x) ke liye f ke x mein poora x + 2 daalo: 3(x + 2) - 4 = 3x + 2. Ulta (g o f)(x) karoge toh 3x - 2 milega. Ab f inverse ke liye y = 3x - 4 likho aur reverse chalo: pehle 4 add karo, phir 3 se divide, yaani (x + 4) / 3. Wapas f mein daalo toh sab cancel hokar x ban jayega! Samajh aaya? Great finish!",
+        "ssml": "<speak>Chalo do must-know skills dekhte hain: <prosody rate=\"92%\">symbolic composition</prosody> aur <prosody rate=\"92%\">inverse</prosody>! <break time=\"300ms\"/> (f o g)(x) = 3x plus 2, aur (g o f)(x) = 3x minus 2. <break time=\"300ms\"/> Inverse ke liye y = 3x minus 4 se x nikalo: <prosody rate=\"92%\">(x plus 4) over 3</prosody>. Samajh aaya? Great finish!</speak>",
+        "audio_file": "/audio/cse-ch7-q9/hinglish.mp3"
+      }
+    }
   }
 ]

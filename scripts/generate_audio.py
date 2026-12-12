@@ -122,11 +122,24 @@ async def generate_for_language(
     out_mp3 = out_dir / f"{lang}.mp3"
 
     steps = lang_data.get("video_steps") or []
-    if not steps:
+    full_ssml = (lang_data.get("ssml") or "").strip()
+    full_voice_script = (lang_data.get("voice_script") or "").strip()
+
+    if not steps and not full_ssml and not full_voice_script:
         return False
 
     if out_mp3.exists() and out_mp3.stat().st_size > 5000 and not force:
         return False
+
+    # Voice-only mode (when no video_steps exist): synthesize full SSML or voice_script directly
+    if not steps:
+        spoken_input = full_ssml if (provider == "gcloud" and full_ssml) else (full_voice_script or full_ssml)
+        if provider == "gcloud":
+            synth_gcloud(spoken_input, lang, out_mp3)
+        else:
+            await synth_edge(spoken_input, EDGE_VOICES[lang], out_mp3)
+        lang_data["audio_file"] = f"/audio/{topic_id}/{lang}.mp3"
+        return True
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
@@ -213,9 +226,26 @@ async def generate_for_language(
         return True
 
 
+def load_dotenv() -> None:
+    env_path = ROOT / ".env"
+    if not env_path.exists():
+        return
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        trimmed = line.strip()
+        if not trimmed or trimmed.startswith("#") or "=" not in trimmed:
+            continue
+        k, v = trimmed.split("=", 1)
+        k = k.strip()
+        v = v.strip().strip('"').strip("'")
+        if k and not os.environ.get(k):
+            os.environ[k] = v
+
+
 async def run(args: argparse.Namespace) -> None:
+    load_dotenv()
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-    provider = os.environ.get("TTS_PROVIDER", "edge").strip().lower()
+    default_provider = "gcloud" if os.environ.get("GOOGLE_TTS_API_KEY", "").strip() else "edge"
+    provider = os.environ.get("TTS_PROVIDER", default_provider).strip().lower()
     target_ids = set(args.ids.split(",")) if args.ids else None
 
     json_files = sorted(SUBJECTS_DIR.rglob("*.json"))

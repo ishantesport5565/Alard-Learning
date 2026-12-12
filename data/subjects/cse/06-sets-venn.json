@@ -29,7 +29,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "If |A| = 4 and |B| = 5, then |A x B| = _____.",
-        "acceptable_answers": ["20", "twenty"],
+        "acceptable_answers": [
+          "20",
+          "twenty"
+        ],
         "hint": "Multiply 4 by 5.",
         "explanation": "4 x 5 = 20 ordered pairs."
       },
@@ -44,7 +47,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "What is |A x B| if A = {1, 2, 3} and B is the empty set?",
-        "options": ["3", "1", "0", "Undefined"],
+        "options": [
+          "3",
+          "1",
+          "0",
+          "Undefined"
+        ],
         "answer_index": 2,
         "explanation": "3 x 0 = 0, so A x empty set = empty set."
       }
@@ -52,7 +60,84 @@
     "video_file": "",
     "video_title": "Why |A x B| = m x n (Outfit Rule)",
     "video_duration_seconds": 35,
-    "video_script": "Visual: 3 shirts on the left pair with 2 jeans on the right, drawing 6 lines into 6 outfit cards.\nVoiceover: How many elements are in the Cartesian product A x B? Easy—think of getting dressed! If A has m shirts and B has n pairs of jeans, every shirt pairs with every pair of jeans. That gives m times n ordered pairs—never m plus n! Three shirts and two jeans make 3 times 2 = 6 outfits."
+    "video_script": "Visual: 3 shirts on the left pair with 2 jeans on the right, drawing 6 lines into 6 outfit cards.\nVoiceover: How many elements are in the Cartesian product A x B? Easy—think of getting dressed! If A has m shirts and B has n pairs of jeans, every shirt pairs with every pair of jeans. That gives m times n ordered pairs—never m plus n! Three shirts and two jeans make 3 times 2 = 6 outfits.",
+    "languages": {
+      "en": {
+        "simple_explanation": "A x B pairs EVERY element of A with EVERY element of B as ordered pairs (a, b). If you have m shirts and n pairs of jeans, you can make m x n outfits—so |A x B| = m x n!",
+        "missing_basics": [
+          {
+            "term": "Cartesian Product A x B",
+            "explanation": "The set of all ordered pairs (a, b) where a belongs to A and b belongs to B."
+          }
+        ],
+        "real_life_example": "In SQL databases, a CROSS JOIN between a table of m users and n roles creates m x n paired rows.",
+        "funny_example": "3 shirt colours x 2 jeans = 6 outfits (not 3 + 2 = 5, unless you plan to go out wearing only a shirt or only jeans)!",
+        "exam_answer": "Correct Option: b) m x n\n\nExplanation:\n- Each of the m choices for the first coordinate a in A can be paired with any of the n choices for b in B.\n- By the multiplication principle, |A x B| = |A| x |B| = m x n.",
+        "key_points": [
+          "A x B = {(a, b) : a in A, b in B}.",
+          "|A x B| = |A| x |B| = m x n.",
+          "Do not confuse m x n (Cartesian product size) with n^m (number of functions A -> B)."
+        ],
+        "game_explanations": {
+          "g1": "4 x 5 = 20 ordered pairs.",
+          "g2": "False! You multiply sizes, not add: 3 x 2 = 6 elements.",
+          "g3": "3 x 0 = 0, so A x empty set = empty set."
+        },
+        "voice_script": "Hey! Let's see how many elements live inside the Cartesian product A cross B. Think of getting dressed in the morning. Suppose A has m shirts and B has n pairs of jeans. Every single shirt can pair up with every pair of jeans. So you don't add m plus n—you multiply them! That gives m times n ordered pairs. And don't mix it up with n to the power m, which counts functions. Got it? Easy!",
+        "ssml": "<speak>Hey! <break time=\"300ms\"/> Let's see how many elements live inside the <prosody rate=\"92%\">Cartesian product A cross B</prosody>. <break time=\"300ms\"/> Think of getting dressed in the morning. Suppose A has m shirts and B has n pairs of jeans. Every shirt pairs with every pair of jeans, so you multiply: <prosody rate=\"92%\">m times n</prosody> ordered pairs. <break time=\"300ms\"/> Don't mix it up with m plus n or n to the m. Got it? Easy!</speak>",
+        "audio_file": "/audio/cse-ch6-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "A x B में A के हर element की जोड़ी B के हर element के साथ ordered pairs (a, b) के रूप में बनती है। अगर आपके पास m शर्ट और n जींस हैं, तो आप m x n outfits बना सकते हैं—इसलिए |A x B| = m x n!",
+        "missing_basics": [
+          {
+            "term": "Cartesian Product A x B",
+            "explanation": "सभी ordered pairs (a, b) का set, जहाँ a, A से आता है और b, B से आता है।"
+          }
+        ],
+        "real_life_example": "SQL databases में m users और n roles की table का CROSS JOIN करने पर m x n paired rows बनती हैं।",
+        "funny_example": "3 शर्ट x 2 जींस = 6 outfits (3 + 2 = 5 नहीं, जब तक आप सिर्फ शर्ट या सिर्फ जींस पहनकर बाहर जाने का प्लान न बना रहे हों)!",
+        "exam_answer": "सही विकल्प: b) m x n\n\nव्याख्या:\n- पहले coordinate a (A में से) के m विकल्पों में से हर एक को दूसरे coordinate b (B में से) के n विकल्पों के साथ जोड़ा जा सकता है।\n- Multiplication principle से, |A x B| = |A| x |B| = m x n.",
+        "key_points": [
+          "A x B = {(a, b) : a in A, b in B}.",
+          "|A x B| = |A| x |B| = m x n.",
+          "m x n (Cartesian product का size) को n^m (functions A -> B की गिनती) से confuse मत करना।"
+        ],
+        "game_explanations": {
+          "g1": "4 x 5 = 20 ordered pairs.",
+          "g2": "गलत! हम sizes को जोड़ते नहीं, गुणा करते हैं: 3 x 2 = 6 elements.",
+          "g3": "3 x 0 = 0, इसलिए A x empty set = empty set."
+        },
+        "voice_script": "अरे वाह, चलो देखते हैं कि Cartesian product A cross B में कुल कितने elements होते हैं। देखो, इसे कपड़े पहनने से समझो! मान लो आपके पास m शर्ट और n जींस हैं। हर शर्ट के साथ हर जींस की जोड़ी बन सकती है। तो क्या आप m और n को जोड़ोगे? नहीं, गुणा करोगे! यानी m गुना n ordered pairs। बस इतना ध्यान रखना कि इसे n^m से confuse मत करना। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>अरे वाह, <break time=\"300ms\"/> चलो देखते हैं कि <prosody rate=\"92%\">Cartesian product A cross B</prosody> में कुल कितने elements होते हैं। <break time=\"300ms\"/> मान लो आपके पास m शर्ट और n जींस हैं। हर शर्ट के साथ हर जींस की जोड़ी बन सकती है। तो जोड़ना नहीं है, गुणा करना है: <prosody rate=\"92%\">m गुना n</prosody> ordered pairs। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch6-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "A x B mein A ke har element ka pair B ke har element ke saath ordered pairs (a, b) ki form mein banta hai. Agar aapke paas m shirts aur n jeans hain, toh m x n outfits banenge—isliye |A x B| = m x n!",
+        "missing_basics": [
+          {
+            "term": "Cartesian Product A x B",
+            "explanation": "Saare ordered pairs (a, b) ka set jahan a belongs to A aur b belongs to B."
+          }
+        ],
+        "real_life_example": "SQL databases mein m users aur n roles ki table ka CROSS JOIN karne se m x n paired rows banti hain.",
+        "funny_example": "3 shirt colours x 2 jeans = 6 outfits (3 + 2 = 5 nahi, jab tak aap sirf shirt ya sirf jeans pehen kar bahar na jaayein)!",
+        "exam_answer": "Correct Option: b) m x n\n\nExplanation:\n- A ke m choices mein se har ek ko B ke n choices ke saath pair kiya ja sakta hai.\n- Multiplication principle se, |A x B| = |A| x |B| = m x n.",
+        "key_points": [
+          "A x B = {(a, b) : a in A, b in B}.",
+          "|A x B| = |A| x |B| = m x n.",
+          "m x n (Cartesian product size) ko n^m (functions A -> B) se confuse mat karo."
+        ],
+        "game_explanations": {
+          "g1": "4 x 5 = 20 ordered pairs.",
+          "g2": "False! Sizes ko add nahi, multiply karte hain: 3 x 2 = 6 elements.",
+          "g3": "3 x 0 = 0, toh A x empty set = empty set."
+        },
+        "voice_script": "Hey! Dekho, Cartesian product A cross B mein kitne elements hote hain, ye samajhna super easy hai. Socho aapke paas m shirts aur n jeans hain. Har shirt har jeans ke saath pair ho sakti hai. Toh total outfits m + n nahi, m into n honge! Bas yahi ordered pairs ki ginti hai: m x n. Samajh aaya? Mast!",
+        "ssml": "<speak>Hey! <break time=\"300ms\"/> Dekho, <prosody rate=\"92%\">Cartesian product A cross B</prosody> mein kitne elements hote hain, ye samajhna super easy hai. <break time=\"300ms\"/> Socho aapke paas m shirts aur n jeans hain. Har shirt har jeans ke saath pair ho sakti hai. Toh total outfits <prosody rate=\"92%\">m into n</prosody> honge! Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/cse-ch6-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch6-q2",
@@ -62,7 +147,9 @@
     "topic": "Associativity & Grouping in (A x B) x C vs A x (B x C)",
     "order": 2,
     "marks": null,
-    "prerequisites": ["cse-ch6-q1"],
+    "prerequisites": [
+      "cse-ch6-q1"
+    ],
     "question": "Let A = {p}, B = {5} and C = {x, y}.\n(a) List the elements of (A x B) x C and of A x (B x C).\n(b) Show that these two sets are not equal, even though they have the same number of elements.\n(c) Explain why both are still often treated as the set of ordered triples A x B x C.",
     "simple_explanation": "Parentheses change the nesting! (A x B) x C puts an inner pair on the LEFT: ((p, 5), x). A x (B x C) puts an inner pair on the RIGHT: (p, (5, x)). Because the first item in ((p, 5), x) is a pair (p, 5) while in (p, (5, x)) it's just p, the two sets aren't strictly equal—though in practice we unwrap the inner brackets and treat both as (p, 5, x)!",
     "missing_basics": [
@@ -92,7 +179,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "How many elements do (A x B) x C and A x (B x C) each have when |A|=1, |B|=1, |C|=2?",
-        "options": ["1", "2", "3", "4"],
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
         "answer_index": 1,
         "explanation": "1 x 1 x 2 = 2 elements in each."
       },
@@ -100,7 +192,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Both nested sets are identified with flat ordered triples via a natural _____.",
-        "acceptable_answers": ["bijection", "correspondence"],
+        "acceptable_answers": [
+          "bijection",
+          "correspondence"
+        ],
         "hint": "A 1-to-1 and onto mapping.",
         "explanation": "A natural bijection links ((a,b),c), (a,(b,c)), and (a,b,c)."
       }
@@ -108,7 +203,87 @@
     "video_file": "",
     "video_title": "Why ((p, 5), x) != (p, (5, x))",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Two gift boxes side-by-side: left box holds [inner box (p,5)] + x; right box holds p + [inner box (5,x)]; unwrapping both gives flat triple (p, 5, x).\nVoiceover: Is (A x B) x C strictly equal to A x (B x C)? Surprise—no! In (A x B) x C, the first entry is a nested pair (p, 5). In A x (B x C), the first entry is just p! Different inner wrappers mean unequal sets. Still, there's a clean one-to-one match turning both into flat triples (p, 5, x)!"
+    "video_script": "Visual: Two gift boxes side-by-side: left box holds [inner box (p,5)] + x; right box holds p + [inner box (5,x)]; unwrapping both gives flat triple (p, 5, x).\nVoiceover: Is (A x B) x C strictly equal to A x (B x C)? Surprise—no! In (A x B) x C, the first entry is a nested pair (p, 5). In A x (B x C), the first entry is just p! Different inner wrappers mean unequal sets. Still, there's a clean one-to-one match turning both into flat triples (p, 5, x)!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Parentheses change the nesting! (A x B) x C puts an inner pair on the LEFT: ((p, 5), x). A x (B x C) puts an inner pair on the RIGHT: (p, (5, x)). Because the first item in ((p, 5), x) is a pair (p, 5) while in (p, (5, x)) it's just p, the two sets aren't strictly equal—though in practice we unwrap the inner brackets and treat both as (p, 5, x)!",
+        "missing_basics": [
+          {
+            "term": "Natural Bijection (1-to-1 Correspondence)",
+            "explanation": "Every ((a, b), c) matches uniquely with (a, (b, c)) and with the flat triple (a, b, c), so no information is lost."
+          }
+        ],
+        "real_life_example": "In Python, ((p, 5), x) != (p, (5, x)) is literally True when compared with ==, yet database records flatten both into a 3-column tuple (p, 5, x).",
+        "funny_example": "Packing a sandwich inside a lunchbox inside a backpack is technically nested differently than a sandwich + (drink + chips) in a box—same 3 snacks, different inner wrappers!",
+        "exam_answer": "(a) Elements:\n    A x B = {(p, 5)} => (A x B) x C = { ((p, 5), x), ((p, 5), y) }\n    B x C = {(5, x), (5, y)} => A x (B x C) = { (p, (5, x)), (p, (5, y)) }\n\n(b) Not equal:\n    Both have cardinality 2, but their elements have different nested structures:\n    The first component of ((p, 5), x) is the ordered pair (p, 5), whereas the first component of (p, (5, x)) is the single element p.\n    Since (p, 5) != p, (A x B) x C != A x (B x C).\n\n(c) Why treated as A x B x C:\n    There is a natural bijection ((a, b), c) <-> (a, b, c) <-> (a, (b, c)) that preserves order and all 3 values, so we identify both with the flat ordered triples {(p, 5, x), (p, 5, y)}.",
+        "key_points": [
+          "(A x B) x C nests on the left: ((p, 5), x).",
+          "A x (B x C) nests on the right: (p, (5, x)).",
+          "Strictly unequal because (p, 5) != p, even though both have 2 elements.",
+          "Both map 1-to-1 to flat triples (p, 5, x) via natural bijection."
+        ],
+        "game_explanations": {
+          "g1": "False! The first element of the left pair is (p, 5), while the first element of the right pair is p.",
+          "g2": "1 x 1 x 2 = 2 elements in each.",
+          "g3": "A natural bijection links ((a,b),c), (a,(b,c)), and (a,b,c)."
+        },
+        "voice_script": "Let's see a subtle trick with parentheses in Cartesian products! Is (A cross B) cross C strictly equal to A cross (B cross C)? Surprisingly, no! In (A cross B) cross C, the first entry is a nested pair (p, 5). In A cross (B cross C), the first entry is just the single element p! Different inner wrappers mean the two sets are not strictly equal, even though both have 2 elements. Still, there is a clean natural bijection that unwraps both into the flat triple (p, 5, x), so in practice we treat both as A cross B cross C. Got it? Sharp!",
+        "ssml": "<speak>Let's see a subtle trick with parentheses in Cartesian products! <break time=\"300ms\"/> Is (A cross B) cross C strictly equal to A cross (B cross C)? Surprisingly, <prosody rate=\"92%\">no</prosody>! <break time=\"300ms\"/> In the first one, the first entry is a nested pair (p, 5). In the second, it's just p. Different inner wrappers mean unequal sets! <break time=\"300ms\"/> Still, a <prosody rate=\"92%\">natural bijection</prosody> maps both cleanly to flat triples (p, 5, x). Got it? Sharp!</speak>",
+        "audio_file": "/audio/cse-ch6-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Parentheses (ब्रैकेट) लगाने से nesting बदल जाती है! (A x B) x C में अंदर की जोड़ी बाएँ होती है: ((p, 5), x)। A x (B x C) में अंदर की जोड़ी दाएँ होती है: (p, (5, x))। क्योंकि पहले वाले का पहला हिस्सा एक जोड़ी (p, 5) है जबकि दूसरे का पहला हिस्सा सिर्फ p है, दोनों sets बिल्कुल बराबर नहीं हैं—हालाँकि असल काम में हम अंदर के ब्रैकेट हटाकर दोनों को (p, 5, x) मान लेते हैं!",
+        "missing_basics": [
+          {
+            "term": "Natural Bijection (1-to-1 Correspondence)",
+            "explanation": "हर ((a, b), c) का (a, (b, c)) और flat triple (a, b, c) के साथ एक पक्का 1-to-1 मिलान होता है, इसलिए कोई जानकारी नहीं खोती।"
+          }
+        ],
+        "real_life_example": "Python में ((p, 5), x) != (p, (5, x)) सच में True आता है, फिर भी database records दोनों को एक 3-column tuple (p, 5, x) में सीधा कर देते हैं।",
+        "funny_example": "सैंडविच को लंचबॉक्स में रखकर बैग में डालना, और सैंडविच के साथ (ड्रिंक + चिप्स) अलग डिब्बे में रखना—3 खाने की चीजें वही हैं, बस अंदर की पैकिंग अलग है!",
+        "exam_answer": "(a) Elements:\n    A x B = {(p, 5)} => (A x B) x C = { ((p, 5), x), ((p, 5), y) }\n    B x C = {(5, x), (5, y)} => A x (B x C) = { (p, (5, x)), (p, (5, y)) }\n\n(b) बराबर नहीं हैं:\n    दोनों में 2 elements हैं, लेकिन उनके अंदर की बनावट अलग है:\n    ((p, 5), x) का पहला हिस्सा ordered pair (p, 5) है, जबकि (p, (5, x)) का पहला हिस्सा अकेला element p है।\n    चूँकि (p, 5) != p, इसलिए (A x B) x C != A x (B x C).\n\n(c) A x B x C क्यों मानते हैं:\n    दोनों के बीच एक natural bijection ((a, b), c) <-> (a, b, c) <-> (a, (b, c)) है जो क्रम और तीनों values को सुरक्षित रखती है, इसलिए हम दोनों को {(p, 5, x), (p, 5, y)} से पहचानते हैं।",
+        "key_points": [
+          "(A x B) x C बाएँ nest होता है: ((p, 5), x).",
+          "A x (B x C) दाएँ nest होता है: (p, (5, x)).",
+          "दोनों में 2 elements होने पर भी बराबर नहीं, क्योंकि (p, 5) != p.",
+          "Natural bijection से दोनों flat triples (p, 5, x) से 1-to-1 जुड़ते हैं।"
+        ],
+        "game_explanations": {
+          "g1": "गलत! बाएँ pair का पहला element (p, 5) है, जबकि दाएँ pair का पहला element p है।",
+          "g2": "दोनों में 1 x 1 x 2 = 2 elements हैं।",
+          "g3": "Natural bijection ((a,b),c), (a,(b,c)) और (a,b,c) को जोड़ती है।"
+        },
+        "voice_script": "देखो, ब्रैकेट बदलते ही Cartesian product में एक मजेदार फर्क आता है! क्या (A x B) x C और A x (B x C) बिल्कुल बराबर हैं? जवाब है—नहीं! पहले वाले में पहला हिस्सा एक जोड़ी (p, 5) है, और दूसरे में सिर्फ p है। अंदर के ब्रैकेट अलग हैं, इसलिए दोनों sets बराबर नहीं हैं, भले ही दोनों में 2 ही elements हों। फिर भी एक natural bijection से दोनों सीधे (p, 5, x) जैसे flat triple बन जाते हैं, इसलिए हम इन्हें एक जैसा मान लेते हैं। समझ आया? बहुत अच्छा!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> ब्रैकेट बदलते ही Cartesian product में एक मजेदार फर्क आता है! क्या (A cross B) cross C और A cross (B cross C) बिल्कुल बराबर हैं? जवाब है <prosody rate=\"92%\">नहीं</prosody>! <break time=\"300ms\"/> पहले वाले में पहला हिस्सा एक जोड़ी (p, 5) है, और दूसरे में सिर्फ p है। अंदर के ब्रैकेट अलग हैं! <break time=\"300ms\"/> फिर भी एक <prosody rate=\"92%\">natural bijection</prosody> से दोनों सीधे (p, 5, x) बन जाते हैं। समझ आया? बहुत अच्छा!</speak>",
+        "audio_file": "/audio/cse-ch6-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Parentheses nesting badal dete hain! (A x B) x C mein inner pair LEFT mein hota hai: ((p, 5), x). A x (B x C) mein inner pair RIGHT mein hota hai: (p, (5, x)). Kyunki ((p, 5), x) ka pehla item pair (p, 5) hai jabki (p, (5, x)) mein sirf p hai, dono sets strictly equal nahi hain—par practically hum inner brackets khol kar dono ko (p, 5, x) maan lete hain!",
+        "missing_basics": [
+          {
+            "term": "Natural Bijection (1-to-1 Correspondence)",
+            "explanation": "Har ((a, b), c) uniquely (a, (b, c)) aur flat triple (a, b, c) se match karta hai, toh koi information lose nahi hoti."
+          }
+        ],
+        "real_life_example": "Python mein ((p, 5), x) != (p, (5, x)) literally True hota hai, phir bhi database records dono ko 3-column tuple (p, 5, x) mein flatten kar dete hain.",
+        "funny_example": "Sandwich ko lunchbox mein daalkar backpack mein rakhna, aur sandwich + (drink + chips) ko alag box mein rakhna—same 3 snacks hain, bas inner wrappers alag hain!",
+        "exam_answer": "(a) Elements:\n    A x B = {(p, 5)} => (A x B) x C = { ((p, 5), x), ((p, 5), y) }\n    B x C = {(5, x), (5, y)} => A x (B x C) = { (p, (5, x)), (p, (5, y)) }\n\n(b) Not equal:\n    Dono ki cardinality 2 hai, par nested structure alag hai:\n    ((p, 5), x) ka first component ordered pair (p, 5) hai, jabki (p, (5, x)) ka first component single element p hai.\n    Kyunki (p, 5) != p, (A x B) x C != A x (B x C).\n\n(c) Why treated as A x B x C:\n    Ek natural bijection ((a, b), c) <-> (a, b, c) <-> (a, (b, c)) order aur teeno values preserve karti hai, isliye dono ko flat triples {(p, 5, x), (p, 5, y)} maana jata hai.",
+        "key_points": [
+          "(A x B) x C left mein nest hota hai: ((p, 5), x).",
+          "A x (B x C) right mein nest hota hai: (p, (5, x)).",
+          "Strictly unequal kyunki (p, 5) != p, bhale hi dono mein 2 elements hon.",
+          "Dono natural bijection se flat triples (p, 5, x) par 1-to-1 map hote hain."
+        ],
+        "game_explanations": {
+          "g1": "False! Left pair ka pehla element (p, 5) hai, jabki right pair ka pehla element p hai.",
+          "g2": "Dono mein 1 x 1 x 2 = 2 elements hain.",
+          "g3": "Ek natural bijection ((a,b),c), (a,(b,c)), aur (a,b,c) ko link karti hai."
+        },
+        "voice_script": "Dekho, brackets ki wajah se Cartesian product mein ek interesting twist aata hai! Kya (A x B) x C aur A x (B x C) strictly equal hain? Nahi! Pehle mein first entry ek nested pair (p, 5) hai, aur doosre mein sirf p hai. Inner wrappers alag hone se sets unequal ho jaate hain, bhale hi dono mein 2 elements hon. Phir bhi ek natural bijection dono ko flat triple (p, 5, x) bana deti hai, isliye hum dono ko same maan lete hain. Samajh aaya? Solid!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> brackets ki wajah se Cartesian product mein ek interesting twist aata hai! Kya (A cross B) cross C aur A cross (B cross C) strictly equal hain? <prosody rate=\"92%\">Nahi</prosody>! <break time=\"300ms\"/> Pehle mein first entry ek nested pair (p, 5) hai, aur doosre mein sirf p hai. <break time=\"300ms\"/> Phir bhi ek <prosody rate=\"92%\">natural bijection</prosody> dono ko flat triple (p, 5, x) bana deti hai. Samajh aaya? Solid!</speak>",
+        "audio_file": "/audio/cse-ch6-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch6-q3",
@@ -118,7 +293,9 @@
     "topic": "Non-Commutativity A x B vs B x A & Empty Set",
     "order": 3,
     "marks": null,
-    "prerequisites": ["cse-ch6-q1"],
+    "prerequisites": [
+      "cse-ch6-q1"
+    ],
     "question": "Let A = {1, 2} and B = {x, y, z}.\n(a) Write out A x B and B x A.\n(b) Are A x B and B x A equal? Explain why or why not.\n(c) If C = empty set, what is A x C?",
     "simple_explanation": "Ordered pairs care about ORDER! (1, x) puts a number first and a letter second, whereas (x, 1) puts the letter first! So A x B and B x A have the same count (6), but they are NOT equal (unless A = B or one is empty). And pairing A with an empty set C leaves zero pairs possible, so A x empty = empty set!",
     "missing_basics": [
@@ -147,7 +324,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "When DOES A x B equal B x A for non-empty sets A and B?",
-        "options": ["Always", "Never", "Only when A = B", "Only when |A| = |B|"],
+        "options": [
+          "Always",
+          "Never",
+          "Only when A = B",
+          "Only when |A| = |B|"
+        ],
         "answer_index": 2,
         "explanation": "If A and B are non-empty, A x B = B x A iff A = B."
       },
@@ -155,7 +337,12 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "For any set A, A x {} = _____.",
-        "acceptable_answers": ["{}", "empty set", "empty", "set()"],
+        "acceptable_answers": [
+          "{}",
+          "empty set",
+          "empty",
+          "set()"
+        ],
         "hint": "No element exists in {} to form a second coordinate.",
         "explanation": "Cartesian product with the empty set is always the empty set."
       }
@@ -163,7 +350,84 @@
     "video_file": "",
     "video_title": "Why A x B != B x A (Order Matters!)",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Grid compares (1, x) against (x, 1) with '!=' flashing, then multiplies {1, 2} by empty box {} to get {}.\nVoiceover: Does A x B equal B x A? Almost never! Take A = {1, 2} and B = {x, y, z}. Both products have 6 pairs, sure—but (1, x) is NOT the same as (x, 1) because order matters! And what if you cross A with the empty set? Zero choices on the right means zero pairs—so A x empty set is always empty!"
+    "video_script": "Visual: Grid compares (1, x) against (x, 1) with '!=' flashing, then multiplies {1, 2} by empty box {} to get {}.\nVoiceover: Does A x B equal B x A? Almost never! Take A = {1, 2} and B = {x, y, z}. Both products have 6 pairs, sure—but (1, x) is NOT the same as (x, 1) because order matters! And what if you cross A with the empty set? Zero choices on the right means zero pairs—so A x empty set is always empty!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Ordered pairs care about ORDER! (1, x) puts a number first and a letter second, whereas (x, 1) puts the letter first! So A x B and B x A have the same count (6), but they are NOT equal (unless A = B or one is empty). And pairing A with an empty set C leaves zero pairs possible, so A x empty = empty set!",
+        "missing_basics": [
+          {
+            "term": "Ordered Pair Equality",
+            "explanation": "(a, b) = (c, d) if and only if a = c AND b = d."
+          }
+        ],
+        "real_life_example": "Grid coordinates (row 1, col 3) and (row 3, col 1) point to completely different squares on a chessboard or spreadsheet!",
+        "funny_example": "A pair of (coffee, sugar) is NOT the same as (sugar, coffee) if the first is your cup size and the second is what goes inside—and pairing coffee with an empty cup shelf gives 0 drinks!",
+        "exam_answer": "(a) A x B = {(1, x), (1, y), (1, z), (2, x), (2, y), (2, z)}\n    B x A = {(x, 1), (x, 2), (y, 1), (y, 2), (z, 1), (z, 2)}\n\n(b) Are A x B and B x A equal?\n    No, because ordered pairs depend on order: (1, x) in A x B is not equal to (x, 1) in B x A (since 1 != x). In general, A x B = B x A only when A = B or one of A, B is empty.\n\n(c) If C = empty set:\n    A x empty set = empty set (since there is no c in C to form a pair (a, c); |A x C| = 2 x 0 = 0).",
+        "key_points": [
+          "Cartesian product is NOT commutative in general: A x B != B x A.",
+          "|A x B| = |B x A| = 6, even though the pairs differ.",
+          "A x empty set = empty set."
+        ],
+        "game_explanations": {
+          "g1": "False! Same size (6) does not mean same elements: (1, x) != (x, 1).",
+          "g2": "If A and B are non-empty, A x B = B x A iff A = B.",
+          "g3": "Cartesian product with the empty set is always the empty set."
+        },
+        "voice_script": "Let's check if A cross B is the same as B cross A. Spoiler: almost never! Here A is {1, 2} and B is {x, y, z}. Both products have 6 pairs, sure, but ordered pairs care about order! (1, x) is completely different from (x, 1), just like row 1 column 3 on a grid isn't row 3 column 1. They're only equal if A equals B or one set is empty. And speaking of empty: A cross the empty set gives zero pairs, so it's always the empty set! Got it? Crystal clear!",
+        "ssml": "<speak>Let's check if A cross B is the same as B cross A. <break time=\"300ms\"/> Spoiler: almost never! Both products have 6 pairs, sure, but <prosody rate=\"92%\">ordered pairs care about order</prosody>! (1, x) is not equal to (x, 1). <break time=\"300ms\"/> And what if C is the <prosody rate=\"92%\">empty set</prosody>? Zero choices on the right means zero pairs, so A cross empty set is always the empty set! Got it? Crystal clear!</speak>",
+        "audio_file": "/audio/cse-ch6-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Ordered pairs में ORDER (क्रम) मायने रखता है! (1, x) में पहले नंबर और फिर अक्षर है, जबकि (x, 1) में पहले अक्षर है! इसलिए A x B और B x A की गिनती तो बराबर (6) है, पर वे बराबर नहीं हैं (जब तक A = B न हो या कोई एक खाली न हो)। और A को खाली set C से जोड़ने पर कोई जोड़ी नहीं बन सकती, इसलिए A x empty = empty set!",
+        "missing_basics": [
+          {
+            "term": "Ordered Pair Equality",
+            "explanation": "(a, b) = (c, d) तभी होता है जब a = c और b = d दोनों बराबर हों।"
+          }
+        ],
+        "real_life_example": "Chessboard या spreadsheet पर (row 1, col 3) और (row 3, col 1) बिल्कुल अलग-अलग खानों को दिखाते हैं!",
+        "funny_example": "(coffee, sugar) और (sugar, coffee) एक जैसे नहीं हैं—और खाली कप शेल्फ के साथ कॉफी की जोड़ी बनाने पर 0 ड्रिंक्स ही मिलेंगी!",
+        "exam_answer": "(a) A x B = {(1, x), (1, y), (1, z), (2, x), (2, y), (2, z)}\n    B x A = {(x, 1), (x, 2), (y, 1), (y, 2), (z, 1), (z, 2)}\n\n(b) क्या A x B और B x A बराबर हैं?\n    नहीं, क्योंकि ordered pairs क्रम पर निर्भर करते हैं: A x B का (1, x), B x A के (x, 1) के बराबर नहीं है (1 != x)। सामान्य तौर पर A x B = B x A तभी होता है जब A = B हो या दोनों में से कोई एक खाली हो।\n\n(c) यदि C = खाली set:\n    A x empty set = empty set (क्योंकि C में (a, c) बनाने के लिए कोई c है ही नहीं; |A x C| = 2 x 0 = 0).",
+        "key_points": [
+          "Cartesian product सामान्यतः commutative नहीं होता: A x B != B x A.",
+          "|A x B| = |B x A| = 6, भले ही अंदर के pairs अलग हों।",
+          "A x empty set = empty set."
+        ],
+        "game_explanations": {
+          "g1": "गलत! एक जैसा size (6) होने का मतलब एक जैसे elements नहीं है: (1, x) != (x, 1).",
+          "g2": "अगर A और B खाली नहीं हैं, तो A x B = B x A तभी होगा जब A = B हो।",
+          "g3": "खाली set के साथ Cartesian product हमेशा खाली set ही होता है।"
+        },
+        "voice_script": "चलो देखते हैं कि क्या A x B और B x A बराबर होते हैं। देखो, A = {1, 2} और B = {x, y, z} में दोनों तरफ 6-6 pairs बनेंगे। लेकिन ordered pairs में क्रम बहुत जरूरी है! (1, x) और (x, 1) बराबर नहीं हैं—जैसे चेस बोर्ड पर row 1 col 3 और row 3 col 1 अलग जगह होती हैं। ये तभी बराबर होंगे जब A = B हो या कोई एक खाली हो। और हाँ, किसी भी set को खाली set से cross करो तो 0 pairs बनते हैं, यानी जवाब हमेशा खाली set! समझ आया? बढ़िया!",
+        "ssml": "<speak>चलो देखते हैं कि क्या A cross B और B cross A बराबर होते हैं। <break time=\"300ms\"/> दोनों तरफ 6 pairs बनेंगे, लेकिन <prosody rate=\"92%\">ordered pairs में क्रम जरूरी है</prosody>! (1, x) और (x, 1) बराबर नहीं हैं। <break time=\"300ms\"/> और किसी भी set को <prosody rate=\"92%\">खाली set</prosody> से cross करो तो जवाब हमेशा खाली set आता है! समझ आया? बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch6-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Ordered pairs mein ORDER matter karta hai! (1, x) mein pehle number aur baad mein letter hai, jabki (x, 1) mein pehle letter hai! Toh A x B aur B x A ka count same (6) hai, par wo EQUAL nahi hain (jab tak A = B na ho ya ek empty na ho). Aur A ko empty set C se pair karne par zero pairs bante hain, toh A x empty = empty set!",
+        "missing_basics": [
+          {
+            "term": "Ordered Pair Equality",
+            "explanation": "(a, b) = (c, d) tabhi hota hai jab a = c AND b = d."
+          }
+        ],
+        "real_life_example": "Chessboard ya spreadsheet par grid coordinates (row 1, col 3) aur (row 3, col 1) bilkul alag squares dikhate hain!",
+        "funny_example": "(coffee, sugar) aur (sugar, coffee) same nahi hain—aur coffee ko empty cup shelf se pair karne par 0 drinks milti hain!",
+        "exam_answer": "(a) A x B = {(1, x), (1, y), (1, z), (2, x), (2, y), (2, z)}\n    B x A = {(x, 1), (x, 2), (y, 1), (y, 2), (z, 1), (z, 2)}\n\n(b) Are A x B and B x A equal?\n    No, kyunki ordered pairs order par depend karte hain: (1, x) != (x, 1). Generally A x B = B x A tabhi hota hai jab A = B ho ya koi ek empty ho.\n\n(c) If C = empty set:\n    A x empty set = empty set (kyunki C mein pair banane ke liye koi element nahi hai; |A x C| = 2 x 0 = 0).",
+        "key_points": [
+          "Cartesian product generally commutative nahi hota: A x B != B x A.",
+          "|A x B| = |B x A| = 6, bhale hi pairs alag hon.",
+          "A x empty set = empty set."
+        ],
+        "game_explanations": {
+          "g1": "False! Same size (6) ka matlab same elements nahi hota: (1, x) != (x, 1).",
+          "g2": "Agar A aur B non-empty hain, toh A x B = B x A iff A = B.",
+          "g3": "Empty set ke saath Cartesian product hamesha empty set hota hai."
+        },
+        "voice_script": "Dekho, kya A x B aur B x A equal hote hain? Bilkul nahi! A = {1, 2} aur B = {x, y, z} mein dono ke 6 pairs honge, par ordered pairs mein order matter karta hai! (1, x) aur (x, 1) same nahi hain, jaise grid mein (row 1, col 3) aur (row 3, col 1) alag hote hain. Aur agar C empty set ho, toh right side mein koi choice hi nahi hai—matlab A x empty set hamesha empty set! Samajh aaya? Crystal clear!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> kya A cross B aur B cross A equal hote hain? Bilkul nahi! Dono ke 6 pairs honge, par <prosody rate=\"92%\">ordered pairs mein order matter karta hai</prosody>! (1, x) aur (x, 1) same nahi hain. <break time=\"300ms\"/> Aur agar C <prosody rate=\"92%\">empty set</prosody> ho, toh A cross empty set hamesha empty set hota hai! Samajh aaya? Crystal clear!</speak>",
+        "audio_file": "/audio/cse-ch6-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch6-q4",
@@ -195,7 +459,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Using the same sets A = {1, 2, 3, 4} and B = {3, 4, 5}, what is B - A?",
-        "options": ["{1, 2}", "{3, 4}", "{5}", "{1, 2, 5}"],
+        "options": [
+          "{1, 2}",
+          "{3, 4}",
+          "{5}",
+          "{1, 2, 5}"
+        ],
         "answer_index": 2,
         "explanation": "Start with B = {3, 4, 5} and remove 3, 4 (which are in A) -> {5}."
       },
@@ -210,7 +479,12 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "In A - B, elements that belong to BOTH A and B are _____.",
-        "acceptable_answers": ["removed", "excluded", "dropped", "deleted"],
+        "acceptable_answers": [
+          "removed",
+          "excluded",
+          "dropped",
+          "deleted"
+        ],
         "hint": "We subtract away the intersection A ∩ B.",
         "explanation": "A - B removes A ∩ B from A."
       }
@@ -218,7 +492,84 @@
     "video_file": "",
     "video_title": "Set Difference A - B Without Falling for Extras",
     "video_duration_seconds": 30,
-    "video_script": "Visual: Set A {1, 2, 3, 4} erases 3 and 4 when B {3, 4, 5} overlaps it, leaving only {1, 2}.\nVoiceover: How does set difference A minus B work? Start with A: {1, 2, 3, 4}. Kick out anything that also lives in B—that's 3 and 4. What about 5 in B? Ignore it, it was never in A! All that's left in A is {1, 2}!"
+    "video_script": "Visual: Set A {1, 2, 3, 4} erases 3 and 4 when B {3, 4, 5} overlaps it, leaving only {1, 2}.\nVoiceover: How does set difference A minus B work? Start with A: {1, 2, 3, 4}. Kick out anything that also lives in B—that's 3 and 4. What about 5 in B? Ignore it, it was never in A! All that's left in A is {1, 2}!",
+    "languages": {
+      "en": {
+        "simple_explanation": "A - B means 'start with A, and kick out anything that also appears in B!' A has {1, 2, 3, 4}. Since 3 and 4 are in B, kick them out. Ignore 5 (it wasn't in A anyway!). What's left in A? {1, 2}!",
+        "missing_basics": [
+          {
+            "term": "Set Difference A - B",
+            "explanation": "Elements that belong to A AND do NOT belong to B: A - B = {x in A : x not in B}."
+          }
+        ],
+        "real_life_example": "Finding registered students (A) who haven't submitted their assignment yet (B) is literally A - B.",
+        "funny_example": "If your guest list A is {1, 2, 3, 4} and B = {3, 4, 5} are people who cancelled, you cross off 3 and 4 (and ignore 5 since 5 wasn't invited anyway)—leaving {1, 2}!",
+        "exam_answer": "Correct Option: b) {1, 2}\n\nWorking:\n- A = {1, 2, 3, 4}, B = {3, 4, 5}.\n- Remove elements of A that also lie in B (namely 3 and 4).\n- Note: 5 is in B only, not in A, so it does not enter A - B.\n- Therefore A - B = {1, 2}.",
+        "key_points": [
+          "A - B keeps elements in A that are NOT in B.",
+          "Elements only in B (like 5) never appear in A - B.",
+          "A - B = {1, 2} (whereas B - A = {5})."
+        ],
+        "game_explanations": {
+          "g1": "Start with B = {3, 4, 5} and remove 3, 4 (which are in A) -> {5}.",
+          "g2": "False! Here A - B = {1, 2} while B - A = {5}.",
+          "g3": "A - B removes A ∩ B from A."
+        },
+        "voice_script": "Let's see how set difference A minus B works—it's super intuitive! Start with your list A, which is {1, 2, 3, 4}. Now look at B: {3, 4, 5}. Kick out anything from A that also shows up in B, so 3 and 4 are out. What about 5? Ignore it completely—it wasn't in A to begin with! All that's left in A is {1, 2}. Got it? Don't let extras in B trip you up!",
+        "ssml": "<speak>Let's see how <prosody rate=\"92%\">set difference A minus B</prosody> works. <break time=\"300ms\"/> Start with A: 1, 2, 3, 4. Kick out anything from A that also lives in B, so 3 and 4 are out. <break time=\"300ms\"/> What about 5? Ignore it—it was never in A! All that's left is <prosody rate=\"92%\">{1, 2}</prosody>. Got it? Nice!</speak>",
+        "audio_file": "/audio/cse-ch6-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "A - B का मतलब है 'A से शुरू करो, और जो कुछ B में भी दिखता है उसे बाहर निकाल दो!' A में {1, 2, 3, 4} है। चूँकि 3 और 4 B में हैं, उन्हें हटा दो। 5 को अनदेखा करो (वह वैसे भी A में नहीं था!)। A में क्या बचा? {1, 2}!",
+        "missing_basics": [
+          {
+            "term": "Set Difference A - B",
+            "explanation": "वे elements जो A में हैं लेकिन B में नहीं हैं: A - B = {x in A : x not in B}."
+          }
+        ],
+        "real_life_example": "उन registered students (A) को ढूंढना जिन्होंने अभी तक assignment जमा नहीं किया है (B), असल में A - B ही है।",
+        "funny_example": "अगर आपकी गेस्ट लिस्ट A = {1, 2, 3, 4} है और B = {3, 4, 5} वे लोग हैं जिन्होंने कैंसिल कर दिया, तो आप 3 और 4 को काट दोगे (और 5 को ignore करोगे क्योंकि 5 को तो बुलाया ही नहीं था)—बचा {1, 2}!",
+        "exam_answer": "सही विकल्प: b) {1, 2}\n\nहल:\n- A = {1, 2, 3, 4}, B = {3, 4, 5}.\n- A के वे elements हटा दें जो B में भी हैं (यानी 3 और 4)।\n- ध्यान दें: 5 सिर्फ B में है, A में नहीं, इसलिए यह A - B में नहीं आएगा।\n- अतः A - B = {1, 2}.",
+        "key_points": [
+          "A - B में A के वे elements रहते हैं जो B में नहीं हैं।",
+          "सिर्फ B में मौजूद elements (जैसे 5) कभी A - B में नहीं आते।",
+          "A - B = {1, 2} (जबकि B - A = {5})."
+        ],
+        "game_explanations": {
+          "g1": "B = {3, 4, 5} से शुरू करो और 3, 4 (जो A में हैं) हटा दो -> {5}.",
+          "g2": "गलत! यहाँ A - B = {1, 2} है जबकि B - A = {5} है।",
+          "g3": "A - B, A में से A ∩ B को हटा देता है।"
+        },
+        "voice_script": "देखो, set difference A minus B निकालना बहुत आसान है। अपनी पहली लिस्ट A से शुरू करो: {1, 2, 3, 4}। अब B को देखो: {3, 4, 5}। A में से जो-जो B में भी है, उसे बाहर निकाल दो—मतलब 3 और 4 गए। अब 5 का क्या करें? अरे, उसे छोड़ दो, वह तो A में था ही नहीं! तो A में क्या बचा? सिर्फ {1, 2}। समझ आया? B के फालतू नंबरों से कभी कन्फ्यूज मत होना!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">set difference A minus B</prosody> निकालना बहुत आसान है। <break time=\"300ms\"/> A से शुरू करो: 1, 2, 3, 4। A में से जो-जो B में भी है, उसे बाहर निकाल दो—मतलब 3 और 4 गए। <break time=\"300ms\"/> 5 को छोड़ दो, वह A में था ही नहीं! तो बचा सिर्फ <prosody rate=\"92%\">{1, 2}</prosody>। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch6-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "A - B ka matlab hai 'A se start karo, aur jo bhi B mein dikhta hai use bahar nikal do!' A mein {1, 2, 3, 4} hai. Kyunki 3 aur 4 B mein hain, unhein hata do. 5 ko ignore karo (wo waise bhi A mein nahi tha!). A mein kya bacha? {1, 2}!",
+        "missing_basics": [
+          {
+            "term": "Set Difference A - B",
+            "explanation": "Wo elements jo A mein hain AND B mein NAHI hain: A - B = {x in A : x not in B}."
+          }
+        ],
+        "real_life_example": "Un registered students (A) ko dhoondhna jinhone abhi tak assignment submit nahi kiya (B), literally A - B hai.",
+        "funny_example": "Agar aapki guest list A = {1, 2, 3, 4} hai aur B = {3, 4, 5} cancel karne wale log hain, toh aap 3 aur 4 ko cross karoge (aur 5 ko ignore kyunki wo invited hi nahi tha)—bacha {1, 2}!",
+        "exam_answer": "Correct Option: b) {1, 2}\n\nWorking:\n- A = {1, 2, 3, 4}, B = {3, 4, 5}.\n- A ke wo elements hatao jo B mein bhi hain (3 aur 4).\n- Note: 5 sirf B mein hai, A mein nahi, toh wo A - B mein nahi aayega.\n- Therefore A - B = {1, 2}.",
+        "key_points": [
+          "A - B un elements ko rakhta hai jo A mein hain par B mein nahi.",
+          "Sirf B mein hone wale elements (jaise 5) kabhi A - B mein nahi aate.",
+          "A - B = {1, 2} (jabki B - A = {5})."
+        ],
+        "game_explanations": {
+          "g1": "B = {3, 4, 5} se start karo aur 3, 4 (jo A mein hain) hatao -> {5}.",
+          "g2": "False! Yahan A - B = {1, 2} hai jabki B - A = {5} hai.",
+          "g3": "A - B, A mein se A ∩ B ko remove karta hai."
+        },
+        "voice_script": "Dekho, set difference A minus B bilkul simple hai. Apni set A se start karo: {1, 2, 3, 4}. Ab B dekho: {3, 4, 5}. A mein se jo bhi B mein common hai, use kick out kar do—yaani 3 aur 4 bahar. Ab 5 ka kya? Ignore karo, wo A mein tha hi nahi! Toh A mein kya bacha? {1, 2}! Samajh aaya? Easy!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">set difference A minus B</prosody> bilkul simple hai. <break time=\"300ms\"/> Set A se start karo: 1, 2, 3, 4. A mein se jo bhi B mein hai, use kick out kar do—yaani 3 aur 4 bahar. <break time=\"300ms\"/> 5 ko ignore karo, wo A mein tha hi nahi! Toh bacha <prosody rate=\"92%\">{1, 2}</prosody>! Samajh aaya? Easy!</speak>",
+        "audio_file": "/audio/cse-ch6-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch6-q5",
@@ -228,7 +579,9 @@
     "topic": "Symmetric Difference (A - B) ∪ (B - A)",
     "order": 5,
     "marks": null,
-    "prerequisites": ["cse-ch6-q4"],
+    "prerequisites": [
+      "cse-ch6-q4"
+    ],
     "question": "Which set expression represents the elements that belong to A or B, but not both?\na) A ∪ B\nb) A ∩ B\nc) (A - B) ∪ (B - A)\nd) (A ∪ B)'",
     "simple_explanation": "'In A or B, but NOT both' means take the 'A-only' wing (A - B) and unite it with the 'B-only' wing (B - A), skipping the middle overlap! That's called the Symmetric Difference (A Δ B) = (A - B) ∪ (B - A).",
     "missing_basics": [
@@ -250,7 +603,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "If A = {1, 2, 3, 4} and B = {3, 4, 5}, what is (A - B) ∪ (B - A)?",
-        "options": ["{3, 4}", "{1, 2, 5}", "{1, 2, 3, 4, 5}", "{5}"],
+        "options": [
+          "{3, 4}",
+          "{1, 2, 5}",
+          "{1, 2, 3, 4, 5}",
+          "{5}"
+        ],
         "answer_index": 1,
         "explanation": "A - B = {1, 2} and B - A = {5}, so their union is {1, 2, 5}."
       },
@@ -265,7 +623,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "In Python, symmetric difference between sets A and B uses the _____ operator.",
-        "acceptable_answers": ["^"],
+        "acceptable_answers": [
+          "^"
+        ],
         "hint": "Caret symbol (also bitwise XOR).",
         "explanation": "A ^ B computes symmetric difference in Python."
       }
@@ -273,7 +633,84 @@
     "video_file": "",
     "video_title": "Symmetric Difference: Wings Without the Middle",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Venn diagram shades the left moon (A - B) and right moon (B - A) in cyan while leaving the middle overlap dark.\nVoiceover: Want everything in A or B, EXCEPT the overlap? Take the left wing (A - B) and glue it to the right wing (B - A): (A - B) ∪ (B - A)! That's the symmetric difference—also written as (A ∪ B) minus (A ∩ B)."
+    "video_script": "Visual: Venn diagram shades the left moon (A - B) and right moon (B - A) in cyan while leaving the middle overlap dark.\nVoiceover: Want everything in A or B, EXCEPT the overlap? Take the left wing (A - B) and glue it to the right wing (B - A): (A - B) ∪ (B - A)! That's the symmetric difference—also written as (A ∪ B) minus (A ∩ B).",
+    "languages": {
+      "en": {
+        "simple_explanation": "'In A or B, but NOT both' means take the 'A-only' wing (A - B) and unite it with the 'B-only' wing (B - A), skipping the middle overlap! That's called the Symmetric Difference (A Δ B) = (A - B) ∪ (B - A).",
+        "missing_basics": [
+          {
+            "term": "Symmetric Difference A Δ B",
+            "explanation": "(A - B) ∪ (B - A), which is also equal to (A ∪ B) - (A ∩ B). In Python, it's A ^ B!"
+          }
+        ],
+        "real_life_example": "Syncing two folders and listing files that exist in ONLY ONE folder (added or missing, not shared by both) is symmetric difference.",
+        "funny_example": "Symmetric difference is like exclusive-OR (XOR) at a potluck: bring dishes that ONLY group A likes OR ONLY group B likes—no shared middle!",
+        "exam_answer": "Correct Option: c) (A - B) ∪ (B - A)\n\nExplanation:\n- A - B contains elements in A only.\n- B - A contains elements in B only.\n- Their union (A - B) ∪ (B - A) (the symmetric difference A Δ B) includes elements in exactly one of A or B, excluding A ∩ B.\n- Equivalent form: (A ∪ B) - (A ∩ B).",
+        "key_points": [
+          "'A or B, but not both' = Symmetric Difference A Δ B.",
+          "Formula: (A - B) ∪ (B - A) = (A ∪ B) - (A ∩ B).",
+          "Matches logical XOR (exclusive OR)."
+        ],
+        "game_explanations": {
+          "g1": "A - B = {1, 2} and B - A = {5}, so their union is {1, 2, 5}.",
+          "g2": "True! Both exclude the intersection A ∩ B from the union A ∪ B.",
+          "g3": "A ^ B computes symmetric difference in Python."
+        },
+        "voice_script": "Let's see how to write 'in A or B, but NOT both' using set notation. Picture a two-circle Venn diagram. You want the left wing, which is A minus B, and the right wing, which is B minus A, while skipping the middle overlap! Glue those two wings together with a union: (A - B) union (B - A). We call this the symmetric difference, and it's the exact same as taking the full union and subtracting the intersection! Got it? Nice!",
+        "ssml": "<speak>Let's see how to write 'in A or B, but NOT both' using set notation. <break time=\"300ms\"/> Picture a Venn diagram. You want the left wing, <prosody rate=\"92%\">A minus B</prosody>, and the right wing, <prosody rate=\"92%\">B minus A</prosody>, skipping the middle overlap! <break time=\"300ms\"/> Glue them together: (A minus B) union (B minus A). That's the <prosody rate=\"92%\">symmetric difference</prosody>! Got it? Nice!</speak>",
+        "audio_file": "/audio/cse-ch6-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "'A या B में, लेकिन दोनों में नहीं' का मतलब है 'सिर्फ A वाला हिस्सा' (A - B) लो और उसे 'सिर्फ B वाले हिस्से' (B - A) के साथ जोड़ दो, बीच के overlap को छोड़कर! इसे Symmetric Difference (A Δ B) = (A - B) ∪ (B - A) कहते हैं।",
+        "missing_basics": [
+          {
+            "term": "Symmetric Difference A Δ B",
+            "explanation": "(A - B) ∪ (B - A), जो (A ∪ B) - (A ∩ B) के भी बराबर है। Python में यह A ^ B होता है!"
+          }
+        ],
+        "real_life_example": "दो folders sync करते समय ऐसी files की लिस्ट बनाना जो सिर्फ एक folder में हैं (दोनों में shared नहीं), symmetric difference है।",
+        "funny_example": "Symmetric difference एक पार्टी में XOR जैसा है: ऐसी डिश लाओ जो सिर्फ ग्रुप A को पसंद हो या सिर्फ ग्रुप B को—दोनों की कॉमन पसंद नहीं!",
+        "exam_answer": "सही विकल्प: c) (A - B) ∪ (B - A)\n\nव्याख्या:\n- A - B में सिर्फ A के elements होते हैं।\n- B - A में सिर्फ B के elements होते हैं।\n- इनका union (A - B) ∪ (B - A) (जिसे symmetric difference A Δ B कहते हैं) उन elements को रखता है जो ठीक एक set में हैं, A ∩ B को छोड़कर।\n- दूसरा रूप: (A ∪ B) - (A ∩ B).",
+        "key_points": [
+          "'A या B, लेकिन दोनों नहीं' = Symmetric Difference A Δ B.",
+          "Formula: (A - B) ∪ (B - A) = (A ∪ B) - (A ∩ B).",
+          "यह logical XOR (exclusive OR) जैसा है।"
+        ],
+        "game_explanations": {
+          "g1": "A - B = {1, 2} और B - A = {5}, इसलिए इनका union {1, 2, 5} है।",
+          "g2": "सही! दोनों ही A ∪ B में से बीच का intersection A ∩ B हटा देते हैं।",
+          "g3": "Python में A ^ B से symmetric difference निकलता है।"
+        },
+        "voice_script": "देखो, अगर हमें कहना हो 'A या B में, पर दोनों में नहीं', तो इसे sets में कैसे लिखेंगे? मन में दो गोले सोचो। हमें बायाँ चाँद चाहिए—यानी A - B, और दायाँ चाँद चाहिए—यानी B - A, बस बीच का कॉमन हिस्सा नहीं चाहिए! दोनों को union से जोड़ दो: (A - B) ∪ (B - A)। इसे Symmetric Difference कहते हैं, और यह बिल्कुल XOR जैसा काम करता है। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> अगर हमें कहना हो 'A या B में, पर दोनों में नहीं', तो इसे sets में कैसे लिखेंगे? <break time=\"300ms\"/> हमें बायाँ हिस्सा <prosody rate=\"92%\">A minus B</prosody> और दायाँ हिस्सा <prosody rate=\"92%\">B minus A</prosody> चाहिए, बस बीच का कॉमन हिस्सा नहीं! दोनों को union से जोड़ दो। इसे <prosody rate=\"92%\">Symmetric Difference</prosody> कहते हैं। समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch6-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "'A ya B mein, par dono mein NAHI' ka matlab hai 'A-only' wing (A - B) lo aur use 'B-only' wing (B - A) ke saath unite kar do, beech ka overlap chhod kar! Ise Symmetric Difference (A Δ B) = (A - B) ∪ (B - A) kehte hain.",
+        "missing_basics": [
+          {
+            "term": "Symmetric Difference A Δ B",
+            "explanation": "(A - B) ∪ (B - A), jo (A ∪ B) - (A ∩ B) ke bhi equal hai. Python mein ye A ^ B hota hai!"
+          }
+        ],
+        "real_life_example": "Do folders sync karte waqt un files ko list karna jo SIRF EK folder mein hain (shared nahi), symmetric difference hai.",
+        "funny_example": "Symmetric difference potluck mein XOR jaisa hai: wo dishes laao jo SIRF group A ya SIRF group B ko pasand hon—shared middle nahi!",
+        "exam_answer": "Correct Option: c) (A - B) ∪ (B - A)\n\nExplanation:\n- A - B mein sirf A ke elements hote hain.\n- B - A mein sirf B ke elements hote hain.\n- Unka union (A - B) ∪ (B - A) (symmetric difference A Δ B) A ∩ B ko chhod kar baaki sab rakhta hai.\n- Equivalent form: (A ∪ B) - (A ∩ B).",
+        "key_points": [
+          "'A or B, but not both' = Symmetric Difference A Δ B.",
+          "Formula: (A - B) ∪ (B - A) = (A ∪ B) - (A ∩ B).",
+          "Logical XOR (exclusive OR) se match karta hai."
+        ],
+        "game_explanations": {
+          "g1": "A - B = {1, 2} aur B - A = {5}, toh unka union {1, 2, 5} hai.",
+          "g2": "True! Dono union A ∪ B mein se intersection A ∩ B ko exclude karte hain.",
+          "g3": "Python mein A ^ B symmetric difference compute karta hai."
+        },
+        "voice_script": "Dekho, 'A ya B mein, par dono mein nahi' ko set notation mein kaise likhte hain? Venn diagram socho: left wing (A - B) lo, right wing (B - A) lo, aur beech ka overlap chhod do! Dono wings ko union se jodo: (A - B) ∪ (B - A). Ise Symmetric Difference kehte hain—yaani (A ∪ B) minus (A ∩ B). Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> 'A ya B mein, par dono mein nahi' ko set notation mein kaise likhte hain? <break time=\"300ms\"/> Left wing <prosody rate=\"92%\">A minus B</prosody> lo, right wing <prosody rate=\"92%\">B minus A</prosody> lo, aur beech ka overlap chhod do! Ise <prosody rate=\"92%\">Symmetric Difference</prosody> kehte hain. Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/cse-ch6-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch6-q6",
@@ -283,7 +720,9 @@
     "topic": "Set Operations & Verifying De Morgan's Law",
     "order": 6,
     "marks": null,
-    "prerequisites": ["cse-ch6-q4"],
+    "prerequisites": [
+      "cse-ch6-q4"
+    ],
     "question": "Let U = {1, 2, 3, 4, 5, 6, 7, 8}, A = {1, 2, 3, 4} and B = {3, 4, 5, 6}.\n(a) Find A ∪ B, A ∩ B, A - B, B - A and A'.\n(b) Verify De Morgan's law (A ∪ B)' = A' ∩ B' for these sets.",
     "simple_explanation": "Compute the union {1..6} and its complement inside U: only {7, 8} sit outside! Now take A' = {5, 6, 7, 8} and B' = {1, 2, 7, 8} and intersect them: the ONLY numbers missing from both A and B are {7, 8}! Both sides match—that's De Morgan's Law!",
     "missing_basics": [
@@ -305,7 +744,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "Given U = {1..8} and A = {1, 2, 3, 4}, B = {3, 4, 5, 6}, both (A ∪ B)' and A' ∩ B' equal {_____}.",
-        "acceptable_answers": ["7, 8", "7,8"],
+        "acceptable_answers": [
+          "7, 8",
+          "7,8"
+        ],
         "hint": "Which elements of U are in neither A nor B?",
         "explanation": "Only 7 and 8 lie outside A ∪ B."
       },
@@ -313,7 +755,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "By De Morgan's second law, what does (A ∩ B)' equal?",
-        "options": ["A' ∩ B'", "A' ∪ B'", "A - B", "U"],
+        "options": [
+          "A' ∩ B'",
+          "A' ∪ B'",
+          "A - B",
+          "U"
+        ],
         "answer_index": 1,
         "explanation": "Complement flips intersection into union: (A ∩ B)' = A' ∪ B'."
       },
@@ -328,7 +775,84 @@
     "video_file": "",
     "video_title": "De Morgan's Law: Flip the Sign When Prime Enters",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Box U={1..8} with A={1..4} and B={3..6}; outside area {7, 8} lights up for both (A ∪ B)' and A' ∩ B'.\nVoiceover: De Morgan's Law is super clean: when complement goes inside parentheses, union flips to intersection! Check U = {1..8}, A = {1..4}, B = {3..6}. Everything inside A ∪ B is 1 through 6, so outside is {7, 8}. Now intersect A' = {5,6,7,8} and B' = {1,2,7,8}—their overlap is also {7, 8}! Exact match!"
+    "video_script": "Visual: Box U={1..8} with A={1..4} and B={3..6}; outside area {7, 8} lights up for both (A ∪ B)' and A' ∩ B'.\nVoiceover: De Morgan's Law is super clean: when complement goes inside parentheses, union flips to intersection! Check U = {1..8}, A = {1..4}, B = {3..6}. Everything inside A ∪ B is 1 through 6, so outside is {7, 8}. Now intersect A' = {5,6,7,8} and B' = {1,2,7,8}—their overlap is also {7, 8}! Exact match!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Compute the union {1..6} and its complement inside U: only {7, 8} sit outside! Now take A' = {5, 6, 7, 8} and B' = {1, 2, 7, 8} and intersect them: the ONLY numbers missing from both A and B are {7, 8}! Both sides match—that's De Morgan's Law!",
+        "missing_basics": [
+          {
+            "term": "Complement A' and De Morgan's Laws",
+            "explanation": "A' = U - A. De Morgan's laws flip union <-> intersection when you distribute the prime: (A ∪ B)' = A' ∩ B' and (A ∩ B)' = A' ∪ B'."
+          }
+        ],
+        "real_life_example": "Programmers use De Morgan's law daily to simplify boolean checks: !(isAdmin || isEditor) is identical to (!isAdmin && !isEditor).",
+        "funny_example": "De Morgan's Law in English: 'I do NOT want pizza OR burger' means 'I do NOT want pizza AND I do NOT want burger'—the OR flips to AND!",
+        "exam_answer": "Given U = {1..8}, A = {1, 2, 3, 4}, B = {3, 4, 5, 6}.\n\n(a) Operations:\n    - A ∪ B = {1, 2, 3, 4, 5, 6}\n    - A ∩ B = {3, 4}\n    - A - B = {1, 2}\n    - B - A = {5, 6}\n    - A' = U - A = {5, 6, 7, 8}\n\n(b) Verify (A ∪ B)' = A' ∩ B':\n    - LHS: (A ∪ B)' = U - {1, 2, 3, 4, 5, 6} = {7, 8}.\n    - RHS: B' = U - B = {1, 2, 7, 8}.\n           A' ∩ B' = {5, 6, 7, 8} ∩ {1, 2, 7, 8} = {7, 8}.\n    - Since LHS = RHS = {7, 8}, De Morgan's law is verified.",
+        "key_points": [
+          "Complement A' = U - A = {5, 6, 7, 8}.",
+          "De Morgan's Law flips union to intersection: (A ∪ B)' = A' ∩ B'.",
+          "Both sides equal {7, 8}."
+        ],
+        "game_explanations": {
+          "g1": "Only 7 and 8 lie outside A ∪ B.",
+          "g2": "Complement flips intersection into union: (A ∩ B)' = A' ∪ B'.",
+          "g3": "True! Complement A' = U - A always depends on U."
+        },
+        "voice_script": "Let's see De Morgan's Law in action! Whenever a complement prime goes inside parentheses, it flips union into intersection, and intersection into union. Let's check with U = {1..8}, A = {1..4}, and B = {3..6}. First, A union B is {1..6}, so everything outside it—its complement—is just {7, 8}. Now check the other side: A' is {5, 6, 7, 8} and B' is {1, 2, 7, 8}. Their intersection is also {7, 8}! Both sides match perfectly. Got it? Super clean!",
+        "ssml": "<speak>Let's see <prosody rate=\"92%\">De Morgan's Law</prosody> in action! <break time=\"300ms\"/> Whenever a complement prime goes inside parentheses, it flips <prosody rate=\"92%\">union into intersection</prosody>. <break time=\"300ms\"/> Here A union B is 1 through 6, so its complement in U is just {7, 8}. And A prime intersected with B prime is also {7, 8}! <break time=\"300ms\"/> Exact match! Got it? Super clean!</speak>",
+        "audio_file": "/audio/cse-ch6-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "पहले union {1..6} निकालो और U में उसका complement देखो: बाहर सिर्फ {7, 8} हैं! अब A' = {5, 6, 7, 8} और B' = {1, 2, 7, 8} का intersection लो: जो नंबर दोनों में नहीं हैं वे सिर्फ {7, 8} हैं! दोनों तरफ बराबर आए—यही De Morgan's Law है!",
+        "missing_basics": [
+          {
+            "term": "Complement A' and De Morgan's Laws",
+            "explanation": "A' = U - A. De Morgan's laws में prime अंदर जाने पर union <-> intersection पलट जाता है: (A ∪ B)' = A' ∩ B' और (A ∩ B)' = A' ∪ B'."
+          }
+        ],
+        "real_life_example": "Programmers रोज़ boolean checks आसान करने के लिए De Morgan's law लगाते हैं: !(isAdmin || isEditor) और (!isAdmin && !isEditor) बिल्कुल एक हैं।",
+        "funny_example": "हिंदी में De Morgan's Law: 'मुझे पिज्जा या बर्गर नहीं चाहिए' का मतलब है 'मुझे पिज्जा नहीं चाहिए और मुझे बर्गर भी नहीं चाहिए'—'या' बदलकर 'और' बन गया!",
+        "exam_answer": "दिया है U = {1..8}, A = {1, 2, 3, 4}, B = {3, 4, 5, 6}.\n\n(a) Operations:\n    - A ∪ B = {1, 2, 3, 4, 5, 6}\n    - A ∩ B = {3, 4}\n    - A - B = {1, 2}\n    - B - A = {5, 6}\n    - A' = U - A = {5, 6, 7, 8}\n\n(b) जाँच (A ∪ B)' = A' ∩ B':\n    - LHS: (A ∪ B)' = U - {1, 2, 3, 4, 5, 6} = {7, 8}.\n    - RHS: B' = U - B = {1, 2, 7, 8}.\n           A' ∩ B' = {5, 6, 7, 8} ∩ {1, 2, 7, 8} = {7, 8}.\n    - चूँकि LHS = RHS = {7, 8}, De Morgan's law सत्यापित हुआ।",
+        "key_points": [
+          "Complement A' = U - A = {5, 6, 7, 8}.",
+          "De Morgan's Law union को intersection में पलटता है: (A ∪ B)' = A' ∩ B'.",
+          "दोनों तरफ {7, 8} आता है।"
+        ],
+        "game_explanations": {
+          "g1": "सिर्फ 7 और 8 ही A ∪ B के बाहर हैं।",
+          "g2": "Complement intersection को union में पलटता है: (A ∩ B)' = A' ∪ B'.",
+          "g3": "सही! Complement A' = U - A हमेशा universal set U पर निर्भर करता है।"
+        },
+        "voice_script": "देखो, De Morgan's Law को याद रखना कितना आसान है! जब भी ब्रैकेट के बाहर वाला complement (') अंदर जाता है, तो union पलटकर intersection बन जाता है। यहाँ U = {1..8} है, A = {1..4} और B = {3..6}। तो A ∪ B हुआ 1 से 6, और इसके बाहर बचा सिर्फ {7, 8}। अब दाईं तरफ देखो: A' है {5, 6, 7, 8} और B' है {1, 2, 7, 8}। दोनों में कॉमन क्या है? वही {7, 8}! दोनों तरफ बिल्कुल बराबर! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">De Morgan's Law</prosody> को याद रखना कितना आसान है! <break time=\"300ms\"/> जब भी complement अंदर जाता है, तो <prosody rate=\"92%\">union पलटकर intersection</prosody> बन जाता है। <break time=\"300ms\"/> यहाँ A union B के बाहर बचा सिर्फ {7, 8}। और A prime व B prime में कॉमन भी {7, 8} ही है! दोनों तरफ बिल्कुल बराबर! समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch6-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Union {1..6} nikalo aur U mein uska complement dekho: bahar sirf {7, 8} hain! Ab A' = {5, 6, 7, 8} aur B' = {1, 2, 7, 8} ko intersect karo: dono mein missing numbers sirf {7, 8} hain! Dono sides match—yahi De Morgan's Law hai!",
+        "missing_basics": [
+          {
+            "term": "Complement A' and De Morgan's Laws",
+            "explanation": "A' = U - A. De Morgan's laws prime distribute karne par union <-> intersection flip karte hain: (A ∪ B)' = A' ∩ B' aur (A ∩ B)' = A' ∪ B'."
+          }
+        ],
+        "real_life_example": "Programmers roz boolean checks simplify karne ke liye De Morgan's law use karte hain: !(isAdmin || isEditor) bilkul (!isAdmin && !isEditor) ke barabar hai.",
+        "funny_example": "De Morgan's Law in English: 'Mujhe pizza OR burger nahi chahiye' matlab 'Mujhe pizza nahi chahiye AND mujhe burger nahi chahiye'—OR flip hokar AND ban gaya!",
+        "exam_answer": "Given U = {1..8}, A = {1, 2, 3, 4}, B = {3, 4, 5, 6}.\n\n(a) Operations:\n    - A ∪ B = {1, 2, 3, 4, 5, 6}\n    - A ∩ B = {3, 4}\n    - A - B = {1, 2}\n    - B - A = {5, 6}\n    - A' = U - A = {5, 6, 7, 8}\n\n(b) Verify (A ∪ B)' = A' ∩ B':\n    - LHS: (A ∪ B)' = U - {1, 2, 3, 4, 5, 6} = {7, 8}.\n    - RHS: B' = U - B = {1, 2, 7, 8}.\n           A' ∩ B' = {5, 6, 7, 8} ∩ {1, 2, 7, 8} = {7, 8}.\n    - LHS = RHS = {7, 8}, De Morgan's law verified.",
+        "key_points": [
+          "Complement A' = U - A = {5, 6, 7, 8}.",
+          "De Morgan's Law union ko intersection mein flip karta hai: (A ∪ B)' = A' ∩ B'.",
+          "Dono sides {7, 8} ke barabar hain."
+        ],
+        "game_explanations": {
+          "g1": "Sirf 7 aur 8 A ∪ B ke bahar hain.",
+          "g2": "Complement intersection ko union mein flip karta hai: (A ∩ B)' = A' ∪ B'.",
+          "g3": "True! Complement A' = U - A hamesha U par depend karta hai."
+        },
+        "voice_script": "Dekho, De Morgan's Law kitna clean hai! Jab bhi complement prime bracket ke andar jata hai, union flip hokar intersection ban jata hai. Yahan U = {1..8}, A = {1..4}, B = {3..6} hai. A ∪ B hua {1..6}, toh uske bahar bacha {7, 8}. Ab A' = {5,6,7,8} aur B' = {1,2,7,8} ka intersection nikalo—wo bhi {7, 8}! Dono sides exact match! Samajh aaya? Bahut sahi!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">De Morgan's Law</prosody> kitna clean hai! <break time=\"300ms\"/> Jab bhi complement andar jata hai, <prosody rate=\"92%\">union flip hokar intersection</prosody> ban jata hai. <break time=\"300ms\"/> A union B ke bahar bacha {7, 8}, aur A prime intersection B prime bhi {7, 8}! Dono sides exact match! Samajh aaya? Bahut sahi!</speak>",
+        "audio_file": "/audio/cse-ch6-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch6-q7",
@@ -338,7 +862,9 @@
     "topic": "Two-Set Venn Diagram Regions (Football & Cricket)",
     "order": 7,
     "marks": null,
-    "prerequisites": ["cse-ch6-q4"],
+    "prerequisites": [
+      "cse-ch6-q4"
+    ],
     "question": "In a survey of 60 students, 35 play football (F), 28 play cricket (C), and 12 play both.\n(a) Find the number of students in each of the four regions of a two-set Venn diagram: F only, C only, both F and C, and neither.\n(b) How many students play at least one of the two games?",
     "simple_explanation": "ALWAYS fill a Venn diagram from the INSIDE OUT! Start at the middle overlap: Both = 12. Subtract 12 from Football (35 - 12 = 23 F-only) and from Cricket (28 - 12 = 16 C-only). Add the three inside pieces: 23 + 12 + 16 = 51 play at least one. Subtract from 60: 60 - 51 = 9 play neither!",
     "missing_basics": [
@@ -361,10 +887,22 @@
         "type": "match",
         "prompt": "Match each Venn region to its student count (total 60)",
         "pairs": [
-          { "left": "Both F and C", "right": "12" },
-          { "left": "Football only", "right": "23" },
-          { "left": "Cricket only", "right": "16" },
-          { "left": "Neither game", "right": "9" }
+          {
+            "left": "Both F and C",
+            "right": "12"
+          },
+          {
+            "left": "Football only",
+            "right": "23"
+          },
+          {
+            "left": "Cricket only",
+            "right": "16"
+          },
+          {
+            "left": "Neither game",
+            "right": "9"
+          }
         ],
         "explanation": "23 + 12 + 16 + 9 = 60."
       },
@@ -372,7 +910,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "The number of students playing at least one game is _____.",
-        "acceptable_answers": ["51"],
+        "acceptable_answers": [
+          "51"
+        ],
         "hint": "35 + 28 - 12.",
         "explanation": "|F ∪ C| = 51."
       },
@@ -387,7 +927,84 @@
     "video_file": "",
     "video_title": "Fill Any Venn Diagram From the Inside Out",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Two overlapping circles F and C inside box 60. Centre fills 12 first, then left wing fills 23, right wing 16, outside 9.\nVoiceover: Golden rule for Venn diagrams: ALWAYS start from the centre! 12 play both football and cricket. Football total is 35, so 35 minus 12 gives 23 football-only. Cricket total is 28, minus 12 gives 16 cricket-only. Add the three regions: 23 + 12 + 16 = 51 play at least one game, leaving 60 minus 51 = 9 outside!"
+    "video_script": "Visual: Two overlapping circles F and C inside box 60. Centre fills 12 first, then left wing fills 23, right wing 16, outside 9.\nVoiceover: Golden rule for Venn diagrams: ALWAYS start from the centre! 12 play both football and cricket. Football total is 35, so 35 minus 12 gives 23 football-only. Cricket total is 28, minus 12 gives 16 cricket-only. Add the three regions: 23 + 12 + 16 = 51 play at least one game, leaving 60 minus 51 = 9 outside!",
+    "languages": {
+      "en": {
+        "simple_explanation": "ALWAYS fill a Venn diagram from the INSIDE OUT! Start at the middle overlap: Both = 12. Subtract 12 from Football (35 - 12 = 23 F-only) and from Cricket (28 - 12 = 16 C-only). Add the three inside pieces: 23 + 12 + 16 = 51 play at least one. Subtract from 60: 60 - 51 = 9 play neither!",
+        "missing_basics": [
+          {
+            "term": "Inclusion-Exclusion (2 Sets)",
+            "explanation": "|F ∪ C| = |F| + |C| - |F ∩ C|. Subtracting the intersection once removes double-counting."
+          }
+        ],
+        "real_life_example": "Marketing surveys segment users into 'Feature A only', 'Feature B only', 'Both', and 'Neither' using this exact inside-out subtraction.",
+        "funny_example": "If you add 35 + 28 = 63 out of 60 students, don't panic that 3 ghosts showed up—the 12 multi-sport stars were counted twice!",
+        "exam_answer": "Total surveyed |U| = 60, |F| = 35, |C| = 28, |F ∩ C| = 12.\n\n(a) Four Venn regions (inside out):\n    - Both F and C: 12\n    - F only = 35 - 12 = 23\n    - C only = 28 - 12 = 16\n    - At least one: 23 + 12 + 16 = 51\n    - Neither = 60 - 51 = 9\n    (Check: 23 + 12 + 16 + 9 = 60)\n\n(b) At least one game:\n    |F ∪ C| = 35 + 28 - 12 = 51 students.",
+        "key_points": [
+          "Fill Venn diagrams from the centre overlap outward.",
+          "F only = 23, C only = 16, Both = 12, Neither = 9.",
+          "At least one: |F ∪ C| = 35 + 28 - 12 = 51."
+        ],
+        "game_explanations": {
+          "g1": "23 + 12 + 16 + 9 = 60.",
+          "g2": "|F ∪ C| = 51.",
+          "g3": "True! Football consists of F-only plus Both."
+        },
+        "voice_script": "Let's see the golden rule for every Venn diagram problem: ALWAYS fill it from the inside out! Here 60 students were surveyed, and 12 play both football and cricket. Drop 12 right in the center overlap first. Now, 35 play football in total, so 35 minus 12 gives 23 football-only. 28 play cricket, so 28 minus 12 gives 16 cricket-only. Add those three inside pieces: 23 + 12 + 16 equals 51 playing at least one game. Finally, 60 minus 51 leaves 9 playing neither. Got it? Never fails!",
+        "ssml": "<speak>Let's see the golden rule for every Venn diagram problem: <prosody rate=\"92%\">always fill it from the inside out</prosody>! <break time=\"300ms\"/> Drop 12 right in the center overlap first. Football-only is 35 minus 12, which is 23. Cricket-only is 28 minus 12, which is 16. <break time=\"300ms\"/> Add the three inside regions: 23 plus 12 plus 16 equals <prosody rate=\"92%\">51</prosody> playing at least one game, leaving 60 minus 51 equals 9 outside! Got it? Never fails!</speak>",
+        "audio_file": "/audio/cse-ch6-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Venn diagram हमेशा अंदर से बाहर की तरफ भरें! बीच के overlap से शुरू करें: Both = 12। Football में से 12 घटाओ (35 - 12 = 23 सिर्फ F) और Cricket में से 12 घटाओ (28 - 12 = 16 सिर्फ C)। अंदर के तीनों हिस्सों को जोड़ो: 23 + 12 + 16 = 51 कम से कम एक खेल खेलते हैं। 60 में से घटाओ: 60 - 51 = 9 कोई भी नहीं खेलते!",
+        "missing_basics": [
+          {
+            "term": "Inclusion-Exclusion (2 Sets)",
+            "explanation": "|F ∪ C| = |F| + |C| - |F ∩ C|. Intersection को एक बार घटाने से double-counting खत्म हो जाती है।"
+          }
+        ],
+        "real_life_example": "Marketing surveys में users को 'Feature A only', 'Feature B only', 'Both', और 'Neither' में इसी inside-out subtraction से बांटा जाता है।",
+        "funny_example": "अगर 60 छात्रों में 35 + 28 = 63 आएँ, तो यह मत सोचना कि 3 भूत आ गए—जो 12 लोग दोनों खेलते हैं, वे दो बार गिने गए थे!",
+        "exam_answer": "कुल |U| = 60, |F| = 35, |C| = 28, |F ∩ C| = 12.\n\n(a) चारों Venn हिस्से (अंदर से बाहर):\n    - Both F and C: 12\n    - सिर्फ F = 35 - 12 = 23\n    - सिर्फ C = 28 - 12 = 16\n    - कम से कम एक: 23 + 12 + 16 = 51\n    - कोई नहीं = 60 - 51 = 9\n    (जाँच: 23 + 12 + 16 + 9 = 60)\n\n(b) कम से कम एक खेल:\n    |F ∪ C| = 35 + 28 - 12 = 51 छात्र।",
+        "key_points": [
+          "Venn diagrams को हमेशा बीच के overlap से बाहर की ओर भरो।",
+          "F only = 23, C only = 16, Both = 12, Neither = 9.",
+          "कम से कम एक: |F ∪ C| = 35 + 28 - 12 = 51."
+        ],
+        "game_explanations": {
+          "g1": "23 + 12 + 16 + 9 = 60.",
+          "g2": "|F ∪ C| = 51.",
+          "g3": "सही! Football में F-only और Both दोनों आते हैं।"
+        },
+        "voice_script": "देखो, किसी भी Venn diagram सवाल का एक पक्का नियम है: हमेशा बीच से बाहर की तरफ भरो! कुल 60 छात्र हैं, और 12 दोनों खेल खेलते हैं। सबसे पहले बीच में 12 लिख दो। अब Football वाले 35 में से 12 घटाओ, तो सिर्फ Football वाले हुए 23। Cricket वाले 28 में से 12 घटाओ, तो सिर्फ Cricket वाले हुए 16। अब अंदर के तीनों जोड़ो: 23 + 12 + 16 = 51 छात्र कम से कम एक खेल खेलते हैं। तो बाहर बचे 60 - 51 = 9! समझ आया? कभी गलती नहीं होगी!",
+        "ssml": "<speak>देखो, <break time=\"300ms\"/> किसी भी Venn diagram का पक्का नियम है: <prosody rate=\"92%\">हमेशा बीच से बाहर की तरफ भरो</prosody>! <break time=\"300ms\"/> सबसे पहले बीच में 12 लिखो। सिर्फ Football हुए 35 minus 12 यानी 23, और सिर्फ Cricket हुए 28 minus 12 यानी 16। <break time=\"300ms\"/> अंदर के तीनों जोड़ो: 23 + 12 + 16 बराबर <prosody rate=\"92%\">51</prosody>, तो बाहर बचे 9! समझ आया? कभी गलती नहीं होगी!</speak>",
+        "audio_file": "/audio/cse-ch6-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Venn diagram HAMESHA andar se bahar ki taraf bharo! Beech ke overlap se start karo: Both = 12. Football se 12 ghatao (35 - 12 = 23 F-only) aur Cricket se 12 ghatao (28 - 12 = 16 C-only). Teeno inside pieces add karo: 23 + 12 + 16 = 51 kam se kam ek game khelte hain. 60 se ghatao: 60 - 51 = 9 koi game nahi khelte!",
+        "missing_basics": [
+          {
+            "term": "Inclusion-Exclusion (2 Sets)",
+            "explanation": "|F ∪ C| = |F| + |C| - |F ∩ C|. Intersection ko ek baar subtract karne se double-counting hat jaati hai."
+          }
+        ],
+        "real_life_example": "Marketing surveys users ko 'Feature A only', 'Feature B only', 'Both', aur 'Neither' mein exact isi inside-out subtraction se divide karte hain.",
+        "funny_example": "Agar 60 students mein 35 + 28 = 63 aaye, toh panic mat karna ki 3 bhoot aa gaye—wo 12 multi-sport stars do baar count ho gaye the!",
+        "exam_answer": "Total surveyed |U| = 60, |F| = 35, |C| = 28, |F ∩ C| = 12.\n\n(a) Four Venn regions (inside out):\n    - Both F and C: 12\n    - F only = 35 - 12 = 23\n    - C only = 28 - 12 = 16\n    - At least one: 23 + 12 + 16 = 51\n    - Neither = 60 - 51 = 9\n    (Check: 23 + 12 + 16 + 9 = 60)\n\n(b) At least one game:\n    |F ∪ C| = 35 + 28 - 12 = 51 students.",
+        "key_points": [
+          "Venn diagrams ko hamesha centre overlap se bahar ki taraf bharo.",
+          "F only = 23, C only = 16, Both = 12, Neither = 9.",
+          "At least one: |F ∪ C| = 35 + 28 - 12 = 51."
+        ],
+        "game_explanations": {
+          "g1": "23 + 12 + 16 + 9 = 60.",
+          "g2": "|F ∪ C| = 51.",
+          "g3": "True! Football mein F-only plus Both dono aate hain."
+        },
+        "voice_script": "Dekho, Venn diagram ka golden rule hai: hamesha centre se bahar ki taraf bharo! Total 60 students hain aur 12 dono khelte hain. Sabse pehle centre mein 12 daalo. Ab Football total 35 hai, toh 35 - 12 = 23 Football-only. Cricket total 28 hai, toh 28 - 12 = 16 Cricket-only. Teeno inside regions jodo: 23 + 12 + 16 = 51 kam se kam ek game khelte hain, aur 60 - 51 = 9 bahar! Samajh aaya? Super easy!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> Venn diagram ka golden rule hai: <prosody rate=\"92%\">hamesha centre se bahar ki taraf bharo</prosody>! <break time=\"300ms\"/> Sabse pehle centre mein 12 daalo. Football-only hua 23 aur Cricket-only hua 16. <break time=\"300ms\"/> Teeno inside regions jodo: 23 + 12 + 16 = <prosody rate=\"92%\">51</prosody>, aur 60 minus 51 = 9 bahar! Samajh aaya? Super easy!</speak>",
+        "audio_file": "/audio/cse-ch6-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch6-q8",
@@ -397,7 +1014,9 @@
     "topic": "Three-Set Venn Diagram Regions (Python, Java & C++)",
     "order": 8,
     "marks": null,
-    "prerequisites": ["cse-ch6-q7"],
+    "prerequisites": [
+      "cse-ch6-q7"
+    ],
     "question": "In a survey of 100 programming students: 55 know Python (P), 45 know Java (J), 35 know C++ (C); 20 know P and J, 15 know P and C, 12 know J and C; and 8 know all three.\n(a) Find the number of students in each of the 8 regions of the three-set Venn diagram.\n(b) How many students know at least one of the three languages?\n(c) How many know exactly one of the three languages?",
     "simple_explanation": "Same inside-out rule, 3 layers deep! Start at the bullseye: all 3 = 8. Next find each 'two-only' petal by subtracting 8 (P&J only = 12, P&C only = 7, J&C only = 4). Next find each 'one-only' outer zone by subtracting its 3 inner neighbours (P only = 55 - 12 - 7 - 8 = 28, J only = 21, C only = 16). Sum all 7 inside regions = 96, leaving 4 outside!",
     "missing_basics": [
@@ -419,7 +1038,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "How many students know Python and Java ONLY (not C++)? _____",
-        "acceptable_answers": ["12", "twelve"],
+        "acceptable_answers": [
+          "12",
+          "twelve"
+        ],
         "hint": "20 know P and J, and 8 know all three.",
         "explanation": "20 - 8 = 12."
       },
@@ -427,7 +1049,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "How many students know Python ONLY?",
-        "options": ["55", "28", "35", "20"],
+        "options": [
+          "55",
+          "28",
+          "35",
+          "20"
+        ],
         "answer_index": 1,
         "explanation": "55 - (12 + 7 + 8) = 28."
       },
@@ -435,7 +1062,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "How many students know NONE of the three languages? _____",
-        "acceptable_answers": ["4", "four"],
+        "acceptable_answers": [
+          "4",
+          "four"
+        ],
         "hint": "100 - 96.",
         "explanation": "96 know at least one, so 100 - 96 = 4 know none."
       }
@@ -443,7 +1073,84 @@
     "video_file": "",
     "video_title": "3-Circle Venn Diagram in 50 Seconds",
     "video_duration_seconds": 50,
-    "video_script": "Visual: 3-circle Venn diagram fills bullseye 8, then petals 12, 7, 4, then outer lobes 28, 21, 16, then 4 outside.\nVoiceover: Three-circle Venn diagrams look scary until you peel them from the bullseye out! Step 1: put 8 in the dead centre (all three). Step 2: subtract 8 from each pair—P&J only is 12, P&C only is 7, J&C only is 4. Step 3: subtract all 3 inner pieces from each full circle—Python only is 28, Java only is 21, C++ only is 16. Sum all 7 inside: 96, leaving 4 outside! Exactly one language: 28 + 21 + 16 = 65!"
+    "video_script": "Visual: 3-circle Venn diagram fills bullseye 8, then petals 12, 7, 4, then outer lobes 28, 21, 16, then 4 outside.\nVoiceover: Three-circle Venn diagrams look scary until you peel them from the bullseye out! Step 1: put 8 in the dead centre (all three). Step 2: subtract 8 from each pair—P&J only is 12, P&C only is 7, J&C only is 4. Step 3: subtract all 3 inner pieces from each full circle—Python only is 28, Java only is 21, C++ only is 16. Sum all 7 inside: 96, leaving 4 outside! Exactly one language: 28 + 21 + 16 = 65!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Same inside-out rule, 3 layers deep! Start at the bullseye: all 3 = 8. Next find each 'two-only' petal by subtracting 8 (P&J only = 12, P&C only = 7, J&C only = 4). Next find each 'one-only' outer zone by subtracting its 3 inner neighbours (P only = 55 - 12 - 7 - 8 = 28, J only = 21, C only = 16). Sum all 7 inside regions = 96, leaving 4 outside!",
+        "missing_basics": [
+          {
+            "term": "3-Set Inclusion-Exclusion",
+            "explanation": "|P ∪ J ∪ C| = |P| + |J| + |C| - |P∩J| - |P∩C| - |J∩C| + |P∩J∩C|."
+          }
+        ],
+        "real_life_example": "Tech recruiters and developer surveys break down multi-skill overlap (Python/Java/C++) into exact non-overlapping buckets using 3-set Venn math.",
+        "funny_example": "If you forget to subtract the 8 triple-coders from each pair, those 8 geniuses get subtracted too many times and your numbers go totally haywire—always peel from the bullseye out!",
+        "exam_answer": "(a) All 8 Venn regions (inside out from total 100):\n    1. All three (P ∩ J ∩ C) = 8\n    2. P & J only = 20 - 8 = 12\n    3. P & C only = 15 - 8 = 7\n    4. J & C only = 12 - 8 = 4\n    5. P only = 55 - (12 + 7 + 8) = 28\n    6. J only = 45 - (12 + 4 + 8) = 21\n    7. C only = 35 - (7 + 4 + 8) = 16\n    8. None = 100 - (8 + 12 + 7 + 4 + 28 + 21 + 16) = 100 - 96 = 4\n\n(b) At least one language:\n    |P ∪ J ∪ C| = 55 + 45 + 35 - 20 - 15 - 12 + 8 = 96.\n\n(c) Exactly one language:\n    P only + J only + C only = 28 + 21 + 16 = 65.",
+        "key_points": [
+          "Always peel 3-set Venn regions from centre out: 8 -> (12, 7, 4) -> (28, 21, 16) -> 4 outside.",
+          "At least one = 96 (confirmed by Inclusion-Exclusion).",
+          "Exactly one = 28 + 21 + 16 = 65."
+        ],
+        "game_explanations": {
+          "g1": "20 - 8 = 12.",
+          "g2": "55 - (12 + 7 + 8) = 28.",
+          "g3": "96 know at least one, so 100 - 96 = 4 know none."
+        },
+        "voice_script": "Three-circle Venn diagrams look intimidating, right? Not if you peel them from the bullseye out! Step 1: put 8 right in the dead center for all three languages. Step 2: subtract 8 from each pair—so Python and Java only is 12, Python and C++ only is 7, Java and C++ only is 4. Step 3: for each outer lobe, subtract its three inner neighbors—Python only is 28, Java only is 21, C++ only is 16. Add all 7 inside regions: you get 96, leaving 4 outside! And exactly one language is 28 + 21 + 16 = 65. Got it? You crushed it!",
+        "ssml": "<speak>Three-circle Venn diagrams look intimidating, right? Not if you <prosody rate=\"92%\">peel them from the bullseye out</prosody>! <break time=\"300ms\"/> Put 8 in the dead center. Subtract 8 from each pair to get 12, 7, and 4. <break time=\"300ms\"/> Then subtract the three inner neighbors from each circle: Python-only is 28, Java-only is 21, C++-only is 16. <break time=\"300ms\"/> All 7 inside regions sum to <prosody rate=\"92%\">96</prosody>, leaving 4 outside! Got it? You crushed it!</speak>",
+        "audio_file": "/audio/cse-ch6-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "वही अंदर से बाहर वाला नियम, बस 3 परतों में! बिल्कुल बीच से शुरू करो: तीनों = 8। अब हर 'दो-सिर्फ' हिस्से के लिए 8 घटाओ (P&J only = 12, P&C only = 7, J&C only = 4)। अब हर 'एक-सिर्फ' बाहरी हिस्से के लिए उसके 3 अंदरूनी पड़ोसी घटाओ (P only = 55 - 12 - 7 - 8 = 28, J only = 21, C only = 16)। अंदर के सभी 7 हिस्सों का जोड़ = 96, तो बाहर बचे 4!",
+        "missing_basics": [
+          {
+            "term": "3-Set Inclusion-Exclusion",
+            "explanation": "|P ∪ J ∪ C| = |P| + |J| + |C| - |P∩J| - |P∩C| - |J∩C| + |P∩J∩C|."
+          }
+        ],
+        "real_life_example": "Tech recruiters और developer surveys में Python/Java/C++ जैसी skills को बिना overlap के बांटने के लिए यही 3-set Venn math काम आती है।",
+        "funny_example": "अगर आप हर जोड़ी में से तीनों भाषाएँ जानने वाले 8 लोगों को घटाना भूल गए, तो वे 8 जीनियस बार-बार घट जाएँगे और पूरा हिसाब बिगड़ जाएगा—इसलिए हमेशा बीच से बाहर की तरफ चलो!",
+        "exam_answer": "(a) सभी 8 Venn हिस्से (कुल 100 में से अंदर से बाहर):\n    1. तीनों (P ∩ J ∩ C) = 8\n    2. सिर्फ P & J = 20 - 8 = 12\n    3. सिर्फ P & C = 15 - 8 = 7\n    4. सिर्फ J & C = 12 - 8 = 4\n    5. सिर्फ P = 55 - (12 + 7 + 8) = 28\n    6. सिर्फ J = 45 - (12 + 4 + 8) = 21\n    7. सिर्फ C = 35 - (7 + 4 + 8) = 16\n    8. कोई नहीं = 100 - (8 + 12 + 7 + 4 + 28 + 21 + 16) = 100 - 96 = 4\n\n(b) कम से कम एक भाषा:\n    |P ∪ J ∪ C| = 55 + 45 + 35 - 20 - 15 - 12 + 8 = 96.\n\n(c) ठीक एक भाषा:\n    P only + J only + C only = 28 + 21 + 16 = 65.",
+        "key_points": [
+          "हमेशा 3-set Venn हिस्से बीच से बाहर निकालो: 8 -> (12, 7, 4) -> (28, 21, 16) -> 4 बाहर।",
+          "कम से कम एक = 96 (Inclusion-Exclusion से पक्का)।",
+          "ठीक एक = 28 + 21 + 16 = 65."
+        ],
+        "game_explanations": {
+          "g1": "20 - 8 = 12.",
+          "g2": "55 - (12 + 7 + 8) = 28.",
+          "g3": "96 को कम से कम एक भाषा आती है, इसलिए 100 - 96 = 4 को कोई नहीं आती।"
+        },
+        "voice_script": "तीन गोलों वाला Venn diagram देखने में भारी लगता है, है ना? लेकिन बीच से बाहर की तरफ चलो तो चुटकियों में हो जाता है! पहला कदम: बिल्कुल बीच में 8 रखो जो तीनों भाषाएँ जानते हैं। दूसरा कदम: हर जोड़ी में से 8 घटाओ—तो सिर्फ P और J वाले 12, P और C वाले 7, और J और C वाले 4। तीसरा कदम: हर पूरे गोले में से उसके 3 अंदरूनी हिस्से घटाओ—तो सिर्फ Python 28, सिर्फ Java 21, और सिर्फ C++ 16। अंदर के सातों हिस्सों का जोड़ हुआ 96, तो बाहर बचे 4! समझ आया? शानदार!",
+        "ssml": "<speak>तीन गोलों वाला Venn diagram देखने में भारी लगता है, है ना? <break time=\"300ms\"/> लेकिन <prosody rate=\"92%\">बीच से बाहर की तरफ चलो</prosody> तो चुटकियों में हो जाता है! बिल्कुल बीच में 8 रखो। हर जोड़ी में से 8 घटाकर 12, 7, और 4 निकालो। <break time=\"300ms\"/> फिर हर गोले में से उसके 3 अंदरूनी हिस्से घटाओ: सिर्फ Python 28, सिर्फ Java 21, सिर्फ C++ 16। <break time=\"300ms\"/> अंदर के सातों का जोड़ हुआ <prosody rate=\"92%\">96</prosody>, तो बाहर बचे 4! समझ आया? शानदार!</speak>",
+        "audio_file": "/audio/cse-ch6-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Same inside-out rule, 3 layers deep! Bullseye se start karo: all 3 = 8. Next har 'two-only' petal ke liye 8 ghatao (P&J only = 12, P&C only = 7, J&C only = 4). Next har 'one-only' outer zone ke liye uske 3 inner neighbours ghatao (P only = 55 - 12 - 7 - 8 = 28, J only = 21, C only = 16). Saare 7 inside regions ka sum = 96, toh bahar bache 4!",
+        "missing_basics": [
+          {
+            "term": "3-Set Inclusion-Exclusion",
+            "explanation": "|P ∪ J ∪ C| = |P| + |J| + |C| - |P∩J| - |P∩C| - |J∩C| + |P∩J∩C|."
+          }
+        ],
+        "real_life_example": "Tech recruiters aur developer surveys multi-skill overlap (Python/Java/C++) ko exact non-overlapping buckets mein 3-set Venn math se todte hain.",
+        "funny_example": "Agar aap har pair mein se 8 triple-coders ko subtract karna bhool gaye, toh wo 8 geniuses zyada baar subtract ho jaayenge aur numbers bigad jaayenge—hamesha bullseye se bahar chalo!",
+        "exam_answer": "(a) All 8 Venn regions (inside out from total 100):\n    1. All three (P ∩ J ∩ C) = 8\n    2. P & J only = 20 - 8 = 12\n    3. P & C only = 15 - 8 = 7\n    4. J & C only = 12 - 8 = 4\n    5. P only = 55 - (12 + 7 + 8) = 28\n    6. J only = 45 - (12 + 4 + 8) = 21\n    7. C only = 35 - (7 + 4 + 8) = 16\n    8. None = 100 - (8 + 12 + 7 + 4 + 28 + 21 + 16) = 100 - 96 = 4\n\n(b) At least one language:\n    |P ∪ J ∪ C| = 55 + 45 + 35 - 20 - 15 - 12 + 8 = 96.\n\n(c) Exactly one language:\n    P only + J only + C only = 28 + 21 + 16 = 65.",
+        "key_points": [
+          "Hamesha 3-set Venn regions centre se bahar nikalo: 8 -> (12, 7, 4) -> (28, 21, 16) -> 4 outside.",
+          "At least one = 96 (Inclusion-Exclusion se confirmed).",
+          "Exactly one = 28 + 21 + 16 = 65."
+        ],
+        "game_explanations": {
+          "g1": "20 - 8 = 12.",
+          "g2": "55 - (12 + 7 + 8) = 28.",
+          "g3": "96 ko kam se kam ek aati hai, toh 100 - 96 = 4 ko koi nahi aati."
+        },
+        "voice_script": "Three-circle Venn diagrams dekh kar dar lagta hai kya? Bilkul nahi, bas bullseye se bahar ki taraf peel karo! Step 1: dead centre mein 8 daalo. Step 2: har pair mein se 8 ghatao—toh P&J only 12, P&C only 7, J&C only 4. Step 3: har circle mein se uske 3 inner neighbours ghatao—Python only 28, Java only 21, C++ only 16. Saare 7 inside regions ka sum hua 96, toh bahar bache 4! Aur exactly one language: 28 + 21 + 16 = 65. Samajh aaya? Zabardast!",
+        "ssml": "<speak>Three-circle Venn diagrams dekh kar dar lagta hai kya? <break time=\"300ms\"/> Bas <prosody rate=\"92%\">bullseye se bahar ki taraf</prosody> peel karo! Centre mein 8 daalo, phir har pair se 8 ghatakar 12, 7, aur 4 nikalo. <break time=\"300ms\"/> Phir Python-only 28, Java-only 21, aur C++-only 16 aaya. <break time=\"300ms\"/> Saare 7 inside regions ka sum hua <prosody rate=\"92%\">96</prosody>, toh bahar bache 4! Samajh aaya? Zabardast!</speak>",
+        "audio_file": "/audio/cse-ch6-q8/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch6-q9",
@@ -453,7 +1160,9 @@
     "topic": "Distributive Law & Set-Difference De Morgan Verification",
     "order": 9,
     "marks": null,
-    "prerequisites": ["cse-ch6-q6"],
+    "prerequisites": [
+      "cse-ch6-q6"
+    ],
     "question": "Let A = {1, 2, 3, 4}, B = {3, 4, 5, 6} and C = {2, 4, 6, 8}.\n(a) Compute A ∩ (B ∪ C) and (A ∩ B) ∪ (A ∩ C) directly to verify the distributive law.\n(b) Compute A - (B ∪ C) and (A - B) ∩ (A - C) and compare them.",
     "simple_explanation": "Part (a) checks that intersection distributes over union just like multiplication over addition: both sides give {2, 3, 4}. Part (b) shows De Morgan's trick works for subtraction too! Removing BOTH B and C from A (A - (B ∪ C)) leaves {1}—the exact same thing as removing B from A, removing C from A, and taking what survived BOTH removals!",
     "missing_basics": [
@@ -475,7 +1184,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "For A={1,2,3,4}, B={3,4,5,6}, C={2,4,6,8}, A ∩ (B ∪ C) = {_____}.",
-        "acceptable_answers": ["2, 3, 4", "2,3,4"],
+        "acceptable_answers": [
+          "2, 3, 4",
+          "2,3,4"
+        ],
         "hint": "Which elements of A appear in B or C?",
         "explanation": "2 is in C, 3 is in B, 4 is in both, while 1 is in neither."
       },
@@ -503,6 +1215,83 @@
     "video_file": "",
     "video_title": "Distributive & Difference Laws Checked",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Sets A, B, C evaluate both sides of (a) to {2, 3, 4} and both sides of (b) to {1}.\nVoiceover: Two classic set laws in one go! First, intersection distributes over union: A ∩ (B ∪ C) gives {2, 3, 4}, matching (A ∩ B) ∪ (A ∩ C). Second, subtraction follows De Morgan's rule: A minus (B ∪ C) kicks out everything in B or C, leaving {1}, which matches (A - B) intersected with (A - C)!"
+    "video_script": "Visual: Sets A, B, C evaluate both sides of (a) to {2, 3, 4} and both sides of (b) to {1}.\nVoiceover: Two classic set laws in one go! First, intersection distributes over union: A ∩ (B ∪ C) gives {2, 3, 4}, matching (A ∩ B) ∪ (A ∩ C). Second, subtraction follows De Morgan's rule: A minus (B ∪ C) kicks out everything in B or C, leaving {1}, which matches (A - B) intersected with (A - C)!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Part (a) checks that intersection distributes over union just like multiplication over addition: both sides give {2, 3, 4}. Part (b) shows De Morgan's trick works for subtraction too! Removing BOTH B and C from A (A - (B ∪ C)) leaves {1}—the exact same thing as removing B from A, removing C from A, and taking what survived BOTH removals!",
+        "missing_basics": [
+          {
+            "term": "Distributive & Difference Laws",
+            "explanation": "A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C), and A - (B ∪ C) = (A - B) ∩ (A - C)."
+          }
+        ],
+        "real_life_example": "Database query optimizers use these identities to rewrite slow SQL WHERE filters into faster equivalent forms.",
+        "funny_example": "Removing anyone who is in club B OR club C from your team A leaves the exact same people as keeping folks who survived BOTH 'kick out B' AND 'kick out C'!",
+        "exam_answer": "Given A = {1, 2, 3, 4}, B = {3, 4, 5, 6}, C = {2, 4, 6, 8}.\n\n(a) Distributive law:\n    - B ∪ C = {2, 3, 4, 5, 6, 8} => A ∩ (B ∪ C) = {2, 3, 4}.\n    - A ∩ B = {3, 4} and A ∩ C = {2, 4} => (A ∩ B) ∪ (A ∩ C) = {2, 3, 4}.\n    - Both equal {2, 3, 4}, verifying the distributive law.\n\n(b) Difference comparison:\n    - A - (B ∪ C) = {1, 2, 3, 4} - {2, 3, 4, 5, 6, 8} = {1}.\n    - A - B = {1, 2} and A - C = {1, 3} => (A - B) ∩ (A - C) = {1}.\n    - They are EQUAL ({1}), illustrating De Morgan's law for set difference: A - (B ∪ C) = (A - B) ∩ (A - C).",
+        "key_points": [
+          "Distributive law: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) = {2, 3, 4}.",
+          "Difference law: A - (B ∪ C) = (A - B) ∩ (A - C) = {1}.",
+          "Notice union inside subtraction flips to intersection outside."
+        ],
+        "game_explanations": {
+          "g1": "2 is in C, 3 is in B, 4 is in both, while 1 is in neither.",
+          "g2": "By De Morgan's law for set difference, A - (B ∪ C) = (A - B) ∩ (A - C).",
+          "g3": "True! Only 1 in A is absent from both B and C."
+        },
+        "voice_script": "Let's see two classic set laws side by side! First, the distributive law: intersection distributes over union just like multiplication over addition. Here A ∩ (B ∪ C) gives {2, 3, 4}, which matches (A ∩ B) ∪ (A ∩ C) = {2, 3, 4}. Second, subtraction follows De Morgan's flip too! If you kick out everyone in B or C from A, you're left with just {1}. That's identical to taking (A - B) and intersecting it with (A - C), which also gives {1}. Got it? Sets chapter complete!",
+        "ssml": "<speak>Let's see two classic set laws side by side! <break time=\"300ms\"/> First, the <prosody rate=\"92%\">distributive law</prosody>: A intersect (B union C) gives {2, 3, 4}, matching (A intersect B) union (A intersect C). <break time=\"300ms\"/> Second, subtraction follows <prosody rate=\"92%\">De Morgan's flip</prosody> too! A minus (B union C) leaves {1}, which matches (A minus B) intersect (A minus C). Got it? Sets chapter complete!</speak>",
+        "audio_file": "/audio/cse-ch6-q9/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Part (a) दिखाता है कि intersection, union पर ठीक वैसे ही बंटता है जैसे गुणा जोड़ पर: दोनों तरफ {2, 3, 4} आता है। Part (b) दिखाता है कि De Morgan का नियम घटाने पर भी चलता है! A में से B और C दोनों को हटाने (A - (B ∪ C)) पर {1} बचता है—जो बिल्कुल वैसा ही है जैसे A से B हटाओ, A से C हटाओ, और दोनों में बचे हुए का intersection लो!",
+        "missing_basics": [
+          {
+            "term": "Distributive & Difference Laws",
+            "explanation": "A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C), और A - (B ∪ C) = (A - B) ∩ (A - C)."
+          }
+        ],
+        "real_life_example": "Database query optimizers धीमे SQL WHERE filters को तेज़ और बराबर रूप में बदलने के लिए इन्हीं नियमों का इस्तेमाल करते हैं।",
+        "funny_example": "अपनी टीम A में से उन सबको हटाना जो क्लब B या क्लब C में हैं, बिल्कुल वैसा है जैसे सिर्फ उन्हीं को रखना जो 'B को निकालो' और 'C को निकालो' दोनों टेस्ट पास कर लें!",
+        "exam_answer": "दिया है A = {1, 2, 3, 4}, B = {3, 4, 5, 6}, C = {2, 4, 6, 8}.\n\n(a) Distributive law:\n    - B ∪ C = {2, 3, 4, 5, 6, 8} => A ∩ (B ∪ C) = {2, 3, 4}.\n    - A ∩ B = {3, 4} और A ∩ C = {2, 4} => (A ∩ B) ∪ (A ∩ C) = {2, 3, 4}.\n    - दोनों {2, 3, 4} हैं, इसलिए distributive law सत्यापित हुआ।\n\n(b) Difference तुलना:\n    - A - (B ∪ C) = {1, 2, 3, 4} - {2, 3, 4, 5, 6, 8} = {1}.\n    - A - B = {1, 2} और A - C = {1, 3} => (A - B) ∩ (A - C) = {1}.\n    - दोनों बराबर ({1}) हैं, जो set difference के लिए De Morgan's law दिखाता है: A - (B ∪ C) = (A - B) ∩ (A - C).",
+        "key_points": [
+          "Distributive law: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) = {2, 3, 4}.",
+          "Difference law: A - (B ∪ C) = (A - B) ∩ (A - C) = {1}.",
+          "ध्यान दो घटाने के अंदर का union बाहर आकर intersection बन जाता है।"
+        ],
+        "game_explanations": {
+          "g1": "2 C में है, 3 B में है, 4 दोनों में है, जबकि 1 किसी में नहीं है।",
+          "g2": "Set difference के De Morgan's law से, A - (B ∪ C) = (A - B) ∩ (A - C).",
+          "g3": "सही! A में सिर्फ 1 ऐसा है जो B और C दोनों में नहीं है।"
+        },
+        "voice_script": "चलो दो जरूरी set laws को एक साथ देखते हैं! पहला है distributive law: जैसे गुणा जोड़ पर बंटता है, वैसे ही A ∩ (B ∪ C) बराबर होता है (A ∩ B) ∪ (A ∩ C) के—और यहाँ दोनों तरफ {2, 3, 4} आता है। दूसरा, घटाने में भी De Morgan's नियम चलता है! A में से (B ∪ C) घटाओ तो सिर्फ {1} बचता है, और (A - B) ∩ (A - C) करने पर भी {1} ही आता है! समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>चलो दो जरूरी set laws को एक साथ देखते हैं! <break time=\"300ms\"/> पहला है <prosody rate=\"92%\">distributive law</prosody>: दोनों तरफ {2, 3, 4} आता है। <break time=\"300ms\"/> दूसरा, घटाने में भी <prosody rate=\"92%\">De Morgan's नियम</prosody> चलता है! A minus (B union C) से {1} बचता है, और (A minus B) intersect (A minus C) से भी {1} आता है! समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch6-q9/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Part (a) check karta hai ki intersection union par distribute hota hai: dono sides {2, 3, 4} deti hain. Part (b) dikhata hai ki De Morgan's trick subtraction par bhi kaam karti hai! A se B aur C dono ko hatane (A - (B ∪ C)) par {1} bachta hai—bilkul (A - B) ∩ (A - C) ke barabar!",
+        "missing_basics": [
+          {
+            "term": "Distributive & Difference Laws",
+            "explanation": "A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C), aur A - (B ∪ C) = (A - B) ∩ (A - C)."
+          }
+        ],
+        "real_life_example": "Database query optimizers in identities ko slow SQL WHERE filters ko faster equivalent forms mein rewrite karne ke liye use karte hain.",
+        "funny_example": "Apni team A se un sabko hatana jo club B OR club C mein hain, bilkul un logon ko rakhne jaisa hai jo 'B ko hatao' AND 'C ko hatao' dono survive kar gaye!",
+        "exam_answer": "Given A = {1, 2, 3, 4}, B = {3, 4, 5, 6}, C = {2, 4, 6, 8}.\n\n(a) Distributive law:\n    - B ∪ C = {2, 3, 4, 5, 6, 8} => A ∩ (B ∪ C) = {2, 3, 4}.\n    - A ∩ B = {3, 4} aur A ∩ C = {2, 4} => (A ∩ B) ∪ (A ∩ C) = {2, 3, 4}.\n    - Dono {2, 3, 4} hain, distributive law verified.\n\n(b) Difference comparison:\n    - A - (B ∪ C) = {1, 2, 3, 4} - {2, 3, 4, 5, 6, 8} = {1}.\n    - A - B = {1, 2} aur A - C = {1, 3} => (A - B) ∩ (A - C) = {1}.\n    - Dono EQUAL ({1}) hain: A - (B ∪ C) = (A - B) ∩ (A - C).",
+        "key_points": [
+          "Distributive law: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) = {2, 3, 4}.",
+          "Difference law: A - (B ∪ C) = (A - B) ∩ (A - C) = {1}.",
+          "Subtraction ke andar ka union bahar aakar intersection ban jata hai."
+        ],
+        "game_explanations": {
+          "g1": "2 C mein hai, 3 B mein hai, 4 dono mein hai, jabki 1 kisi mein nahi hai.",
+          "g2": "Set difference ke De Morgan's law se, A - (B ∪ C) = (A - B) ∩ (A - C).",
+          "g3": "True! A mein sirf 1 B aur C dono se absent hai."
+        },
+        "voice_script": "Dekho, do classic set laws ek saath check karte hain! Pehla distributive law: A ∩ (B ∪ C) aur (A ∩ B) ∪ (A ∩ C) dono {2, 3, 4} dete hain. Doosra, subtraction mein bhi De Morgan's flip chalta hai! A minus (B ∪ C) karne par {1} bachta hai, aur (A - B) ∩ (A - C) bhi {1} hi deta hai! Samajh aaya? Sets chapter done!",
+        "ssml": "<speak>Dekho, <break time=\"300ms\"/> do classic set laws ek saath check karte hain! Pehla <prosody rate=\"92%\">distributive law</prosody>: dono sides {2, 3, 4} deti hain. <break time=\"300ms\"/> Doosra, subtraction mein bhi <prosody rate=\"92%\">De Morgan's flip</prosody> chalta hai! A minus (B union C) aur (A minus B) intersect (A minus C) dono {1} dete hain! Samajh aaya? Sets chapter done!</speak>",
+        "audio_file": "/audio/cse-ch6-q9/hinglish.mp3"
+      }
+    }
   }
 ]

@@ -33,7 +33,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "In the adjacency matrix of a simple undirected graph, what is on the main diagonal A[i][i]?",
-        "options": ["All 1s", "Vertex degrees", "All 0s", "Edge weights"],
+        "options": [
+          "All 1s",
+          "Vertex degrees",
+          "All 0s",
+          "Edge weights"
+        ],
         "answer_index": 2,
         "explanation": "Simple graphs have no self-loops, so A[i][i] = 0 for every vertex."
       },
@@ -48,7 +53,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "A matrix A is symmetric when A^T equals _____.",
-        "acceptable_answers": ["A", "a"],
+        "acceptable_answers": [
+          "A",
+          "a"
+        ],
         "hint": "Transpose leaves a symmetric matrix unchanged.",
         "explanation": "Symmetry means A^T = A."
       }
@@ -56,7 +64,96 @@
     "video_file": "",
     "video_title": "Why Undirected Graph Matrices Mirror Across Diagonal",
     "video_duration_seconds": 35,
-    "video_script": "Visual: 3-node undirected graph lights up edge (1, 2); both A[1][2] and A[2][1] flip to 1, showing mirror symmetry across the all-zero diagonal.\nVoiceover: What makes an undirected graph's adjacency matrix special? It's always symmetric! Every edge is a two-way street: if node 1 connects to node 2, node 2 connects right back to node 1. So A[1][2] and A[2][1] are always equal, mirroring across a diagonal of zeros!"
+    "video_script": "Visual: 3-node undirected graph lights up edge (1, 2); both A[1][2] and A[2][1] flip to 1, showing mirror symmetry across the all-zero diagonal.\nVoiceover: What makes an undirected graph's adjacency matrix special? It's always symmetric! Every edge is a two-way street: if node 1 connects to node 2, node 2 connects right back to node 1. So A[1][2] and A[2][1] are always equal, mirroring across a diagonal of zeros!",
+    "languages": {
+      "en": {
+        "simple_explanation": "In an undirected graph, if vertex i connects to vertex j, then vertex j ALSO connects back to vertex i! That means A[i][j] always equals A[j][i], so the matrix mirrors itself across the main diagonal—making it symmetric (A = A^T)!",
+        "missing_basics": [
+          {
+            "term": "Simple Undirected Graph",
+            "explanation": "A graph with two-way edges, no self-loops (so the main diagonal is all 0s), and at most one edge between any pair of vertices."
+          },
+          {
+            "term": "Symmetric Matrix",
+            "explanation": "A square matrix equal to its own transpose: A[i][j] = A[j][i] for every i and j."
+          }
+        ],
+        "real_life_example": "Facebook friendships are two-way: if A is friends with B, B is friends with A, so the friendship matrix is always symmetric.",
+        "funny_example": "A simple undirected graph is like a handshake—you can't shake hands with someone without them shaking back (symmetry), and you don't awkwardly shake your own hand (zeros on the diagonal)!",
+        "exam_answer": "Correct Option: b) Symmetric\n\nExplanation:\n- In an undirected graph, an edge {i, j} is bidirectional: entry A[i][j] = 1 iff entry A[j][i] = 1.\n- Therefore A^T = A (the matrix is symmetric).\n- Since the graph is simple (no self-loops), all main diagonal entries A[i][i] = 0.",
+        "key_points": [
+          "Undirected edge {i, j} sets BOTH A[i][j] = 1 and A[j][i] = 1.",
+          "Hence the adjacency matrix is always symmetric (A = A^T).",
+          "Simple graphs have no self-loops, so every diagonal entry is 0."
+        ],
+        "game_explanations": {
+          "g1": "Simple graphs have no self-loops, so A[i][i] = 0 for every vertex.",
+          "g2": "False! In a directed graph, an edge i -> j does not guarantee j -> i, so A[i][j] != A[j][i] in general.",
+          "g3": "Symmetry means A^T = A."
+        },
+        "voice_script": "Let's see why an undirected graph's adjacency matrix is always symmetric. In an undirected graph, every edge is a two-way street. If vertex i connects to vertex j, then j automatically connects back to i. So A[i][j] and A[j][i] are always equal, mirroring across the main diagonal. And because it's a simple graph with no self-loops, that diagonal is all zeros. Got it? Just like a two-way handshake!",
+        "ssml": "<speak>Let's see why an undirected graph's <prosody rate=\"92%\">adjacency matrix</prosody> is always <prosody rate=\"92%\">symmetric</prosody>. <break time=\"300ms\"/> In an undirected graph, every edge is a two-way street. If vertex i connects to vertex j, then j automatically connects back to i. So A[i][j] and A[j][i] are always equal, mirroring across the main diagonal. <break time=\"300ms\"/> And because it's a simple graph with no <prosody rate=\"92%\">self-loops</prosody>, that diagonal is all zeros. Got it? Just like a two-way handshake!</speak>",
+        "audio_file": "/audio/cse-ch4-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Undirected graph में अगर vertex i, vertex j से जुड़ा है, तो vertex j भी वापस vertex i से जुड़ा होता है! यानी A[i][j] हमेशा A[j][i] के बराबर होता है, इसलिए matrix main diagonal के दोनों तरफ mirror हो जाती है—यानी यह symmetric (A = A^T) होती है!",
+        "missing_basics": [
+          {
+            "term": "Simple Undirected Graph",
+            "explanation": "ऐसा graph जिसमें दो-तरफ़ा edges हों, कोई self-loop न हो (इसलिए main diagonal पर सारे 0 होते हैं), और किन्हीं दो vertices के बीच ज़्यादा से ज़्यादा एक ही edge हो।"
+          },
+          {
+            "term": "Symmetric Matrix",
+            "explanation": "एक square matrix जो अपने transpose के बराबर हो: हर i और j के लिए A[i][j] = A[j][i]।"
+          }
+        ],
+        "real_life_example": "Facebook friendships दो-तरफ़ा होती हैं: अगर A, B का friend है तो B भी A का friend है, इसलिए friendship matrix हमेशा symmetric होती है।",
+        "funny_example": "Simple undirected graph हाथ मिलाने जैसा है—आप किसी से हाथ मिलाओ तो वह भी वापस हाथ मिलाता है (symmetry), और आप अजीब तरह से खुद से हाथ नहीं मिलाते (diagonal पर 0)!",
+        "exam_answer": "सही विकल्प: b) Symmetric\n\nव्याख्या:\n- Undirected graph में edge {i, j} bidirectional होता है: A[i][j] = 1 तभी होगा जब A[j][i] = 1 हो।\n- इसलिए A^T = A (matrix symmetric है)।\n- चूँकि graph simple है (कोई self-loop नहीं), सभी main diagonal entries A[i][i] = 0 होती हैं।",
+        "key_points": [
+          "Undirected edge {i, j} दोनों A[i][j] = 1 और A[j][i] = 1 सेट करता है।",
+          "इसलिए adjacency matrix हमेशा symmetric (A = A^T) होती है।",
+          "Simple graphs में self-loops नहीं होते, इसलिए हर diagonal entry 0 होती है।"
+        ],
+        "game_explanations": {
+          "g1": "Simple graphs में self-loops नहीं होते, इसलिए हर vertex के लिए A[i][i] = 0 होता है।",
+          "g2": "गलत! Directed graph में edge i -> j होने से j -> i होना ज़रूरी नहीं, इसलिए A[i][j] != A[j][i] हो सकता है।",
+          "g3": "Symmetry का मतलब है A^T = A।"
+        },
+        "voice_script": "देखो, किसी undirected graph की adjacency matrix हमेशा symmetric क्यों होती है? क्योंकि undirected graph में हर edge एक दो-तरफ़ा रास्ता है। अगर vertex i, j से जुड़ा है, तो j भी अपने आप i से जुड़ा है। इसलिए A[i][j] और A[j][i] हमेशा बराबर होते हैं और main diagonal के पार mirror बनाते हैं। और simple graph में self-loops नहीं होते, तो diagonal पर सब 0 होता है। समझ आया? बिल्कुल दो-तरफ़ा handshake जैसा!",
+        "ssml": "<speak>देखो, किसी undirected graph की <prosody rate=\"92%\">adjacency matrix</prosody> हमेशा <prosody rate=\"92%\">symmetric</prosody> क्यों होती है? <break time=\"300ms\"/> क्योंकि undirected graph में हर edge एक दो-तरफ़ा रास्ता है। अगर vertex i, j से जुड़ा है, तो j भी अपने आप i से जुड़ा है। इसलिए A[i][j] और A[j][i] हमेशा बराबर होते हैं और main diagonal के पार mirror बनाते हैं। <break time=\"300ms\"/> और simple graph में <prosody rate=\"92%\">self-loops</prosody> नहीं होते, तो diagonal पर सब 0 होता है। समझ आया? बिल्कुल दो-तरफ़ा handshake जैसा!</speak>",
+        "audio_file": "/audio/cse-ch4-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Undirected graph mein agar vertex i, vertex j se connect hai, toh vertex j BHI wapas vertex i se connect hota hai! Matlab A[i][j] hamesha A[j][i] ke equal hota hai, toh matrix main diagonal ke across mirror hoti hai—yani symmetric (A = A^T)!",
+        "missing_basics": [
+          {
+            "term": "Simple Undirected Graph",
+            "explanation": "Ek graph jisme two-way edges hon, koi self-loop na ho (toh main diagonal pe saare 0s hote hain), aur kisi bhi pair ke beech at most ek edge ho."
+          },
+          {
+            "term": "Symmetric Matrix",
+            "explanation": "Ek square matrix jo apne transpose ke equal ho: har i aur j ke liye A[i][j] = A[j][i]."
+          }
+        ],
+        "real_life_example": "Facebook friendships two-way hoti hain: agar A, B ka friend hai toh B bhi A ka friend hai, isliye friendship matrix hamesha symmetric hoti hai.",
+        "funny_example": "Simple undirected graph ek handshake jaisa hai—aap kisi se haath milao toh woh bhi wapas milata hai (symmetry), aur aap awkwardly khud se haath nahi milate (diagonal pe zeros)!",
+        "exam_answer": "Correct Option: b) Symmetric\n\nExplanation:\n- Undirected graph mein edge {i, j} bidirectional hota hai: A[i][j] = 1 iff A[j][i] = 1.\n- Isliye A^T = A (matrix symmetric hai).\n- Kyunki graph simple hai (no self-loops), saari main diagonal entries A[i][i] = 0 hoti hain.",
+        "key_points": [
+          "Undirected edge {i, j} dono A[i][j] = 1 aur A[j][i] = 1 set karta hai.",
+          "Isliye adjacency matrix hamesha symmetric (A = A^T) hoti hai.",
+          "Simple graphs mein self-loops nahi hote, toh har diagonal entry 0 hoti hai."
+        ],
+        "game_explanations": {
+          "g1": "Simple graphs mein self-loops nahi hote, toh har vertex ke liye A[i][i] = 0 hota hai.",
+          "g2": "False! Directed graph mein edge i -> j hone se j -> i guarantee nahi hota, toh A[i][j] != A[j][i] ho sakta hai.",
+          "g3": "Symmetry ka matlab A^T = A hota hai."
+        },
+        "voice_script": "Dekho, undirected graph ki adjacency matrix hamesha symmetric kyun hoti hai? Kyunki har edge ek two-way street hai! Agar vertex i, j se connect hai, toh j bhi wapas i se connect hai. Isliye A[i][j] aur A[j][i] hamesha equal hote hain, main diagonal ke across mirror banate hue. Aur simple graph mein self-loops nahi hote, toh diagonal pe sab zeros hote hain. Samajh aaya? Bilkul handshake jaisa!",
+        "ssml": "<speak>Dekho, undirected graph ki <prosody rate=\"92%\">adjacency matrix</prosody> hamesha <prosody rate=\"92%\">symmetric</prosody> kyun hoti hai? <break time=\"300ms\"/> Kyunki har edge ek two-way street hai! Agar vertex i, j se connect hai, toh j bhi wapas i se connect hai. Isliye A[i][j] aur A[j][i] hamesha equal hote hain, main diagonal ke across mirror banate hue. <break time=\"300ms\"/> Aur simple graph mein <prosody rate=\"92%\">self-loops</prosody> nahi hote, toh diagonal pe sab zeros hote hain. Samajh aaya? Bilkul handshake jaisa!</speak>",
+        "audio_file": "/audio/cse-ch4-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch4-q2",
@@ -66,7 +163,9 @@
     "topic": "Handshaking Lemma & Counting Edges from Matrix Sum",
     "order": 2,
     "marks": null,
-    "prerequisites": ["cse-ch4-q1"],
+    "prerequisites": [
+      "cse-ch4-q1"
+    ],
     "question": "All the entries of the adjacency matrix of a simple undirected graph add up to 14. How many edges does the graph have?\na) 14\nb) 28\nc) 7\nd) 12",
     "simple_explanation": "Because every undirected edge {i, j} puts TWO 1s in the matrix—one at (i, j) and one at (j, i)—the sum of all matrix entries is ALWAYS double the number of edges! So 14 / 2 = 7 edges!",
     "missing_basics": [
@@ -88,7 +187,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "If a simple undirected graph has 9 edges, all entries of its adjacency matrix sum to _____.",
-        "acceptable_answers": ["18"],
+        "acceptable_answers": [
+          "18"
+        ],
         "hint": "Multiply edges by 2.",
         "explanation": "2 x 9 = 18."
       },
@@ -103,7 +204,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "What does the sum of row i in an undirected adjacency matrix equal?",
-        "options": ["Total edges", "Degree of vertex i", "Always 1", "Half the edges"],
+        "options": [
+          "Total edges",
+          "Degree of vertex i",
+          "Always 1",
+          "Half the edges"
+        ],
         "answer_index": 1,
         "explanation": "Row i has a 1 for every neighbour of vertex i, so its sum is deg(i)."
       }
@@ -111,7 +217,84 @@
     "video_file": "",
     "video_title": "Count Edges in 2 Seconds: Divide by 2!",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Adjacency matrix highlights fourteen 1s (7 above diagonal, 7 below) pairing up into 7 undirected edges.\nVoiceover: All entries in an undirected adjacency matrix add up to 14—how many edges are in the graph? Careful, it's NOT 14! Every edge creates two 1s in the matrix: one at (i, j) and its mirror at (j, i). By the Handshaking Lemma, the matrix sum equals 2 times the edges. Just divide 14 by 2: 7 edges!"
+    "video_script": "Visual: Adjacency matrix highlights fourteen 1s (7 above diagonal, 7 below) pairing up into 7 undirected edges.\nVoiceover: All entries in an undirected adjacency matrix add up to 14—how many edges are in the graph? Careful, it's NOT 14! Every edge creates two 1s in the matrix: one at (i, j) and its mirror at (j, i). By the Handshaking Lemma, the matrix sum equals 2 times the edges. Just divide 14 by 2: 7 edges!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Because every undirected edge {i, j} puts TWO 1s in the matrix—one at (i, j) and one at (j, i)—the sum of all matrix entries is ALWAYS double the number of edges! So 14 / 2 = 7 edges!",
+        "missing_basics": [
+          {
+            "term": "Handshaking Lemma",
+            "explanation": "Sum of all vertex degrees = 2|E| (twice the number of edges), because each edge has 2 endpoints."
+          }
+        ],
+        "real_life_example": "If 14 total 'friendships' are counted across everyone's friend lists at a party, there are exactly 14 / 2 = 7 pairs of friends.",
+        "funny_example": "If 14 handshakes are felt by all hands in a room, only 7 actual handshakes happened—unless people started shaking their own hands!",
+        "exam_answer": "Correct Option: c) 7\n\nWorking:\n- Every edge {u, v} contributes two 1s to the adjacency matrix: A[u][v] = 1 and A[v][u] = 1.\n- Also, the sum of row i equals deg(i), so total sum of entries = sum of degrees = 2|E| (Handshaking Lemma).\n- 2|E| = 14 => |E| = 14 / 2 = 7 edges.",
+        "key_points": [
+          "Each undirected edge puts two 1s into the adjacency matrix.",
+          "Sum of all entries = sum of degrees = 2|E|.",
+          "Divide matrix sum by 2 to get edges: 14 / 2 = 7."
+        ],
+        "game_explanations": {
+          "g1": "2 x 9 = 18.",
+          "g2": "False! Sum of degrees = 2|E|, which is always even.",
+          "g3": "Row i has a 1 for every neighbour of vertex i, so its sum is deg(i)."
+        },
+        "voice_script": "Let's see! If all entries of an undirected adjacency matrix add up to 14, how many edges are in the graph? Careful—it's not 14! Every single edge puts two 1s into the matrix: one at (i, j) and its mirror at (j, i). By the Handshaking Lemma, the total sum equals twice the number of edges. So just divide 14 by 2, and you get 7 edges. Got it? Two seconds flat!",
+        "ssml": "<speak>Let's see! If all entries of an undirected adjacency matrix add up to 14, how many edges are in the graph? <break time=\"300ms\"/> Careful—it's not 14! Every single edge puts two 1s into the matrix: one at (i, j) and its mirror at (j, i). <break time=\"300ms\"/> By the <prosody rate=\"92%\">Handshaking Lemma</prosody>, the total sum equals twice the number of edges. So just divide 14 by 2, and you get <prosody rate=\"92%\">7 edges</prosody>. Got it? Two seconds flat!</speak>",
+        "audio_file": "/audio/cse-ch4-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "क्योंकि हर undirected edge {i, j} matrix में दो 1 डालता है—एक (i, j) पर और एक (j, i) पर—इसलिए matrix की सभी entries का जोड़ हमेशा edges की संख्या का दोगुना होता है! तो 14 / 2 = 7 edges!",
+        "missing_basics": [
+          {
+            "term": "Handshaking Lemma",
+            "explanation": "सभी vertex degrees का जोड़ = 2|E| (edges की संख्या का दोगुना), क्योंकि हर edge के 2 सिरे होते हैं।"
+          }
+        ],
+        "real_life_example": "अगर किसी party में सबकी friend lists जोड़ने पर कुल 14 'friendships' गिनती में आती हैं, तो असल में 14 / 2 = 7 दोस्त जोड़ियाँ हैं।",
+        "funny_example": "अगर कमरे में सभी हाथों ने कुल 14 handshakes महसूस किए, तो असल में सिर्फ 7 handshakes हुए—जब तक लोग खुद से ही हाथ न मिलाने लगें!",
+        "exam_answer": "सही विकल्प: c) 7\n\nWorking:\n- हर edge {u, v} adjacency matrix में दो 1 देता है: A[u][v] = 1 और A[v][u] = 1।\n- साथ ही, row i का जोड़ deg(i) होता है, इसलिए कुल entries का जोड़ = degrees का जोड़ = 2|E| (Handshaking Lemma)।\n- 2|E| = 14 => |E| = 14 / 2 = 7 edges।",
+        "key_points": [
+          "हर undirected edge adjacency matrix में दो 1 डालता है।",
+          "सभी entries का जोड़ = degrees का जोड़ = 2|E|।",
+          "Edges निकालने के लिए matrix के जोड़ को 2 से भाग दें: 14 / 2 = 7।"
+        ],
+        "game_explanations": {
+          "g1": "2 x 9 = 18.",
+          "g2": "गलत! Degrees का जोड़ = 2|E|, जो हमेशा even (सम) होता है।",
+          "g3": "Row i में vertex i के हर neighbour के लिए 1 होता है, इसलिए उसका जोड़ deg(i) होता है।"
+        },
+        "voice_script": "देखो, अगर किसी undirected adjacency matrix की सारी entries का जोड़ 14 है, तो graph में कितने edges होंगे? ध्यान रखना, 14 नहीं! हर एक edge matrix में दो बार 1 लिखता है—एक (i, j) पर और दूसरा (j, i) पर। Handshaking Lemma के हिसाब से कुल जोड़ हमेशा edges का दोगुना होता है। बस 14 को 2 से भाग दे दो, जवाब आया 7 edges। समझ आया? दो सेकंड का काम था!",
+        "ssml": "<speak>देखो, अगर किसी undirected adjacency matrix की सारी entries का जोड़ 14 है, तो graph में कितने edges होंगे? <break time=\"300ms\"/> ध्यान रखना, 14 नहीं! हर एक edge matrix में दो बार 1 लिखता है—एक (i, j) पर और दूसरा (j, i) पर। <break time=\"300ms\"/> <prosody rate=\"92%\">Handshaking Lemma</prosody> के हिसाब से कुल जोड़ हमेशा edges का दोगुना होता है। बस 14 को 2 से भाग दे दो, जवाब आया <prosody rate=\"92%\">7 edges</prosody>। समझ आया? दो सेकंड का काम था!</speak>",
+        "audio_file": "/audio/cse-ch4-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Kyunki har undirected edge {i, j} matrix mein DO 1s daalta hai—ek (i, j) pe aur ek (j, i) pe—saari matrix entries ka sum HAMESHA edges ka double hota hai! Toh 14 / 2 = 7 edges!",
+        "missing_basics": [
+          {
+            "term": "Handshaking Lemma",
+            "explanation": "Saari vertex degrees ka sum = 2|E| (edges ka double), kyunki har edge ke 2 endpoints hote hain."
+          }
+        ],
+        "real_life_example": "Agar party mein sabki friend lists count karne par 14 total 'friendships' aayein, toh exactly 14 / 2 = 7 pairs of friends hain.",
+        "funny_example": "Agar room mein sab hands ko 14 handshakes feel hue, toh sirf 7 actual handshakes hue—jab tak log khud se haath na milane lagein!",
+        "exam_answer": "Correct Option: c) 7\n\nWorking:\n- Har edge {u, v} adjacency matrix mein do 1s contribute karta hai: A[u][v] = 1 aur A[v][u] = 1.\n- Row i ka sum deg(i) hota hai, toh total sum = sum of degrees = 2|E| (Handshaking Lemma).\n- 2|E| = 14 => |E| = 14 / 2 = 7 edges.",
+        "key_points": [
+          "Har undirected edge adjacency matrix mein do 1s daalta hai.",
+          "Saari entries ka sum = sum of degrees = 2|E|.",
+          "Edges nikalne ke liye matrix sum ko 2 se divide karo: 14 / 2 = 7."
+        ],
+        "game_explanations": {
+          "g1": "2 x 9 = 18.",
+          "g2": "False! Sum of degrees = 2|E|, jo hamesha even hota hai.",
+          "g3": "Row i mein vertex i ke har neighbour ke liye 1 hota hai, toh uska sum deg(i) hai."
+        },
+        "voice_script": "Dekho! Agar undirected adjacency matrix ki saari entries ka sum 14 hai, toh kitne edges hain? Dhyaan rakhna, 14 nahi! Har edge matrix mein do 1s daalta hai: ek (i, j) pe aur ek (j, i) pe. Handshaking Lemma ke hisaab se total sum hamesha edges ka double hota hai. Bas 14 ko 2 se divide karo, answer aaya 7 edges. Samajh aaya? Ekdum fast!",
+        "ssml": "<speak>Dekho! Agar undirected adjacency matrix ki saari entries ka sum 14 hai, toh kitne edges hain? <break time=\"300ms\"/> Dhyaan rakhna, 14 nahi! Har edge matrix mein do 1s daalta hai: ek (i, j) pe aur ek (j, i) pe. <break time=\"300ms\"/> <prosody rate=\"92%\">Handshaking Lemma</prosody> ke hisaab se total sum hamesha edges ka double hota hai. Bas 14 ko 2 se divide karo, answer aaya <prosody rate=\"92%\">7 edges</prosody>. Samajh aaya? Ekdum fast!</speak>",
+        "audio_file": "/audio/cse-ch4-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch4-q3",
@@ -121,7 +304,9 @@
     "topic": "Constructing Undirected Adjacency Matrix & Vertex Degrees",
     "order": 3,
     "marks": null,
-    "prerequisites": ["cse-ch4-q2"],
+    "prerequisites": [
+      "cse-ch4-q2"
+    ],
     "question": "Construct the adjacency matrix of the undirected graph with vertices {1, 2, 3, 4} and edges {1, 2}, {1, 3}, {2, 3}, {3, 4}. Find the degree of each vertex from the matrix, verify the handshaking lemma, and state the number of edges.",
     "simple_explanation": "Draw a 4x4 grid of 0s. For every edge {u, v}, put a 1 at (u, v) AND at (v, u). Then add each row to read off each vertex's degree: row 1 sums to 2, row 2 to 2, row 3 to 3, row 4 to 1. Add all degrees: 2 + 2 + 3 + 1 = 8, which equals 2 x 4 edges!",
     "missing_basics": [
@@ -143,7 +328,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In this graph, vertex 3 has degree _____.",
-        "acceptable_answers": ["3", "three"],
+        "acceptable_answers": [
+          "3",
+          "three"
+        ],
         "hint": "Count edges touching 3: {1,3}, {2,3}, {3,4}.",
         "explanation": "Row 3 is [1, 1, 0, 1], summing to 3."
       },
@@ -151,7 +339,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "Which entry in the 4x4 matrix A is 0 (not connected)?",
-        "options": ["A[1][2]", "A[2][3]", "A[2][4]", "A[3][4]"],
+        "options": [
+          "A[1][2]",
+          "A[2][3]",
+          "A[2][4]",
+          "A[3][4]"
+        ],
         "answer_index": 2,
         "explanation": "There is no edge {2, 4}, so A[2][4] = 0."
       },
@@ -166,7 +359,84 @@
     "video_file": "",
     "video_title": "Build an Adjacency Matrix & Read Degrees",
     "video_duration_seconds": 45,
-    "video_script": "Visual: 4-node graph on left builds a 4x4 grid on right; row sums 2, 2, 3, 1 light up and add to 8.\nVoiceover: Let's turn edges into a 4x4 matrix! Edges are {1,2}, {1,3}, {2,3}, {3,4}. For each pair, place two 1s symmetrically across the diagonal, and 0s everywhere else. Want vertex degrees? Just sum each row! Row 1 has two 1s, row 2 has two, row 3 has three, row 4 has one. Total sum is 8, which equals 2 times 4 edges!"
+    "video_script": "Visual: 4-node graph on left builds a 4x4 grid on right; row sums 2, 2, 3, 1 light up and add to 8.\nVoiceover: Let's turn edges into a 4x4 matrix! Edges are {1,2}, {1,3}, {2,3}, {3,4}. For each pair, place two 1s symmetrically across the diagonal, and 0s everywhere else. Want vertex degrees? Just sum each row! Row 1 has two 1s, row 2 has two, row 3 has three, row 4 has one. Total sum is 8, which equals 2 times 4 edges!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Draw a 4x4 grid of 0s. For every edge {u, v}, put a 1 at (u, v) AND at (v, u). Then add each row to read off each vertex's degree: row 1 sums to 2, row 2 to 2, row 3 to 3, row 4 to 1. Add all degrees: 2 + 2 + 3 + 1 = 8, which equals 2 x 4 edges!",
+        "missing_basics": [
+          {
+            "term": "Degree of a Vertex deg(v)",
+            "explanation": "How many edges touch vertex v—read directly by summing row v (or column v) of an undirected adjacency matrix."
+          }
+        ],
+        "real_life_example": "Road networks store intersections in matrices like this so GPS software can count how many roads meet at each junction.",
+        "funny_example": "Vertex 3 is the popular friend connected to 1, 2, and 4 (degree 3), while vertex 4 only talks to 3 (degree 1)!",
+        "exam_answer": "Adjacency Matrix A (rows/cols 1, 2, 3, 4):\n1: [0, 1, 1, 0]\n2: [1, 0, 1, 0]\n3: [1, 1, 0, 1]\n4: [0, 0, 1, 0]\n\nVertex Degrees (row sums):\n- deg(1) = 0 + 1 + 1 + 0 = 2\n- deg(2) = 1 + 0 + 1 + 0 = 2\n- deg(3) = 1 + 1 + 0 + 1 = 3\n- deg(4) = 0 + 0 + 1 + 0 = 1\n\nVerification of Handshaking Lemma:\n- Sum of degrees = 2 + 2 + 3 + 1 = 8.\n- Number of edges |E| = 4, and 2|E| = 2(4) = 8.\n- Hence sum of degrees = 2|E| holds.",
+        "key_points": [
+          "Set A[u][v] = A[v][u] = 1 for each undirected edge {u, v}.",
+          "Row sums give vertex degrees: 2, 2, 3, 1.",
+          "Sum of degrees = 8 = 2 x 4 edges, confirming Handshaking Lemma."
+        ],
+        "game_explanations": {
+          "g1": "Row 3 is [1, 1, 0, 1], summing to 3.",
+          "g2": "There is no edge {2, 4}, so A[2][4] = 0.",
+          "g3": "True! 2 + 2 + 3 + 1 = 8 = 2 x 4."
+        },
+        "voice_script": "Let's see how to build a 4x4 adjacency matrix from scratch. Our edges are {1,2}, {1,3}, {2,3}, and {3,4}. Start with a 4x4 grid of zeros, then for each edge, drop two 1s symmetrically across the diagonal. Now want the vertex degrees? Just add up each row! Row 1 sums to 2, row 2 to 2, row 3 to 3, and row 4 to 1. Add those degrees: 2 plus 2 plus 3 plus 1 equals 8—which is right on 2 times 4 edges! Got it? Nice work!",
+        "ssml": "<speak>Let's see how to build a <prosody rate=\"92%\">4x4 adjacency matrix</prosody> from scratch. <break time=\"300ms\"/> Our edges are {1,2}, {1,3}, {2,3}, and {3,4}. Start with a 4x4 grid of zeros, then for each edge, drop two 1s symmetrically across the diagonal. <break time=\"300ms\"/> Now want the <prosody rate=\"92%\">vertex degrees</prosody>? Just add up each row! Row 1 sums to 2, row 2 to 2, row 3 to 3, and row 4 to 1. Add those degrees: 2 plus 2 plus 3 plus 1 equals 8—which is right on <prosody rate=\"92%\">2 times 4 edges</prosody>! Got it? Nice work!</speak>",
+        "audio_file": "/audio/cse-ch4-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "0s का एक 4x4 grid बनाएँ। हर edge {u, v} के लिए (u, v) और (v, u) दोनों जगह 1 रखें। फिर हर vertex की degree पढ़ने के लिए हर row को जोड़ें: row 1 का जोड़ 2, row 2 का 2, row 3 का 3, row 4 का 1। सभी degrees जोड़ें: 2 + 2 + 3 + 1 = 8, जो 2 x 4 edges के बराबर है!",
+        "missing_basics": [
+          {
+            "term": "Degree of a Vertex deg(v)",
+            "explanation": "Vertex v को कितने edges छूते हैं—undirected adjacency matrix की row v (या column v) जोड़कर सीधे पढ़ा जा सकता है।"
+          }
+        ],
+        "real_life_example": "Road networks चौराहों को इसी तरह matrices में store करते हैं ताकि GPS software गिन सके कि हर junction पर कितनी सड़कें मिलती हैं।",
+        "funny_example": "Vertex 3 सबसे popular दोस्त है जो 1, 2 और 4 से जुड़ा है (degree 3), जबकि vertex 4 सिर्फ 3 से बात करता है (degree 1)!",
+        "exam_answer": "Adjacency Matrix A (rows/cols 1, 2, 3, 4):\n1: [0, 1, 1, 0]\n2: [1, 0, 1, 0]\n3: [1, 1, 0, 1]\n4: [0, 0, 1, 0]\n\nVertex Degrees (row sums):\n- deg(1) = 0 + 1 + 1 + 0 = 2\n- deg(2) = 1 + 0 + 1 + 0 = 2\n- deg(3) = 1 + 1 + 0 + 1 = 3\n- deg(4) = 0 + 0 + 1 + 0 = 1\n\nHandshaking Lemma की जाँच:\n- Degrees का जोड़ = 2 + 2 + 3 + 1 = 8।\n- Edges की संख्या |E| = 4, और 2|E| = 2(4) = 8।\n- अतः sum of degrees = 2|E| सिद्ध होता है।",
+        "key_points": [
+          "हर undirected edge {u, v} के लिए A[u][v] = A[v][u] = 1 सेट करें।",
+          "Row sums से vertex degrees मिलती हैं: 2, 2, 3, 1।",
+          "Degrees का जोड़ = 8 = 2 x 4 edges, जो Handshaking Lemma की पुष्टि करता है।"
+        ],
+        "game_explanations": {
+          "g1": "Row 3 [1, 1, 0, 1] है, जिसका जोड़ 3 है।",
+          "g2": "Edge {2, 4} नहीं है, इसलिए A[2][4] = 0 है।",
+          "g3": "सही! 2 + 2 + 3 + 1 = 8 = 2 x 4।"
+        },
+        "voice_script": "देखो, edges से 4x4 adjacency matrix कैसे बनाते हैं। हमारे edges हैं {1,2}, {1,3}, {2,3}, और {3,4}। पहले 4x4 में सब जगह 0 रखो, फिर हर edge के लिए diagonal के दोनों तरफ दो 1 लिख दो। अब हर vertex की degree चाहिए? बस हर row को जोड़ लो! Row 1 का जोड़ 2, row 2 का 2, row 3 का 3, और row 4 का 1। सब जोड़ो: 2 plus 2 plus 3 plus 1 बराबर 8—जो ठीक 2 times 4 edges है! समझ आया? बहुत अच्छे!",
+        "ssml": "<speak>देखो, edges से <prosody rate=\"92%\">4x4 adjacency matrix</prosody> कैसे बनाते हैं। <break time=\"300ms\"/> हमारे edges हैं {1,2}, {1,3}, {2,3}, और {3,4}। पहले 4x4 में सब जगह 0 रखो, फिर हर edge के लिए diagonal के दोनों तरफ दो 1 लिख दो। <break time=\"300ms\"/> अब हर <prosody rate=\"92%\">vertex की degree</prosody> चाहिए? बस हर row को जोड़ लो! Row 1 का जोड़ 2, row 2 का 2, row 3 का 3, और row 4 का 1। सब जोड़ो: 2 plus 2 plus 3 plus 1 बराबर 8—जो ठीक <prosody rate=\"92%\">2 times 4 edges</prosody> है! समझ आया? बहुत अच्छे!</speak>",
+        "audio_file": "/audio/cse-ch4-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "0s ka ek 4x4 grid banao. Har edge {u, v} ke liye (u, v) AUR (v, u) pe 1 rakho. Phir har row ko add karke har vertex ki degree padho: row 1 ka sum 2, row 2 ka 2, row 3 ka 3, row 4 ka 1. Saari degrees add karo: 2 + 2 + 3 + 1 = 8, jo 2 x 4 edges ke equal hai!",
+        "missing_basics": [
+          {
+            "term": "Degree of a Vertex deg(v)",
+            "explanation": "Vertex v ko kitne edges touch karte hain—undirected adjacency matrix ki row v (ya column v) sum karke seedha mil jata hai."
+          }
+        ],
+        "real_life_example": "Road networks intersections ko aise matrices mein store karte hain taaki GPS software count kar sake ki har junction pe kitni roads milti hain.",
+        "funny_example": "Vertex 3 popular friend hai jo 1, 2, aur 4 se connected hai (degree 3), jabki vertex 4 sirf 3 se baat karta hai (degree 1)!",
+        "exam_answer": "Adjacency Matrix A (rows/cols 1, 2, 3, 4):\n1: [0, 1, 1, 0]\n2: [1, 0, 1, 0]\n3: [1, 1, 0, 1]\n4: [0, 0, 1, 0]\n\nVertex Degrees (row sums):\n- deg(1) = 0 + 1 + 1 + 0 = 2\n- deg(2) = 1 + 0 + 1 + 0 = 2\n- deg(3) = 1 + 1 + 0 + 1 = 3\n- deg(4) = 0 + 0 + 1 + 0 = 1\n\nVerification of Handshaking Lemma:\n- Sum of degrees = 2 + 2 + 3 + 1 = 8.\n- Number of edges |E| = 4, aur 2|E| = 2(4) = 8.\n- Hence sum of degrees = 2|E| holds.",
+        "key_points": [
+          "Har undirected edge {u, v} ke liye A[u][v] = A[v][u] = 1 set karo.",
+          "Row sums vertex degrees dete hain: 2, 2, 3, 1.",
+          "Sum of degrees = 8 = 2 x 4 edges, Handshaking Lemma confirm hota hai."
+        ],
+        "game_explanations": {
+          "g1": "Row 3 [1, 1, 0, 1] hai, jiska sum 3 hai.",
+          "g2": "Edge {2, 4} nahi hai, toh A[2][4] = 0 hai.",
+          "g3": "True! 2 + 2 + 3 + 1 = 8 = 2 x 4."
+        },
+        "voice_script": "Dekho, 4x4 adjacency matrix banana bahut simple hai. Edges hain {1,2}, {1,3}, {2,3}, aur {3,4}. Pehle 4x4 zeros banao, phir har edge ke liye diagonal ke dono side symmetrically do 1s daal do. Ab degrees chahiye? Bas har row ko sum karo! Row 1 ka sum 2, row 2 ka 2, row 3 ka 3, row 4 ka 1. Total add karo: 2 + 2 + 3 + 1 = 8—jo exactly 2 times 4 edges hai! Samajh aaya? Badhiya!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">4x4 adjacency matrix</prosody> banana bahut simple hai. <break time=\"300ms\"/> Edges hain {1,2}, {1,3}, {2,3}, aur {3,4}. Pehle 4x4 zeros banao, phir har edge ke liye diagonal ke dono side symmetrically do 1s daal do. <break time=\"300ms\"/> Ab <prosody rate=\"92%\">degrees</prosody> chahiye? Bas har row ko sum karo! Row 1 ka sum 2, row 2 ka 2, row 3 ka 3, row 4 ka 1. Total add karo: 2 plus 2 plus 3 plus 1 equals 8—jo exactly <prosody rate=\"92%\">2 times 4 edges</prosody> hai! Samajh aaya? Badhiya!</speak>",
+        "audio_file": "/audio/cse-ch4-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch4-q4",
@@ -176,7 +446,9 @@
     "topic": "Directed Graph Edges, Out-Degree & In-Degree",
     "order": 4,
     "marks": null,
-    "prerequisites": ["cse-ch4-q3"],
+    "prerequisites": [
+      "cse-ch4-q3"
+    ],
     "question": "A directed graph has vertices {1, 2, 3, 4} and adjacency matrix:\n1: [0, 1, 1, 0]\n2: [0, 0, 1, 1]\n3: [0, 0, 0, 1]\n4: [1, 0, 0, 0]\n(i) List all directed edges of the graph.\n(ii) Find the out-degree and in-degree of every vertex from the matrix.\n(iii) Verify that the sum of out-degrees equals the sum of in-degrees equals the number of edges.",
     "simple_explanation": "In a directed matrix, A[i][j] = 1 means a one-way arrow FROM row i TO column j! So adding across ROW i counts arrows leaving i (out-degree), while adding down COLUMN j counts arrows entering j (in-degree). Since every arrow leaves one node and enters one node, sum(out) = sum(in) = total edges (6)!",
     "missing_basics": [
@@ -211,7 +483,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "From row 4 [1, 0, 0, 0], the single directed edge leaving vertex 4 is (4, _____).",
-        "acceptable_answers": ["1", "one"],
+        "acceptable_answers": [
+          "1",
+          "one"
+        ],
         "hint": "The 1 is in column 1.",
         "explanation": "A[4][1] = 1 means edge 4 -> 1."
       },
@@ -226,7 +501,84 @@
     "video_file": "",
     "video_title": "Row = Out, Column = In (Directed Graphs)",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Directed 4x4 matrix highlights row 1 -> out-degree 2, then column 3 -> in-degree 2, and arrows 1->2, 1->3, 2->3, 2->4, 3->4, 4->1.\nVoiceover: Directed graphs are one-way arrows from row i to column j! Remember this memory hook: ROW goes OUT, COLUMN comes IN. Add row 1: two 1s, so out-degree is 2. Add column 3: two 1s, so in-degree is 2. And notice the sum of all out-degrees equals the sum of all in-degrees equals the exact number of arrows: 6!"
+    "video_script": "Visual: Directed 4x4 matrix highlights row 1 -> out-degree 2, then column 3 -> in-degree 2, and arrows 1->2, 1->3, 2->3, 2->4, 3->4, 4->1.\nVoiceover: Directed graphs are one-way arrows from row i to column j! Remember this memory hook: ROW goes OUT, COLUMN comes IN. Add row 1: two 1s, so out-degree is 2. Add column 3: two 1s, so in-degree is 2. And notice the sum of all out-degrees equals the sum of all in-degrees equals the exact number of arrows: 6!",
+    "languages": {
+      "en": {
+        "simple_explanation": "In a directed matrix, A[i][j] = 1 means a one-way arrow FROM row i TO column j! So adding across ROW i counts arrows leaving i (out-degree), while adding down COLUMN j counts arrows entering j (in-degree). Since every arrow leaves one node and enters one node, sum(out) = sum(in) = total edges (6)!",
+        "missing_basics": [
+          {
+            "term": "Out-degree vs In-degree",
+            "explanation": "Out-degree = row sum (arrows going OUT). In-degree = column sum (arrows coming IN)."
+          }
+        ],
+        "real_life_example": "Web page link graphs and Twitter 'following' graphs use directed matrices: row sum = how many accounts you follow, column sum = how many followers you have!",
+        "funny_example": "Think of row sum as 'emails you SENT' (out-degree) and column sum as 'emails you RECEIVED' (in-degree). Across the whole office, total sent MUST equal total received!",
+        "exam_answer": "(i) Directed edges (where A[i][j] = 1 means i -> j):\n    (1, 2), (1, 3), (2, 3), (2, 4), (3, 4), (4, 1) -> 6 edges total.\n\n(ii) Degrees:\n    - Vertex 1: out-degree (row 1 sum) = 2, in-degree (col 1 sum) = 1\n    - Vertex 2: out-degree (row 2 sum) = 2, in-degree (col 2 sum) = 1\n    - Vertex 3: out-degree (row 3 sum) = 1, in-degree (col 3 sum) = 2\n    - Vertex 4: out-degree (row 4 sum) = 1, in-degree (col 4 sum) = 2\n\n(iii) Verification:\n    Sum of out-degrees = 2 + 2 + 1 + 1 = 6.\n    Sum of in-degrees = 1 + 1 + 2 + 2 = 6.\n    Number of directed edges |E| = 6.\n    Thus sum(out-degree) = sum(in-degree) = |E| = 6.",
+        "key_points": [
+          "A[i][j] = 1 in a directed graph means edge i -> j (from row i to col j).",
+          "Out-degree = row sum; In-degree = column sum.",
+          "Sum of out-degrees = sum of in-degrees = |E| (NOT 2|E|!)."
+        ],
+        "game_explanations": {
+          "g1": "Column 3 lists every vertex i with an arrow i -> 3, so column sum = in-degree.",
+          "g2": "A[4][1] = 1 means edge 4 -> 1.",
+          "g3": "False! Each directed edge adds 1 to out-degrees and 1 to in-degrees, so sum(out) = sum(in) = |E| (not 2|E|)."
+        },
+        "voice_script": "Let's see how directed adjacency matrices work. Here, A[i][j] equals 1 means a one-way arrow from row i to column j. Remember this simple hook: row goes out, column comes in! Add row 1 and you get 2, so vertex 1 has out-degree 2. Add column 3 and you get 2, so vertex 3 has in-degree 2. And notice: total out-degrees equals total in-degrees equals the exact number of arrows, which is 6—not 12! Got it? Keep that hook handy!",
+        "ssml": "<speak>Let's see how <prosody rate=\"92%\">directed adjacency matrices</prosody> work. <break time=\"300ms\"/> Here, A[i][j] equals 1 means a one-way arrow from row i to column j. Remember this simple hook: <prosody rate=\"92%\">row goes out, column comes in</prosody>! <break time=\"300ms\"/> Add row 1 and you get 2, so vertex 1 has <prosody rate=\"92%\">out-degree 2</prosody>. Add column 3 and you get 2, so vertex 3 has <prosody rate=\"92%\">in-degree 2</prosody>. And notice: total out-degrees equals total in-degrees equals 6—not 12! Got it? Keep that hook handy!</speak>",
+        "audio_file": "/audio/cse-ch4-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Directed matrix में A[i][j] = 1 का मतलब है row i से column j की तरफ एक-तरफ़ा तीर! इसलिए ROW i को जोड़ने से i से बाहर जाने वाले तीर (out-degree) मिलते हैं, जबकि COLUMN j को जोड़ने से j में आने वाले तीर (in-degree) मिलते हैं। हर तीर एक node से निकलता है और एक में जाता है, इसलिए sum(out) = sum(in) = कुल edges (6)!",
+        "missing_basics": [
+          {
+            "term": "Out-degree vs In-degree",
+            "explanation": "Out-degree = row का जोड़ (बाहर जाने वाले तीर)। In-degree = column का जोड़ (अंदर आने वाले तीर)।"
+          }
+        ],
+        "real_life_example": "Web page link graphs और Twitter 'following' graphs directed matrices इस्तेमाल करते हैं: row का जोड़ = आप कितनों को follow करते हैं, column का जोड़ = आपके कितने followers हैं!",
+        "funny_example": "Row के जोड़ को 'आपने जितने emails भेजे' (out-degree) समझो और column के जोड़ को 'आपको जितने emails मिले' (in-degree)। पूरे office में कुल भेजे गए emails और कुल मिले emails बराबर ही होंगे!",
+        "exam_answer": "(i) Directed edges (जहाँ A[i][j] = 1 का मतलब i -> j):\n    (1, 2), (1, 3), (2, 3), (2, 4), (3, 4), (4, 1) -> कुल 6 edges।\n\n(ii) Degrees:\n    - Vertex 1: out-degree (row 1 जोड़) = 2, in-degree (col 1 जोड़) = 1\n    - Vertex 2: out-degree (row 2 जोड़) = 2, in-degree (col 2 जोड़) = 1\n    - Vertex 3: out-degree (row 3 जोड़) = 1, in-degree (col 3 जोड़) = 2\n    - Vertex 4: out-degree (row 4 जोड़) = 1, in-degree (col 4 जोड़) = 2\n\n(iii) जाँच:\n    Out-degrees का जोड़ = 2 + 2 + 1 + 1 = 6।\n    In-degrees का जोड़ = 1 + 1 + 2 + 2 = 6।\n    Directed edges की संख्या |E| = 6।\n    अतः sum(out-degree) = sum(in-degree) = |E| = 6।",
+        "key_points": [
+          "Directed graph में A[i][j] = 1 का मतलब edge i -> j (row i से col j) होता है।",
+          "Out-degree = row का जोड़; In-degree = column का जोड़।",
+          "Sum of out-degrees = sum of in-degrees = |E| (2|E| नहीं!)।"
+        ],
+        "game_explanations": {
+          "g1": "Column 3 हर उस vertex i को दिखाता है जिसका तीर i -> 3 जाता है, इसलिए column का जोड़ = in-degree।",
+          "g2": "A[4][1] = 1 का मतलब edge 4 -> 1 है।",
+          "g3": "गलत! हर directed edge out-degrees में 1 और in-degrees में 1 जोड़ता है, इसलिए sum(out) = sum(in) = |E| (2|E| नहीं)।"
+        },
+        "voice_script": "देखो, directed adjacency matrix में A[i][j] बराबर 1 का मतलब है row i से column j की तरफ एक-तरफ़ा arrow। ये आसान ट्रिक याद रखना: row बाहर जाती है, column अंदर आता है! Row 1 जोड़ो तो 2 मिलता है—मतलब out-degree 2। Column 3 जोड़ो तो 2 मिलता है—मतलब in-degree 2। और ध्यान दो: कुल out-degrees बराबर कुल in-degrees बराबर कुल arrows यानी 6, 12 नहीं! समझ आया? बहुत काम की ट्रिक है!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">directed adjacency matrix</prosody> में A[i][j] बराबर 1 का मतलब है row i से column j की तरफ एक-तरफ़ा arrow। <break time=\"300ms\"/> ये आसान ट्रिक याद रखना: <prosody rate=\"92%\">row बाहर जाती है, column अंदर आता है</prosody>! <break time=\"300ms\"/> Row 1 जोड़ो तो 2 मिलता है—मतलब <prosody rate=\"92%\">out-degree 2</prosody>। Column 3 जोड़ो तो 2 मिलता है—मतलब <prosody rate=\"92%\">in-degree 2</prosody>। और कुल out-degrees बराबर कुल in-degrees बराबर 6, 12 नहीं! समझ आया? बहुत काम की ट्रिक है!</speak>",
+        "audio_file": "/audio/cse-ch4-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Directed matrix mein A[i][j] = 1 ka matlab hai row i se column j ki taraf one-way arrow! Toh ROW i ko add karne se i se nikalne wale arrows (out-degree) milte hain, aur COLUMN j ko add karne se j mein aane wale arrows (in-degree). Har arrow ek node se nikalta hai aur ek mein jaata hai, toh sum(out) = sum(in) = total edges (6)!",
+        "missing_basics": [
+          {
+            "term": "Out-degree vs In-degree",
+            "explanation": "Out-degree = row sum (arrows going OUT). In-degree = column sum (arrows coming IN)."
+          }
+        ],
+        "real_life_example": "Web page link graphs aur Twitter 'following' graphs directed matrices use karte hain: row sum = aap kitno ko follow karte ho, column sum = aapke kitne followers hain!",
+        "funny_example": "Row sum ko 'emails you SENT' (out-degree) samjho aur column sum ko 'emails you RECEIVED' (in-degree). Poore office mein total sent aur total received equal hi honge!",
+        "exam_answer": "(i) Directed edges (jahan A[i][j] = 1 ka matlab i -> j):\n    (1, 2), (1, 3), (2, 3), (2, 4), (3, 4), (4, 1) -> 6 edges total.\n\n(ii) Degrees:\n    - Vertex 1: out-degree (row 1 sum) = 2, in-degree (col 1 sum) = 1\n    - Vertex 2: out-degree (row 2 sum) = 2, in-degree (col 2 sum) = 1\n    - Vertex 3: out-degree (row 3 sum) = 1, in-degree (col 3 sum) = 2\n    - Vertex 4: out-degree (row 4 sum) = 1, in-degree (col 4 sum) = 2\n\n(iii) Verification:\n    Sum of out-degrees = 2 + 2 + 1 + 1 = 6.\n    Sum of in-degrees = 1 + 1 + 2 + 2 = 6.\n    Number of directed edges |E| = 6.\n    Thus sum(out-degree) = sum(in-degree) = |E| = 6.",
+        "key_points": [
+          "Directed graph mein A[i][j] = 1 ka matlab edge i -> j (row i se col j).",
+          "Out-degree = row sum; In-degree = column sum.",
+          "Sum of out-degrees = sum of in-degrees = |E| (2|E| NAHI!)."
+        ],
+        "game_explanations": {
+          "g1": "Column 3 har us vertex i ko list karta hai jiska arrow i -> 3 hai, toh column sum = in-degree.",
+          "g2": "A[4][1] = 1 ka matlab edge 4 -> 1 hai.",
+          "g3": "False! Har directed edge out-degrees mein 1 aur in-degrees mein 1 add karta hai, toh sum(out) = sum(in) = |E| (2|E| nahi)."
+        },
+        "voice_script": "Dekho, directed adjacency matrix mein A[i][j] equals 1 ka matlab hai row i se column j pe one-way arrow. Yeh memory hook yaad rakhna: ROW goes OUT, COLUMN comes IN! Row 1 add karo toh 2 aata hai—out-degree 2. Column 3 add karo toh 2 aata hai—in-degree 2. Aur total out-degrees equals total in-degrees equals exact arrows 6, not 12! Samajh aaya? Ekdum clear!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">directed adjacency matrix</prosody> mein A[i][j] equals 1 ka matlab hai row i se column j pe one-way arrow. <break time=\"300ms\"/> Yeh memory hook yaad rakhna: <prosody rate=\"92%\">ROW goes OUT, COLUMN comes IN</prosody>! <break time=\"300ms\"/> Row 1 add karo toh 2 aata hai—<prosody rate=\"92%\">out-degree 2</prosody>. Column 3 add karo toh 2 aata hai—<prosody rate=\"92%\">in-degree 2</prosody>. Aur total out-degrees equals total in-degrees equals exact arrows 6, not 12! Samajh aaya? Ekdum clear!</speak>",
+        "audio_file": "/audio/cse-ch4-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch4-q5",
@@ -236,7 +588,9 @@
     "topic": "Meaning of Matrix Power A^3 (Walks of Length 3)",
     "order": 5,
     "marks": null,
-    "prerequisites": ["cse-ch4-q1"],
+    "prerequisites": [
+      "cse-ch4-q1"
+    ],
     "question": "If A is the adjacency matrix of an unweighted graph, what does the (i, j)-entry of A^3 represent?\na) The shortest-path distance between i and j\nb) The number of walks of length 3 from i to j\nc) Whether there is an edge of weight 3 between i and j\nd) The number of simple paths of length at most 3 between i and j",
     "simple_explanation": "Raising an adjacency matrix to the k-th power (A^k) counts walks of EXACT length k! Entry (i, j) of A^3 counts how many ways you can walk from vertex i to vertex j in exactly 3 steps (revisiting vertices or edges IS allowed in a walk).",
     "missing_basics": [
@@ -278,7 +632,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Entry (i, j) of A^k gives the number of walks of exact length _____ from i to j.",
-        "acceptable_answers": ["k"],
+        "acceptable_answers": [
+          "k"
+        ],
         "hint": "The exponent equals the walk length.",
         "explanation": "A^k counts walks of length k."
       }
@@ -286,7 +642,84 @@
     "video_file": "",
     "video_title": "Matrix Powers Count Walks of Length k",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Triangle K3 flashes three 3-step walks from v1 to v2 (including v1->v2->v1->v2) as A^3[1,2] lights up with '3'.\nVoiceover: Why multiply an adjacency matrix by itself? Because A^k counts walks of exact length k! Entry (i, j) of A^3 tells you how many ways you can step from vertex i to vertex j in 3 hops. Just remember: it counts WALKS, not simple paths—so bouncing back and forth like 1 -> 2 -> 1 -> 2 is totally allowed!"
+    "video_script": "Visual: Triangle K3 flashes three 3-step walks from v1 to v2 (including v1->v2->v1->v2) as A^3[1,2] lights up with '3'.\nVoiceover: Why multiply an adjacency matrix by itself? Because A^k counts walks of exact length k! Entry (i, j) of A^3 tells you how many ways you can step from vertex i to vertex j in 3 hops. Just remember: it counts WALKS, not simple paths—so bouncing back and forth like 1 -> 2 -> 1 -> 2 is totally allowed!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Raising an adjacency matrix to the k-th power (A^k) counts walks of EXACT length k! Entry (i, j) of A^3 counts how many ways you can walk from vertex i to vertex j in exactly 3 steps (revisiting vertices or edges IS allowed in a walk).",
+        "missing_basics": [
+          {
+            "term": "Walk vs Simple Path",
+            "explanation": "A walk can repeat vertices and edges (e.g., 1 -> 2 -> 1 -> 2 is a valid walk of length 3!). A simple path cannot repeat vertices."
+          }
+        ],
+        "real_life_example": "Social networks multiply adjacency matrices to count '3-hop' connections (friend-of-a-friend-of-a-friend) between users.",
+        "funny_example": "Watch out for the word 'walk' vs 'simple path': in a walk of length 3, walking 1 -> 2 -> 1 -> 2 counts as a legal walk, even if you look silly pacing back and forth!",
+        "exam_answer": "Correct Option: b) The number of walks of length 3 from i to j\n\nExplanation:\n- In general, (A^k)[i, j] equals the exact number of walks of length k starting at vertex i and ending at vertex j.\n- Walks allow repeated vertices and edges (unlike simple paths).\n- Example on triangle K3: A^3 has entry 3 at (v1, v2) because v1->v2->v1->v2, v1->v3->v1->v2, and v1->v2->v3->v2 are all length-3 walks.",
+        "key_points": [
+          "(A^k)[i, j] = number of walks of EXACT length k from i to j.",
+          "For A^3, k = 3: walks of length 3.",
+          "Walks CAN repeat vertices and edges (not restricted to simple paths)."
+        ],
+        "game_explanations": {
+          "g1": "Entry (i, j) of A^k always counts walks of exact length k from i to j.",
+          "g2": "False! Matrix powers count ALL walks, including ones that revisit vertices.",
+          "g3": "A^k counts walks of length k."
+        },
+        "voice_script": "Let's see why we raise an adjacency matrix to a power. In general, entry (i, j) of A to the power k counts the number of walks of exact length k from vertex i to vertex j. So A cubed counts walks of length 3! Just watch out for one trap: it counts walks, not simple paths—meaning you are totally allowed to revisit vertices and bounce back and forth, like 1 to 2 to 1 to 2. Got it? Keep that distinction sharp!",
+        "ssml": "<speak>Let's see why we raise an adjacency matrix to a power. <break time=\"300ms\"/> In general, entry (i, j) of <prosody rate=\"92%\">A to the power k</prosody> counts the number of <prosody rate=\"92%\">walks of exact length k</prosody> from vertex i to vertex j. So A cubed counts walks of length 3! <break time=\"300ms\"/> Just watch out for one trap: it counts <prosody rate=\"92%\">walks, not simple paths</prosody>—meaning you are totally allowed to revisit vertices and bounce back and forth, like 1 to 2 to 1 to 2. Got it? Keep that distinction sharp!</speak>",
+        "audio_file": "/audio/cse-ch4-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Adjacency matrix की k-th power (A^k) निकालने से ठीक k लंबाई की walks की गिनती मिलती है! A^3 की entry (i, j) बताती है कि आप vertex i से vertex j तक ठीक 3 कदमों में कितने तरीकों से चलकर जा सकते हैं (walk में vertices या edges को दोहराना allowed है)।",
+        "missing_basics": [
+          {
+            "term": "Walk vs Simple Path",
+            "explanation": "Walk में vertices और edges दोहराए जा सकते हैं (जैसे 1 -> 2 -> 1 -> 2 लंबाई 3 की एक valid walk है!)। Simple path में vertices दोहराना मना है।"
+          }
+        ],
+        "real_life_example": "Social networks में users के बीच '3-hop' connections (दोस्त का दोस्त का दोस्त) गिनने के लिए adjacency matrices को multiply किया जाता है।",
+        "funny_example": "'Walk' बनाम 'simple path' पर ध्यान देना: लंबाई 3 की walk में 1 -> 2 -> 1 -> 2 चलना भी एक legal walk माना जाता है, भले ही आप आगे-पीछे चक्कर काटते हुए अजीब लगें!",
+        "exam_answer": "सही विकल्प: b) The number of walks of length 3 from i to j\n\nव्याख्या:\n- सामान्य रूप से, (A^k)[i, j] vertex i से शुरू होकर vertex j पर खत्म होने वाली ठीक k लंबाई की walks की संख्या बताता है।\n- Walks में vertices और edges दोहराए जा सकते हैं (simple paths के विपरीत)।\n- Triangle K3 पर उदाहरण: A^3 में (v1, v2) पर 3 होता है क्योंकि v1->v2->v1->v2, v1->v3->v1->v2, और v1->v2->v3->v2 तीनों लंबाई-3 की walks हैं।",
+        "key_points": [
+          "(A^k)[i, j] = i से j तक ठीक k लंबाई की walks की संख्या।",
+          "A^3 के लिए, k = 3: लंबाई 3 की walks।",
+          "Walks में vertices और edges दोहराए जा सकते हैं (केवल simple paths तक सीमित नहीं)।"
+        ],
+        "game_explanations": {
+          "g1": "A^k की entry (i, j) हमेशा i से j तक ठीक k लंबाई की walks गिनती है।",
+          "g2": "गलत! Matrix powers सभी walks गिनती हैं, जिनमें vertices दोहराने वाली walks भी शामिल हैं।",
+          "g3": "A^k लंबाई k की walks गिनती है।"
+        },
+        "voice_script": "देखो, adjacency matrix की power निकालने से क्या मिलता है? A की power k की entry (i, j) बताती है कि i से j तक ठीक k steps की कितनी walks हैं। तो A cube बताता है 3 steps की walks! बस एक trap से बचना: यह walks गिनता है, simple paths नहीं—मतलब आप 1 से 2, फिर 2 से 1, फिर 1 से 2 जैसे वापस चक्कर भी लगा सकते हो। समझ आया? बढ़िया!",
+        "ssml": "<speak>देखो, adjacency matrix की power निकालने से क्या मिलता है? <break time=\"300ms\"/> <prosody rate=\"92%\">A की power k</prosody> की entry (i, j) बताती है कि i से j तक ठीक <prosody rate=\"92%\">k steps की कितनी walks</prosody> हैं। तो A cube बताता है 3 steps की walks! <break time=\"300ms\"/> बस एक trap से बचना: यह <prosody rate=\"92%\">walks गिनता है, simple paths नहीं</prosody>—मतलब आप 1 से 2, फिर 2 से 1, फिर 1 से 2 जैसे वापस चक्कर भी लगा सकते हो। समझ आया? बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch4-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Adjacency matrix ko k-th power (A^k) pe raise karne se EXACT length k ki walks count hoti hain! A^3 ki entry (i, j) batati hai ki vertex i se vertex j tak exactly 3 steps mein kitne ways se walk kar sakte ho (walk mein vertices ya edges repeat karna ALLOWED hai).",
+        "missing_basics": [
+          {
+            "term": "Walk vs Simple Path",
+            "explanation": "Walk vertices aur edges repeat kar sakta hai (jaise 1 -> 2 -> 1 -> 2 length 3 ki valid walk hai!). Simple path vertices repeat nahi kar sakta."
+          }
+        ],
+        "real_life_example": "Social networks adjacency matrices multiply karke users ke beech '3-hop' connections (friend-of-a-friend-of-a-friend) count karte hain.",
+        "funny_example": "'Walk' vs 'simple path' pe dhyaan rakhna: length 3 ki walk mein 1 -> 2 -> 1 -> 2 chalna bhi legal walk hai, bhale hi aage-peeche ghumte hue silly lago!",
+        "exam_answer": "Correct Option: b) The number of walks of length 3 from i to j\n\nExplanation:\n- General mein, (A^k)[i, j] vertex i se start hoke vertex j pe end hone wali exact length k ki walks count karta hai.\n- Walks mein repeated vertices aur edges allowed hain (simple paths se alag).\n- Triangle K3 example: A^3 mein (v1, v2) pe 3 hota hai kyunki v1->v2->v1->v2, v1->v3->v1->v2, aur v1->v2->v3->v2 teeno length-3 walks hain.",
+        "key_points": [
+          "(A^k)[i, j] = i se j tak EXACT length k ki walks ka count.",
+          "A^3 ke liye, k = 3: length 3 ki walks.",
+          "Walks vertices aur edges repeat KAR SAKTE hain (simple paths tak restricted nahi)."
+        ],
+        "game_explanations": {
+          "g1": "A^k ki entry (i, j) hamesha i se j tak exact length k ki walks count karti hai.",
+          "g2": "False! Matrix powers SAARI walks count karti hain, including jo vertices revisit karti hain.",
+          "g3": "A^k length k ki walks count karti hai."
+        },
+        "voice_script": "Dekho, adjacency matrix ki power kyun nikalte hain? A power k ki entry (i, j) batati hai ki vertex i se j tak exact length k ki kitni walks hain. Toh A cubed length 3 ki walks count karta hai! Bas ek trap yaad rakhna: yeh WALKS count karta hai, simple paths nahi—matlab 1 se 2, phir 1, phir 2 jana bhi bilkul allowed hai. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, adjacency matrix ki power kyun nikalte hain? <break time=\"300ms\"/> <prosody rate=\"92%\">A power k</prosody> ki entry (i, j) batati hai ki vertex i se j tak <prosody rate=\"92%\">exact length k ki kitni walks</prosody> hain. Toh A cubed length 3 ki walks count karta hai! <break time=\"300ms\"/> Bas ek trap yaad rakhna: yeh <prosody rate=\"92%\">WALKS count karta hai, simple paths nahi</prosody>—matlab 1 se 2, phir 1, phir 2 jana bhi bilkul allowed hai. Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/cse-ch4-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch4-q6",
@@ -296,7 +729,9 @@
     "topic": "Diagonal of A^2 Equals Vertex Degree",
     "order": 6,
     "marks": null,
-    "prerequisites": ["cse-ch4-q5"],
+    "prerequisites": [
+      "cse-ch4-q5"
+    ],
     "question": "For a simple undirected graph with adjacency matrix A, what is the (i, i) diagonal entry of A^2?\na) Always 0\nb) The degree of vertex i\nc) Twice the degree of vertex i\nd) The number of triangles containing vertex i",
     "simple_explanation": "(A^2)[i, i] counts walks of length 2 that start at i and return to i. In a simple graph, the ONLY way to leave i in 1 step and come straight back in 1 step is: walk to a neighbour k, then walk right back! One round-trip per neighbour = exact degree of vertex i!",
     "missing_basics": [
@@ -318,7 +753,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "If vertex 1 has degree 3 in a simple undirected graph, what is (A^2)[1, 1]?",
-        "options": ["0", "3", "6", "9"],
+        "options": [
+          "0",
+          "3",
+          "6",
+          "9"
+        ],
         "answer_index": 1,
         "explanation": "Diagonal entry (A^2)[1, 1] = deg(1) = 3."
       },
@@ -333,7 +773,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Each 2-step walk i -> k -> i contributes 1 to (A^2)[i, i], so the total equals the _____ of vertex i.",
-        "acceptable_answers": ["degree", "deg"],
+        "acceptable_answers": [
+          "degree",
+          "deg"
+        ],
         "hint": "Number of edges connected to i.",
         "explanation": "Counting neighbours k gives the degree of i."
       }
@@ -341,7 +784,84 @@
     "video_file": "",
     "video_title": "Why A^2 Diagonal = Vertex Degrees",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Vertex 1 bounces out to 3 neighbours and straight back (1->2->1, 1->3->1, 1->4->1) as A^2[1,1] shows 3.\nVoiceover: Here's a neat shortcut: what sits on the diagonal of A squared? Entry (i, i) counts 2-step walks starting and ending at i. How do you take 2 steps back to yourself? Step out to a neighbour and step right back! One round-trip per neighbour—so (A^2)[i, i] is ALWAYS the degree of vertex i!"
+    "video_script": "Visual: Vertex 1 bounces out to 3 neighbours and straight back (1->2->1, 1->3->1, 1->4->1) as A^2[1,1] shows 3.\nVoiceover: Here's a neat shortcut: what sits on the diagonal of A squared? Entry (i, i) counts 2-step walks starting and ending at i. How do you take 2 steps back to yourself? Step out to a neighbour and step right back! One round-trip per neighbour—so (A^2)[i, i] is ALWAYS the degree of vertex i!",
+    "languages": {
+      "en": {
+        "simple_explanation": "(A^2)[i, i] counts walks of length 2 that start at i and return to i. In a simple graph, the ONLY way to leave i in 1 step and come straight back in 1 step is: walk to a neighbour k, then walk right back! One round-trip per neighbour = exact degree of vertex i!",
+        "missing_basics": [
+          {
+            "term": "Dot Product on Diagonal (A^2)[i, i]",
+            "explanation": "Row i dot Column i = sum of A[i, k]^2. Since entries are 0 or 1, 1^2 = 1, so it just counts how many neighbours k vertex i has!"
+          }
+        ],
+        "real_life_example": "In graph algorithms, computing A^2 gives every node's degree on the diagonal AND two-hop friend recommendations off the diagonal in one matrix multiply.",
+        "funny_example": "Imagine standing at house i and taking a 2-step walk that ends back at your front door: step out to a neighbour's house, say hi, step straight back home. How many round-trips exist? Exactly as many neighbours as you have—your degree!",
+        "exam_answer": "Correct Option: b) The degree of vertex i\n\nProof:\n- (A^2)[i, i] = sum_k A[i, k] * A[k, i].\n- Since A is symmetric, A[k, i] = A[i, k], and since entries are 0 or 1, A[i, k]^2 = A[i, k].\n- Therefore (A^2)[i, i] = sum_k A[i, k] = deg(i).\n- Geometrically, it counts 2-step walks i -> k -> i, one for each neighbour k of i.",
+        "key_points": [
+          "(A^2)[i, i] = number of 2-step walks from i back to i.",
+          "Every walk i -> k -> i corresponds to one neighbour k.",
+          "Thus the main diagonal of A^2 equals [deg(1), deg(2), ..., deg(n)]."
+        ],
+        "game_explanations": {
+          "g1": "Diagonal entry (A^2)[1, 1] = deg(1) = 3.",
+          "g2": "False! A has 0s on the diagonal (no 1-step loops), whereas A^2 has deg(i) on the diagonal (2-step round-trips).",
+          "g3": "Counting neighbours k gives the degree of i."
+        },
+        "voice_script": "Let's see a super neat fact about the diagonal of A squared! Entry (i, i) of A squared counts walks of length 2 that start at i and come right back to i. How do you take 2 steps and end up back home? Step out to one neighbour k, then step straight back! That's one round-trip for every neighbour you have—so the diagonal entry of A squared is always the degree of vertex i. Got it? Pretty clever, right?",
+        "ssml": "<speak>Let's see a super neat fact about the <prosody rate=\"92%\">diagonal of A squared</prosody>! <break time=\"300ms\"/> Entry (i, i) of A squared counts walks of length 2 that start at i and come right back to i. How do you take 2 steps and end up back home? Step out to one neighbour k, then step straight back! <break time=\"300ms\"/> That's one round-trip for every neighbour you have—so the diagonal entry of A squared is always the <prosody rate=\"92%\">degree of vertex i</prosody>. Got it? Pretty clever, right?</speak>",
+        "audio_file": "/audio/cse-ch4-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "(A^2)[i, i] लंबाई 2 की उन walks को गिनता है जो i से शुरू होकर वापस i पर आती हैं। Simple graph में 1 कदम बाहर जाकर 1 कदम में वापस आने का एक ही तरीका है: किसी neighbour k तक जाओ, और तुरंत वापस आ जाओ! हर neighbour के लिए एक चक्कर = vertex i की exact degree!",
+        "missing_basics": [
+          {
+            "term": "Dot Product on Diagonal (A^2)[i, i]",
+            "explanation": "Row i dot Column i = A[i, k]^2 का जोड़। चूँकि entries 0 या 1 होती हैं, 1^2 = 1, तो यह बस गिनता है कि vertex i के कितने neighbours k हैं!"
+          }
+        ],
+        "real_life_example": "Graph algorithms में A^2 निकालने से एक ही matrix multiplication में diagonal पर हर node की degree और off-diagonal पर two-hop friend recommendations मिल जाती हैं।",
+        "funny_example": "सोचो आप घर i पर खड़े हैं और 2 कदम की walk लेकर वापस अपने दरवाज़े पर आते हैं: पड़ोसी के घर जाओ, हाय बोलो, और सीधे घर वापस। ऐसे कितने चक्कर लग सकते हैं? जितने आपके पड़ोसी हैं—यानी आपकी degree!",
+        "exam_answer": "सही विकल्प: b) The degree of vertex i\n\nProof:\n- (A^2)[i, i] = sum_k A[i, k] * A[k, i].\n- चूँकि A symmetric है, A[k, i] = A[i, k], और entries 0 या 1 हैं, इसलिए A[i, k]^2 = A[i, k]।\n- अतः (A^2)[i, i] = sum_k A[i, k] = deg(i)।\n- यह i -> k -> i जैसी 2-step walks को गिनता है, हर neighbour k के लिए एक।",
+        "key_points": [
+          "(A^2)[i, i] = i से वापस i तक की 2-step walks की संख्या।",
+          "हर walk i -> k -> i एक neighbour k के बराबर होती है।",
+          "इसलिए A^2 का main diagonal [deg(1), deg(2), ..., deg(n)] होता है।"
+        ],
+        "game_explanations": {
+          "g1": "Diagonal entry (A^2)[1, 1] = deg(1) = 3।",
+          "g2": "गलत! A के diagonal पर 0 होते हैं (कोई 1-step loop नहीं), जबकि A^2 के diagonal पर deg(i) होता है (2-step round-trips)।",
+          "g3": "Neighbours k को गिनने से i की degree मिलती है।"
+        },
+        "voice_script": "देखो, A square के diagonal में एक बड़ी मज़ेदार बात छुपी है! Entry (i, i) गिनती है कि i से निकलकर 2 steps में वापस i पर आने के कितने रास्ते हैं। भला 2 कदम चलकर वापस घर कैसे आओगे? एक पड़ोसी k के पास जाओ, और तुरंत वापस आ जाओ! जितने पड़ोसी, उतने चक्कर—यानी A square के diagonal पर हमेशा vertex i की degree बैठती है। समझ आया? कितना आसान है!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">A square के diagonal</prosody> में एक बड़ी मज़ेदार बात छुपी है! <break time=\"300ms\"/> Entry (i, i) गिनती है कि i से निकलकर 2 steps में वापस i पर आने के कितने रास्ते हैं। भला 2 कदम चलकर वापस घर कैसे आओगे? एक पड़ोसी k के पास जाओ, और तुरंत वापस आ जाओ! <break time=\"300ms\"/> जितने पड़ोसी, उतने चक्कर—यानी A square के diagonal पर हमेशा <prosody rate=\"92%\">vertex i की degree</prosody> बैठती है। समझ आया? कितना आसान है!</speak>",
+        "audio_file": "/audio/cse-ch4-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "(A^2)[i, i] length 2 ki un walks ko count karta hai jo i se start hoke wapas i pe aati hain. Simple graph mein 1 step bahar jaake 1 step mein wapas aane ka sirf ek tarika hai: neighbour k pe jao, aur seedha wapas aao! Har neighbour ke liye ek round-trip = exact degree of vertex i!",
+        "missing_basics": [
+          {
+            "term": "Dot Product on Diagonal (A^2)[i, i]",
+            "explanation": "Row i dot Column i = sum of A[i, k]^2. Kyunki entries 0 ya 1 hoti hain, 1^2 = 1, toh yeh bas count karta hai ki vertex i ke kitne neighbours k hain!"
+          }
+        ],
+        "real_life_example": "Graph algorithms mein A^2 compute karne se ek hi matrix multiply mein diagonal pe har node ki degree aur off-diagonal pe two-hop friend recommendations mil jati hain.",
+        "funny_example": "Socho aap house i pe khade ho aur 2-step walk karke wapas apne door pe aate ho: neighbour ke ghar jao, hi bolo, seedha ghar wapas. Kitne round-trips possible hain? Jitne aapke neighbours hain—aapki degree!",
+        "exam_answer": "Correct Option: b) The degree of vertex i\n\nProof:\n- (A^2)[i, i] = sum_k A[i, k] * A[k, i].\n- Kyunki A symmetric hai, A[k, i] = A[i, k], aur entries 0 ya 1 hain, toh A[i, k]^2 = A[i, k].\n- Therefore (A^2)[i, i] = sum_k A[i, k] = deg(i).\n- Yeh i -> k -> i jaisi 2-step walks count karta hai, har neighbour k ke liye ek.",
+        "key_points": [
+          "(A^2)[i, i] = i se wapas i tak 2-step walks ka count.",
+          "Har walk i -> k -> i ek neighbour k ko correspond karti hai.",
+          "Isliye A^2 ka main diagonal [deg(1), deg(2), ..., deg(n)] hota hai."
+        ],
+        "game_explanations": {
+          "g1": "Diagonal entry (A^2)[1, 1] = deg(1) = 3.",
+          "g2": "False! A ke diagonal pe 0s hote hain (no 1-step loops), jabki A^2 ke diagonal pe deg(i) hota hai (2-step round-trips).",
+          "g3": "Neighbours k ko count karne se i ki degree milti hai."
+        },
+        "voice_script": "Dekho, A squared ke diagonal ka ek mast shortcut hai! Entry (i, i) count karti hai ki i se start hoke 2 steps mein wapas i pe aane ki kitni walks hain. 2 steps mein wapas ghar kaise aaoge? Ek neighbour k ke paas jao, aur seedha wapas! Har neighbour ke liye ek round-trip—toh A squared ka diagonal hamesha vertex i ki degree hota hai. Samajh aaya? Ekdum smart!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">A squared ke diagonal</prosody> ka ek mast shortcut hai! <break time=\"300ms\"/> Entry (i, i) count karti hai ki i se start hoke 2 steps mein wapas i pe aane ki kitni walks hain. 2 steps mein wapas ghar kaise aaoge? Ek neighbour k ke paas jao, aur seedha wapas! <break time=\"300ms\"/> Har neighbour ke liye ek round-trip—toh A squared ka diagonal hamesha <prosody rate=\"92%\">vertex i ki degree</prosody> hota hai. Samajh aaya? Ekdum smart!</speak>",
+        "audio_file": "/audio/cse-ch4-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch4-q7",
@@ -351,7 +871,10 @@
     "topic": "Computing A^2, Listing Length-2 Walks & Checking Diagonal",
     "order": 7,
     "marks": null,
-    "prerequisites": ["cse-ch4-q3", "cse-ch4-q6"],
+    "prerequisites": [
+      "cse-ch4-q3",
+      "cse-ch4-q6"
+    ],
     "question": "Let G be the undirected graph on {1, 2, 3, 4} with edges {1, 2}, {2, 3}, {3, 4}, {4, 1}, {1, 3} (a 4-cycle with one diagonal).\n(i) Write its adjacency matrix A.\n(ii) Compute A^2.\n(iii) From A^2, find the number of walks of length 2 from vertex 1 to vertex 3, and list those walks explicitly.\n(iv) Verify that the diagonal entries of A^2 equal the degrees of the vertices.",
     "simple_explanation": "First build the 4x4 symmetric matrix A from the 5 edges. Next multiply A by itself (row i dot col j) to get A^2. Entry (1, 3) of A^2 is 2—meaning there are 2 ways to go from 1 to 3 in 2 steps: 1-2-3 and 1-4-3! Finally check the diagonal of A^2: [3, 2, 3, 2], matching the degrees of nodes 1, 2, 3, 4!",
     "missing_basics": [
@@ -373,7 +896,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "In A^2, entry (1, 3) equals _____ (number of length-2 walks from 1 to 3).",
-        "acceptable_answers": ["2", "two"],
+        "acceptable_answers": [
+          "2",
+          "two"
+        ],
         "hint": "Through vertex 2 or vertex 4.",
         "explanation": "The two walks are 1-2-3 and 1-4-3."
       },
@@ -401,6 +927,83 @@
     "video_file": "",
     "video_title": "Full Worked Example: Computing A^2 & Walks",
     "video_duration_seconds": 55,
-    "video_script": "Visual: Diamond graph (4-cycle with 1-3 chord) builds A, multiplies A*A to show A^2, highlights 1->2->3 and 1->4->3, and circles diagonal [3, 2, 3, 2].\nVoiceover: Let's solve a full exam problem! Four nodes with a 4-cycle plus chord {1, 3}. Build symmetric matrix A—nodes 1 and 3 have three 1s, nodes 2 and 4 have two. Multiply A times A to get A squared. Look at entry (1, 3): it's 2! Those are the two 2-step walks from 1 to 3: 1-2-3 and 1-4-3. Now check the diagonal of A squared: 3, 2, 3, 2—matching every vertex degree!"
+    "video_script": "Visual: Diamond graph (4-cycle with 1-3 chord) builds A, multiplies A*A to show A^2, highlights 1->2->3 and 1->4->3, and circles diagonal [3, 2, 3, 2].\nVoiceover: Let's solve a full exam problem! Four nodes with a 4-cycle plus chord {1, 3}. Build symmetric matrix A—nodes 1 and 3 have three 1s, nodes 2 and 4 have two. Multiply A times A to get A squared. Look at entry (1, 3): it's 2! Those are the two 2-step walks from 1 to 3: 1-2-3 and 1-4-3. Now check the diagonal of A squared: 3, 2, 3, 2—matching every vertex degree!",
+    "languages": {
+      "en": {
+        "simple_explanation": "First build the 4x4 symmetric matrix A from the 5 edges. Next multiply A by itself (row i dot col j) to get A^2. Entry (1, 3) of A^2 is 2—meaning there are 2 ways to go from 1 to 3 in 2 steps: 1-2-3 and 1-4-3! Finally check the diagonal of A^2: [3, 2, 3, 2], matching the degrees of nodes 1, 2, 3, 4!",
+        "missing_basics": [
+          {
+            "term": "Common Neighbours = (A^2)[i, j]",
+            "explanation": "For distinct vertices i != j, (A^2)[i, j] counts how many common neighbours k connect both i and j (walks i -> k -> j)."
+          }
+        ],
+        "real_life_example": "Social media 'mutual friends' count between user 1 and user 3 is literally entry (1, 3) of A^2!",
+        "funny_example": "Even though 1 and 3 already have a direct bridge {1, 3}, a 2-step walk forces you to take EXACTLY 2 steps—so you detour through 2 (1-2-3) or through 4 (1-4-3)!",
+        "exam_answer": "(i) Adjacency Matrix A (for 1, 2, 3, 4):\n1: [0, 1, 1, 1]\n2: [1, 0, 1, 0]\n3: [1, 1, 0, 1]\n4: [1, 0, 1, 0]\n\n(ii) A^2 = A x A:\n1: [3, 1, 2, 1]\n2: [1, 2, 1, 2]\n3: [2, 1, 3, 1]\n4: [1, 2, 1, 2]\n\n(iii) Walks of length 2 from vertex 1 to vertex 3:\n     (A^2)[1, 3] = 2 walks.\n     Explicit walks: 1 -> 2 -> 3 and 1 -> 4 -> 3.\n\n(iv) Diagonal verification:\n     Diagonal of A^2 = (3, 2, 3, 2).\n     Degrees from A = (3, 2, 3, 2) -> Exact match!",
+        "key_points": [
+          "Row 1 of A is [0,1,1,1] (deg 3); Row 2 is [1,0,1,0] (deg 2); Row 3 is [1,1,0,1] (deg 3); Row 4 is [1,0,1,0] (deg 2).",
+          "(A^2)[1, 3] = 2 walks of length 2: 1-2-3 and 1-4-3.",
+          "Diagonal of A^2 is (3, 2, 3, 2), matching vertex degrees."
+        ],
+        "game_explanations": {
+          "g1": "The two walks are 1-2-3 and 1-4-3.",
+          "g2": "A^2 counts walks of length 2; the direct edge {1, 3} is a walk of length 1.",
+          "g3": "True! Nodes 1 and 3 have degree 3; nodes 2 and 4 have degree 2."
+        },
+        "voice_script": "Let's see a full exam-style walkthrough! We have a 4-cycle with an extra diagonal edge {1, 3}. First, build the symmetric 4x4 matrix A: nodes 1 and 3 each have three 1s, while nodes 2 and 4 have two 1s. Next, multiply A by itself to get A squared. Look at entry (1, 3): it's 2! That counts the two 2-step walks from 1 to 3, namely 1-2-3 and 1-4-3. Notice the direct edge {1, 3} doesn't count here because it's only length 1. Finally, check the diagonal of A squared: 3, 2, 3, 2—matching every vertex degree! Got it? You're ready to ace this!",
+        "ssml": "<speak>Let's see a full exam-style walkthrough! <break time=\"300ms\"/> We have a 4-cycle with an extra diagonal edge {1, 3}. First, build the symmetric 4x4 matrix A: nodes 1 and 3 each have three 1s, while nodes 2 and 4 have two 1s. <break time=\"300ms\"/> Next, multiply A by itself to get <prosody rate=\"92%\">A squared</prosody>. Look at entry (1, 3): it's 2! That counts the two <prosody rate=\"92%\">2-step walks</prosody> from 1 to 3, namely 1-2-3 and 1-4-3. Notice the direct edge {1, 3} doesn't count here because it's only length 1. <break time=\"300ms\"/> Finally, check the diagonal of A squared: <prosody rate=\"92%\">3, 2, 3, 2</prosody>—matching every vertex degree! Got it? You're ready to ace this!</speak>",
+        "audio_file": "/audio/cse-ch4-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "पहले 5 edges से 4x4 symmetric matrix A बनाएँ। फिर A को खुद से multiply करके A^2 निकालें। A^2 की entry (1, 3) 2 है—मतलब 1 से 3 तक 2 कदमों में जाने के 2 रास्ते हैं: 1-2-3 और 1-4-3! आखिर में A^2 का diagonal देखें: [3, 2, 3, 2], जो nodes 1, 2, 3, 4 की degrees से बिल्कुल मेल खाता है!",
+        "missing_basics": [
+          {
+            "term": "Common Neighbours = (A^2)[i, j]",
+            "explanation": "अलग-अलग vertices i != j के लिए, (A^2)[i, j] गिनता है कि कितने common neighbours k, i और j दोनों को जोड़ते हैं (walks i -> k -> j)।"
+          }
+        ],
+        "real_life_example": "Social media पर user 1 और user 3 के बीच 'mutual friends' की गिनती असल में A^2 की entry (1, 3) ही होती है!",
+        "funny_example": "भले ही 1 और 3 के बीच सीधा bridge {1, 3} है, लेकिन 2-step walk आपको ठीक 2 कदम चलने पर मजबूर करती है—तो आप 2 के रास्ते (1-2-3) या 4 के रास्ते (1-4-3) घूमकर जाते हैं!",
+        "exam_answer": "(i) Adjacency Matrix A (1, 2, 3, 4 के लिए):\n1: [0, 1, 1, 1]\n2: [1, 0, 1, 0]\n3: [1, 1, 0, 1]\n4: [1, 0, 1, 0]\n\n(ii) A^2 = A x A:\n1: [3, 1, 2, 1]\n2: [1, 2, 1, 2]\n3: [2, 1, 3, 1]\n4: [1, 2, 1, 2]\n\n(iii) Vertex 1 से vertex 3 तक लंबाई 2 की walks:\n     (A^2)[1, 3] = 2 walks।\n     Walks: 1 -> 2 -> 3 और 1 -> 4 -> 3।\n\n(iv) Diagonal की जाँच:\n     A^2 का diagonal = (3, 2, 3, 2)।\n     A से degrees = (3, 2, 3, 2) -> बिल्कुल सही मेल!",
+        "key_points": [
+          "A की Row 1 [0,1,1,1] (deg 3); Row 2 [1,0,1,0] (deg 2); Row 3 [1,1,0,1] (deg 3); Row 4 [1,0,1,0] (deg 2) है।",
+          "(A^2)[1, 3] = लंबाई 2 की 2 walks: 1-2-3 और 1-4-3।",
+          "A^2 का diagonal (3, 2, 3, 2) है, जो vertex degrees से मेल खाता है।"
+        ],
+        "game_explanations": {
+          "g1": "दोनों walks 1-2-3 और 1-4-3 हैं।",
+          "g2": "A^2 लंबाई 2 की walks गिनता है; सीधा edge {1, 3} लंबाई 1 की walk है।",
+          "g3": "सही! Nodes 1 और 3 की degree 3 है; nodes 2 और 4 की degree 2 है।"
+        },
+        "voice_script": "देखो, चलिए एक पूरा exam वाला सवाल हल करते हैं! हमारे पास 4-cycle है और साथ में एक diagonal edge {1, 3}। पहले symmetric matrix A बनाओ—nodes 1 और 3 में तीन 1 हैं, और nodes 2 और 4 में दो 1। अब A को खुद से multiply करके A square निकालो। Entry (1, 3) देखो: ये 2 है! यानी 1 से 3 तक 2 steps के दो रास्ते हैं: 1-2-3 और 1-4-3। सीधा edge {1, 3} यहाँ नहीं गिना जाता क्योंकि वो सिर्फ 1 step का है। अब A square का diagonal देखो: 3, 2, 3, 2—हर vertex की degree से बिल्कुल match! समझ आया? अब exam में पूरे नंबर पक्के!",
+        "ssml": "<speak>देखो, चलिए एक पूरा exam वाला सवाल हल करते हैं! <break time=\"300ms\"/> हमारे पास 4-cycle है और साथ में एक diagonal edge {1, 3}। पहले symmetric matrix A बनाओ—nodes 1 और 3 में तीन 1 हैं, और nodes 2 और 4 में दो 1। <break time=\"300ms\"/> अब A को खुद से multiply करके <prosody rate=\"92%\">A square</prosody> निकालो। Entry (1, 3) देखो: ये 2 है! यानी 1 से 3 तक <prosody rate=\"92%\">2 steps के दो रास्ते</prosody> हैं: 1-2-3 और 1-4-3। <break time=\"300ms\"/> अब A square का diagonal देखो: <prosody rate=\"92%\">3, 2, 3, 2</prosody>—हर vertex की degree से बिल्कुल match! समझ आया? अब exam में पूरे नंबर पक्के!</speak>",
+        "audio_file": "/audio/cse-ch4-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Pehle 5 edges se 4x4 symmetric matrix A banao. Phir A ko khud se multiply karke A^2 nikalo. A^2 ki entry (1, 3) 2 hai—matlab 1 se 3 tak 2 steps mein jaane ke 2 ways hain: 1-2-3 aur 1-4-3! Finally A^2 ka diagonal check karo: [3, 2, 3, 2], jo nodes 1, 2, 3, 4 ki degrees se match karta hai!",
+        "missing_basics": [
+          {
+            "term": "Common Neighbours = (A^2)[i, j]",
+            "explanation": "Distinct vertices i != j ke liye, (A^2)[i, j] count karta hai ki kitne common neighbours k dono i aur j ko connect karte hain (walks i -> k -> j)."
+          }
+        ],
+        "real_life_example": "Social media pe user 1 aur user 3 ke beech 'mutual friends' count literally A^2 ki entry (1, 3) hoti hai!",
+        "funny_example": "Bhale hi 1 aur 3 ke beech direct bridge {1, 3} hai, 2-step walk aapko EXACTLY 2 steps lene ko bolti hai—toh aap 2 ke through (1-2-3) ya 4 ke through (1-4-3) detour lete ho!",
+        "exam_answer": "(i) Adjacency Matrix A (1, 2, 3, 4 ke liye):\n1: [0, 1, 1, 1]\n2: [1, 0, 1, 0]\n3: [1, 1, 0, 1]\n4: [1, 0, 1, 0]\n\n(ii) A^2 = A x A:\n1: [3, 1, 2, 1]\n2: [1, 2, 1, 2]\n3: [2, 1, 3, 1]\n4: [1, 2, 1, 2]\n\n(iii) Vertex 1 se vertex 3 tak length 2 ki walks:\n     (A^2)[1, 3] = 2 walks.\n     Explicit walks: 1 -> 2 -> 3 aur 1 -> 4 -> 3.\n\n(iv) Diagonal verification:\n     Diagonal of A^2 = (3, 2, 3, 2).\n     Degrees from A = (3, 2, 3, 2) -> Exact match!",
+        "key_points": [
+          "A ki Row 1 [0,1,1,1] (deg 3); Row 2 [1,0,1,0] (deg 2); Row 3 [1,1,0,1] (deg 3); Row 4 [1,0,1,0] (deg 2).",
+          "(A^2)[1, 3] = length 2 ki 2 walks: 1-2-3 aur 1-4-3.",
+          "A^2 ka diagonal (3, 2, 3, 2) hai, vertex degrees se match karta hai."
+        ],
+        "game_explanations": {
+          "g1": "Do walks hain 1-2-3 aur 1-4-3.",
+          "g2": "A^2 length 2 ki walks count karta hai; direct edge {1, 3} length 1 ki walk hai.",
+          "g3": "True! Nodes 1 aur 3 ki degree 3 hai; nodes 2 aur 4 ki degree 2 hai."
+        },
+        "voice_script": "Dekho, chalo ek full exam problem solve karte hain! Hamare paas 4-cycle hai plus diagonal {1, 3}. Pehle symmetric matrix A banao—nodes 1 aur 3 mein teen 1s hain, nodes 2 aur 4 mein do. Ab A ko A se multiply karke A squared nikalo. Entry (1, 3) dekho: 2 hai! Yani 1 se 3 tak 2-step walks do hain: 1-2-3 aur 1-4-3. Direct edge {1, 3} yahan count nahi hota kyunki woh length 1 ka hai. Ab A squared ka diagonal check karo: 3, 2, 3, 2—har vertex ki degree se exact match! Samajh aaya? Ekdum ready ho tum!",
+        "ssml": "<speak>Dekho, chalo ek full exam problem solve karte hain! <break time=\"300ms\"/> Hamare paas 4-cycle hai plus diagonal {1, 3}. Pehle symmetric matrix A banao—nodes 1 aur 3 mein teen 1s hain, nodes 2 aur 4 mein do. <break time=\"300ms\"/> Ab A ko A se multiply karke <prosody rate=\"92%\">A squared</prosody> nikalo. Entry (1, 3) dekho: 2 hai! Yani 1 se 3 tak <prosody rate=\"92%\">2-step walks</prosody> do hain: 1-2-3 aur 1-4-3. <break time=\"300ms\"/> Ab A squared ka diagonal check karo: <prosody rate=\"92%\">3, 2, 3, 2</prosody>—har vertex ki degree se exact match! Samajh aaya? Ekdum ready ho tum!</speak>",
+        "audio_file": "/audio/cse-ch4-q7/hinglish.mp3"
+      }
+    }
   }
 ]

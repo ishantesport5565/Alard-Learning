@@ -33,7 +33,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "If vector (3, 4) (length 5) is rotated by 37 degrees, what is its new length?",
-        "options": ["3.7", "5", "7", "25"],
+        "options": [
+          "3.7",
+          "5",
+          "7",
+          "25"
+        ],
         "answer_index": 1,
         "explanation": "Rotation preserves vector length, so sqrt(3^2 + 4^2) = 5 stays 5."
       },
@@ -48,7 +53,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Rotation preserves length because cos^2(theta) + sin^2(theta) = _____.",
-        "acceptable_answers": ["1", "one"],
+        "acceptable_answers": [
+          "1",
+          "one"
+        ],
         "hint": "Fundamental trig identity.",
         "explanation": "cos^2(theta) + sin^2(theta) always equals 1."
       }
@@ -56,7 +64,96 @@
     "video_file": "",
     "video_title": "Spin Without Stretching: Rotation Matrices",
     "video_duration_seconds": 40,
-    "video_script": "Visual: Arrow (3, 4) of length 5 sweeps smoothly in a circle of radius 5 as angle theta increases.\nVoiceover: Need to turn a game character without stretching or squishing it? Use Rotation! A rotation matrix spins any vector through an angle theta, and because cosine-squared plus sine-squared always equals 1, the vector's length stays untouched. Scaling stretches it, shearing slants it, but rotation turns direction cleanly while keeping length locked!"
+    "video_script": "Visual: Arrow (3, 4) of length 5 sweeps smoothly in a circle of radius 5 as angle theta increases.\nVoiceover: Need to turn a game character without stretching or squishing it? Use Rotation! A rotation matrix spins any vector through an angle theta, and because cosine-squared plus sine-squared always equals 1, the vector's length stays untouched. Scaling stretches it, shearing slants it, but rotation turns direction cleanly while keeping length locked!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Rotation simply spins an arrow around the origin without stretching or squishing it! Because cos^2(theta) + sin^2(theta) = 1, the arrow's length stays 100% identical while its angle turns by theta.",
+        "missing_basics": [
+          {
+            "term": "2D Rotation Matrix",
+            "explanation": "R(theta) = [[cos(theta), -sin(theta)], [sin(theta), cos(theta)]] rotates a vector anticlockwise by angle theta."
+          },
+          {
+            "term": "Vector Length (Magnitude)",
+            "explanation": "For (x, y), length is sqrt(x^2 + y^2)."
+          }
+        ],
+        "real_life_example": "In 2D/3D video games and CAD software, rotating a character's arm or camera turns its direction without stretching its size.",
+        "funny_example": "Spinning a pizza on a turntable changes which slice points at you (direction), without magically making the pizza bigger (scaling) or squishing it into a parallelogram (shearing)!",
+        "exam_answer": "Correct Option: b) Rotation, because a rotation matrix keeps lengths unchanged while turning the vector through a chosen angle.\n\nProof of Length Preservation:\nFor v = (x, y), R(theta)v = (x cos(theta) - y sin(theta), x sin(theta) + y cos(theta)).\nSquared length:\n(x cos(theta) - y sin(theta))^2 + (x sin(theta) + y cos(theta))^2\n= x^2(cos^2 + sin^2) + y^2(sin^2 + cos^2) = x^2 + y^2.\nHence length is preserved for every angle theta.",
+        "key_points": [
+          "Rotation turns a vector by angle theta while preserving exact length.",
+          "Identity cos^2(theta) + sin^2(theta) = 1 guarantees length preservation.",
+          "Scaling changes length; shearing distorts angles and lengths."
+        ],
+        "game_explanations": {
+          "g1": "Rotation preserves vector length, so sqrt(3^2 + 4^2) = 5 stays 5.",
+          "g2": "False! Shearing slants shapes and changes both angles and diagonal lengths.",
+          "g3": "cos^2(theta) + sin^2(theta) always equals 1."
+        },
+        "voice_script": "Let's see, you want to turn a vector's direction without changing its size at all. That's what rotation does. Think of spinning a pizza on a turntable: the slice pointing at you changes, but the pizza never stretches or squishes. Why does the math work? Because cos squared theta plus sin squared theta always equals 1, so the vector's length stays locked. Got it? Scaling stretches, shearing slants, and rotation keeps length untouched. You've got this!",
+        "ssml": "<speak>Let's see, you want to turn a vector's direction without changing its size at all. <break time=\"300ms\"/> That's what <prosody rate=\"92%\">rotation</prosody> does. Think of spinning a pizza on a turntable: the slice pointing at you changes, but the pizza never stretches or squishes. <break time=\"300ms\"/> Why does the math work? Because <prosody rate=\"92%\">cos squared theta plus sin squared theta always equals 1</prosody>, so the vector's length stays locked. <break time=\"300ms\"/> Got it? Scaling stretches, shearing slants, and rotation keeps length untouched. You've got this!</speak>",
+        "audio_file": "/audio/cse-ch3-q1/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Rotation बस एक vector को origin के चारों ओर घुमाता है, बिना उसे खींचे या दबाए! क्योंकि cos^2(theta) + sin^2(theta) = 1 होता है, इसलिए vector की length बिल्कुल वही रहती है और सिर्फ उसका angle theta से बदलता है।",
+        "missing_basics": [
+          {
+            "term": "2D Rotation Matrix",
+            "explanation": "R(theta) = [[cos(theta), -sin(theta)], [sin(theta), cos(theta)]] किसी vector को anticlockwise (घड़ी की उल्टी दिशा में) angle theta से घुमाता है।"
+          },
+          {
+            "term": "Vector Length (Magnitude)",
+            "explanation": "(x, y) के लिए length यानी लंबाई sqrt(x^2 + y^2) होती है।"
+          }
+        ],
+        "real_life_example": "2D/3D video games और CAD software में character का हाथ या camera घुमाने पर उसकी direction बदलती है, उसका size नहीं खिंचता।",
+        "funny_example": "Turntable पर pizza घुमाने से आपकी तरफ वाला slice बदलता है (direction), लेकिन pizza जादू से बड़ा नहीं होता (scaling) और न ही टेढ़े parallelogram में दबता है (shearing)!",
+        "exam_answer": "सही विकल्प: b) Rotation, क्योंकि rotation matrix किसी vector को चुने हुए angle से घुमाते हुए उसकी length को unchanged रखता है।\n\nLength Preservation का Proof:\nv = (x, y) के लिए, R(theta)v = (x cos(theta) - y sin(theta), x sin(theta) + y cos(theta)).\nSquared length:\n(x cos(theta) - y sin(theta))^2 + (x sin(theta) + y cos(theta))^2\n= x^2(cos^2 + sin^2) + y^2(sin^2 + cos^2) = x^2 + y^2.\nइसलिए हर angle theta के लिए length preserved रहती है।",
+        "key_points": [
+          "Rotation vector को angle theta से घुमाता है और उसकी exact length बनाए रखता है।",
+          "Identity cos^2(theta) + sin^2(theta) = 1 length preservation की गारंटी देती है।",
+          "Scaling length बदलता है; shearing angles और lengths दोनों को बिगाड़ता है।"
+        ],
+        "game_explanations": {
+          "g1": "Rotation vector length को preserve करता है, इसलिए sqrt(3^2 + 4^2) = 5, 5 ही रहता है।",
+          "g2": "गलत! Shearing shapes को तिरछा करता है और angles व diagonal lengths दोनों बदल देता है।",
+          "g3": "cos^2(theta) + sin^2(theta) हमेशा 1 के बराबर होता है।"
+        },
+        "voice_script": "देखो, अगर तुम्हें किसी vector की direction बदलनी है लेकिन उसकी लंबाई बिल्कुल वही रखनी है, तो rotation इस्तेमाल होता है। मान लो turntable पर pizza घूम रहा है—तुम्हारी तरफ कौन सा slice है ये बदलेगा, पर pizza बड़ा या टेढ़ा नहीं होगा। अब math में ऐसा क्यों होता है? क्योंकि cos squared theta plus sin squared theta हमेशा 1 होता है, इसलिए length बिल्कुल lock रहती है। समझ आया? Scaling खींचता है, shearing तिरछा करता है, और rotation length को बचाए रखता है। शाबाश!",
+        "ssml": "<speak>देखो, अगर तुम्हें किसी <prosody rate=\"92%\">vector</prosody> की direction बदलनी है लेकिन उसकी लंबाई बिल्कुल वही रखनी है, तो <prosody rate=\"92%\">rotation</prosody> इस्तेमाल होता है। <break time=\"300ms\"/> मान लो turntable पर pizza घूम रहा है—तुम्हारी तरफ कौन सा slice है ये बदलेगा, पर pizza बड़ा या टेढ़ा नहीं होगा। <break time=\"300ms\"/> अब math में ऐसा क्यों होता है? क्योंकि <prosody rate=\"92%\">cos squared theta plus sin squared theta हमेशा 1 होता है</prosody>, इसलिए length बिल्कुल lock रहती है। <break time=\"300ms\"/> समझ आया? Scaling खींचता है, shearing तिरछा करता है, और rotation length को बचाए रखता है। शाबाश!</speak>",
+        "audio_file": "/audio/cse-ch3-q1/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Rotation bas ek vector ko origin ke around spin karta hai, bina stretch ya squish kiye! Kyunki cos^2(theta) + sin^2(theta) = 1 hota hai, arrow ki length 100% same rehti hai aur sirf angle theta se turn hota hai.",
+        "missing_basics": [
+          {
+            "term": "2D Rotation Matrix",
+            "explanation": "R(theta) = [[cos(theta), -sin(theta)], [sin(theta), cos(theta)]] vector ko anticlockwise angle theta se rotate karta hai."
+          },
+          {
+            "term": "Vector Length (Magnitude)",
+            "explanation": "(x, y) ke liye length sqrt(x^2 + y^2) hoti hai."
+          }
+        ],
+        "real_life_example": "2D/3D video games aur CAD software mein character ka arm ya camera rotate karne se uski direction turn hoti hai, size stretch nahi hota.",
+        "funny_example": "Turntable pe pizza ghumane se aapki taraf wala slice change hota hai (direction), bina pizza ko magically bada kiye (scaling) ya parallelogram mein squish kiye (shearing)!",
+        "exam_answer": "Correct Option: b) Rotation, kyunki rotation matrix lengths ko unchanged rakhte hue vector ko chosen angle se turn karta hai.\n\nProof of Length Preservation:\nv = (x, y) ke liye, R(theta)v = (x cos(theta) - y sin(theta), x sin(theta) + y cos(theta)).\nSquared length:\n(x cos(theta) - y sin(theta))^2 + (x sin(theta) + y cos(theta))^2\n= x^2(cos^2 + sin^2) + y^2(sin^2 + cos^2) = x^2 + y^2.\nIsliye har angle theta ke liye length preserved rehti hai.",
+        "key_points": [
+          "Rotation vector ko angle theta se turn karta hai aur exact length preserve karta hai.",
+          "Identity cos^2(theta) + sin^2(theta) = 1 length preservation guarantee karti hai.",
+          "Scaling length badalta hai; shearing angles aur lengths distort karta hai."
+        ],
+        "game_explanations": {
+          "g1": "Rotation vector length preserve karta hai, isliye sqrt(3^2 + 4^2) = 5, 5 hi rehta hai.",
+          "g2": "False! Shearing shapes ko slant karta hai aur angles aur diagonal lengths dono change karta hai.",
+          "g3": "cos^2(theta) + sin^2(theta) hamesha 1 ke equal hota hai."
+        },
+        "voice_script": "Dekho, agar tumhe kisi vector ki direction badalni hai bina uska size change kiye, toh rotation use karte hain. Jaise turntable pe pizza ghumta hai—kaunsa slice tumhari taraf hai wo badlega, par pizza stretch ya squish nahi hoga. Math mein aisa kyun hota hai? Kyunki cos squared theta plus sin squared theta hamesha 1 hota hai, toh length ekdum locked rehti hai. Samajh aaya? Scaling stretch karta hai, shearing slant karta hai, aur rotation length ko safe rakhta hai. Badhiya!",
+        "ssml": "<speak>Dekho, agar tumhe kisi <prosody rate=\"92%\">vector</prosody> ki direction badalni hai bina uska size change kiye, toh <prosody rate=\"92%\">rotation</prosody> use karte hain. <break time=\"300ms\"/> Jaise turntable pe pizza ghumta hai—kaunsa slice tumhari taraf hai wo badlega, par pizza stretch ya squish nahi hoga. <break time=\"300ms\"/> Math mein aisa kyun hota hai? Kyunki <prosody rate=\"92%\">cos squared theta plus sin squared theta hamesha 1 hota hai</prosody>, toh length ekdum locked rehti hai. <break time=\"300ms\"/> Samajh aaya? Scaling stretch karta hai, shearing slant karta hai, aur rotation length ko safe rakhta hai. Badhiya!</speak>",
+        "audio_file": "/audio/cse-ch3-q1/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch3-q2",
@@ -66,7 +163,9 @@
     "topic": "90-Degree Clockwise Rotation",
     "order": 2,
     "marks": null,
-    "prerequisites": ["cse-ch3-q1"],
+    "prerequisites": [
+      "cse-ch3-q1"
+    ],
     "question": "The point (2, 5) is rotated 90 degrees clockwise using the matrix R = [[0, 1], [-1, 0]]. What is the image?\na) (-5, 2)\nb) (5, -2)\nc) (-2, 5)\nd) (2, -5)",
     "simple_explanation": "Multiply row by column! Top row [0, 1] dot (2, 5) gives 0(2) + 1(5) = 5. Bottom row [-1, 0] dot (2, 5) gives -1(2) + 0(5) = -2. So (2, 5) turns 90 degrees clockwise into (5, -2)!",
     "missing_basics": [
@@ -88,7 +187,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "What is the image of (4, 1) under the same 90° clockwise rotation (x, y) -> (y, -x)?",
-        "options": ["(-1, 4)", "(1, -4)", "(-4, -1)", "(4, -1)"],
+        "options": [
+          "(-1, 4)",
+          "(1, -4)",
+          "(-4, -1)",
+          "(4, -1)"
+        ],
         "answer_index": 1,
         "explanation": "Swap and negate the second: (4, 1) -> (1, -4)."
       },
@@ -103,7 +207,9 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Under 90° clockwise rotation [[0, 1], [-1, 0]], (x, y) maps to (y, _____).",
-        "acceptable_answers": ["-x"],
+        "acceptable_answers": [
+          "-x"
+        ],
         "hint": "Bottom row is [-1, 0].",
         "explanation": "-1*x + 0*y = -x."
       }
@@ -111,7 +217,84 @@
     "video_file": "",
     "video_title": "90° Clockwise Trick: Quadrant Check",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Coordinate axes show (2, 5) in Quadrant I swinging clockwise 90° down to (5, -2) in Quadrant IV.\nVoiceover: Multiply [[0, 1], [-1, 0]] times (2, 5): top row gives 5, bottom row gives -2, so (5, -2). Easy sanity check: (2, 5) sits in the top-right quadrant. Swing 90 degrees clockwise like a clock hand, and you land in the bottom-right quadrant—positive x, negative y. That's (5, -2)!"
+    "video_script": "Visual: Coordinate axes show (2, 5) in Quadrant I swinging clockwise 90° down to (5, -2) in Quadrant IV.\nVoiceover: Multiply [[0, 1], [-1, 0]] times (2, 5): top row gives 5, bottom row gives -2, so (5, -2). Easy sanity check: (2, 5) sits in the top-right quadrant. Swing 90 degrees clockwise like a clock hand, and you land in the bottom-right quadrant—positive x, negative y. That's (5, -2)!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Multiply row by column! Top row [0, 1] dot (2, 5) gives 0(2) + 1(5) = 5. Bottom row [-1, 0] dot (2, 5) gives -1(2) + 0(5) = -2. So (2, 5) turns 90 degrees clockwise into (5, -2)!",
+        "missing_basics": [
+          {
+            "term": "Matrix x Column Vector",
+            "explanation": "[[a, b], [c, d]] x [x, y]^T = [ax + by, cx + dy]^T."
+          }
+        ],
+        "real_life_example": "Rotating a photo 90 degrees clockwise on your phone maps every pixel (x, y) to (y, -x) relative to the centre.",
+        "funny_example": "Point (2, 5) lives in Quadrant I (top-right). Turn a clock hand 90 degrees clockwise from top-right and it lands in Quadrant IV (bottom-right: positive x, negative y) -> (5, -2)!",
+        "exam_answer": "Correct Option: b) (5, -2)\n\nWorking:\nR x [2, 5]^T = [[0, 1], [-1, 0]] x [2, 5]^T\n= [0(2) + 1(5), -1(2) + 0(5)]^T\n= [5, -2]^T\nIn general, 90 degrees clockwise rotation maps (x, y) -> (y, -x).",
+        "key_points": [
+          "90° clockwise matrix: [[0, 1], [-1, 0]] maps (x, y) -> (y, -x).",
+          "90° anticlockwise matrix: [[0, -1], [1, 0]] maps (x, y) -> (-y, x).",
+          "For (2, 5): image is (5, -2)."
+        ],
+        "game_explanations": {
+          "g1": "Swap and negate the second: (4, 1) -> (1, -4).",
+          "g2": "False! (-5, 2) is 90° ANTICLOCKWISE. Clockwise moves Quadrant I into Quadrant IV: (5, -2).",
+          "g3": "-1*x + 0*y = -x."
+        },
+        "voice_script": "Let's see how to rotate (2, 5) by 90 degrees clockwise. Just multiply row by column! The top row [0, 1] times (2, 5) gives 5. The bottom row [-1, 0] times (2, 5) gives -2. So you land at (5, -2). Here's a quick check: (2, 5) sits in the top-right quadrant. Swing it 90 degrees clockwise like a clock hand, and it drops into the bottom-right quadrant—positive x, negative y. Got it? Easy sanity check every time!",
+        "ssml": "<speak>Let's see how to rotate (2, 5) by <prosody rate=\"92%\">90 degrees clockwise</prosody>. <break time=\"300ms\"/> Just multiply row by column! The top row [0, 1] times (2, 5) gives 5. The bottom row [-1, 0] times (2, 5) gives -2. So you land at <prosody rate=\"92%\">(5, -2)</prosody>. <break time=\"300ms\"/> Here's a quick check: (2, 5) sits in the top-right quadrant. Swing it 90 degrees clockwise like a clock hand, and it drops into the bottom-right quadrant—positive x, negative y. <break time=\"300ms\"/> Got it? Easy sanity check every time!</speak>",
+        "audio_file": "/audio/cse-ch3-q2/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Row को column से multiply करें! Top row [0, 1] और (2, 5) का dot product देता है 0(2) + 1(5) = 5। Bottom row [-1, 0] और (2, 5) देता है -1(2) + 0(5) = -2। तो (2, 5), 90 degree clockwise घूमकर (5, -2) बन जाता है!",
+        "missing_basics": [
+          {
+            "term": "Matrix x Column Vector",
+            "explanation": "[[a, b], [c, d]] x [x, y]^T = [ax + by, cx + dy]^T।"
+          }
+        ],
+        "real_life_example": "Phone में photo को 90 degrees clockwise rotate करने पर हर pixel (x, y), centre के हिसाब से (y, -x) पर चला जाता है।",
+        "funny_example": "Point (2, 5) Quadrant I (ऊपर-दाएँ) में रहता है। घड़ी की सुई की तरह ऊपर-दाएँ से 90 degrees clockwise घुमाओ, तो वह Quadrant IV (नीचे-दाएँ: positive x, negative y) में पहुँच जाता है -> (5, -2)!",
+        "exam_answer": "सही विकल्प: b) (5, -2)\n\nWorking:\nR x [2, 5]^T = [[0, 1], [-1, 0]] x [2, 5]^T\n= [0(2) + 1(5), -1(2) + 0(5)]^T\n= [5, -2]^T\nसामान्य रूप से, 90 degrees clockwise rotation (x, y) -> (y, -x) पर ले जाता है।",
+        "key_points": [
+          "90° clockwise matrix: [[0, 1], [-1, 0]] (x, y) को (y, -x) पर ले जाता है।",
+          "90° anticlockwise matrix: [[0, -1], [1, 0]] (x, y) को (-y, x) पर ले जाता है।",
+          "(2, 5) के लिए: image (5, -2) है।"
+        ],
+        "game_explanations": {
+          "g1": "दोनों को swap करें और दूसरे का sign बदलें: (4, 1) -> (1, -4)।",
+          "g2": "गलत! (-5, 2) 90° ANTICLOCKWISE है। Clockwise Quadrant I को Quadrant IV में ले जाता है: (5, -2)।",
+          "g3": "-1*x + 0*y = -x."
+        },
+        "voice_script": "देखो, (2, 5) को 90 degrees clockwise rotate करना है। बस row को column से multiply कर दो! Top row [0, 1] से (2, 5) को multiply किया तो मिला 5। Bottom row [-1, 0] से मिला -2। यानी नया point हुआ (5, -2)। अब एक आसान check: (2, 5) top-right quadrant में है। घड़ी की सुई की तरह 90 degrees clockwise घुमाओ, तो वो bottom-right quadrant में आएगा—जहाँ x positive और y negative होता है। समझ आया? बिल्कुल पक्का तरीका है!",
+        "ssml": "<speak>देखो, (2, 5) को <prosody rate=\"92%\">90 degrees clockwise</prosody> rotate करना है। <break time=\"300ms\"/> बस row को column से multiply कर दो! Top row [0, 1] से (2, 5) को multiply किया तो मिला 5। Bottom row [-1, 0] से मिला -2। यानी नया point हुआ <prosody rate=\"92%\">(5, -2)</prosody>। <break time=\"300ms\"/> अब एक आसान check: (2, 5) top-right quadrant में है। घड़ी की सुई की तरह 90 degrees clockwise घुमाओ, तो वो bottom-right quadrant में आएगा—जहाँ x positive और y negative होता है। <break time=\"300ms\"/> समझ आया? बिल्कुल पक्का तरीका है!</speak>",
+        "audio_file": "/audio/cse-ch3-q2/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Row ko column se multiply karo! Top row [0, 1] dot (2, 5) deta hai 0(2) + 1(5) = 5. Bottom row [-1, 0] dot (2, 5) deta hai -1(2) + 0(5) = -2. Toh (2, 5) 90 degrees clockwise ghumke (5, -2) ban jata hai!",
+        "missing_basics": [
+          {
+            "term": "Matrix x Column Vector",
+            "explanation": "[[a, b], [c, d]] x [x, y]^T = [ax + by, cx + dy]^T."
+          }
+        ],
+        "real_life_example": "Phone mein photo ko 90 degrees clockwise rotate karne par har pixel (x, y) centre ke relative (y, -x) pe map hota hai.",
+        "funny_example": "Point (2, 5) Quadrant I (top-right) mein rehta hai. Clock hand ko top-right se 90 degrees clockwise ghumaoge toh woh Quadrant IV (bottom-right: positive x, negative y) mein land karega -> (5, -2)!",
+        "exam_answer": "Correct Option: b) (5, -2)\n\nWorking:\nR x [2, 5]^T = [[0, 1], [-1, 0]] x [2, 5]^T\n= [0(2) + 1(5), -1(2) + 0(5)]^T\n= [5, -2]^T\nGeneral mein, 90 degrees clockwise rotation (x, y) -> (y, -x) map karta hai.",
+        "key_points": [
+          "90° clockwise matrix: [[0, 1], [-1, 0]] (x, y) -> (y, -x) map karta hai.",
+          "90° anticlockwise matrix: [[0, -1], [1, 0]] (x, y) -> (-y, x) map karta hai.",
+          "(2, 5) ke liye: image (5, -2) hai."
+        ],
+        "game_explanations": {
+          "g1": "Swap karo aur second ko negate karo: (4, 1) -> (1, -4).",
+          "g2": "False! (-5, 2) 90° ANTICLOCKWISE hai. Clockwise Quadrant I ko Quadrant IV mein le jata hai: (5, -2).",
+          "g3": "-1*x + 0*y = -x."
+        },
+        "voice_script": "Dekho, (2, 5) ko 90 degrees clockwise rotate karna hai. Bas row ko column se multiply karo! Top row [0, 1] times (2, 5) deta hai 5. Bottom row [-1, 0] times (2, 5) deta hai -2. Toh answer aaya (5, -2). Ek quick sanity check: (2, 5) top-right quadrant mein hai. Clock hand ki tarah 90 degrees clockwise ghumaoge toh bottom-right mein land karoge—positive x, negative y. Samajh aaya? Ekdum solid trick hai!",
+        "ssml": "<speak>Dekho, (2, 5) ko <prosody rate=\"92%\">90 degrees clockwise</prosody> rotate karna hai. <break time=\"300ms\"/> Bas row ko column se multiply karo! Top row [0, 1] times (2, 5) deta hai 5. Bottom row [-1, 0] times (2, 5) deta hai -2. Toh answer aaya <prosody rate=\"92%\">(5, -2)</prosody>. <break time=\"300ms\"/> Ek quick sanity check: (2, 5) top-right quadrant mein hai. Clock hand ki tarah 90 degrees clockwise ghumaoge toh bottom-right mein land karoge—positive x, negative y. <break time=\"300ms\"/> Samajh aaya? Ekdum solid trick hai!</speak>",
+        "audio_file": "/audio/cse-ch3-q2/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch3-q3",
@@ -121,7 +304,9 @@
     "topic": "Reflection Matrices & Determinants",
     "order": 3,
     "marks": null,
-    "prerequisites": ["cse-ch3-q2"],
+    "prerequisites": [
+      "cse-ch3-q2"
+    ],
     "question": "State the 2x2 reflection matrices for reflection in (i) the x-axis, (ii) the y-axis, and (iii) the line y = x. Apply each one to the point P = (4, -3), and find the determinant of each matrix.",
     "simple_explanation": "Flipping across a mirror line is super intuitive: across the x-axis flips y's sign (4, -3) -> (4, 3). Across the y-axis flips x's sign -> (-4, -3). Across the diagonal y = x simply swaps x and y -> (-3, 4)! Every reflection matrix has determinant -1 because flipping turns a left hand into a right hand.",
     "missing_basics": [
@@ -145,9 +330,18 @@
         "type": "match",
         "prompt": "Match each reflection line to what it does to (x, y)",
         "pairs": [
-          { "left": "x-axis", "right": "(x, -y)" },
-          { "left": "y-axis", "right": "(-x, y)" },
-          { "left": "line y = x", "right": "(y, x)" }
+          {
+            "left": "x-axis",
+            "right": "(x, -y)"
+          },
+          {
+            "left": "y-axis",
+            "right": "(-x, y)"
+          },
+          {
+            "left": "line y = x",
+            "right": "(y, x)"
+          }
         ],
         "explanation": "Flipping across x-axis negates y; across y-axis negates x; across y=x swaps x and y."
       },
@@ -155,7 +349,9 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "The determinant of ANY 2x2 reflection matrix is _____.",
-        "acceptable_answers": ["-1"],
+        "acceptable_answers": [
+          "-1"
+        ],
         "hint": "Area stays 1x, orientation reverses.",
         "explanation": "Every 2D reflection matrix has determinant -1."
       },
@@ -163,7 +359,12 @@
         "id": "g3",
         "type": "mcq",
         "prompt": "What is the image of (4, -3) reflected in the line y = x?",
-        "options": ["(4, 3)", "(-4, -3)", "(-3, 4)", "(3, -4)"],
+        "options": [
+          "(4, 3)",
+          "(-4, -3)",
+          "(-3, 4)",
+          "(3, -4)"
+        ],
         "answer_index": 2,
         "explanation": "Reflection in y = x swaps coordinates: (4, -3) -> (-3, 4)."
       }
@@ -171,7 +372,87 @@
     "video_file": "",
     "video_title": "3 Mirror Matrices & Why Det = -1",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Point (4, -3) hops across x-axis to (4, 3), y-axis to (-4, -3), and diagonal y=x to (-3, 4).\nVoiceover: Three classic mirror flips! Flip across the x-axis: y flips sign, so (4, -3) becomes (4, 3), matrix [[1, 0], [0, -1]]. Flip across the y-axis: x flips sign, giving (-4, -3), matrix [[-1, 0], [0, 1]]. Flip across y = x: x and y swap seats to (-3, 4), matrix [[0, 1], [1, 0]]. Compute the determinant of any of them and you get -1—the signature of a mirror flip!"
+    "video_script": "Visual: Point (4, -3) hops across x-axis to (4, 3), y-axis to (-4, -3), and diagonal y=x to (-3, 4).\nVoiceover: Three classic mirror flips! Flip across the x-axis: y flips sign, so (4, -3) becomes (4, 3), matrix [[1, 0], [0, -1]]. Flip across the y-axis: x flips sign, giving (-4, -3), matrix [[-1, 0], [0, 1]]. Flip across y = x: x and y swap seats to (-3, 4), matrix [[0, 1], [1, 0]]. Compute the determinant of any of them and you get -1—the signature of a mirror flip!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Flipping across a mirror line is super intuitive: across the x-axis flips y's sign (4, -3) -> (4, 3). Across the y-axis flips x's sign -> (-4, -3). Across the diagonal y = x simply swaps x and y -> (-3, 4)! Every reflection matrix has determinant -1 because flipping turns a left hand into a right hand.",
+        "missing_basics": [
+          {
+            "term": "Determinant of 2x2 Matrix",
+            "explanation": "For [[a, b], [c, d]], det = ad - bc. A negative determinant means orientation flipped (like a mirror)."
+          }
+        ],
+        "real_life_example": "Photo editors use these exact matrices when you click 'Flip Horizontal' (y-axis) or 'Flip Vertical' (x-axis).",
+        "funny_example": "Look in a mirror and wave your right hand—your reflection waves its left hand! That's literally why every reflection matrix has determinant = -1: same size, flipped orientation!",
+        "exam_answer": "For P = (4, -3):\n\n(i) Reflection in x-axis: M_x = [[1, 0], [0, -1]]\n    Image: (4, 3) | det(M_x) = (1)(-1) - 0 = -1\n\n(ii) Reflection in y-axis: M_y = [[-1, 0], [0, 1]]\n    Image: (-4, -3) | det(M_y) = (-1)(1) - 0 = -1\n\n(iii) Reflection in y = x: M_{y=x} = [[0, 1], [1, 0]]\n    Image: (-3, 4) | det(M_{y=x}) = 0 - (1)(1) = -1",
+        "key_points": [
+          "x-axis reflection [[1, 0], [0, -1]]: (x, y) -> (x, -y).",
+          "y-axis reflection [[-1, 0], [0, 1]]: (x, y) -> (-x, y).",
+          "y = x reflection [[0, 1], [1, 0]]: (x, y) -> (y, x).",
+          "All three 2D reflection matrices have determinant -1."
+        ],
+        "game_explanations": {
+          "g1": "Flipping across x-axis negates y; across y-axis negates x; across y=x swaps x and y.",
+          "g2": "Every 2D reflection matrix has determinant -1.",
+          "g3": "Reflection in y = x swaps coordinates: (4, -3) -> (-3, 4)."
+        },
+        "voice_script": "Let's see the three classic mirror flips for (4, -3). First, flip across the x-axis: y flips its sign, so you get (4, 3). Second, flip across the y-axis: x flips its sign, giving (-4, -3). Third, flip across the diagonal y equals x: x and y simply swap seats to (-3, 4). Now check the determinant of all three matrices—every single one gives -1! Why? Because a mirror keeps the same size, just flips orientation, like waving your right hand and seeing a left hand wave back. Got it? Keep going!",
+        "ssml": "<speak>Let's see the three classic mirror flips for (4, -3). <break time=\"300ms\"/> First, flip across the <prosody rate=\"92%\">x-axis</prosody>: y flips its sign, so you get (4, 3). Second, flip across the <prosody rate=\"92%\">y-axis</prosody>: x flips its sign, giving (-4, -3). Third, flip across <prosody rate=\"92%\">y equals x</prosody>: x and y simply swap seats to (-3, 4). <break time=\"300ms\"/> Now check the <prosody rate=\"92%\">determinant</prosody> of all three matrices—every single one gives -1! Why? Because a mirror keeps the same size, just flips orientation. <break time=\"300ms\"/> Got it? Keep going!</speak>",
+        "audio_file": "/audio/cse-ch3-q3/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Mirror line के पार flip करना बहुत आसान है: x-axis के पार y का sign बदलता है (4, -3) -> (4, 3)। y-axis के पार x का sign बदलता है -> (-4, -3)। और diagonal y = x के पार x और y अपनी जगह बदल लेते हैं -> (-3, 4)! हर reflection matrix का determinant -1 होता है क्योंकि flip करने से left hand, right hand बन जाता है।",
+        "missing_basics": [
+          {
+            "term": "Determinant of 2x2 Matrix",
+            "explanation": "[[a, b], [c, d]] के लिए, det = ad - bc होता है। Negative determinant का मतलब है orientation पलट गई (mirror की तरह)।"
+          }
+        ],
+        "real_life_example": "जब आप photo editor में 'Flip Horizontal' (y-axis) या 'Flip Vertical' (x-axis) दबाते हैं, तो यही matrices इस्तेमाल होती हैं।",
+        "funny_example": "आईने में देखकर अपना दायाँ हाथ हिलाइए—आपका reflection बायाँ हाथ हिलाता है! बिल्कुल यही कारण है कि हर reflection matrix का determinant = -1 होता है: size वही, orientation उल्टी!",
+        "exam_answer": "P = (4, -3) के लिए:\n\n(i) x-axis में reflection: M_x = [[1, 0], [0, -1]]\n    Image: (4, 3) | det(M_x) = (1)(-1) - 0 = -1\n\n(ii) y-axis में reflection: M_y = [[-1, 0], [0, 1]]\n    Image: (-4, -3) | det(M_y) = (-1)(1) - 0 = -1\n\n(iii) y = x में reflection: M_{y=x} = [[0, 1], [1, 0]]\n    Image: (-3, 4) | det(M_{y=x}) = 0 - (1)(1) = -1",
+        "key_points": [
+          "x-axis reflection [[1, 0], [0, -1]]: (x, y) -> (x, -y)।",
+          "y-axis reflection [[-1, 0], [0, 1]]: (x, y) -> (-x, y)।",
+          "y = x reflection [[0, 1], [1, 0]]: (x, y) -> (y, x)।",
+          "तीनों 2D reflection matrices का determinant -1 होता है।"
+        ],
+        "game_explanations": {
+          "g1": "x-axis के पार flip करने से y का sign बदलता है; y-axis के पार x का; और y=x के पार x और y swap होते हैं।",
+          "g2": "हर 2D reflection matrix का determinant -1 होता है।",
+          "g3": "y = x में reflection coordinates को swap करता है: (4, -3) -> (-3, 4)।"
+        },
+        "voice_script": "देखो, (4, -3) के तीन classic mirror flips बहुत आसान हैं। पहला, x-axis के पार flip करो तो y का sign पलटेगा—मिलेगा (4, 3)। दूसरा, y-axis के पार flip करो तो x का sign पलटेगा—मिलेगा (-4, -3)। तीसरा, y equals x के पार flip करो तो x और y अपनी जगह बदल लेंगे—मिलेगा (-3, 4)। अब तीनों का determinant निकालो, हर बार -1 आएगा! क्योंकि आईना size वही रखता है, बस orientation पलट देता है। समझ आया? बहुत बढ़िया!",
+        "ssml": "<speak>देखो, (4, -3) के तीन classic mirror flips बहुत आसान हैं। <break time=\"300ms\"/> पहला, <prosody rate=\"92%\">x-axis</prosody> के पार flip करो तो y का sign पलटेगा—मिलेगा (4, 3)। दूसरा, <prosody rate=\"92%\">y-axis</prosody> के पार flip करो तो x का sign पलटेगा—मिलेगा (-4, -3)। तीसरा, <prosody rate=\"92%\">y equals x</prosody> के पार flip करो तो x और y swap हो जाएंगे—मिलेगा (-3, 4)। <break time=\"300ms\"/> अब तीनों का <prosody rate=\"92%\">determinant</prosody> निकालो, हर बार -1 आएगा! क्योंकि आईना size वही रखता है, बस orientation पलट देता है। <break time=\"300ms\"/> समझ आया? बहुत बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch3-q3/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Mirror line ke across flip karna super easy hai: x-axis ke across y ka sign flip hota hai (4, -3) -> (4, 3). y-axis ke across x ka sign flip hota hai -> (-4, -3). Aur diagonal y = x ke across bas x aur y swap ho jate hain -> (-3, 4)! Har reflection matrix ka determinant -1 hota hai kyunki flip karne se left hand right hand ban jata hai.",
+        "missing_basics": [
+          {
+            "term": "Determinant of 2x2 Matrix",
+            "explanation": "[[a, b], [c, d]] ke liye, det = ad - bc. Negative determinant ka matlab hai orientation flip ho gayi (mirror ki tarah)."
+          }
+        ],
+        "real_life_example": "Photo editors yahi matrices use karte hain jab aap 'Flip Horizontal' (y-axis) ya 'Flip Vertical' (x-axis) click karte ho.",
+        "funny_example": "Mirror mein dekh ke apna right hand wave karo—aapka reflection apna left hand wave karega! Yahi reason hai ki har reflection matrix ka determinant = -1 hota hai: same size, flipped orientation!",
+        "exam_answer": "P = (4, -3) ke liye:\n\n(i) x-axis mein reflection: M_x = [[1, 0], [0, -1]]\n    Image: (4, 3) | det(M_x) = (1)(-1) - 0 = -1\n\n(ii) y-axis mein reflection: M_y = [[-1, 0], [0, 1]]\n    Image: (-4, -3) | det(M_y) = (-1)(1) - 0 = -1\n\n(iii) y = x mein reflection: M_{y=x} = [[0, 1], [1, 0]]\n    Image: (-3, 4) | det(M_{y=x}) = 0 - (1)(1) = -1",
+        "key_points": [
+          "x-axis reflection [[1, 0], [0, -1]]: (x, y) -> (x, -y).",
+          "y-axis reflection [[-1, 0], [0, 1]]: (x, y) -> (-x, y).",
+          "y = x reflection [[0, 1], [1, 0]]: (x, y) -> (y, x).",
+          "Teeno 2D reflection matrices ka determinant -1 hota hai."
+        ],
+        "game_explanations": {
+          "g1": "x-axis ke across flip y ko negate karta hai; y-axis ke across x ko; y=x ke across x aur y ko swap karta hai.",
+          "g2": "Har 2D reflection matrix ka determinant -1 hota hai.",
+          "g3": "y = x mein reflection coordinates swap karta hai: (4, -3) -> (-3, 4)."
+        },
+        "voice_script": "Dekho, (4, -3) ke liye teen classic mirror flips hain. Pehla, x-axis ke across flip karo toh y ka sign change hoga—(4, 3). Doosra, y-axis ke across flip karo toh x ka sign change hoga—(-4, -3). Teesra, y equals x ke across x aur y swap ho jate hain—(-3, 4). Aur teeno matrices ka determinant check karoge toh hamesha -1 milega! Kyunki mirror size same rakhta hai, bas orientation flip karta hai. Samajh aaya? Mast!",
+        "ssml": "<speak>Dekho, (4, -3) ke liye teen classic mirror flips hain. <break time=\"300ms\"/> Pehla, <prosody rate=\"92%\">x-axis</prosody> ke across flip karo toh y ka sign change hoga—(4, 3). Doosra, <prosody rate=\"92%\">y-axis</prosody> ke across flip karo toh x ka sign change hoga—(-4, -3). Teesra, <prosody rate=\"92%\">y equals x</prosody> ke across x aur y swap ho jate hain—(-3, 4). <break time=\"300ms\"/> Aur teeno matrices ka <prosody rate=\"92%\">determinant</prosody> check karoge toh hamesha -1 milega! Kyunki mirror size same rakhta hai, bas orientation flip karta hai. <break time=\"300ms\"/> Samajh aaya? Mast!</speak>",
+        "audio_file": "/audio/cse-ch3-q3/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch3-q4",
@@ -181,7 +462,9 @@
     "topic": "Horizontal Shear Matrix",
     "order": 4,
     "marks": null,
-    "prerequisites": ["cse-ch3-q2"],
+    "prerequisites": [
+      "cse-ch3-q2"
+    ],
     "question": "Which matrix represents a horizontal shear with shear factor k = 2?\na) [[2, 0], [0, 2]]\nb) [[1, 2], [0, 1]]\nc) [[1, 0], [2, 1]]\nd) [[0, 2], [2, 0]]",
     "simple_explanation": "A horizontal shear slides points sideways in proportion to their height y, while keeping y unchanged: (x, y) -> (x + ky, y). Put k in the top-right slot: [[1, k], [0, 1]]. For k = 2, that's [[1, 2], [0, 1]]!",
     "missing_basics": [
@@ -203,7 +486,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "Where does (3, 4) land under the horizontal shear [[1, 2], [0, 1]]?",
-        "options": ["(6, 8)", "(11, 4)", "(3, 10)", "(7, 4)"],
+        "options": [
+          "(6, 8)",
+          "(11, 4)",
+          "(3, 10)",
+          "(7, 4)"
+        ],
         "answer_index": 1,
         "explanation": "x' = 3 + 2(4) = 11, y' = 4, so (11, 4)."
       },
@@ -218,7 +506,11 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Under horizontal shear factor k = 2, the y-coordinate of (x, y) changes to _____.",
-        "acceptable_answers": ["y", "same", "unchanged"],
+        "acceptable_answers": [
+          "y",
+          "same",
+          "unchanged"
+        ],
         "hint": "Bottom row is [0, 1].",
         "explanation": "0*x + 1*y = y; horizontal shear never changes y!"
       }
@@ -226,7 +518,84 @@
     "video_file": "",
     "video_title": "Deck of Cards: Horizontal Shear",
     "video_duration_seconds": 35,
-    "video_script": "Visual: A neat vertical stack of cards leans right into italics as matrix [[1, 2], [0, 1]] appears; point (3, 4) slides to (11, 4).\nVoiceover: Push the top of a deck of cards sideways—that's a horizontal shear! Every point keeps its height y, while its x slides right by k times y. In matrix form, put k in the top-right spot: [[1, 2], [0, 1]]. Test (3, 4): new x is 3 + 2(4) = 11, y stays 4. Remember: top-right shifts x horizontally; bottom-left shifts y vertically!"
+    "video_script": "Visual: A neat vertical stack of cards leans right into italics as matrix [[1, 2], [0, 1]] appears; point (3, 4) slides to (11, 4).\nVoiceover: Push the top of a deck of cards sideways—that's a horizontal shear! Every point keeps its height y, while its x slides right by k times y. In matrix form, put k in the top-right spot: [[1, 2], [0, 1]]. Test (3, 4): new x is 3 + 2(4) = 11, y stays 4. Remember: top-right shifts x horizontally; bottom-left shifts y vertically!",
+    "languages": {
+      "en": {
+        "simple_explanation": "A horizontal shear slides points sideways in proportion to their height y, while keeping y unchanged: (x, y) -> (x + ky, y). Put k in the top-right slot: [[1, k], [0, 1]]. For k = 2, that's [[1, 2], [0, 1]]!",
+        "missing_basics": [
+          {
+            "term": "Horizontal vs Vertical Shear",
+            "explanation": "Horizontal shear [[1, k], [0, 1]] changes x (x' = x + ky). Vertical shear [[1, 0], [k, 1]] changes y (y' = y + kx)."
+          }
+        ],
+        "real_life_example": "Italic text rendering in CSS/fonts applies a horizontal shear to upright letters so the tops lean right while the baseline stays flat.",
+        "funny_example": "Push the top of a deck of cards sideways—the bottom card stays still (y=0), while higher cards slide further right! That's a horizontal shear!",
+        "exam_answer": "Correct Option: b) [[1, 2], [0, 1]]\n\nWorking:\n- Applying [[1, 2], [0, 1]] to (x, y) gives (x + 2y, y).\n- For example, (3, 4) maps to (3 + 2(4), 4) = (11, 4).\n- Note: a) is uniform scaling by 2; c) is a vertical shear with k = 2.",
+        "key_points": [
+          "Horizontal shear matrix: [[1, k], [0, 1]] maps (x, y) -> (x + ky, y).",
+          "Vertical shear matrix: [[1, 0], [k, 1]] maps (x, y) -> (x, y + kx).",
+          "Shear factor k = 2 horizontal sits in the top-right entry."
+        ],
+        "game_explanations": {
+          "g1": "x' = 3 + 2(4) = 11, y' = 4, so (11, 4).",
+          "g2": "False! With 2 in the bottom-left, y becomes 2x + y, so it's a VERTICAL shear.",
+          "g3": "0*x + 1*y = y; horizontal shear never changes y!"
+        },
+        "voice_script": "Let's see what a horizontal shear does. Picture pushing the top of a deck of cards sideways: the bottom card stays put, while higher cards slide further right. Height y never changes, only x shifts by k times y. In the 2x2 matrix, put k equals 2 in the top-right slot: [[1, 2], [0, 1]]. Remember: top-right shifts x horizontally, bottom-left shifts y vertically. Got it? Nicely done!",
+        "ssml": "<speak>Let's see what a <prosody rate=\"92%\">horizontal shear</prosody> does. <break time=\"300ms\"/> Picture pushing the top of a deck of cards sideways: the bottom card stays put, while higher cards slide further right. Height y never changes, only x shifts by k times y. <break time=\"300ms\"/> In the 2x2 matrix, put k equals 2 in the <prosody rate=\"92%\">top-right slot</prosody>: [[1, 2], [0, 1]]. Remember: top-right shifts x horizontally, bottom-left shifts y vertically. <break time=\"300ms\"/> Got it? Nicely done!</speak>",
+        "audio_file": "/audio/cse-ch3-q4/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Horizontal shear points को उनकी height y के हिसाब से sideways खिसकाता है, जबकि y वही रहता है: (x, y) -> (x + ky, y)। बस k को top-right जगह पर रखो: [[1, k], [0, 1]]। k = 2 के लिए यह [[1, 2], [0, 1]] बनता है!",
+        "missing_basics": [
+          {
+            "term": "Horizontal vs Vertical Shear",
+            "explanation": "Horizontal shear [[1, k], [0, 1]] x को बदलता है (x' = x + ky)। Vertical shear [[1, 0], [k, 1]] y को बदलता है (y' = y + kx)।"
+          }
+        ],
+        "real_life_example": "CSS/fonts में italic text बनाने के लिए सीधे अक्षरों पर horizontal shear लगाया जाता है ताकि ऊपर का हिस्सा दाएँ झुके और नीचे की line सीधी रहे।",
+        "funny_example": "ताश की गड्डी के ऊपर वाले हिस्से को side में धक्का दो—नीचे वाला पत्ता वहीं रहेगा (y=0), जबकि ऊपर के पत्ते ज़्यादा दाएँ खिसकेंगे! यही horizontal shear है!",
+        "exam_answer": "सही विकल्प: b) [[1, 2], [0, 1]]\n\nWorking:\n- [[1, 2], [0, 1]] को (x, y) पर लगाने से (x + 2y, y) मिलता है।\n- उदाहरण के लिए, (3, 4) -> (3 + 2(4), 4) = (11, 4)।\n- ध्यान दें: a) 2 से uniform scaling है; c) k = 2 वाला vertical shear है।",
+        "key_points": [
+          "Horizontal shear matrix: [[1, k], [0, 1]] (x, y) को (x + ky, y) पर ले जाता है।",
+          "Vertical shear matrix: [[1, 0], [k, 1]] (x, y) को (x, y + kx) पर ले जाता है।",
+          "Horizontal shear factor k = 2 हमेशा top-right entry में बैठता है।"
+        ],
+        "game_explanations": {
+          "g1": "x' = 3 + 2(4) = 11, y' = 4, इसलिए (11, 4)।",
+          "g2": "गलत! Bottom-left में 2 होने से y = 2x + y बनता है, तो यह VERTICAL shear है।",
+          "g3": "0*x + 1*y = y; horizontal shear कभी y को नहीं बदलता!"
+        },
+        "voice_script": "देखो, horizontal shear को समझना बहुत आसान है। मान लो ताश की गड्डी को ऊपर से side में धक्का दिया—नीचे वाला पत्ता वहीं रहेगा, ऊपर वाले पत्ते दाएँ खिसक जाएंगे। मतलब y बिल्कुल नहीं बदलता, सिर्फ x बदलता है k times y से। Matrix में k equals 2 को top-right जगह पर रख दो: [[1, 2], [0, 1]]। याद रखना: top-right x को खिसकाता है, और bottom-left y को। समझ आया? बढ़िया!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">horizontal shear</prosody> को समझना बहुत आसान है। <break time=\"300ms\"/> मान लो ताश की गड्डी को ऊपर से side में धक्का दिया—नीचे वाला पत्ता वहीं रहेगा, ऊपर वाले पत्ते दाएँ खिसक जाएंगे। मतलब y बिल्कुल नहीं बदलता, सिर्फ x बदलता है k times y से। <break time=\"300ms\"/> Matrix में k equals 2 को <prosody rate=\"92%\">top-right</prosody> जगह पर रख दो: [[1, 2], [0, 1]]। याद रखना: top-right x को खिसकाता है, और bottom-left y को। <break time=\"300ms\"/> समझ आया? बढ़िया!</speak>",
+        "audio_file": "/audio/cse-ch3-q4/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Horizontal shear points ko unki height y ke proportion mein sideways slide karta hai, jabki y unchanged rehta hai: (x, y) -> (x + ky, y). Bas k ko top-right slot mein rakho: [[1, k], [0, 1]]. k = 2 ke liye yeh [[1, 2], [0, 1]] hai!",
+        "missing_basics": [
+          {
+            "term": "Horizontal vs Vertical Shear",
+            "explanation": "Horizontal shear [[1, k], [0, 1]] x ko change karta hai (x' = x + ky). Vertical shear [[1, 0], [k, 1]] y ko change karta hai (y' = y + kx)."
+          }
+        ],
+        "real_life_example": "CSS/fonts mein italic text render karne ke liye upright letters pe horizontal shear lagate hain taaki top right lean kare aur baseline flat rahe.",
+        "funny_example": "Deck of cards ke top ko sideways push karo—bottom card wahi rahega (y=0), jabki upar wale cards zyada right slide honge! Yahi horizontal shear hai!",
+        "exam_answer": "Correct Option: b) [[1, 2], [0, 1]]\n\nWorking:\n- [[1, 2], [0, 1]] ko (x, y) pe apply karne se (x + 2y, y) milta hai.\n- Example ke liye, (3, 4) -> (3 + 2(4), 4) = (11, 4).\n- Note: a) uniform scaling by 2 hai; c) vertical shear with k = 2 hai.",
+        "key_points": [
+          "Horizontal shear matrix: [[1, k], [0, 1]] (x, y) -> (x + ky, y) map karta hai.",
+          "Vertical shear matrix: [[1, 0], [k, 1]] (x, y) -> (x, y + kx) map karta hai.",
+          "Shear factor k = 2 horizontal top-right entry mein baithta hai."
+        ],
+        "game_explanations": {
+          "g1": "x' = 3 + 2(4) = 11, y' = 4, toh (11, 4).",
+          "g2": "False! Bottom-left mein 2 hone se y = 2x + y banta hai, toh yeh VERTICAL shear hai.",
+          "g3": "0*x + 1*y = y; horizontal shear kabhi y change nahi karta!"
+        },
+        "voice_script": "Dekho, horizontal shear kya karta hai? Ek deck of cards ke top ko sideways push karo—bottom card wahi rehta hai, upar ke cards right slide karte hain. Matlab y bilkul change nahi hota, sirf x badalta hai k times y se. Matrix mein k equals 2 ko top-right slot mein rakho: [[1, 2], [0, 1]]. Yaad rakhna: top-right x ko shift karta hai, bottom-left y ko. Samajh aaya? Easy!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">horizontal shear</prosody> kya karta hai? <break time=\"300ms\"/> Ek deck of cards ke top ko sideways push karo—bottom card wahi rehta hai, upar ke cards right slide karte hain. Matlab y bilkul change nahi hota, sirf x badalta hai k times y se. <break time=\"300ms\"/> Matrix mein k equals 2 ko <prosody rate=\"92%\">top-right slot</prosody> mein rakho: [[1, 2], [0, 1]]. Yaad rakhna: top-right x ko shift karta hai, bottom-left y ko. <break time=\"300ms\"/> Samajh aaya? Easy!</speak>",
+        "audio_file": "/audio/cse-ch3-q4/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch3-q5",
@@ -236,7 +605,9 @@
     "topic": "Non-Uniform Scaling Matrix",
     "order": 5,
     "marks": null,
-    "prerequisites": ["cse-ch3-q1"],
+    "prerequisites": [
+      "cse-ch3-q1"
+    ],
     "question": "What is the image of (3, 4) under scaling by sx = 2 in the x-direction and sy = -1 in the y-direction?\na) (6, -4)\nb) (-3, 8)\nc) (5, 3)\nd) (6, 4)",
     "simple_explanation": "Scaling puts sx and sy right on the main diagonal: [[2, 0], [0, -1]]. Multiply x by 2 (3 -> 6) and y by -1 (4 -> -4). Answer: (6, -4)!",
     "missing_basics": [
@@ -258,7 +629,9 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "Scaling (5, -2) by sx = 3 and sy = 4 gives (15, _____).",
-        "acceptable_answers": ["-8"],
+        "acceptable_answers": [
+          "-8"
+        ],
         "hint": "Multiply -2 by 4.",
         "explanation": "4 x (-2) = -8."
       },
@@ -286,7 +659,84 @@
     "video_file": "",
     "video_title": "Scaling + Flipping With Diagonal Matrices",
     "video_duration_seconds": 35,
-    "video_script": "Visual: Matrix [[2, 0], [0, -1]] stretches point (3, 4) horizontally to x=6 and flips it vertically to y=-4.\nVoiceover: Scaling matrices are the easiest of all—just put sx and sy on the main diagonal: [[2, 0], [0, -1]]. Multiply x by 2: 3 becomes 6. Multiply y by -1: 4 becomes -4. That negative sign simply flips it across the x-axis too. Result: (6, -4)!"
+    "video_script": "Visual: Matrix [[2, 0], [0, -1]] stretches point (3, 4) horizontally to x=6 and flips it vertically to y=-4.\nVoiceover: Scaling matrices are the easiest of all—just put sx and sy on the main diagonal: [[2, 0], [0, -1]]. Multiply x by 2: 3 becomes 6. Multiply y by -1: 4 becomes -4. That negative sign simply flips it across the x-axis too. Result: (6, -4)!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Scaling puts sx and sy right on the main diagonal: [[2, 0], [0, -1]]. Multiply x by 2 (3 -> 6) and y by -1 (4 -> -4). Answer: (6, -4)!",
+        "missing_basics": [
+          {
+            "term": "Diagonal Scaling Matrix",
+            "explanation": "[[sx, 0], [0, sy]] maps (x, y) -> (sx * x, sy * y). A negative scale factor both scales and flips across an axis."
+          }
+        ],
+        "real_life_example": "Resizing a game sprite horizontally by 2x while flipping it upside down (sy = -1) uses this exact diagonal matrix.",
+        "funny_example": "Scaling by sx = 2, sy = -1 is like stretching a photo twice as wide AND hanging it upside down on the wall!",
+        "exam_answer": "Correct Option: a) (6, -4)\n\nWorking:\nScaling matrix S = [[2, 0], [0, -1]]\nS x [3, 4]^T = [2(3) + 0(4), 0(3) + (-1)(4)]^T = [6, -4]^T.",
+        "key_points": [
+          "Scaling matrix is diagonal: [[sx, 0], [0, sy]].",
+          "Simply multiply x by sx and y by sy.",
+          "Negative sy = -1 flips vertically while keeping vertical magnitude."
+        ],
+        "game_explanations": {
+          "g1": "4 x (-2) = -8.",
+          "g2": "False! Scaling puts sx (top-left) and sy (bottom-right) on the main diagonal.",
+          "g3": "[[1, 0], [0, -1]] maps (x, y) -> (x, -y), which is reflection in the x-axis!"
+        },
+        "voice_script": "Let's see, scaling matrices are the friendliest of all! Just put sx and sy on the main diagonal: [[2, 0], [0, -1]]. Now multiply x by 2, so 3 becomes 6. Multiply y by -1, so 4 becomes -4. That minus sign simply flips it upside down across the x-axis too. So (3, 4) lands at (6, -4). Got it? Clean and quick!",
+        "ssml": "<speak>Let's see, <prosody rate=\"92%\">scaling matrices</prosody> are the friendliest of all! <break time=\"300ms\"/> Just put sx and sy on the <prosody rate=\"92%\">main diagonal</prosody>: [[2, 0], [0, -1]]. Now multiply x by 2, so 3 becomes 6. Multiply y by -1, so 4 becomes -4. That minus sign simply flips it upside down across the x-axis too. <break time=\"300ms\"/> So (3, 4) lands at <prosody rate=\"92%\">(6, -4)</prosody>. Got it? Clean and quick!</speak>",
+        "audio_file": "/audio/cse-ch3-q5/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "Scaling sx और sy को सीधे main diagonal पर रखती है: [[2, 0], [0, -1]]। बस x को 2 से multiply करें (3 -> 6) और y को -1 से (4 -> -4)। जवाब: (6, -4)!",
+        "missing_basics": [
+          {
+            "term": "Diagonal Scaling Matrix",
+            "explanation": "[[sx, 0], [0, sy]] (x, y) को (sx * x, sy * y) पर ले जाता है। Negative scale factor scale करने के साथ-साथ axis के पार flip भी कर देता है।"
+          }
+        ],
+        "real_life_example": "Game sprite को horizontally 2x बड़ा करते हुए उल्टा (sy = -1) flip करने के लिए ठीक यही diagonal matrix इस्तेमाल होती है।",
+        "funny_example": "sx = 2, sy = -1 से scale करना बिल्कुल वैसा है जैसे किसी photo को दोगुना चौड़ा खींचना और फिर उसे दीवार पर उल्टा टाँग देना!",
+        "exam_answer": "सही विकल्प: a) (6, -4)\n\nWorking:\nScaling matrix S = [[2, 0], [0, -1]]\nS x [3, 4]^T = [2(3) + 0(4), 0(3) + (-1)(4)]^T = [6, -4]^T.",
+        "key_points": [
+          "Scaling matrix diagonal होती है: [[sx, 0], [0, sy]]।",
+          "बस x को sx से और y को sy से multiply करें।",
+          "Negative sy = -1 vertical magnitude बनाए रखते हुए vertically flip करता है।"
+        ],
+        "game_explanations": {
+          "g1": "4 x (-2) = -8.",
+          "g2": "गलत! Scaling sx (top-left) और sy (bottom-right) को main diagonal पर रखती है।",
+          "g3": "[[1, 0], [0, -1]] (x, y) -> (x, -y) करता है, जो x-axis में reflection है!"
+        },
+        "voice_script": "देखो, scaling matrices सबसे आसान होती हैं! बस sx और sy को main diagonal पर रख दो: [[2, 0], [0, -1]]। अब x को 2 से multiply करो, तो 3 बन गया 6। और y को -1 से multiply करो, तो 4 बन गया -4। ये minus sign इसे x-axis के पार उल्टा भी कर देता है। तो जवाब मिला (6, -4)। समझ आया? बहुत आसान था न!",
+        "ssml": "<speak>देखो, <prosody rate=\"92%\">scaling matrices</prosody> सबसे आसान होती हैं! <break time=\"300ms\"/> बस sx और sy को <prosody rate=\"92%\">main diagonal</prosody> पर रख दो: [[2, 0], [0, -1]]। अब x को 2 से multiply करो, तो 3 बन गया 6। और y को -1 से multiply करो, तो 4 बन गया -4। ये minus sign इसे x-axis के पार उल्टा भी कर देता है। <break time=\"300ms\"/> तो जवाब मिला <prosody rate=\"92%\">(6, -4)</prosody>। समझ आया? बहुत आसान था न!</speak>",
+        "audio_file": "/audio/cse-ch3-q5/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Scaling sx aur sy ko seedha main diagonal pe rakhti hai: [[2, 0], [0, -1]]. x ko 2 se multiply karo (3 -> 6) aur y ko -1 se (4 -> -4). Answer: (6, -4)!",
+        "missing_basics": [
+          {
+            "term": "Diagonal Scaling Matrix",
+            "explanation": "[[sx, 0], [0, sy]] (x, y) -> (sx * x, sy * y) map karta hai. Negative scale factor scale ke saath axis ke across flip bhi karta hai."
+          }
+        ],
+        "real_life_example": "Game sprite ko horizontally 2x resize karte hue upside down flip (sy = -1) karne mein yahi diagonal matrix use hoti hai.",
+        "funny_example": "sx = 2, sy = -1 se scale karna bilkul aisa hai jaise photo ko double wide stretch karke deewar pe ulta taang dena!",
+        "exam_answer": "Correct Option: a) (6, -4)\n\nWorking:\nScaling matrix S = [[2, 0], [0, -1]]\nS x [3, 4]^T = [2(3) + 0(4), 0(3) + (-1)(4)]^T = [6, -4]^T.",
+        "key_points": [
+          "Scaling matrix diagonal hoti hai: [[sx, 0], [0, sy]].",
+          "Simply x ko sx se aur y ko sy se multiply karo.",
+          "Negative sy = -1 vertical magnitude rakhte hue vertically flip karta hai."
+        ],
+        "game_explanations": {
+          "g1": "4 x (-2) = -8.",
+          "g2": "False! Scaling sx (top-left) aur sy (bottom-right) ko main diagonal pe rakhti hai.",
+          "g3": "[[1, 0], [0, -1]] (x, y) -> (x, -y) map karta hai, jo x-axis mein reflection hai!"
+        },
+        "voice_script": "Dekho, scaling matrices sabse simple hoti hain! Bas sx aur sy ko main diagonal pe rakho: [[2, 0], [0, -1]]. Ab x ko 2 se multiply karo, toh 3 bana 6. Y ko -1 se multiply karo, toh 4 bana -4. Yeh minus sign usko x-axis ke across ulta flip bhi kar deta hai. Toh answer aaya (6, -4). Samajh aaya? Ekdum quick!",
+        "ssml": "<speak>Dekho, <prosody rate=\"92%\">scaling matrices</prosody> sabse simple hoti hain! <break time=\"300ms\"/> Bas sx aur sy ko <prosody rate=\"92%\">main diagonal</prosody> pe rakho: [[2, 0], [0, -1]]. Ab x ko 2 se multiply karo, toh 3 bana 6. Y ko -1 se multiply karo, toh 4 bana -4. Yeh minus sign usko x-axis ke across ulta flip bhi kar deta hai. <break time=\"300ms\"/> Toh answer aaya <prosody rate=\"92%\">(6, -4)</prosody>. Samajh aaya? Ekdum quick!</speak>",
+        "audio_file": "/audio/cse-ch3-q5/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch3-q6",
@@ -296,7 +746,10 @@
     "topic": "Transforming a Unit Square & Area Scaling via Determinant",
     "order": 6,
     "marks": null,
-    "prerequisites": ["cse-ch3-q4", "cse-ch3-q5"],
+    "prerequisites": [
+      "cse-ch3-q4",
+      "cse-ch3-q5"
+    ],
     "question": "A unit square has vertices O(0, 0), A(1, 0), B(1, 1) and C(0, 1).\n(i) Find the images of all four vertices under the horizontal shear H = [[1, 3], [0, 1]].\n(ii) Find the images of all four vertices under the non-uniform scaling S = [[4, 0], [0, 2]].\n(iii) Compute det(H) and det(S) and state how the area of the unit square changes under each transformation.",
     "simple_explanation": "Transform each corner (x, y) one by one! Under shear H, the square leans sideways into a parallelogram of base 1 and height 1—so its area stays 1 (matching det(H) = 1!). Under scaling S, width stretches 4x and height 2x into a 4x2 rectangle of area 8 (matching det(S) = 8!).",
     "missing_basics": [
@@ -319,7 +772,10 @@
         "id": "g1",
         "type": "fill_blank",
         "prompt": "Under horizontal shear H = [[1, 3], [0, 1]], vertex B(1, 1) moves to (_____, 1).",
-        "acceptable_answers": ["4", "four"],
+        "acceptable_answers": [
+          "4",
+          "four"
+        ],
         "hint": "x' = 1 + 3(1).",
         "explanation": "1 + 3(1) = 4, so B' = (4, 1)."
       },
@@ -327,7 +783,12 @@
         "id": "g2",
         "type": "mcq",
         "prompt": "If a triangle of area 5 is transformed by a matrix T with det(T) = -3, what is its new area?",
-        "options": ["-15", "15", "5", "8"],
+        "options": [
+          "-15",
+          "15",
+          "5",
+          "8"
+        ],
         "answer_index": 1,
         "explanation": "Area scales by |det(T)| = |-3| = 3, so 3 x 5 = 15 (area is always positive!)."
       },
@@ -342,7 +803,87 @@
     "video_file": "",
     "video_title": "Determinant = Area Multiplier!",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Unit square (area 1) leans into parallelogram under shear (area stays 1, det=1), then stretches into a 4x2 rectangle under scaling (area becomes 8, det=8).\nVoiceover: Want a superpower? The determinant of a 2x2 matrix tells you the exact area multiplier! Take the unit square—area 1. Under horizontal shear [[1, 3], [0, 1]], the top shifts right by 3, turning it into a slanted parallelogram. Base is 1, height is 1, det(H) is 1—area stays 1! Under scaling [[4, 0], [0, 2]], det(S) is 4 times 2 = 8, so the area jumps to 8!"
+    "video_script": "Visual: Unit square (area 1) leans into parallelogram under shear (area stays 1, det=1), then stretches into a 4x2 rectangle under scaling (area becomes 8, det=8).\nVoiceover: Want a superpower? The determinant of a 2x2 matrix tells you the exact area multiplier! Take the unit square—area 1. Under horizontal shear [[1, 3], [0, 1]], the top shifts right by 3, turning it into a slanted parallelogram. Base is 1, height is 1, det(H) is 1—area stays 1! Under scaling [[4, 0], [0, 2]], det(S) is 4 times 2 = 8, so the area jumps to 8!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Transform each corner (x, y) one by one! Under shear H, the square leans sideways into a parallelogram of base 1 and height 1—so its area stays 1 (matching det(H) = 1!). Under scaling S, width stretches 4x and height 2x into a 4x2 rectangle of area 8 (matching det(S) = 8!).",
+        "missing_basics": [
+          {
+            "term": "Area Factor = |det(T)|",
+            "explanation": "Any linear transformation T multiplies the area of every 2D shape by |det(T)|."
+          }
+        ],
+        "real_life_example": "In computer graphics and Jacobian calculus, |det(T)| tells you instantly how much a pixel grid stretches or shrinks under any distortion.",
+        "funny_example": "Squish a rectangular cardboard box sideways into a parallelogram—it looks slanted, yet the area (base x height) doesn't change! That's literally why shear always has det = 1!",
+        "exam_answer": "Unit square area = 1.\n\n(i) Under horizontal shear H = [[1, 3], [0, 1]] where H(x, y) = (x + 3y, y):\n    O(0, 0) -> (0, 0)\n    A(1, 0) -> (1, 0)\n    B(1, 1) -> (4, 1)\n    C(0, 1) -> (3, 1)\n\n(ii) Under scaling S = [[4, 0], [0, 2]] where S(x, y) = (4x, 2y):\n    O(0, 0) -> (0, 0)\n    A(1, 0) -> (4, 0)\n    B(1, 1) -> (4, 2)\n    C(0, 1) -> (0, 2)\n\n(iii) Determinants & Area:\n    det(H) = (1)(1) - (3)(0) = 1 -> Area stays 1 x 1 = 1 (unchanged).\n    det(S) = (4)(2) - (0)(0) = 8 -> Area becomes 8 x 1 = 8.",
+        "key_points": [
+          "Apply T to each vertex (0,0), (1,0), (1,1), (0,1).",
+          "Horizontal shear [[1, 3], [0, 1]] has det = 1, keeping area = 1.",
+          "Scaling [[4, 0], [0, 2]] has det = 8, multiplying area by 8.",
+          "New area = |det(T)| x original area."
+        ],
+        "game_explanations": {
+          "g1": "1 + 3(1) = 4, so B' = (4, 1).",
+          "g2": "Area scales by |det(T)| = |-3| = 3, so 3 x 5 = 15 (area is always positive!).",
+          "g3": "False! Base and vertical height stay the same, and det(H) = 1, so area is unchanged."
+        },
+        "voice_script": "Let's see a great shortcut: the absolute value of the determinant tells you the exact area multiplier! Take a unit square of area 1. Under horizontal shear [[1, 3], [0, 1]], the top corners shift right by 3, forming a slanted parallelogram. Base is still 1, height is still 1, and det(H) equals 1—so the area stays 1! Now under scaling [[4, 0], [0, 2]], det(S) is 4 times 2 equals 8, so the square stretches into a 4 by 2 rectangle of area 8. Got it? Determinant equals area scale!",
+        "ssml": "<speak>Let's see a great shortcut: the <prosody rate=\"92%\">absolute value of the determinant</prosody> tells you the exact area multiplier! <break time=\"300ms\"/> Take a unit square of area 1. Under horizontal shear [[1, 3], [0, 1]], the top corners shift right by 3, forming a slanted parallelogram. Base is still 1, height is still 1, and <prosody rate=\"92%\">det(H) equals 1</prosody>—so the area stays 1! <break time=\"300ms\"/> Now under scaling [[4, 0], [0, 2]], <prosody rate=\"92%\">det(S) is 4 times 2 equals 8</prosody>, so the square stretches into a 4 by 2 rectangle of area 8. Got it? Determinant equals area scale!</speak>",
+        "audio_file": "/audio/cse-ch3-q6/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "हर corner (x, y) को एक-एक करके transform करें! Shear H के अंदर square दाएँ झुककर एक parallelogram बनता है जिसका base 1 और height 1 है—तो area 1 ही रहता है (det(H) = 1 के बराबर!)। Scaling S के अंदर चौड़ाई 4x और ऊँचाई 2x खिंचकर 4x2 rectangle बनती है जिसका area 8 होता है (det(S) = 8 के बराबर!)।",
+        "missing_basics": [
+          {
+            "term": "Area Factor = |det(T)|",
+            "explanation": "कोई भी linear transformation T हर 2D shape के area को |det(T)| से multiply कर देता है।"
+          }
+        ],
+        "real_life_example": "Computer graphics और Jacobian calculus में |det(T)| तुरंत बताता है कि किसी distortion में pixel grid कितना खिंचा या सिकुड़ा।",
+        "funny_example": "एक rectangular cardboard box को side से दबाकर parallelogram बना दो—वह तिरछा दिखेगा, लेकिन उसका area (base x height) नहीं बदलता! इसलिए shear का det हमेशा 1 होता है!",
+        "exam_answer": "Unit square का area = 1.\n\n(i) Horizontal shear H = [[1, 3], [0, 1]] जहाँ H(x, y) = (x + 3y, y):\n    O(0, 0) -> (0, 0)\n    A(1, 0) -> (1, 0)\n    B(1, 1) -> (4, 1)\n    C(0, 1) -> (3, 1)\n\n(ii) Scaling S = [[4, 0], [0, 2]] जहाँ S(x, y) = (4x, 2y):\n    O(0, 0) -> (0, 0)\n    A(1, 0) -> (4, 0)\n    B(1, 1) -> (4, 2)\n    C(0, 1) -> (0, 2)\n\n(iii) Determinants & Area:\n    det(H) = (1)(1) - (3)(0) = 1 -> Area 1 x 1 = 1 रहता है (unchanged).\n    det(S) = (4)(2) - (0)(0) = 8 -> Area 8 x 1 = 8 हो जाता है।",
+        "key_points": [
+          "हर vertex (0,0), (1,0), (1,1), (0,1) पर T लगाएँ।",
+          "Horizontal shear [[1, 3], [0, 1]] का det = 1 है, इसलिए area = 1 रहता है।",
+          "Scaling [[4, 0], [0, 2]] का det = 8 है, इसलिए area 8 गुना हो जाता है।",
+          "New area = |det(T)| x original area."
+        ],
+        "game_explanations": {
+          "g1": "1 + 3(1) = 4, इसलिए B' = (4, 1)।",
+          "g2": "Area |det(T)| = |-3| = 3 से scale होता है, इसलिए 3 x 5 = 15 (area हमेशा positive होता है!)।",
+          "g3": "गलत! Base और vertical height वही रहते हैं, और det(H) = 1 है, इसलिए area unchanged रहता है।"
+        },
+        "voice_script": "देखो, एक कमाल का shortcut है: determinant की absolute value बताती है कि area कितने गुना बढ़ेगा! मान लो unit square का area 1 है। Horizontal shear [[1, 3], [0, 1]] लगाने पर ऊपर के दोनों corners 3 से दाएँ खिसकते हैं। Base 1 है, height 1 है, और det(H) भी 1 है—तो area 1 ही रहेगा! वहीं scaling [[4, 0], [0, 2]] में det(S) 4 times 2 यानी 8 है, तो area बढ़कर 8 हो जाएगा। समझ आया? Determinant ही area का multiplier है!",
+        "ssml": "<speak>देखो, एक कमाल का shortcut है: <prosody rate=\"92%\">determinant की absolute value</prosody> बताती है कि area कितने गुना बढ़ेगा! <break time=\"300ms\"/> मान लो unit square का area 1 है। Horizontal shear [[1, 3], [0, 1]] लगाने पर ऊपर के दोनों corners 3 से दाएँ खिसकते हैं। Base 1 है, height 1 है, और <prosody rate=\"92%\">det(H) भी 1 है</prosody>—तो area 1 ही रहेगा! <break time=\"300ms\"/> वहीं scaling [[4, 0], [0, 2]] में <prosody rate=\"92%\">det(S) 4 times 2 यानी 8 है</prosody>, तो area बढ़कर 8 हो जाएगा। समझ आया? Determinant ही area का multiplier है!</speak>",
+        "audio_file": "/audio/cse-ch3-q6/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Har corner (x, y) ko ek-ek karke transform karo! Shear H ke under square sideways lean karke base 1 aur height 1 ka parallelogram banta hai—toh area 1 rehta hai (det(H) = 1 ke match!). Scaling S ke under width 4x aur height 2x stretch hokar 4x2 rectangle banta hai jiska area 8 hota hai (det(S) = 8 ke match!).",
+        "missing_basics": [
+          {
+            "term": "Area Factor = |det(T)|",
+            "explanation": "Koi bhi linear transformation T har 2D shape ke area ko |det(T)| se multiply karta hai."
+          }
+        ],
+        "real_life_example": "Computer graphics aur Jacobian calculus mein |det(T)| turant batata hai ki kisi distortion mein pixel grid kitna stretch ya shrink hua.",
+        "funny_example": "Ek rectangular cardboard box ko sideways squish karke parallelogram bana do—woh slanted dikhega, par area (base x height) change nahi hota! Yahi reason hai ki shear ka det hamesha 1 hota hai!",
+        "exam_answer": "Unit square area = 1.\n\n(i) Horizontal shear H = [[1, 3], [0, 1]] jahan H(x, y) = (x + 3y, y):\n    O(0, 0) -> (0, 0)\n    A(1, 0) -> (1, 0)\n    B(1, 1) -> (4, 1)\n    C(0, 1) -> (3, 1)\n\n(ii) Scaling S = [[4, 0], [0, 2]] jahan S(x, y) = (4x, 2y):\n    O(0, 0) -> (0, 0)\n    A(1, 0) -> (4, 0)\n    B(1, 1) -> (4, 2)\n    C(0, 1) -> (0, 2)\n\n(iii) Determinants & Area:\n    det(H) = (1)(1) - (3)(0) = 1 -> Area 1 x 1 = 1 rehta hai (unchanged).\n    det(S) = (4)(2) - (0)(0) = 8 -> Area 8 x 1 = 8 ho jata hai.",
+        "key_points": [
+          "Har vertex (0,0), (1,0), (1,1), (0,1) pe T apply karo.",
+          "Horizontal shear [[1, 3], [0, 1]] ka det = 1 hai, area = 1 rehta hai.",
+          "Scaling [[4, 0], [0, 2]] ka det = 8 hai, area 8 se multiply hota hai.",
+          "New area = |det(T)| x original area."
+        ],
+        "game_explanations": {
+          "g1": "1 + 3(1) = 4, toh B' = (4, 1).",
+          "g2": "Area |det(T)| = |-3| = 3 se scale hota hai, toh 3 x 5 = 15 (area hamesha positive hota hai!).",
+          "g3": "False! Base aur vertical height same rehte hain, aur det(H) = 1 hai, toh area unchanged rehta hai."
+        },
+        "voice_script": "Dekho, ek mast shortcut hai: determinant ki absolute value exact area multiplier batati hai! Unit square ka area 1 hai. Horizontal shear [[1, 3], [0, 1]] lagane pe top corners 3 se right shift hote hain. Base 1 hai, height 1 hai, aur det(H) equals 1 hai—toh area 1 hi rehta hai! Wahin scaling [[4, 0], [0, 2]] mein det(S) 4 times 2 equals 8 hai, toh area jump karke 8 ho jata hai. Samajh aaya? Determinant equals area scale!",
+        "ssml": "<speak>Dekho, ek mast shortcut hai: <prosody rate=\"92%\">determinant ki absolute value</prosody> exact area multiplier batati hai! <break time=\"300ms\"/> Unit square ka area 1 hai. Horizontal shear [[1, 3], [0, 1]] lagane pe top corners 3 se right shift hote hain. Base 1 hai, height 1 hai, aur <prosody rate=\"92%\">det(H) equals 1</prosody> hai—toh area 1 hi rehta hai! <break time=\"300ms\"/> Wahin scaling [[4, 0], [0, 2]] mein <prosody rate=\"92%\">det(S) 4 times 2 equals 8</prosody> hai, toh area jump karke 8 ho jata hai. Samajh aaya? Determinant equals area scale!</speak>",
+        "audio_file": "/audio/cse-ch3-q6/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch3-q7",
@@ -352,7 +893,9 @@
     "topic": "Order of Composite Transformations (BA vs AB)",
     "order": 7,
     "marks": null,
-    "prerequisites": ["cse-ch3-q2"],
+    "prerequisites": [
+      "cse-ch3-q2"
+    ],
     "question": "Transformation A is applied first to a vector v, followed by transformation B. Which single matrix represents the combined transformation?\na) A B\nb) B A\nc) A + B\nd) (A B)^T",
     "simple_explanation": "Apply A to v first -> you get Av. Now apply B to that result -> B(Av) = (BA)v. Notice A sits closest to v on the right, and B wraps around on the left! So 'A then B' is ALWAYS matrix BA, not AB.",
     "missing_basics": [
@@ -374,7 +917,12 @@
         "id": "g1",
         "type": "mcq",
         "prompt": "If you apply P first, then Q, then R to a column vector v, what is the combined matrix?",
-        "options": ["P Q R", "R Q P", "Q P R", "P + Q + R"],
+        "options": [
+          "P Q R",
+          "R Q P",
+          "Q P R",
+          "P + Q + R"
+        ],
         "answer_index": 1,
         "explanation": "R(Q(Pv)) = (R Q P) v—first applied sits closest to v on the right."
       },
@@ -389,7 +937,10 @@
         "id": "g3",
         "type": "fill_blank",
         "prompt": "Applying A first and B second gives B(Av) = (_____)v.",
-        "acceptable_answers": ["BA", "B A"],
+        "acceptable_answers": [
+          "BA",
+          "B A"
+        ],
         "hint": "Which matrix sits on the left?",
         "explanation": "BA multiplies v from right to left."
       }
@@ -397,7 +948,84 @@
     "video_file": "",
     "video_title": "Socks Before Shoes: Matrix Order BA",
     "video_duration_seconds": 45,
-    "video_script": "Visual: Vector v puts on socks labeled A, then shoes labeled B, forming (BA)v. Trying AB shows socks over shoes with a comical buzzer.\nVoiceover: Why is doing transformation A first and B second written as BA, backwards?! Think about getting dressed: socks first, shoes second. Your foot is vector v, socks are A right next to v, and shoes B wrap around the outside—so it's B(Av) = (BA)v. Reverse it to AB and you're putting socks over your shoes! Remember: the first transformation always hugs the vector on the right."
+    "video_script": "Visual: Vector v puts on socks labeled A, then shoes labeled B, forming (BA)v. Trying AB shows socks over shoes with a comical buzzer.\nVoiceover: Why is doing transformation A first and B second written as BA, backwards?! Think about getting dressed: socks first, shoes second. Your foot is vector v, socks are A right next to v, and shoes B wrap around the outside—so it's B(Av) = (BA)v. Reverse it to AB and you're putting socks over your shoes! Remember: the first transformation always hugs the vector on the right.",
+    "languages": {
+      "en": {
+        "simple_explanation": "Apply A to v first -> you get Av. Now apply B to that result -> B(Av) = (BA)v. Notice A sits closest to v on the right, and B wraps around on the left! So 'A then B' is ALWAYS matrix BA, not AB.",
+        "missing_basics": [
+          {
+            "term": "Right-to-Left Composition",
+            "explanation": "Because column vectors sit on the right (Tv), the transformation applied FIRST sits on the right side of the matrix product."
+          }
+        ],
+        "real_life_example": "In 3D graphics pipelines, you scale a model first (S), rotate it second (R), and translate it last (T) by multiplying T * R * S * v from right to left.",
+        "funny_example": "Think of getting dressed: socks (A) go on your foot (v) first, shoes (B) second -> Shoes(Socks(foot)) = (BA)v. Reverse it to AB and you're putting socks over your shoes!",
+        "exam_answer": "Correct Option: b) B A\n\nProof:\n- First apply A to column vector v: w = A v.\n- Then apply B to w: B w = B (A v) = (B A) v.\n- Since matrix multiplication is associative (but NOT commutative), the combined matrix is BA.",
+        "key_points": [
+          "Apply A first, then B => combined matrix is BA (read right-to-left).",
+          "A sits next to v because it acts on v first.",
+          "Matrix multiplication is generally NOT commutative: BA != AB."
+        ],
+        "game_explanations": {
+          "g1": "R(Q(Pv)) = (R Q P) v—first applied sits closest to v on the right.",
+          "g2": "False! Matrix multiplication is non-commutative in general.",
+          "g3": "BA multiplies v from right to left."
+        },
+        "voice_script": "Let's see why doing A first and B second is written backwards as BA. Think about getting dressed: socks go on your foot first, shoes second. Your foot is vector v, socks are A sitting right next to v, and shoes B wrap around on the outside. That gives B times A times v! If you flip it to AB, you're putting socks over your shoes. Got it? Always read matrix composition from right to left!",
+        "ssml": "<speak>Let's see why doing A first and B second is written backwards as <prosody rate=\"92%\">BA</prosody>. <break time=\"300ms\"/> Think about getting dressed: socks go on your foot first, shoes second. Your foot is vector v, socks are A sitting right next to v, and shoes B wrap around on the outside. That gives <prosody rate=\"92%\">B times A times v</prosody>! <break time=\"300ms\"/> If you flip it to AB, you're putting socks over your shoes. Got it? Always read matrix composition from <prosody rate=\"92%\">right to left</prosody>!</speak>",
+        "audio_file": "/audio/cse-ch3-q7/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "पहले v पर A लगाओ -> मिलता है Av। अब उस नतीजे पर B लगाओ -> B(Av) = (BA)v। ध्यान दो A दाईं तरफ v के सबसे करीब बैठता है, और B बाईं तरफ से लगता है! इसलिए 'पहले A फिर B' हमेशा matrix BA होता है, AB नहीं।",
+        "missing_basics": [
+          {
+            "term": "Right-to-Left Composition",
+            "explanation": "क्योंकि column vectors दाईं तरफ (Tv) लिखे जाते हैं, इसलिए जो transformation पहले लगता है वह matrix product में दाईं तरफ बैठता है।"
+          }
+        ],
+        "real_life_example": "3D graphics pipelines में model को पहले scale (S), फिर rotate (R), और आखिर में translate (T) करने के लिए T * R * S * v को right-to-left multiply किया जाता है।",
+        "funny_example": "तैयार होने की तरह सोचो: पहले मोज़े (A) पैर (v) में जाते हैं, फिर जूते (B) -> Shoes(Socks(foot)) = (BA)v। अगर इसे AB कर दिया, तो जूतों के ऊपर मोज़े पहन लोगे!",
+        "exam_answer": "सही विकल्प: b) B A\n\nProof:\n- पहले column vector v पर A लगाएँ: w = A v.\n- फिर w पर B लगाएँ: B w = B (A v) = (B A) v.\n- चूँकि matrix multiplication associative है (लेकिन commutative नहीं), इसलिए combined matrix BA है।",
+        "key_points": [
+          "पहले A फिर B => combined matrix BA होता है (right-to-left पढ़ें)।",
+          "A, v के बगल में बैठता है क्योंकि वह v पर पहले काम करता है।",
+          "Matrix multiplication आमतौर पर commutative नहीं होता: BA != AB।"
+        ],
+        "game_explanations": {
+          "g1": "R(Q(Pv)) = (R Q P) v—जो पहले लगता है वह दाईं तरफ v के सबसे करीब बैठता है।",
+          "g2": "गलत! Matrix multiplication सामान्यतः non-commutative होता है।",
+          "g3": "BA, v को right-to-left multiply करता है।"
+        },
+        "voice_script": "देखो, पहले A और फिर B लगाने पर उसे BA क्यों लिखते हैं, उल्टा क्यों लगता है? तैयार होने की तरह सोचो—पैर यानी vector v में पहले मोज़े (A) पहनते हैं, फिर ऊपर से जूते (B)। तो A, v के बिल्कुल पास बैठता है और B बाहर से लगता है: B(Av) यानी (BA)v। उल्टा AB किया तो जूतों के ऊपर मोज़े पहन लोगे! समझ आया? हमेशा right-to-left पढ़ना, कभी गलती नहीं होगी!",
+        "ssml": "<speak>देखो, पहले A और फिर B लगाने पर उसे <prosody rate=\"92%\">BA</prosody> क्यों लिखते हैं, उल्टा क्यों लगता है? <break time=\"300ms\"/> तैयार होने की तरह सोचो—पैर यानी vector v में पहले मोज़े (A) पहनते हैं, फिर ऊपर से जूते (B)। तो A, v के बिल्कुल पास बैठता है और B बाहर से लगता है: <prosody rate=\"92%\">B(Av) यानी (BA)v</prosody>। <break time=\"300ms\"/> उल्टा AB किया तो जूतों के ऊपर मोज़े पहन लोगे! समझ आया? हमेशा <prosody rate=\"92%\">right-to-left</prosody> पढ़ना, कभी गलती नहीं होगी!</speak>",
+        "audio_file": "/audio/cse-ch3-q7/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Pehle v pe A lagao -> milta hai Av. Ab us result pe B lagao -> B(Av) = (BA)v. Notice karo A right side pe v ke sabse paas baith-ta hai, aur B left se wrap hota hai! Toh 'A then B' hamesha matrix BA hota hai, AB nahi.",
+        "missing_basics": [
+          {
+            "term": "Right-to-Left Composition",
+            "explanation": "Kyunki column vectors right mein baithte hain (Tv), jo transformation PEHLE lagta hai woh matrix product ke right side mein baith-ta hai."
+          }
+        ],
+        "real_life_example": "3D graphics pipelines mein model ko pehle scale (S), phir rotate (R), aur last mein translate (T) karne ke liye T * R * S * v ko right to left multiply karte hain.",
+        "funny_example": "Ready hone ka socho: socks (A) pehle foot (v) pe aate hain, shoes (B) baad mein -> Shoes(Socks(foot)) = (BA)v. Ulta AB kar diya toh shoes ke upar socks pehen loge!",
+        "exam_answer": "Correct Option: b) B A\n\nProof:\n- Pehle column vector v pe A lagao: w = A v.\n- Phir w pe B lagao: B w = B (A v) = (B A) v.\n- Kyunki matrix multiplication associative hai (par commutative NAHI), combined matrix BA hai.",
+        "key_points": [
+          "Pehle A, phir B => combined matrix BA hai (right-to-left padho).",
+          "A, v ke paas baith-ta hai kyunki woh v pe pehle act karta hai.",
+          "Matrix multiplication generally commutative NAHI hota: BA != AB."
+        ],
+        "game_explanations": {
+          "g1": "R(Q(Pv)) = (R Q P) v—jo pehle lagta hai woh right pe v ke sabse paas baith-ta hai.",
+          "g2": "False! Matrix multiplication general mein non-commutative hota hai.",
+          "g3": "BA, v ko right to left multiply karta hai."
+        },
+        "voice_script": "Dekho, pehle A aur phir B karne ko ulta BA kyun likhte hain? Ready hone ki tarah socho—foot yani vector v pe pehle socks (A) pehente hain, phir shoes (B). Toh A, v ke paas baith-ta hai aur B bahar se: B(Av) = (BA)v. Ulta AB kiya toh shoes ke upar socks! Samajh aaya? Hamesha right-to-left padho, ekdum clear rahega!",
+        "ssml": "<speak>Dekho, pehle A aur phir B karne ko ulta <prosody rate=\"92%\">BA</prosody> kyun likhte hain? <break time=\"300ms\"/> Ready hone ki tarah socho—foot yani vector v pe pehle socks (A) pehente hain, phir shoes (B). Toh A, v ke paas baith-ta hai aur B bahar se: <prosody rate=\"92%\">B(Av) equals (BA)v</prosody>. <break time=\"300ms\"/> Ulta AB kiya toh shoes ke upar socks! Samajh aaya? Hamesha <prosody rate=\"92%\">right-to-left</prosody> padho, ekdum clear rahega!</speak>",
+        "audio_file": "/audio/cse-ch3-q7/hinglish.mp3"
+      }
+    }
   },
   {
     "id": "cse-ch3-q8",
@@ -407,7 +1035,10 @@
     "topic": "Composite Matrix MR vs RM Verification",
     "order": 8,
     "marks": null,
-    "prerequisites": ["cse-ch3-q3", "cse-ch3-q7"],
+    "prerequisites": [
+      "cse-ch3-q3",
+      "cse-ch3-q7"
+    ],
     "question": "A point P = (3, 1) is first rotated 90 degrees anticlockwise using R = [[0, -1], [1, 0]], and the result is then reflected in the x-axis using M = [[1, 0], [0, -1]].\n(i) Find the single composite matrix C = M R.\n(ii) Apply C to P = (3, 1) and check the result step by step.\n(iii) Compute R M and verify that the order of transformations matters.",
     "simple_explanation": "Since we rotate FIRST (R) and reflect SECOND (M), the combined matrix is C = M R (R on the right!). Multiplying M x R gives [[0, -1], [-1, 0]], which turns (3, 1) into (-1, -3). Flip the order to R M and you get [[0, 1], [1, 0]], sending (3, 1) to (1, 3) instead—totally different!",
     "missing_basics": [
@@ -442,7 +1073,10 @@
         "id": "g2",
         "type": "fill_blank",
         "prompt": "Applying RM = [[0, 1], [1, 0]] to (3, 1) gives (1, _____).",
-        "acceptable_answers": ["3", "three"],
+        "acceptable_answers": [
+          "3",
+          "three"
+        ],
         "hint": "RM swaps x and y.",
         "explanation": "[[0, 1], [1, 0]] swaps (3, 1) to (1, 3)."
       },
@@ -457,6 +1091,83 @@
     "video_file": "",
     "video_title": "MR vs RM: Why Order Flips the Answer",
     "video_duration_seconds": 50,
-    "video_script": "Visual: Point (3, 1) splits into two paths: Rotate-then-Flip lands at (-1, -3); Flip-then-Rotate lands at (1, 3).\nVoiceover: Let's prove matrix order really matters! Take (3, 1): rotate 90° anticlockwise first with R, then reflect across the x-axis with M. Write it right-to-left: C = M times R, giving [[0, -1], [-1, 0]], which sends (3, 1) to (-1, -3). Now swap the order to R times M: you get [[0, 1], [1, 0]], sending (3, 1) to (1, 3)! Same moves, swapped order, different answer!"
+    "video_script": "Visual: Point (3, 1) splits into two paths: Rotate-then-Flip lands at (-1, -3); Flip-then-Rotate lands at (1, 3).\nVoiceover: Let's prove matrix order really matters! Take (3, 1): rotate 90° anticlockwise first with R, then reflect across the x-axis with M. Write it right-to-left: C = M times R, giving [[0, -1], [-1, 0]], which sends (3, 1) to (-1, -3). Now swap the order to R times M: you get [[0, 1], [1, 0]], sending (3, 1) to (1, 3)! Same moves, swapped order, different answer!",
+    "languages": {
+      "en": {
+        "simple_explanation": "Since we rotate FIRST (R) and reflect SECOND (M), the combined matrix is C = M R (R on the right!). Multiplying M x R gives [[0, -1], [-1, 0]], which turns (3, 1) into (-1, -3). Flip the order to R M and you get [[0, 1], [1, 0]], sending (3, 1) to (1, 3) instead—totally different!",
+        "missing_basics": [
+          {
+            "term": "2x2 Matrix Multiplication",
+            "explanation": "Row i of left matrix dot column j of right matrix gives entry (i, j)."
+          }
+        ],
+        "real_life_example": "Combining rotation and reflection in 2D graphics creates a symmetry operation (here MR is reflection across the line y = -x, while RM is reflection across y = +x!).",
+        "funny_example": "Rotate 90° then flip vertically lands you at (-1, -3); flip vertically then rotate 90° lands you at (1, 3)! Same two moves, opposite order, totally opposite corners of the graph!",
+        "exam_answer": "(i) Composite matrix C = M R:\n    M R = [[1, 0], [0, -1]] x [[0, -1], [1, 0]]\n        = [[1(0)+0(1), 1(-1)+0(0)], [0(0)+(-1)(1), 0(-1)+(-1)(0)]]\n        = [[0, -1], [-1, 0]] (reflection in y = -x)\n\n(ii) Apply C to P = (3, 1):\n    C x [3, 1]^T = [-1, -3]^T.\n    Step-by-step check:\n    1. R x [3, 1]^T = [-1, 3]^T.\n    2. M x [-1, 3]^T = [-1, -3]^T (Matches!).\n\n(iii) Reverse order R M:\n    R M = [[0, -1], [1, 0]] x [[1, 0], [0, -1]] = [[0, 1], [1, 0]] (reflection in y = x).\n    (R M) x [3, 1]^T = [1, 3]^T != [-1, -3]^T.\n    Hence order matters (MR != RM).",
+        "key_points": [
+          "R first then M => C = M R = [[0, -1], [-1, 0]].",
+          "Both C(3,1) and step-by-step M(R(3,1)) give (-1, -3).",
+          "Reverse order RM = [[0, 1], [1, 0]] gives (1, 3), proving order matters."
+        ],
+        "game_explanations": {
+          "g1": "[[0, -1], [-1, 0]] maps (x, y) -> (-y, -x), which is reflection in y = -x.",
+          "g2": "[[0, 1], [1, 0]] swaps (3, 1) to (1, 3).",
+          "g3": "False! MR gives (-1, -3) while RM gives (1, 3)."
+        },
+        "voice_script": "Let's see how matrix order changes the answer! Take (3, 1): we rotate 90 degrees anticlockwise first with R, then reflect across the x-axis with M. Write it right-to-left: C equals M times R, which gives [[0, -1], [-1, 0]]. That sends (3, 1) to (-1, -3). Now swap the order to R times M: you get [[0, 1], [1, 0]], which sends (3, 1) to (1, 3) instead! Same two moves, opposite order, totally different corner. Got it? Always double-check your order!",
+        "ssml": "<speak>Let's see how <prosody rate=\"92%\">matrix order</prosody> changes the answer! <break time=\"300ms\"/> Take (3, 1): we rotate 90 degrees anticlockwise first with R, then reflect across the x-axis with M. Write it right-to-left: <prosody rate=\"92%\">C equals M times R</prosody>, which gives [[0, -1], [-1, 0]]. That sends (3, 1) to (-1, -3). <break time=\"300ms\"/> Now swap the order to <prosody rate=\"92%\">R times M</prosody>: you get [[0, 1], [1, 0]], which sends (3, 1) to (1, 3) instead! Same two moves, opposite order, totally different corner. <break time=\"300ms\"/> Got it? Always double-check your order!</speak>",
+        "audio_file": "/audio/cse-ch3-q8/en.mp3"
+      },
+      "hi": {
+        "simple_explanation": "क्योंकि हम पहले rotate (R) और फिर reflect (M) करते हैं, तो combined matrix C = M R होगी (R दाईं तरफ!)। M x R करने से [[0, -1], [-1, 0]] मिलता है, जो (3, 1) को (-1, -3) पर भेजता है। Order पलटकर R M करें तो [[0, 1], [1, 0]] मिलता है, जो (3, 1) को (1, 3) पर भेजता है—बिल्कुल अलग!",
+        "missing_basics": [
+          {
+            "term": "2x2 Matrix Multiplication",
+            "explanation": "Left matrix की row i और right matrix के column j का dot product entry (i, j) देता है।"
+          }
+        ],
+        "real_life_example": "2D graphics में rotation और reflection को मिलाने से एक symmetry operation बनता है (यहाँ MR, line y = -x में reflection है, जबकि RM, line y = +x में reflection है!)।",
+        "funny_example": "पहले 90° घुमाओ फिर vertically flip करो तो (-1, -3) पर पहुँचोगे; पहले flip करो फिर 90° घुमाओ तो (1, 3) पर! वही दो moves, उल्टा order, और graph के बिल्कुल उल्टे कोने!",
+        "exam_answer": "(i) Composite matrix C = M R:\n    M R = [[1, 0], [0, -1]] x [[0, -1], [1, 0]]\n        = [[1(0)+0(1), 1(-1)+0(0)], [0(0)+(-1)(1), 0(-1)+(-1)(0)]]\n        = [[0, -1], [-1, 0]] (y = -x में reflection)\n\n(ii) P = (3, 1) पर C लगाएँ:\n    C x [3, 1]^T = [-1, -3]^T.\n    Step-by-step check:\n    1. R x [3, 1]^T = [-1, 3]^T.\n    2. M x [-1, 3]^T = [-1, -3]^T (Matches!).\n\n(iii) Reverse order R M:\n    R M = [[0, -1], [1, 0]] x [[1, 0], [0, -1]] = [[0, 1], [1, 0]] (y = x में reflection).\n    (R M) x [3, 1]^T = [1, 3]^T != [-1, -3]^T.\n    अतः order मायने रखता है (MR != RM)।",
+        "key_points": [
+          "पहले R फिर M => C = M R = [[0, -1], [-1, 0]]।",
+          "C(3,1) और step-by-step M(R(3,1)) दोनों से (-1, -3) मिलता है।",
+          "Reverse order RM = [[0, 1], [1, 0]] से (1, 3) मिलता है, जो साबित करता है कि order मायने रखता है।"
+        ],
+        "game_explanations": {
+          "g1": "[[0, -1], [-1, 0]] (x, y) को (-y, -x) पर ले जाता है, जो y = -x में reflection है।",
+          "g2": "[[0, 1], [1, 0]] (3, 1) को swap करके (1, 3) बना देता है।",
+          "g3": "गलत! MR से (-1, -3) मिलता है जबकि RM से (1, 3)।"
+        },
+        "voice_script": "देखो, इस सवाल से साफ दिखता है कि matrix order कितना मायने रखता है! (3, 1) को पहले R से 90 degrees anticlockwise घुमाओ, फिर M से x-axis में reflect करो। Right-to-left लिखोगे तो C बनेगा M times R, यानी [[0, -1], [-1, 0]], जो (3, 1) को (-1, -3) पर भेजता है। अब order पलटकर R times M कर दो—मिलेगा [[0, 1], [1, 0]], जो (3, 1) को (1, 3) पर भेजता है! वही दो moves, पर उल्टे order से बिल्कुल अलग जवाब। समझ आया? बहुत अच्छा!",
+        "ssml": "<speak>देखो, इस सवाल से साफ दिखता है कि <prosody rate=\"92%\">matrix order</prosody> कितना मायने रखता है! <break time=\"300ms\"/> (3, 1) को पहले R से 90 degrees anticlockwise घुमाओ, फिर M से x-axis में reflect करो। Right-to-left लिखोगे तो <prosody rate=\"92%\">C बनेगा M times R</prosody>, यानी [[0, -1], [-1, 0]], जो (3, 1) को (-1, -3) पर भेजता है। <break time=\"300ms\"/> अब order पलटकर <prosody rate=\"92%\">R times M</prosody> कर दो—मिलेगा [[0, 1], [1, 0]], जो (3, 1) को (1, 3) पर भेजता है! वही दो moves, पर उल्टे order से बिल्कुल अलग जवाब। <break time=\"300ms\"/> समझ आया? बहुत अच्छा!</speak>",
+        "audio_file": "/audio/cse-ch3-q8/hi.mp3"
+      },
+      "hinglish": {
+        "simple_explanation": "Kyunki hum PEHLE rotate (R) aur PHIR reflect (M) karte hain, combined matrix C = M R hoga (R right pe!). M x R karne pe [[0, -1], [-1, 0]] milta hai, jo (3, 1) ko (-1, -3) bana deta hai. Order flip karke R M karo toh [[0, 1], [1, 0]] milta hai, jo (3, 1) ko (1, 3) pe bhejta hai—ekdum alag!",
+        "missing_basics": [
+          {
+            "term": "2x2 Matrix Multiplication",
+            "explanation": "Left matrix ki row i dot right matrix ka column j entry (i, j) deta hai."
+          }
+        ],
+        "real_life_example": "2D graphics mein rotation aur reflection combine karne se symmetry operation banta hai (yahan MR line y = -x ke across reflection hai, jabki RM line y = +x ke across reflection hai!).",
+        "funny_example": "Pehle 90° rotate karke vertically flip karo toh (-1, -3) pe land karoge; pehle flip karke 90° rotate karo toh (1, 3) pe! Same do moves, ulta order, aur graph ke bilkul opposite corners!",
+        "exam_answer": "(i) Composite matrix C = M R:\n    M R = [[1, 0], [0, -1]] x [[0, -1], [1, 0]]\n        = [[1(0)+0(1), 1(-1)+0(0)], [0(0)+(-1)(1), 0(-1)+(-1)(0)]]\n        = [[0, -1], [-1, 0]] (y = -x mein reflection)\n\n(ii) P = (3, 1) pe C apply karo:\n    C x [3, 1]^T = [-1, -3]^T.\n    Step-by-step check:\n    1. R x [3, 1]^T = [-1, 3]^T.\n    2. M x [-1, 3]^T = [-1, -3]^T (Matches!).\n\n(iii) Reverse order R M:\n    R M = [[0, -1], [1, 0]] x [[1, 0], [0, -1]] = [[0, 1], [1, 0]] (y = x mein reflection).\n    (R M) x [3, 1]^T = [1, 3]^T != [-1, -3]^T.\n    Isliye order matter karta hai (MR != RM).",
+        "key_points": [
+          "R pehle phir M => C = M R = [[0, -1], [-1, 0]].",
+          "C(3,1) aur step-by-step M(R(3,1)) dono (-1, -3) dete hain.",
+          "Reverse order RM = [[0, 1], [1, 0]] (1, 3) deta hai, prove karta hai order matter karta hai."
+        ],
+        "game_explanations": {
+          "g1": "[[0, -1], [-1, 0]] (x, y) -> (-y, -x) map karta hai, jo y = -x mein reflection hai.",
+          "g2": "[[0, 1], [1, 0]] (3, 1) ko swap karke (1, 3) deta hai.",
+          "g3": "False! MR (-1, -3) deta hai jabki RM (1, 3) deta hai."
+        },
+        "voice_script": "Dekho, isse prove hota hai ki matrix order sach mein matter karta hai! (3, 1) ko pehle R se 90 degrees anticlockwise rotate karo, phir M se x-axis pe reflect karo. Right-to-left likhenge: C equals M times R, jo deta hai [[0, -1], [-1, 0]], aur (3, 1) ban jata hai (-1, -3). Ab order swap karke R times M karo—milega [[0, 1], [1, 0]], aur (3, 1) chala jata hai (1, 3) pe! Same moves, ulta order, alag answer. Samajh aaya? Solid!",
+        "ssml": "<speak>Dekho, isse prove hota hai ki <prosody rate=\"92%\">matrix order</prosody> sach mein matter karta hai! <break time=\"300ms\"/> (3, 1) ko pehle R se 90 degrees anticlockwise rotate karo, phir M se x-axis pe reflect karo. Right-to-left likhenge: <prosody rate=\"92%\">C equals M times R</prosody>, jo deta hai [[0, -1], [-1, 0]], aur (3, 1) ban jata hai (-1, -3). <break time=\"300ms\"/> Ab order swap karke <prosody rate=\"92%\">R times M</prosody> karo—milega [[0, 1], [1, 0]], aur (3, 1) chala jata hai (1, 3) pe! Same moves, ulta order, alag answer. <break time=\"300ms\"/> Samajh aaya? Solid!</speak>",
+        "audio_file": "/audio/cse-ch3-q8/hinglish.mp3"
+      }
+    }
   }
 ]
