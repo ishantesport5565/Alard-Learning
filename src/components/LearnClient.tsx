@@ -26,7 +26,9 @@ import { buildChallengeItems } from "@/lib/challenge";
 import { getLevelCharacters } from "@/lib/characters";
 import { LanguageToggle, useLanguage } from "@/lib/language";
 import { getLocalizedTopicContent } from "@/lib/localize";
+import { VoiceGenderToggle } from "@/lib/settings";
 import { slugify } from "@/lib/slug";
+import { useAudioManager } from "@/lib/tts/audioManager";
 import {
   getDefaultProgress,
   getTopicProgress,
@@ -51,8 +53,16 @@ export function LearnClient({
   chapterQuestions = [],
 }: LearnClientProps) {
   const { language } = useLanguage();
+  const { stopAllAudio } = useAudioManager();
   const [progress, setProgress] = useState<StudentProgress>(getDefaultProgress);
   const [stage, setStage] = useState<LevelStage>("learn");
+
+  const handleStageChange = (nextStage: LevelStage) => {
+    if (nextStage !== stage) {
+      stopAllAudio();
+    }
+    setStage(nextStage);
+  };
   const [tutorPrompt, setTutorPrompt] = useState<{
     text: string;
     id: number;
@@ -139,6 +149,7 @@ export function LearnClient({
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
+          <VoiceGenderToggle compact />
           <LanguageToggle compact />
           <SettingsButton compact />
           {topicProg.stars > 0 && (
@@ -239,7 +250,7 @@ export function LearnClient({
               <button
                 key={cat.id}
                 type="button"
-                onClick={() => setStage(cat.id)}
+                onClick={() => handleStageChange(cat.id)}
                 className={`flex flex-col items-start gap-2 rounded-2xl border p-3.5 text-left transition focus-visible:outline-2 focus-visible:outline-plot ${
                   active
                     ? "border-plot bg-card ring-2 ring-plot/30"
@@ -331,8 +342,9 @@ export function LearnClient({
 
           {stage === "learn" && (
             <div className="space-y-4">
-              {/* In-app Video Player shown before written explanation */}
+              {/* In-app Sketch-Story Video Player synced with centralized TTS */}
               <TopicVideoPlayer
+                question={question}
                 questionId={question.id}
                 videoFile={question.video_file}
                 videoTitle={question.video_title}
@@ -353,6 +365,14 @@ export function LearnClient({
                 <p className="mt-1.5 whitespace-pre-wrap text-base font-semibold text-white">
                   {question.question}
                 </p>
+                <div className="mt-2.5">
+                  <ListenExplanationButton
+                    text={question.question}
+                    language={language}
+                    compact
+                    hideTextBody
+                  />
+                </div>
               </section>
 
               <section className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
@@ -362,6 +382,7 @@ export function LearnClient({
                 </h2>
                 <ListenExplanationButton
                   text={localized.simple_explanation}
+                  spokenText={localized.voice_script}
                   audioFile={localized.audio_file}
                   sentenceTimings={localized.sentence_timings}
                   language={language}
@@ -393,20 +414,36 @@ export function LearnClient({
 
               <div className="grid gap-3">
                 <section className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4">
-                  <h2 className="flex items-center gap-2 text-sm font-bold text-emerald-300">
-                    <Lightbulb className="h-4 w-4" />
-                    Real-Life Example
-                  </h2>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="flex items-center gap-2 text-sm font-bold text-emerald-300">
+                      <Lightbulb className="h-4 w-4" />
+                      Real-Life Example
+                    </h2>
+                    <ListenExplanationButton
+                      text={localized.real_life_example}
+                      language={language}
+                      compact
+                      hideTextBody
+                    />
+                  </div>
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-200">
                     {localized.real_life_example}
                   </p>
                 </section>
 
                 <section className="rounded-2xl border border-pink-500/20 bg-pink-500/5 p-4">
-                  <h2 className="flex items-center gap-2 text-sm font-bold text-pink-300">
-                    <Laugh className="h-4 w-4" />
-                    Funny Analogy
-                  </h2>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="flex items-center gap-2 text-sm font-bold text-pink-300">
+                      <Laugh className="h-4 w-4" />
+                      Funny Analogy
+                    </h2>
+                    <ListenExplanationButton
+                      text={localized.funny_example}
+                      language={language}
+                      compact
+                      hideTextBody
+                    />
+                  </div>
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-200">
                     {localized.funny_example}
                   </p>

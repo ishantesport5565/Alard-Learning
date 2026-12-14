@@ -17,6 +17,7 @@ import { FightIntroCard } from "@/components/characters/FightIntroCard";
 import { AnimePortrait } from "@/components/characters/AnimePortrait";
 import { CategoryEmblem } from "@/components/illustrations/CategoryEmblems";
 import { StudyIllustration } from "@/components/illustrations/StudyIllustrations";
+import { ListenExplanationButton } from "@/components/ListenExplanationButton";
 import type {
   CharacterDefinition,
   CharacterExpression,
@@ -24,6 +25,7 @@ import type {
 import { useLanguage } from "@/lib/language";
 import { useSettings } from "@/lib/settings";
 import { computeStarsFromAccuracy } from "@/lib/storage";
+import { useAudioManager } from "@/lib/tts/audioManager";
 import type { GameQuestionItem, MatchGameItem } from "@/types/question";
 
 export interface GameArenaItem {
@@ -207,6 +209,7 @@ export function GameArena({
 }: GameArenaProps) {
   const { language } = useLanguage();
   const { settings } = useSettings();
+  const { stopAllAudio } = useAudioManager();
   const isTimed = mode === "challenge" || mode === "boss";
   const isBoss = mode === "boss";
 
@@ -322,6 +325,7 @@ export function GameArena({
   };
 
   const handleNext = () => {
+    stopAllAudio();
     const outOfHearts = isBoss && playerHearts <= 0;
     if (!outOfHearts && currentIdx + 1 < items.length) {
       setCurrentIdx((idx) => idx + 1);
@@ -551,9 +555,17 @@ export function GameArena({
         />
       </div>
 
-      <h3 className="text-base font-bold leading-snug text-white">
-        {gq.prompt}
-      </h3>
+      <div className="space-y-2">
+        <h3 className="text-base font-bold leading-snug text-white">
+          {gq.prompt}
+        </h3>
+        <ListenExplanationButton
+          text={gq.prompt}
+          language={language}
+          compact
+          hideTextBody
+        />
+      </div>
 
       {gq.type === "mcq" && (
         <div className="grid gap-2.5">
@@ -698,6 +710,12 @@ export function GameArena({
           <p className="text-xs leading-relaxed text-slate-200">
             {gq.explanation}
           </p>
+          <ListenExplanationButton
+            text={gq.explanation}
+            language={language}
+            compact
+            hideTextBody
+          />
 
           {!answeredState.correct && gq.type === "fill_blank" && (
             <p className="text-xs font-semibold text-cyan-300">

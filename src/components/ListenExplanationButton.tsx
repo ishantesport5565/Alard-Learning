@@ -1,17 +1,27 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Pause, Play, Volume2 } from "lucide-react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { Loader2, Pause, Play, Volume2 } from "lucide-react";
 import { resolveMediaUrl } from "@/lib/localize";
+import { useSettings } from "@/lib/settings";
+import { useAudioManager } from "@/lib/tts/audioManager";
+import {
+  getVoiceProfile,
+  prepareSpeechText,
+  type SentenceBoundary,
+} from "@/lib/tts/voiceConfig";
 import type { LanguageCode, SentenceTiming } from "@/types/question";
 
 interface ListenExplanationButtonProps {
   text: string;
+  spokenText?: string;
   audioFile?: string;
   sentenceTimings?: SentenceTiming[];
   language: LanguageCode;
   voiceLabel?: string;
   preserveNewlines?: boolean;
+  compact?: boolean;
+  hideTextBody?: boolean;
 }
 
 const SPEEDS = [0.75, 1, 1.25] as const;
@@ -24,23 +34,39 @@ export function splitIntoSentences(text: string): string[] {
 
 export function ListenExplanationButton({
   text,
+  spokenText,
   audioFile,
   sentenceTimings,
   language,
-  voiceLabel = "Om",
+  voiceLabel,
   preserveNewlines = false,
+  compact = false,
+  hideTextBody = false,
 }: ListenExplanationButtonProps) {
+  const ownerId = useId();
+  const { settings } = useSettings();
+  const { claimPlayback, releasePlayback, synthesizeTts } = useAudioManager();
   const audioRef = useRef<HTMLAudioElement | null>(null);
+
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [speedIndex, setSpeedIndex] = useState(1);
   const [activeSentenceIndex, setActiveSentenceIndex] = useState<number | null>(
     null
   );
+  const [dynamicSrc, setDynamicSrc] = useState<string>("");
+  const [dynamicBounds, setDynamicBounds] = useState<SentenceBoundary[]>([]);
+  const [statusLabel, setStatusLabel] = useState<string>("");
 
+  const profile = useMemo(
+    () => getVoiceProfile(language, settings.voiceGender),
+    [language, settings.voiceGender]
+  );
+  const displayVoice = voiceLabel || profile.tutorRoleLabel;
   const sentences = useMemo(() => splitIntoSentences(text), [text]);
-  const resolvedAudio = resolveMediaUrl(audioFile);
+  const fallbackStaticAudio = resolveMediaUrl(audioFile);
 
-  const stopPlayback = () => {
+  const stopPlayback = useCallback(() => {
     if (audioRef.current) {
       audioRef.current.pause();
     }
@@ -49,54 +75,62 @@ export function ListenExplanationButton({
     }
     setIsPlaying(false);
     setActiveSentenceIndex(null);
-  };
+    releasePlayback(ownerId);
+  }, [ownerId, releasePlayback]);
 
   useEffect(() => {
     stopPlayback();
+    setDynamicSrc("");
+    setDynamicBounds([]);
+    setStatusLabel("");
     return () => stopPlayback();
-  }, [language, text, resolvedAudio]);
+  }, [language, settings.voiceGender, text, spokenText, stopPlayback]);
 
-  const speakWithBrowserFallback = (speed: number) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-      return;
-    }
-    window.speechSynthesis.cancel();
-    let idx = 0;
-
-    const speakNext = () => {
-      if (idx >= sentences.length) {
-        setIsPlaying(false);
-        setActiveSentenceIndex(null);
+  const speakWithBrowserFallback = useCallback(
+    (speed: number) => {
+      if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+        stopPlayback();
         return;
       }
-      setActiveSentenceIndex(idx);
-      const utter = new SpeechSynthesisUtterance(sentences[idx]);
-      utter.lang = language === "en" ? "en-IN" : "hi-IN";
-      utter.rate = speed;
-      utter.onend = () => {
-        idx += 1;
-        speakNext();
-      };
-      utter.onerror = () => {
-        setIsPlaying(false);
-        setActiveSentenceIndex(null);
-      };
-      window.speechSynthesis.speak(utter);
-    };
+      window.speechSynthesis.cancel();
+      let idx = 0;
 
-    setIsPlaying(true);
-    speakNext();
-  };
+      const speakNext = () => {
+        if (idx >= sentences.length) {
+          stopPlayback();
+          return;
+        }
+        setActiveSentenceIndex(idx);
+        const utter = new SpeechSynthesisUtterance(
+          prepareSpeechText(sentences[idx], language)
+        );
+        utter.lang = profile.langTag;
+        utter.rate = speed;
+        utter.onend = () => {
+          idx += 1;
+          speakNext();
+        };
+        utter.onerror = () => stopPlayback();
+        window.speechSynthesis.speak(utter);
+      };
 
-  const handleToggle = () => {
-    const speed = SPEEDS[speedIndex];
-    if (isPlaying) {
-      stopPlayback();
+      setStatusLabel("Device voice");
+      setIsPlaying(true);
+      speakNext();
+    },
+    [sentences, language, profile.langTag, stopPlayback]
+  );
+
+  const playUrl = (url: string, speed: number, fallbackAllowed: boolean) => {
+    const audio = audioRef.current;
+    if (!audio) {
+      if (fallbackAllowed) speakWithBrowserFallback(speed);
       return;
     }
-
-    if (resolvedAudio && audioRef.current) {
-      const audio = audioRef.current;
+    if (audio.src !== url) {
+      audio.src = url;
+    }
+    const startPlay = () => {
       audio.playbackRate = speed;
       if (audio.readyState > 0 && audio.currentTime > 0) {
         audio.currentTime = 0;
@@ -104,11 +138,58 @@ export function ListenExplanationButton({
       void audio.play().catch((err: unknown) => {
         const name = err instanceof DOMException ? err.name : "";
         if (name !== "AbortError") {
-          speakWithBrowserFallback(speed);
+          if (fallbackAllowed) {
+            speakWithBrowserFallback(speed);
+          } else {
+            stopPlayback();
+          }
         }
       });
-      setIsPlaying(true);
-      setActiveSentenceIndex(0);
+    };
+
+    if (audio.readyState >= 1) {
+      startPlay();
+    } else {
+      audio.onloadedmetadata = () => startPlay();
+    }
+    setIsPlaying(true);
+    setActiveSentenceIndex(0);
+  };
+
+  const handleToggle = async () => {
+    if (isLoading) return;
+    if (isPlaying) {
+      stopPlayback();
+      return;
+    }
+
+    const speed = SPEEDS[speedIndex];
+    claimPlayback(ownerId, stopPlayback);
+
+    if (dynamicSrc) {
+      playUrl(dynamicSrc, speed, true);
+      return;
+    }
+
+    setIsLoading(true);
+    const track = await synthesizeTts({
+      text: (spokenText || text).trim(),
+      language,
+      gender: settings.voiceGender,
+    });
+    setIsLoading(false);
+
+    if (track) {
+      setDynamicSrc(track.audioUrl);
+      setDynamicBounds(track.sentenceBoundaries);
+      setStatusLabel(track.voiceLabel);
+      playUrl(track.audioUrl, speed, true);
+      return;
+    }
+
+    if (fallbackStaticAudio) {
+      setStatusLabel("Offline audio");
+      playUrl(fallbackStaticAudio, speed, true);
       return;
     }
 
@@ -126,6 +207,21 @@ export function ListenExplanationButton({
   const handleTimeUpdate = () => {
     const audio = audioRef.current;
     if (!audio || sentences.length === 0) return;
+
+    const currentMs = audio.currentTime * 1000;
+    if (dynamicBounds.length > 0) {
+      const boundIdx = dynamicBounds.findIndex(
+        (b) => currentMs >= b.offsetMs - 50 && currentMs <= b.offsetMs + b.durationMs + 200
+      );
+      if (boundIdx !== -1) {
+        const mapped = Math.min(
+          sentences.length - 1,
+          Math.floor((boundIdx / dynamicBounds.length) * sentences.length)
+        );
+        setActiveSentenceIndex(mapped);
+        return;
+      }
+    }
 
     if (sentenceTimings && sentenceTimings.length > 0) {
       const t = audio.currentTime;
@@ -148,81 +244,92 @@ export function ListenExplanationButton({
   };
 
   return (
-    <div className="space-y-3">
-      {resolvedAudio && (
-        <audio
-          ref={audioRef}
-          src={resolvedAudio}
-          preload="metadata"
-          onTimeUpdate={handleTimeUpdate}
-          onEnded={() => {
-            setIsPlaying(false);
-            setActiveSentenceIndex(null);
-          }}
-        />
-      )}
+    <div className={compact ? "space-y-2" : "space-y-3"}>
+      <audio
+        ref={audioRef}
+        preload="metadata"
+        onTimeUpdate={handleTimeUpdate}
+        onEnded={stopPlayback}
+        className="hidden"
+      />
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
-            onClick={handleToggle}
-            className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl px-3.5 text-xs font-bold transition ${
+            onClick={() => void handleToggle()}
+            disabled={isLoading}
+            className={`inline-flex items-center gap-1.5 rounded-xl font-bold transition ${
+              compact ? "min-h-[34px] px-2.5 text-[11px]" : "min-h-[40px] px-3.5 text-xs"
+            } ${
               isPlaying
-                ? "bg-amber-500 text-slate-950"
-                : "bg-indigo-500/20 text-indigo-200 ring-1 ring-indigo-500/40 hover:bg-indigo-500/30"
+                ? "bg-amber text-slate-950"
+                : "bg-plot/15 text-plot ring-1 ring-plot/40 hover:bg-plot/25"
             }`}
           >
-            {isPlaying ? (
+            {isLoading ? (
               <>
-                <Pause className="h-4 w-4" />
-                <span>Pause {voiceLabel}</span>
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <span>Loading...</span>
+              </>
+            ) : isPlaying ? (
+              <>
+                <Pause className="h-3.5 w-3.5" />
+                <span>Pause</span>
               </>
             ) : (
               <>
-                <Volume2 className="h-4 w-4" />
-                <span>Listen ({voiceLabel})</span>
+                <Volume2 className="h-3.5 w-3.5" />
+                <span>
+                  {compact ? `Listen (${profile.displayName})` : `Listen (${displayVoice})`}
+                </span>
               </>
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={cycleSpeed}
-            aria-label="Playback speed"
-            className="min-h-[40px] rounded-xl border border-slate-700 bg-slate-900 px-3 text-xs font-bold text-slate-200 hover:border-slate-500"
-          >
-            {SPEEDS[speedIndex]}x
-          </button>
+          {!compact && (
+            <button
+              type="button"
+              onClick={cycleSpeed}
+              aria-label="Playback speed"
+              className="min-h-[40px] rounded-xl border border-line bg-well px-3 text-xs font-bold text-ink hover:border-plot/50"
+            >
+              {SPEEDS[speedIndex]}x
+            </button>
+          )}
         </div>
 
-        <span className="text-[11px] text-slate-400">
-          {resolvedAudio ? "Studio voice ready" : "Device voice"}
-        </span>
+        {!compact && (
+          <span className="text-[11px] text-mid">
+            {statusLabel || profile.displayName}
+          </span>
+        )}
       </div>
 
-      <div
-        className={`text-sm leading-relaxed text-slate-200 ${
-          preserveNewlines ? "whitespace-pre-wrap" : ""
-        }`}
-      >
-        {sentences.map((sentence, idx) => {
-          const highlighted = isPlaying && activeSentenceIndex === idx;
-          return (
-            <span
-              key={idx}
-              className={`transition-colors duration-200 ${
-                highlighted
-                  ? "rounded bg-indigo-500/30 px-1 py-0.5 text-white ring-1 ring-indigo-400/50"
-                  : ""
-              }`}
-            >
-              {sentence}
-              {preserveNewlines ? "\n" : " "}
-            </span>
-          );
-        })}
-      </div>
+      {!hideTextBody && (
+        <div
+          className={`text-sm leading-relaxed text-ink ${
+            preserveNewlines ? "whitespace-pre-wrap" : ""
+          }`}
+        >
+          {sentences.map((sentence, idx) => {
+            const highlighted = isPlaying && activeSentenceIndex === idx;
+            return (
+              <span
+                key={idx}
+                className={`transition-colors duration-200 ${
+                  highlighted
+                    ? "rounded bg-plot/25 px-1 py-0.5 text-ink ring-1 ring-plot/50"
+                    : ""
+                }`}
+              >
+                {sentence}
+                {preserveNewlines ? "\n" : " "}
+              </span>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

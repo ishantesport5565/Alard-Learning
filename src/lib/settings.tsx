@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import type { VoiceGender } from "@/lib/tts/voiceConfig";
 
 export type ThemeMode = "light" | "dark";
 
@@ -15,6 +16,7 @@ export interface AppSettings {
   theme: ThemeMode;
   characterReactions: boolean;
   soundEffects: boolean;
+  voiceGender: VoiceGender;
 }
 
 const SETTINGS_KEY = "alard_learning_settings_v1";
@@ -23,6 +25,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   theme: "dark",
   characterReactions: true,
   soundEffects: false,
+  voiceGender: "male",
 };
 
 interface SettingsContextValue {
@@ -31,6 +34,7 @@ interface SettingsContextValue {
   toggleTheme: () => void;
   setCharacterReactions: (enabled: boolean) => void;
   setSoundEffects: (enabled: boolean) => void;
+  setVoiceGender: (gender: VoiceGender) => void;
 }
 
 const SettingsContext = createContext<SettingsContextValue>({
@@ -39,6 +43,7 @@ const SettingsContext = createContext<SettingsContextValue>({
   toggleTheme: () => undefined,
   setCharacterReactions: () => undefined,
   setSoundEffects: () => undefined,
+  setVoiceGender: () => undefined,
 });
 
 function applyTheme(theme: ThemeMode) {
@@ -64,6 +69,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
           theme: parsed.theme === "light" ? "light" : "dark",
           characterReactions: parsed.characterReactions !== false,
           soundEffects: parsed.soundEffects === true,
+          voiceGender: parsed.voiceGender === "female" ? "female" : "male",
         };
         setSettings(next);
         applyTheme(next.theme);
@@ -110,6 +116,11 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     [settings, persist]
   );
 
+  const setVoiceGender = useCallback(
+    (voiceGender: VoiceGender) => persist({ ...settings, voiceGender }),
+    [settings, persist]
+  );
+
   return (
     <SettingsContext.Provider
       value={{
@@ -118,6 +129,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         toggleTheme,
         setCharacterReactions,
         setSoundEffects,
+        setVoiceGender,
       }}
     >
       {children}
@@ -127,4 +139,48 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
 export function useSettings() {
   return useContext(SettingsContext);
+}
+
+export function VoiceGenderToggle({ compact = false }: { compact?: boolean }) {
+  const { settings, setVoiceGender } = useSettings();
+
+  return (
+    <div
+      role="group"
+      aria-label="Tutor voice selection"
+      className="inline-flex items-center rounded-xl border border-line bg-well p-0.5"
+    >
+      {(["male", "female"] as const).map((gender) => {
+        const active = settings.voiceGender === gender;
+        const label =
+          gender === "male"
+            ? compact
+              ? "M"
+              : "Male"
+            : compact
+              ? "F"
+              : "Female";
+        return (
+          <button
+            key={gender}
+            type="button"
+            onClick={() => setVoiceGender(gender)}
+            title={
+              gender === "male"
+                ? "Male voice (Brian Multilingual / Madhur)"
+                : "Female voice (Neerja / Swara)"
+            }
+            aria-pressed={active}
+            className={`min-h-[30px] rounded-lg px-2 text-[11px] font-bold transition ${
+              active
+                ? "bg-plot text-white shadow-sm"
+                : "text-mid hover:text-ink"
+            }`}
+          >
+            {label}
+          </button>
+        );
+      })}
+    </div>
+  );
 }

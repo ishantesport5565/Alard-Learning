@@ -3,6 +3,10 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { BookOpen, ChevronDown, ChevronUp, Search } from "lucide-react";
+import { ListenExplanationButton } from "@/components/ListenExplanationButton";
+import { LanguageToggle, useLanguage } from "@/lib/language";
+import { getLocalizedTopicContent } from "@/lib/localize";
+import { VoiceGenderToggle } from "@/lib/settings";
 import type { QuestionItem } from "@/types/question";
 
 interface RevisionClientProps {
@@ -11,6 +15,7 @@ interface RevisionClientProps {
 }
 
 export function RevisionClient({ subjects, questions }: RevisionClientProps) {
+  const { language } = useLanguage();
   const [selectedSubject, setSelectedSubject] = useState<string>("All");
   const [query, setQuery] = useState("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -33,14 +38,20 @@ export function RevisionClient({ subjects, questions }: RevisionClientProps) {
 
   return (
     <div className="space-y-5">
-      <header>
-        <p className="text-xs font-semibold text-cyan-300 uppercase">
-          Quick Cram Mode
-        </p>
-        <h1 className="text-2xl font-extrabold text-white">Revision Mode</h1>
-        <p className="mt-1 text-sm text-slate-400">
-          Key points and structured exam answers at a glance.
-        </p>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="text-xs font-semibold text-cyan-300 uppercase">
+            Quick Cram Mode
+          </p>
+          <h1 className="text-2xl font-extrabold text-white">Revision Mode</h1>
+          <p className="mt-1 text-sm text-slate-400">
+            Key points and structured exam answers at a glance.
+          </p>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <VoiceGenderToggle compact />
+          <LanguageToggle compact />
+        </div>
       </header>
 
       <div className="relative">
@@ -82,6 +93,7 @@ export function RevisionClient({ subjects, questions }: RevisionClientProps) {
         <div className="space-y-3">
           {filtered.map((q) => {
             const isOpen = expandedId === q.id;
+            const localized = getLocalizedTopicContent(q, language);
             return (
               <article
                 key={q.id}
@@ -105,7 +117,7 @@ export function RevisionClient({ subjects, questions }: RevisionClientProps) {
                 </div>
 
                 <ul className="list-disc space-y-1 pl-5 text-sm text-slate-300">
-                  {q.key_points.map((pt, idx) => (
+                  {localized.key_points.map((pt, idx) => (
                     <li key={idx}>{pt}</li>
                   ))}
                 </ul>
@@ -129,8 +141,13 @@ export function RevisionClient({ subjects, questions }: RevisionClientProps) {
                 </button>
 
                 {isOpen && (
-                  <div className="whitespace-pre-wrap rounded-xl border border-slate-800 bg-slate-950 p-3 text-xs leading-relaxed text-slate-200">
-                    {q.exam_answer}
+                  <div className="space-y-3 rounded-xl border border-slate-800 bg-slate-950 p-3 text-xs leading-relaxed text-slate-200">
+                    <ListenExplanationButton
+                      text={localized.exam_answer}
+                      language={language}
+                      compact
+                      preserveNewlines
+                    />
                   </div>
                 )}
               </article>

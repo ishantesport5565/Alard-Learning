@@ -3,9 +3,14 @@ Pre-generate natural neural TTS audio (MP3) for Alard-Learning topics
 in English (en), Hindi (hi), and Hinglish (hinglish).
 
 Default provider: edge-tts ($0 free, no API key required):
-  - en:       en-IN-PrabhatNeural (warm Indian English tutor voice - Aarav)
-  - hi:       hi-IN-MadhurNeural  (warm, clear Hindi tutor voice - Aarav)
-  - hinglish: hi-IN-MadhurNeural  (natural Hindi + English term flow - Aarav)
+  Male voices (default):
+    - en:       en-US-BrianMultilingualNeural (warm conversational tutor)
+    - hi:       hi-IN-MadhurNeural (+4% rate, -3Hz pitch)
+    - hinglish: hi-IN-MadhurNeural (+3% rate, -2Hz pitch)
+  Female voices (--gender female):
+    - en:       en-IN-NeerjaExpressiveNeural
+    - hi:       hi-IN-SwaraNeural
+    - hinglish: hi-IN-SwaraNeural
 
 Optional paid/free-tier upgrade:
   Set TTS_PROVIDER=gcloud and GOOGLE_TTS_API_KEY in .env to use
@@ -36,9 +41,16 @@ SUBJECTS_DIR = ROOT / "data" / "subjects"
 AUDIO_DIR = ROOT / "public" / "audio"
 
 EDGE_VOICES = {
-    "en": "en-IN-NeerjaExpressiveNeural",
-    "hi": "hi-IN-SwaraNeural",
-    "hinglish": "hi-IN-SwaraNeural",
+    "male": {
+        "en": ("en-US-BrianMultilingualNeural", "+0%", "+0Hz"),
+        "hi": ("hi-IN-MadhurNeural", "+4%", "-3Hz"),
+        "hinglish": ("hi-IN-MadhurNeural", "+3%", "-2Hz"),
+    },
+    "female": {
+        "en": ("en-IN-NeerjaExpressiveNeural", "+0%", "+0Hz"),
+        "hi": ("hi-IN-SwaraNeural", "+0%", "+0Hz"),
+        "hinglish": ("hi-IN-SwaraNeural", "+0%", "+0Hz"),
+    },
 }
 
 
@@ -79,7 +91,13 @@ def get_mp3_duration(ffmpeg_exe: str, path: Path) -> float:
     return int(hours) * 3600 + int(mins) * 60 + float(secs)
 
 
-async def synth_edge(text: str, voice: str, out_mp3: Path, retries: int = 3) -> None:
+async def synth_edge(
+    text: str,
+    voice_cfg: tuple[str, str, str],
+    out_mp3: Path,
+    retries: int = 3,
+) -> None:
+    voice, rate, pitch = voice_cfg
     clean = re.sub(r"<[^>]+>", " ", text)
     clean = re.sub(r"\s+", " ", clean).strip()
     if not clean:
@@ -87,7 +105,7 @@ async def synth_edge(text: str, voice: str, out_mp3: Path, retries: int = 3) -> 
     last_err = None
     for attempt in range(1, retries + 1):
         try:
-            communicate = edge_tts.Communicate(clean, voice, rate="-4%")
+            communicate = edge_tts.Communicate(clean, voice, rate=rate, pitch=pitch)
             await communicate.save(str(out_mp3))
             if out_mp3.exists() and out_mp3.stat().st_size > 500:
                 return
@@ -192,7 +210,7 @@ async def generate_for_language(
                 if provider == "gcloud":
                     synth_gcloud(spoken, lang, seg)
                 else:
-                    await synth_edge(spoken, EDGE_VOICES[lang], seg)
+                    await synth_edge(spoken, EDGE_VOICES["male"][lang], seg)
 
                 seg_dur = get_mp3_duration(ffmpeg_exe, seg)
                 if seg_dur <= 0.1:
@@ -254,7 +272,7 @@ async def generate_for_language(
             if provider == "gcloud":
                 synth_gcloud(spoken, lang, seg_file)
             else:
-                await synth_edge(spoken, EDGE_VOICES[lang], seg_file)
+                await synth_edge(spoken, EDGE_VOICES["male"][lang], seg_file)
 
             dur = get_mp3_duration(ffmpeg_exe, seg_file)
             if dur <= 0.1:

@@ -13,7 +13,11 @@ import {
   VolumeX,
   X,
 } from "lucide-react";
+import { ListenExplanationButton } from "@/components/ListenExplanationButton";
 import { LanguageToggle, useLanguage } from "@/lib/language";
+import { useSettings, VoiceGenderToggle } from "@/lib/settings";
+import { useAudioManager } from "@/lib/tts/audioManager";
+import { getVoiceProfile, prepareSpeechText } from "@/lib/tts/voiceConfig";
 import type { LanguageCode, LevelStage, QuestionItem } from "@/types/question";
 import type { TeacherChatMessage } from "@/lib/ai/types";
 
@@ -37,13 +41,13 @@ function getGreeting(topic: string, lang: LanguageCode): string {
   return `Hey! I'm Om. Stuck anywhere on "${topic}" or want a quick hint? Ask me anything!`;
 }
 
-function speakBrowser(text: string, lang: LanguageCode) {
+function speakBrowser(text: string, langTag: string, language: LanguageCode) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
-  const clean = text.replace(/[*_`#]/g, "");
+  const clean = prepareSpeechText(text, language);
   const utter = new SpeechSynthesisUtterance(clean);
-  utter.lang = lang === "en" ? "en-IN" : "hi-IN";
-  utter.rate = 0.98;
+  utter.lang = langTag;
+  utter.rate = 1;
   window.speechSynthesis.speak(utter);
 }
 
@@ -54,6 +58,10 @@ export function TeacherDrawer({
   externalPrompt = null,
 }: TeacherDrawerProps) {
   const { language } = useLanguage();
+  const { settings } = useSettings();
+  const { claimPlayback, releasePlayback, synthesizeTts } = useAudioManager();
+  const chatOwnerId = `teacher-chat-${question.id}`;
+  const voiceProfile = getVoiceProfile(language, settings.voiceGender);
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<TeacherChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -84,28 +92,35 @@ export function TeacherDrawer({
     setSuggestPrereq(false);
   }, [question.id, question.topic, language]);
 
+  const stopChatAudio = () => {
+    if (replyAudioRef.current) {
+      replyAudioRef.current.pause();
+    }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    releasePlayback(chatOwnerId);
+  };
+
+  useEffect(() => {
+    stopChatAudio();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settings.voiceGender, language]);
+
   const speakText = async (text: string) => {
     if (!speakReplies) return;
-    try {
-      const res = await fetch("/api/tts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, language }),
-      });
-      const data = (await res.json()) as {
-        audioBase64?: string;
-        mimeType?: string;
-        fallback?: string;
-      };
-      if (data.audioBase64 && replyAudioRef.current) {
-        replyAudioRef.current.src = `data:${data.mimeType || "audio/mp3"};base64,${data.audioBase64}`;
-        await replyAudioRef.current.play();
-        return;
-      }
-    } catch {
-      // Fall through to browser speech
+    claimPlayback(chatOwnerId, stopChatAudio);
+    const track = await synthesizeTts({
+      text,
+      language,
+      gender: settings.voiceGender,
+    });
+    if (track && replyAudioRef.current) {
+      replyAudioRef.current.src = track.audioUrl;
+      await replyAudioRef.current.play().catch(() => undefined);
+      return;
     }
-    speakBrowser(text, language);
+    speakBrowser(text, voiceProfile.langTag, language);
   };
 
   const toggleMic = () => {
@@ -277,12 +292,13 @@ export function TeacherDrawer({
             </div>
 
             <div className="flex items-center gap-1.5">
+              <VoiceGenderToggle compact />
               <LanguageToggle compact />
               <button
                 type="button"
                 onClick={() => {
-                  if (speakReplies && typeof window !== "undefined" && "speechSynthesis" in window) {
-                    window.speechSynthesis.cancel();
+                  if (speakReplies) {
+                    stopChatAudio();
                   }
                   setSpeakReplies((v) => !v);
                 }}
@@ -328,7 +344,17 @@ export function TeacherDrawer({
                       : "border border-slate-800 bg-slate-900 text-slate-100"
                   }`}
                 >
-                  {msg.content}
+                  <div>{msg.content}</div>
+                  {msg.role === "assistant" && (
+                    <div className="mt-2 border-t border-slate-800/80 pt-2">
+                      <ListenExplanationButton
+                        text={msg.content}
+                        language={language}
+                        compact
+                        hideTextBody
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

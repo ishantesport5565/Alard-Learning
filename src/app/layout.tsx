@@ -4,6 +4,7 @@ import { OfflineBanner } from "@/components/OfflineBanner";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 import { LanguageProvider } from "@/lib/language";
 import { SettingsProvider } from "@/lib/settings";
+import { AudioManagerProvider } from "@/lib/tts/audioManager";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -47,12 +48,14 @@ export default function RootLayout({
       <body className="min-h-screen bg-paper text-ink antialiased">
         <SettingsProvider>
           <LanguageProvider>
-            <ServiceWorkerRegistrar />
-            <main className="mx-auto min-h-screen max-w-6xl px-4 pt-5 pb-24">
-              <OfflineBanner />
-              {children}
-            </main>
-            <MobileNav />
+            <AudioManagerProvider>
+              <ServiceWorkerRegistrar />
+              <main className="mx-auto min-h-screen max-w-6xl px-4 pt-5 pb-24">
+                <OfflineBanner />
+                {children}
+              </main>
+              <MobileNav />
+            </AudioManagerProvider>
           </LanguageProvider>
         </SettingsProvider>
       </body>

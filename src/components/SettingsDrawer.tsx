@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Moon, Settings, Sparkles, Sun, Volume2, VolumeX, X } from "lucide-react";
+import { Moon, Settings, Sparkles, Sun, UserCheck, Volume2, VolumeX, X } from "lucide-react";
 import { LanguageToggle, useLanguage } from "@/lib/language";
-import { useSettings } from "@/lib/settings";
+import { useSettings, VoiceGenderToggle } from "@/lib/settings";
 
 export function SettingsButton({ compact = false }: { compact?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -24,6 +24,12 @@ export function SettingsButton({ compact = false }: { compact?: boolean }) {
         : language === "hinglish"
           ? "Bhasha (Language)"
           : "Language",
+    voice:
+      language === "hi"
+        ? "टीचर की आवाज़"
+        : language === "hinglish"
+          ? "Teacher Voice"
+          : "Tutor Voice",
     theme:
       language === "hi"
         ? "थीम (Theme)"
@@ -86,6 +92,14 @@ export function SettingsButton({ compact = false }: { compact?: boolean }) {
               <div className="flex items-center justify-between gap-3">
                 <span className="text-sm font-medium">{labels.lang}</span>
                 <LanguageToggle />
+              </div>
+
+              <div className="flex items-center justify-between gap-3">
+                <span className="flex items-center gap-2 text-sm font-medium">
+                  <UserCheck className="h-4 w-4 text-plot" />
+                  {labels.voice}
+                </span>
+                <VoiceGenderToggle />
               </div>
 
               <div className="flex items-center justify-between gap-3">
