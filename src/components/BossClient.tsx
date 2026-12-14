@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Crown, Lock, Star, Swords } from "lucide-react";
-import { GameArena, type GameArenaItem } from "@/components/GameArena";
+import { GameArena } from "@/components/GameArena";
 import { TeacherDrawer } from "@/components/TeacherDrawer";
+import { buildChapterBossItems } from "@/lib/challenge";
+import { useLanguage } from "@/lib/language";
 import type { ChapterGroup, SubjectGroup } from "@/lib/questions";
 import {
   getDefaultProgress,
@@ -21,6 +23,7 @@ interface BossClientProps {
 }
 
 export function BossClient({ subject, chapter }: BossClientProps) {
+  const { language } = useLanguage();
   const [progress, setProgress] = useState<StudentProgress>(getDefaultProgress);
   const [tutorPrompt, setTutorPrompt] = useState<{
     text: string;
@@ -46,29 +49,11 @@ export function BossClient({ subject, chapter }: BossClientProps) {
   );
   const isUnlocked = completedCount >= requiredCount;
 
-  // Build mixed Boss battle deck from all topics across the chapter (max 10 items)
-  const bossItems: GameArenaItem[] = useMemo(() => {
-    const picked: GameArenaItem[] = [];
-    let round = 0;
-    while (picked.length < 10 && round < 4) {
-      let addedInRound = false;
-      for (const q of chapter.questions) {
-        if (picked.length >= 10) break;
-        const gq = q.game_questions[round];
-        if (gq) {
-          picked.push({
-            topicId: q.id,
-            topicTitle: `${q.section} · ${q.topic}`,
-            item: gq,
-          });
-          addedInRound = true;
-        }
-      }
-      if (!addedInRound) break;
-      round++;
-    }
-    return picked;
-  }, [chapter.questions]);
+  // Build escalated Chapter Boss deck (synthesis + exam MCQs + hardest chapter items)
+  const bossItems = useMemo(
+    () => buildChapterBossItems(chapter.questions, language),
+    [chapter.questions, language]
+  );
 
   const anchorQuestion = chapter.questions[0];
 
@@ -156,7 +141,7 @@ export function BossClient({ subject, chapter }: BossClientProps) {
           mode="boss"
           title={`${chapter.chapter} Boss`}
           items={bossItems}
-          secondsPerQuestion={30}
+          secondsPerQuestion={15}
           previousBest={bossBest.bestScore}
           onMistake={(tid) => setProgress(recordMistake(tid))}
           onComplete={({ scorePct, stars, xpEarned }) => {

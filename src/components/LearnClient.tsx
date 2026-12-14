@@ -22,7 +22,10 @@ import { TeacherDrawer } from "@/components/TeacherDrawer";
 import { TopicVideoPlayer } from "@/components/TopicVideoPlayer";
 import { CategoryEmblem } from "@/components/illustrations/CategoryEmblems";
 import { StudyIllustration } from "@/components/illustrations/StudyIllustrations";
-import { buildChallengeItems } from "@/lib/challenge";
+import {
+  buildBossItems,
+  buildChallengeItems,
+} from "@/lib/challenge";
 import { getLevelCharacters } from "@/lib/characters";
 import { LanguageToggle, useLanguage } from "@/lib/language";
 import { getLocalizedTopicContent } from "@/lib/localize";
@@ -106,17 +109,11 @@ export function LearnClient({
     [question, chapterQuestions, language]
   );
 
-  const bossItems = useMemo(() => {
-    const combined = [...challengeItems, ...arenaItems.slice(0, 2)];
-    const seen = new Set<string>();
-    return combined
-      .filter((entry) => {
-        if (seen.has(entry.item.id)) return false;
-        seen.add(entry.item.id);
-        return true;
-      })
-      .slice(0, 5);
-  }, [challengeItems, arenaItems]);
+  const bossItems = useMemo(
+    () =>
+      buildBossItems(question, chapterQuestions, challengeItems, language),
+    [question, chapterQuestions, challengeItems, language]
+  );
 
   const handleMarkLearned = () => {
     const updated = markStageComplete(question.id, "learn", 20, 0, 0, 0);
@@ -554,8 +551,8 @@ export function LearnClient({
               <GameArena
                 mode="boss"
                 title={`${question.topic} · Boss Fight`}
-                items={bossItems.length > 0 ? bossItems : arenaItems}
-                secondsPerQuestion={20}
+                items={bossItems.length > 0 ? bossItems : challengeItems}
+                secondsPerQuestion={14}
                 previousBest={topicProg.bestScore}
                 character={levelChars.boss_antagonist}
                 levelLabel={`Level ${question.order}`}
