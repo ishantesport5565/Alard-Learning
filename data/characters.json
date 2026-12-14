@@ -1,0 +1,134 @@
+{
+  "version": "1.0.0",
+  "characters": [
+    {
+      "id": "char-mentor-shiro",
+      "display_name": {
+        "en": "Master Shiro",
+        "hi": "मास्टर शिरो",
+        "hinglish": "Master Shiro"
+      },
+      "role": "practice_guide",
+      "archetype": "Relaxed White-Haired Sorcerer Mentor",
+      "accent_color": "#3d6ef5",
+      "emblem": "practice",
+      "style_variant": "sorcerer_mentor",
+      "portraits": {
+        "idle": "",
+        "happy": "",
+        "hit": "",
+        "win": "",
+        "lose": ""
+      },
+      "dialogue": {
+        "en": {
+          "intro": "Easy pace, sharp mind. Let's warm up together—no pressure at all.",
+          "correct": "Clean! You spotted the pattern right away.",
+          "wrong": "No stress. Even masters miss a step—check the clue and try the next one.",
+          "victory": "Smooth sparring! Your basics are solid now. Ready to push harder?",
+          "defeat": "Good effort! Review the explanation once and come back stronger."
+        },
+        "hi": {
+          "intro": "आराम से शुरू करते हैं। शांत दिमाग से हर सवाल पर ध्यान दो, कोई जल्दी नहीं।",
+          "correct": "बहुत बढ़िया! आपने बिल्कुल सही पकड़ लिया।",
+          "wrong": "कोई बात नहीं! गलती से ही सीखते हैं, छोटा hint देखो और आगे बढ़ो।",
+          "victory": "शानदार अभ्यास! अब आपकी नींव मजबूत हो गई है।",
+          "defeat": "अच्छी कोशिश! एक बार आसान व्याख्या पढ़कर फिर से आओ।"
+        },
+        "hinglish": {
+          "intro": "Aaram se start karte hain. Cool mind rakho, koi rush nahi hai!",
+          "correct": "Mast! Bilkul sahi pakda tumne.",
+          "wrong": "Koi tension nahi! Hint dekho aur agla question try karo.",
+          "victory": "Solid practice! Tumhare basics ab ekdum set hain.",
+          "defeat": "Badhiya try! Ek baar simple explanation dekh ke wapas aao."
+        }
+      }
+    },
+    {
+      "id": "char-rival-renji",
+      "display_name": {
+        "en": "Renji Vance",
+        "hi": "रेंजी वैंस",
+        "hinglish": "Renji Vance"
+      },
+      "role": "challenge_rival",
+      "archetype": "Calm Masked Copy-Blade Fighter",
+      "accent_color": "#0ea5e9",
+      "emblem": "challenge",
+      "style_variant": "masked_rival",
+      "portraits": {
+        "idle": "",
+        "happy": "",
+        "hit": "",
+        "win": "",
+        "lose": ""
+      },
+      "dialogue": {
+        "en": {
+          "intro": "Training time is over. Let's see how fast you think under the clock.",
+          "correct": "Impressive speed! You didn't fall for that trap.",
+          "wrong": "Too rushed! Read the condition carefully before striking.",
+          "victory": "You outpaced my blades! Respect—you're ready for the Boss.",
+          "defeat": "Not fast enough this time. Sharpen your focus and rematch me!"
+        },
+        "hi": {
+          "intro": "अभ्यास खत्म! अब देखते हैं कि घड़ी की टिक-टिक में आप कितनी तेज़ी से सोचते हैं।",
+          "correct": "कमाल की रफ़्तार! आप इस जाल में नहीं फंसे।",
+          "wrong": "थोड़ी जल्दबाज़ी हो गई! जवाब देने से पहले शर्त ध्यान से पढ़ो।",
+          "victory": "आपने मेरी चाल को भी पीछे छोड़ दिया! अब Boss से लड़ने के लिए तैयार हो।",
+          "defeat": "इस बार रफ़्तार कम रही। ध्यान लगाकर फिर से मुकाबला करो!"
+        },
+        "hinglish": {
+          "intro": "Warm-up khatam! Ab dekhte hain timer ke saath tumhari speed kaisi hai.",
+          "correct": "Zabardast speed! Trap mein bilkul nahi fanse.",
+          "wrong": "Thodi jaldi kar di! Option pick karne se pehle dhyan se padho.",
+          "victory": "Tumne toh mujhe bhi outpace kar diya! Ab Boss fight ke liye ready ho.",
+          "defeat": "Is baar speed thodi kam pad gayi. Focus karke rematch karo!"
+        }
+      }
+    },
+    {
+      "id": "char-boss-vexor",
+      "display_name": {
+        "en": "Lord Vexor",
+        "hi": "लॉर्ड वेक्सर",
+        "hinglish": "Lord Vexor"
+      },
+      "role": "boss_antagonist",
+      "archetype": "Power-Stealing Shadow Monarch",
+      "accent_color": "#6366f1",
+      "emblem": "boss",
+      "style_variant": "shadow_boss",
+      "portraits": {
+        "idle": "",
+        "happy": "",
+        "hit": "",
+        "win": "",
+        "lose": ""
+      },
+      "dialogue": {
+        "en": {
+          "intro": "Every forgotten formula feeds my crown. Prove you truly own this chapter!",
+          "correct": "Gah! That strike shattered my shield!",
+          "wrong": "Ha! Doubt clouds your logic—my shadow grows stronger!",
+          "victory": "Impossible... your fundamentals broke my seal! Take your crown, scholar.",
+          "defeat": "Your hearts faded! Review the notes and challenge my throne again."
+        },
+        "hi": {
+          "intro": "हर भूला हुआ सूत्र मेरे ताज को ताकत देता है! साबित करो कि यह अध्याय तुम्हारा है!",
+          "correct": "आह! इस सही जवाब ने मेरी ढाल तोड़ दी!",
+          "wrong": "हा! थोड़ी सी चूक और मेरी छाया और मजबूत हो गई!",
+          "victory": "असंभव... तुम्हारी पक्की समझ ने मेरा बंधन तोड़ दिया! यह जीत तुम्हारी है।",
+          "defeat": "तुम्हारी ताकत खत्म हो गई! नोट्स दोहराओ और फिर से चुनौती दो।"
+        },
+        "hinglish": {
+          "intro": "Har bhoola hua formula meri power badhata hai! Dikhao ki yeh chapter tumhara hai!",
+          "correct": "Aah! Is sharp answer ne mera shield tod diya!",
+          "wrong": "Ha! Thoda doubt aur meri shadow aur strong ho gayi!",
+          "victory": "Impossible... tumhare solid concepts ne mujhe hara diya! Crown tumhara hua.",
+          "defeat": "Hearts khatam ho gaye! Ek baar revision karke wapas fight karo."
+        }
+      }
+    }
+  ]
+}

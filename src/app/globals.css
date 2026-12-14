@@ -1,19 +1,130 @@
 @import "tailwindcss";
 
 :root {
+  --paper: #fafaf8;
+  --card: #ffffff;
+  --ink: #0a0c10;
+  --mid: #565b64;
+  --muted: #6f7682;
+  --line: #e4e7ee;
+  --plot: #2e6fff;
+  --positive: #16834a;
+  --positive-soft: #e6f5ec;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --well: #f3f4f6;
+  --previous: #cbd5e1;
+  --blue-1: #dbe5ff;
+  --blue-2: #b2c7ff;
+  --blue-3: #7c9fff;
+  --blue-4: #3d6ef5;
+  --blue-5: #1d47c8;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"],
+:root.dark {
+  --paper: #0f1220;
+  --card: #161a2e;
+  --ink: #eef1ff;
+  --mid: #a9b1d6;
+  --muted: #8b94bd;
+  --line: #2a3050;
+  --plot: #7aa2ff;
+  --positive: #4fd18b;
+  --positive-soft: #12301f;
+  --amber: #fbbf24;
+  --amber-soft: #3a2909;
+  --well: #1d2240;
+  --previous: #4a5278;
+  --blue-1: #22305f;
+  --blue-2: #33498f;
+  --blue-3: #4f6fd0;
+  --blue-4: #7aa2ff;
+  --blue-5: #a9c2ff;
   color-scheme: dark;
 }
 
+.hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.25) 0 1.5px,
+    transparent 1.5px 6px
+  );
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mid: var(--mid);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-plot: var(--plot);
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-well: var(--well);
+  --color-previous: var(--previous);
+  --color-blue-1: var(--blue-1);
+  --color-blue-2: var(--blue-2);
+  --color-blue-3: var(--blue-3);
+  --color-blue-4: var(--blue-4);
+  --color-blue-5: var(--blue-5);
+
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
 body {
-  background-color: #090d16;
-  color: #f8fafc;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Ensure comfortable mobile touch targets */
 button,
 a {
   touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--plot);
+  outline-offset: 2px;
+}
+
+/* CSS 3D tilted chapter board */
+.chapter-board-perspective {
+  perspective: 1100px;
+}
+
+.chapter-board-3d {
+  transform-style: preserve-3d;
+  transition: transform 220ms ease-out;
+}
+
+.chapter-block-3d {
+  transform: translateZ(10px);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.chapter-block-3d:hover,
+.chapter-block-3d:active {
+  transform: translateZ(18px) translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-board-3d,
+  .chapter-block-3d,
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 150ms !important;
+  }
 }

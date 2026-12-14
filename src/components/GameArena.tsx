@@ -12,6 +12,17 @@ import {
   Trophy,
   XCircle,
 } from "lucide-react";
+import { CharacterPanel } from "@/components/characters/CharacterPanel";
+import { FightIntroCard } from "@/components/characters/FightIntroCard";
+import { AnimePortrait } from "@/components/characters/AnimePortrait";
+import { CategoryEmblem } from "@/components/illustrations/CategoryEmblems";
+import { StudyIllustration } from "@/components/illustrations/StudyIllustrations";
+import type {
+  CharacterDefinition,
+  CharacterExpression,
+} from "@/lib/characters";
+import { useLanguage } from "@/lib/language";
+import { useSettings } from "@/lib/settings";
 import { computeStarsFromAccuracy } from "@/lib/storage";
 import type { GameQuestionItem, MatchGameItem } from "@/types/question";
 
@@ -27,6 +38,10 @@ interface GameArenaProps {
   items: GameArenaItem[];
   secondsPerQuestion?: number;
   previousBest?: number;
+  character?: CharacterDefinition;
+  levelLabel?: string;
+  onNextStage?: () => void;
+  nextLabel?: string;
   onMistake?: (topicId: string) => void;
   onComplete: (result: {
     correctCount: number;
@@ -182,16 +197,26 @@ export function GameArena({
   items,
   secondsPerQuestion = 30,
   previousBest = 0,
+  character,
+  levelLabel = "Level",
+  onNextStage,
+  nextLabel = "Next →",
   onMistake,
   onComplete,
   onAskTutor,
 }: GameArenaProps) {
+  const { language } = useLanguage();
+  const { settings } = useSettings();
   const isTimed = mode === "challenge" || mode === "boss";
+  const isBoss = mode === "boss";
 
+  const [introDone, setIntroDone] = useState(!character);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [mistakes, setMistakes] = useState(0);
   const [combo, setCombo] = useState(0);
+  const [playerHearts, setPlayerHearts] = useState(3);
+  const [bossHp, setBossHp] = useState(100);
   const [answeredState, setAnsweredState] = useState<
     null | { correct: boolean; timedOut?: boolean }
   >(null);
@@ -202,24 +227,29 @@ export function GameArena({
     scorePct: number;
     stars: number;
     xpEarned: number;
+    won: boolean;
   } | null>(null);
 
   const currentEntry = items[currentIdx];
 
   useEffect(() => {
+    setIntroDone(!character);
     setCurrentIdx(0);
     setCorrectCount(0);
     setMistakes(0);
     setCombo(0);
+    setPlayerHearts(3);
+    setBossHp(100);
     setAnsweredState(null);
     setBlankInput("");
     setShowHint(false);
     setTimeLeft(secondsPerQuestion);
     setFinished(null);
-  }, [mode, title, items, secondsPerQuestion]);
+  }, [mode, title, items, secondsPerQuestion, character]);
 
   useEffect(() => {
-    if (!isTimed || answeredState !== null || finished || !currentEntry) return;
+    if (!introDone || !isTimed || answeredState !== null || finished || !currentEntry)
+      return;
     const timer = window.setInterval(() => {
       setTimeLeft((prev) => {
         if (prev <= 1) {
@@ -227,6 +257,9 @@ export function GameArena({
           setAnsweredState({ correct: false, timedOut: true });
           setMistakes((m) => m + 1);
           setCombo(0);
+          if (isBoss) {
+            setPlayerHearts((h) => Math.max(0, h - 1));
+          }
           onMistake?.(currentEntry.topicId);
           return 0;
         }
@@ -234,13 +267,37 @@ export function GameArena({
       });
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [isTimed, answeredState, finished, currentEntry, onMistake]);
+  }, [introDone, isTimed, isBoss, answeredState, finished, currentEntry, onMistake]);
 
   if (!items.length) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6 text-center text-sm text-slate-400">
+      <div className="rounded-2xl border border-line bg-card p-6 text-center text-sm text-mid">
         No practice questions available for this round yet.
       </div>
+    );
+  }
+
+  if (character && !introDone) {
+    const modeLabel =
+      mode === "boss"
+        ? language === "hi"
+          ? "बॉस फाइट"
+          : "Boss Fight"
+        : mode === "challenge"
+          ? language === "hi"
+            ? "चुनौती"
+            : "Challenge"
+          : language === "hi"
+            ? "अभ्यास"
+            : "Practice";
+    return (
+      <FightIntroCard
+        levelLabel={levelLabel}
+        modeLabel={modeLabel}
+        character={character}
+        language={language}
+        onStart={() => setIntroDone(true)}
+      />
     );
   }
 
@@ -250,15 +307,23 @@ export function GameArena({
     if (isCorrect) {
       setCorrectCount((c) => c + 1);
       setCombo((c) => c + 1);
+      if (isBoss) {
+        const dmg = Math.ceil(100 / Math.max(1, items.length));
+        setBossHp((hp) => Math.max(0, hp - dmg));
+      }
     } else {
       setMistakes((m) => m + 1);
       setCombo(0);
+      if (isBoss) {
+        setPlayerHearts((h) => Math.max(0, h - 1));
+      }
       onMistake?.(currentEntry.topicId);
     }
   };
 
   const handleNext = () => {
-    if (currentIdx + 1 < items.length) {
+    const outOfHearts = isBoss && playerHearts <= 0;
+    if (!outOfHearts && currentIdx + 1 < items.length) {
       setCurrentIdx((idx) => idx + 1);
       setAnsweredState(null);
       setBlankInput("");
@@ -269,11 +334,12 @@ export function GameArena({
 
     const total = items.length;
     const scorePct = Math.round((correctCount / total) * 100);
-    const stars = computeStarsFromAccuracy(scorePct);
+    const stars = outOfHearts ? 0 : computeStarsFromAccuracy(scorePct);
+    const won = !outOfHearts && stars >= 1;
     const baseXp = mode === "boss" ? 50 : mode === "challenge" ? 30 : 20;
     const xpEarned = baseXp + correctCount * 10;
 
-    setFinished({ scorePct, stars, xpEarned });
+    setFinished({ scorePct, stars, xpEarned, won });
     onComplete({
       correctCount,
       totalCount: total,
@@ -285,10 +351,13 @@ export function GameArena({
   };
 
   const handleRestart = () => {
+    setIntroDone(!character);
     setCurrentIdx(0);
     setCorrectCount(0);
     setMistakes(0);
     setCombo(0);
+    setPlayerHearts(3);
+    setBossHp(100);
     setAnsweredState(null);
     setBlankInput("");
     setShowHint(false);
@@ -298,28 +367,63 @@ export function GameArena({
 
   if (finished) {
     const isNewBest = finished.scorePct > previousBest;
+    const charResultExpr: CharacterExpression = finished.won
+      ? isBoss
+        ? "lose"
+        : "win"
+      : isBoss
+        ? "win"
+        : "lose";
+    const charLine = character
+      ? finished.won
+        ? character.dialogue[language].victory
+        : character.dialogue[language].defeat
+      : null;
+
     return (
-      <section className="space-y-4 rounded-3xl border border-indigo-500/40 bg-gradient-to-b from-indigo-950/70 to-slate-900 p-6 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-300">
-          <Trophy className="h-8 w-8" />
+      <section className="space-y-4 rounded-3xl border border-line bg-card p-6 text-center shadow-sm">
+        <div className="mx-auto flex items-center justify-center gap-3">
+          <StudyIllustration
+            kind={finished.won ? "victory" : "retry"}
+            alt={finished.won ? "Trophy illustration" : "Retry illustration"}
+            className="h-20 w-20"
+          />
+          {character && (
+            <AnimePortrait
+              character={character}
+              expression={charResultExpr}
+              alt={character.display_name[language]}
+              className="h-20 w-20"
+            />
+          )}
         </div>
         <div>
-          <p className="text-xs font-bold tracking-wider text-cyan-300 uppercase">
-            {mode} Complete
-          </p>
-          <h2 className="mt-1 text-2xl font-extrabold text-white">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-well px-3 py-1 text-xs font-bold text-plot uppercase">
+            <CategoryEmblem
+              kind={mode === "boss" ? "boss" : mode === "challenge" ? "challenge" : "practice"}
+              className="h-4 w-4"
+            />
+            <span>{mode} {finished.won ? "Victory" : "Complete"}</span>
+          </div>
+          <h2 className="mt-2 text-2xl font-extrabold text-ink">
             {finished.scorePct}% Accuracy
           </h2>
-          <p className="mt-1 text-sm text-slate-300">
+          <p className="mt-1 text-sm text-mid">
             {correctCount} of {items.length} correct · +{finished.xpEarned} XP
           </p>
           {isNewBest && (
-            <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300">
+            <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-positive-soft px-3 py-1 text-xs font-bold text-positive">
               <Sparkles className="h-3.5 w-3.5" />
               New Personal Best!
             </span>
           )}
         </div>
+
+        {charLine && settings.characterReactions && (
+          <blockquote className="mx-auto max-w-md rounded-xl border border-line bg-paper p-3 text-xs text-ink">
+            “{charLine}”
+          </blockquote>
+        )}
 
         <div className="flex justify-center gap-2 py-1">
           {[1, 2, 3].map((s) => (
@@ -328,28 +432,82 @@ export function GameArena({
               className={`h-9 w-9 ${
                 s <= finished.stars
                   ? "fill-amber-400 text-amber-400"
-                  : "text-slate-700"
+                  : "text-muted opacity-35"
               }`}
             />
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={handleRestart}
-          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-800 px-4 text-sm font-bold text-white"
-        >
-          <RotateCcw className="h-4 w-4" />
-          <span>Play Again</span>
-        </button>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <button
+            type="button"
+            onClick={handleRestart}
+            className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl border border-line bg-well px-4 text-sm font-bold text-ink"
+          >
+            <RotateCcw className="h-4 w-4" />
+            <span>Retry</span>
+          </button>
+          {onNextStage && (
+            <button
+              type="button"
+              onClick={onNextStage}
+              className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl bg-plot px-4 text-sm font-bold text-white"
+            >
+              <span>{nextLabel}</span>
+            </button>
+          )}
+        </div>
       </section>
     );
   }
 
   const gq = currentEntry.item;
+  const charExpr: CharacterExpression =
+    answeredState === null
+      ? "idle"
+      : answeredState.correct
+        ? isBoss
+          ? "hit"
+          : "happy"
+        : isBoss
+          ? "happy"
+          : "hit";
+
+  const charDialogue = character
+    ? answeredState === null
+      ? character.dialogue[language].intro
+      : answeredState.correct
+        ? character.dialogue[language].correct
+        : character.dialogue[language].wrong
+    : "";
 
   return (
-    <section className="space-y-4 rounded-3xl border border-slate-800 bg-slate-900/90 p-4">
+    <div
+      className={
+        character ? "grid gap-4 lg:grid-cols-[260px_1fr] lg:items-start" : ""
+      }
+    >
+      {character && (
+        <CharacterPanel
+          character={character}
+          expression={charExpr}
+          dialogue={charDialogue}
+          language={language}
+          showReactions={settings.characterReactions}
+          isBoss={isBoss}
+          bossHp={bossHp}
+          bossMaxHp={100}
+          playerHearts={playerHearts}
+          maxHearts={3}
+        />
+      )}
+
+      <section
+        className="space-y-4 rounded-3xl border border-slate-800 bg-slate-900/90 p-4"
+        style={
+          character ? { borderColor: `${character.accent_color}55` } : undefined
+        }
+      >
       <div className="flex items-center justify-between gap-2">
         <div>
           <p className="text-xs font-bold text-cyan-300 uppercase">
@@ -559,7 +717,7 @@ export function GameArena({
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 text-xs font-semibold text-cyan-300"
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>Ask Aarav</span>
+                <span>Ask Om</span>
               </button>
             )}
             <button
@@ -567,11 +725,16 @@ export function GameArena({
               onClick={handleNext}
               className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-white px-4 text-xs font-bold text-slate-950"
             >
-              {currentIdx + 1 < items.length ? "Next Question →" : "Finish Round"}
+              {isBoss && playerHearts <= 0
+                ? "See Result"
+                : currentIdx + 1 < items.length
+                  ? "Next Question →"
+                  : "Finish Round"}
             </button>
           </div>
         </div>
       )}
-    </section>
+      </section>
+    </div>
   );
 }

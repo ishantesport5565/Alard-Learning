@@ -4,14 +4,16 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
+  Box,
   CheckCircle2,
   GitBranch,
   Layers,
-  Lock,
   Play,
   Star,
   Swords,
 } from "lucide-react";
+import { SettingsButton } from "@/components/SettingsDrawer";
+import { StudyIllustration } from "@/components/illustrations/StudyIllustrations";
 import { sortQuestionsByDependencies } from "@/lib/dependency";
 import type { SubjectGroup } from "@/lib/questions";
 import {
@@ -29,7 +31,10 @@ interface SubjectClientProps {
 
 export function SubjectClient({ subject }: SubjectClientProps) {
   const [progress, setProgress] = useState<StudentProgress>(getDefaultProgress);
-  const [viewMode, setViewMode] = useState<"sections" | "map">("sections");
+  const [viewMode, setViewMode] = useState<"sections" | "3d" | "map">(
+    "sections"
+  );
+  const [tilt, setTilt] = useState<{ x: number; y: number }>({ x: 8, y: -4 });
 
   useEffect(() => {
     setProgress(loadProgress());
@@ -84,21 +89,30 @@ export function SubjectClient({ subject }: SubjectClientProps) {
 
   return (
     <div className="space-y-5">
-      <header className="flex items-center gap-3">
-        <Link
-          href="/"
-          aria-label="Back to home"
-          className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-200"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </Link>
-        <div className="min-w-0">
-          <p className="text-xs font-semibold text-cyan-300 uppercase">
-            Subject Worlds
-          </p>
-          <h1 className="truncate text-xl font-extrabold text-white">
-            {subject.subject}
-          </h1>
+      <header className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <Link
+            href="/"
+            aria-label="Back to home"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-200"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </Link>
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-cyan-300 uppercase">
+              Subject Worlds
+            </p>
+            <h1 className="truncate text-xl font-extrabold text-white">
+              {subject.subject}
+            </h1>
+          </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <StudyIllustration
+            kind="chapter_map"
+            className="hidden h-11 w-11 sm:block"
+          />
+          <SettingsButton compact />
         </div>
       </header>
 
@@ -138,8 +152,8 @@ export function SubjectClient({ subject }: SubjectClientProps) {
         )}
       </section>
 
-      {/* View Switcher: Sections vs Dependency Map */}
-      <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-800 bg-slate-900 p-1.5">
+      {/* View Switcher: Sections vs 3D Chapter Map vs Dependency Map */}
+      <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-slate-800 bg-slate-900 p-1.5">
         <button
           type="button"
           onClick={() => setViewMode("sections")}
@@ -150,7 +164,19 @@ export function SubjectClient({ subject }: SubjectClientProps) {
           }`}
         >
           <Layers className="h-4 w-4" />
-          <span>Worlds & Sections</span>
+          <span>Sections</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setViewMode("3d")}
+          className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl text-xs font-bold transition ${
+            viewMode === "3d"
+              ? "bg-indigo-500 text-white"
+              : "text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Box className="h-4 w-4" />
+          <span>3D Map</span>
         </button>
         <button
           type="button"
@@ -162,11 +188,75 @@ export function SubjectClient({ subject }: SubjectClientProps) {
           }`}
         >
           <GitBranch className="h-4 w-4" />
-          <span>Dependency Map</span>
+          <span>Order</span>
         </button>
       </div>
 
-      {viewMode === "sections" ? (
+      {viewMode === "3d" && (
+        <section
+          aria-label="3D tilted chapter map"
+          className="chapter-board-perspective space-y-5"
+          onMouseMove={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            setTilt({ x: 8 - ny * 10, y: nx * 10 });
+          }}
+          onMouseLeave={() => setTilt({ x: 8, y: -4 })}
+        >
+          {subject.chapters.map((chapter, chIdx) => (
+            <div
+              key={chapter.slug}
+              className="chapter-board-3d rounded-3xl border border-line bg-card p-5 shadow-xl"
+              style={{
+                transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+              }}
+            >
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-bold text-plot uppercase">
+                    World {chIdx + 1} · 3D Board
+                  </p>
+                  <h2 className="text-base font-extrabold text-ink">
+                    {chapter.chapter}
+                  </h2>
+                </div>
+                <StudyIllustration kind="chapter_map" className="h-12 w-12" />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+                {chapter.questions.map((q, idx) => {
+                  const completed = isTopicCompleted(progress, q.id);
+                  const topicProg = getTopicProgress(progress, q.id);
+                  return (
+                    <Link
+                      key={q.id}
+                      href={`/learn/${q.id}`}
+                      className={`chapter-block-3d flex min-h-[88px] flex-col justify-between rounded-2xl border p-3 shadow-md ${
+                        completed
+                          ? "border-positive/50 bg-positive-soft/40"
+                          : "border-line bg-well"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between text-[11px] font-bold">
+                        <span className="text-plot">Lv {idx + 1}</span>
+                        {topicProg.stars > 0 && (
+                          <span className="text-amber">★ {topicProg.stars}</span>
+                        )}
+                      </div>
+                      <p className="line-clamp-2 text-xs font-semibold text-ink">
+                        {q.topic}
+                      </p>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {viewMode === "sections" && (
         <div className="space-y-6">
           {subject.chapters.map((chapter, chIdx) => {
             const chapterDone = chapter.questions.filter((q) =>
@@ -319,7 +409,9 @@ export function SubjectClient({ subject }: SubjectClientProps) {
             );
           })}
         </div>
-      ) : (
+      )}
+
+      {viewMode === "map" && (
         <section className="space-y-3 rounded-3xl border border-slate-800 bg-slate-900/70 p-4">
           <div>
             <h2 className="text-sm font-bold text-white">

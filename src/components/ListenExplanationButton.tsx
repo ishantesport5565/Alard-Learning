@@ -27,7 +27,7 @@ export function ListenExplanationButton({
   audioFile,
   sentenceTimings,
   language,
-  voiceLabel = "Aarav",
+  voiceLabel = "Om",
   preserveNewlines = false,
 }: ListenExplanationButtonProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);

@@ -13,6 +13,8 @@ import {
   Star,
   Trophy,
 } from "lucide-react";
+import { SettingsButton } from "@/components/SettingsDrawer";
+import { StudyIllustration } from "@/components/illustrations/StudyIllustrations";
 import { BADGE_DEFINITIONS } from "@/lib/badges";
 import type { SubjectGroup } from "@/lib/questions";
 import {
@@ -50,14 +52,18 @@ export function HomeClient({ subjects, questions }: HomeClientProps) {
   return (
     <div className="space-y-6">
       <header className="flex items-center justify-between gap-2">
-        <div>
-          <p className="text-xs font-semibold tracking-wider text-cyan-300 uppercase">
-            B.Tech Sem 1 · Exam Prep
-          </p>
-          <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-white">
-            Alard Learning
-          </h1>
+        <div className="flex items-center gap-3">
+          <StudyIllustration kind="home" className="h-12 w-12 shrink-0" />
+          <div>
+            <p className="text-xs font-semibold tracking-wider text-cyan-300 uppercase">
+              B.Tech Sem 1 · Exam Prep
+            </p>
+            <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-white">
+              Alard Learning
+            </h1>
+          </div>
         </div>
+        <SettingsButton compact />
 
         <div className="flex items-center gap-1.5">
           <div className="flex items-center gap-1 rounded-xl border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-xs font-bold text-amber-300">

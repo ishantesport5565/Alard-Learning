@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AlertTriangle, CheckCircle2 } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
+import { StudyIllustration } from "@/components/illustrations/StudyIllustrations";
 import { getDefaultProgress, loadProgress } from "@/lib/storage";
 import type { StudentProgress } from "@/types/question";
 
@@ -42,12 +43,16 @@ export function WeakTopicsClient({ topics }: { topics: WeakTopicSummary[] }) {
       </header>
 
       {weakQuestions.length === 0 ? (
-        <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6 text-center">
-          <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-400" />
-          <p className="mt-3 text-sm font-semibold text-white">
-            No weak topics right now!
+        <section className="rounded-2xl border border-line bg-card p-6 text-center">
+          <StudyIllustration
+            kind="empty_weak"
+            alt="No weak topics yet"
+            className="mx-auto h-20 w-20"
+          />
+          <p className="mt-3 text-sm font-semibold text-ink">
+            No weak topics yet. Great job!
           </p>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-mid">
             Any question you miss in Practice, Challenge, or Boss battles will
             show up here for quick targeted review.
           </p>

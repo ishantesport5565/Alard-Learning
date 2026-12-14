@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "levels": {
+    "cse-ch1-q1": {
+      "practice_guide": "char-mentor-shiro",
+      "challenge_rival": "char-rival-renji",
+      "boss_antagonist": "char-boss-vexor"
+    }
+  }
+}

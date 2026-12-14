@@ -496,7 +496,7 @@ export function TopicVideoPlayer({
               {videoTitle || "Interactive Step Explainer"}
             </p>
             <p className="text-[11px] text-slate-400">
-              7-step visual · Aarav
+              7-step visual · Om
             </p>
           </div>
           <LanguageToggle compact />

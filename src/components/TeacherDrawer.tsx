@@ -29,12 +29,12 @@ const LOST_PATTERNS =
 
 function getGreeting(topic: string, lang: LanguageCode): string {
   if (lang === "hi") {
-    return `नमस्ते! मैं आरव हूँ। "${topic}" में कहीं अटक रहे हो या छोटा hint चाहिए? सीधा पूछो!`;
+    return `नमस्ते! मैं ओम हूँ। "${topic}" में कहीं अटक रहे हो या छोटा hint चाहिए? सीधा पूछो!`;
   }
   if (lang === "hinglish") {
-    return `Hey! Main Aarav hoon. "${topic}" mein kahin atke ho ya hint chahiye? Seedha pucho!`;
+    return `Hey! Main Om hoon. "${topic}" mein kahin atke ho ya hint chahiye? Seedha pucho!`;
   }
-  return `Hey! I'm Aarav. Stuck anywhere on "${topic}" or want a quick hint? Ask me anything!`;
+  return `Hey! I'm Om. Stuck anywhere on "${topic}" or want a quick hint? Ask me anything!`;
 }
 
 function speakBrowser(text: string, lang: LanguageCode) {
@@ -251,14 +251,14 @@ export function TeacherDrawer({
         className="fixed right-4 bottom-20 z-30 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/30 active:scale-95"
       >
         <MessageCircle className="h-5 w-5" />
-        <span>Ask Aarav</span>
+        <span>Ask Om</span>
       </button>
 
       {isOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Chat with Aarav, your AI teacher"
+          aria-label="Chat with Om, your AI teacher"
           className="fixed inset-0 z-50 flex flex-col bg-slate-950/95 backdrop-blur-md"
         >
           <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3">
@@ -268,7 +268,7 @@ export function TeacherDrawer({
               </div>
               <div className="min-w-0">
                 <h2 className="text-sm font-bold text-slate-100">
-                  Aarav · Senior Tutor
+                  Om · Senior Tutor
                 </h2>
                 <p className="truncate text-xs text-slate-400">
                   {question.topic}
@@ -287,7 +287,7 @@ export function TeacherDrawer({
                   setSpeakReplies((v) => !v);
                 }}
                 aria-label={
-                  speakReplies ? "Mute Aarav voice replies" : "Speak Aarav replies"
+                  speakReplies ? "Mute Om voice replies" : "Speak Om replies"
                 }
                 title={speakReplies ? "Voice replies ON" : "Voice replies OFF"}
                 className={`inline-flex min-h-[36px] items-center gap-1 rounded-xl border px-2.5 text-xs font-semibold ${
@@ -359,7 +359,7 @@ export function TeacherDrawer({
 
             {loading && (
               <div className="text-xs text-slate-400">
-                Aarav is thinking...
+                Om is thinking...
               </div>
             )}
           </div>
