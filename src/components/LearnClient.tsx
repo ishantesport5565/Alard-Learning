@@ -19,15 +19,14 @@ import { GameArena } from "@/components/GameArena";
 import { ListenExplanationButton } from "@/components/ListenExplanationButton";
 import { TeacherDrawer } from "@/components/TeacherDrawer";
 import { TopicVideoPlayer } from "@/components/TopicVideoPlayer";
+import { buildChallengeItems } from "@/lib/challenge";
 import { LanguageToggle, useLanguage } from "@/lib/language";
 import { getLocalizedTopicContent } from "@/lib/localize";
 import { slugify } from "@/lib/slug";
 import {
-  arePrerequisitesMet,
   getDefaultProgress,
   getTopicProgress,
   isTopicCompleted,
-  loadProgress,
   markStageComplete,
   recordMistake,
   touchLastTopic,
@@ -38,12 +37,14 @@ interface LearnClientProps {
   question: QuestionItem;
   prerequisites: QuestionItem[];
   nextTopic?: QuestionItem | null;
+  chapterQuestions?: QuestionItem[];
 }
 
 export function LearnClient({
   question,
   prerequisites,
   nextTopic = null,
+  chapterQuestions = [],
 }: LearnClientProps) {
   const { language } = useLanguage();
   const [progress, setProgress] = useState<StudentProgress>(getDefaultProgress);
@@ -65,7 +66,6 @@ export function LearnClient({
   const missingPrereqs = prerequisites.filter(
     (p) => !isTopicCompleted(progress, p.id)
   );
-  const prereqsReady = arePrerequisitesMet(progress, question.prerequisites);
   const topicProg = getTopicProgress(progress, question.id);
   const learnedDone = topicProg.completedStages.includes("learn");
   const practiceDone = topicProg.completedStages.includes("practice");
@@ -81,6 +81,11 @@ export function LearnClient({
         },
       })),
     [question, localized]
+  );
+
+  const challengeItems = useMemo(
+    () => buildChallengeItems(question, chapterQuestions, language),
+    [question, chapterQuestions, language]
   );
 
   const handleMarkLearned = () => {
@@ -136,26 +141,19 @@ export function LearnClient({
       <div className="grid grid-cols-4 gap-1.5 rounded-2xl border border-slate-800 bg-slate-900 p-1.5">
         {(["learn", "practice", "challenge"] as const).map((tab) => {
           const isTabDone = topicProg.completedStages.includes(tab);
-          const locked =
-            !prereqsReady ||
-            (tab === "practice" && !learnedDone) ||
-            (tab === "challenge" && !practiceDone);
 
           return (
             <button
               key={tab}
               type="button"
-              disabled={locked}
               onClick={() => setStage(tab)}
-              className={`flex min-h-[44px] items-center justify-center gap-1 rounded-xl text-xs font-bold capitalize transition disabled:opacity-40 ${
+              className={`flex min-h-[44px] items-center justify-center gap-1 rounded-xl text-xs font-bold capitalize transition ${
                 stage === tab
                   ? "bg-indigo-500 text-white"
                   : "text-slate-300 hover:text-white"
               }`}
             >
-              {locked ? (
-                <Lock className="h-3 w-3" />
-              ) : isTabDone ? (
+              {isTabDone ? (
                 <CheckCircle2 className="h-3 w-3 text-emerald-300" />
               ) : null}
               <span>{tab}</span>
@@ -172,18 +170,17 @@ export function LearnClient({
         </Link>
       </div>
 
-      {/* Prerequisite Gate / "Learn this first" Card */}
+      {/* Recommended Prerequisite Hint (non-blocking — all levels unlocked) */}
       {missingPrereqs.length > 0 && (
         <section className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4">
           <div className="flex items-start gap-3">
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
             <div className="space-y-2">
               <h2 className="text-sm font-bold text-amber-200">
-                Learn this first
+                Learn this first (Recommended)
               </h2>
               <p className="text-xs text-amber-100/80">
-                Complete these prerequisite topic(s) (Learn + Practice) to
-                unlock this level:
+                This topic builds on the concepts below — feel free to jump right in or review them first:
               </p>
               <div className="flex flex-wrap gap-2">
                 {missingPrereqs.map((prereq) => (
@@ -201,17 +198,7 @@ export function LearnClient({
         </section>
       )}
 
-      {!prereqsReady ? (
-        <section className="rounded-3xl border border-slate-800 bg-slate-900 p-6 text-center">
-          <Lock className="mx-auto h-10 w-10 text-amber-300" />
-          <h2 className="mt-3 text-lg font-bold text-white">Level Locked</h2>
-          <p className="mt-1 text-sm text-slate-400">
-            Finish the prerequisite topic(s) above first so every concept clicks
-            effortlessly!
-          </p>
-        </section>
-      ) : (
-        <>
+      <>
           {stage === "learn" && (
             <div className="space-y-4">
               {/* In-app Video Player shown before written explanation */}
@@ -375,9 +362,9 @@ export function LearnClient({
             <div className="space-y-4">
               <GameArena
                 mode="challenge"
-                title={question.topic}
-                items={arenaItems}
-                secondsPerQuestion={25}
+                title={`${question.topic} · Hard Challenge`}
+                items={challengeItems.length > 0 ? challengeItems : arenaItems}
+                secondsPerQuestion={18}
                 previousBest={topicProg.bestScore}
                 onMistake={(tid) => setProgress(recordMistake(tid))}
                 onComplete={({ scorePct, stars, xpEarned, mistakes }) => {
@@ -417,7 +404,6 @@ export function LearnClient({
             </div>
           )}
         </>
-      )}
 
       <TeacherDrawer
         question={question}

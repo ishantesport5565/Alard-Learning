@@ -35,11 +35,16 @@ export default async function LearnPage({
 
   const prerequisites = getPrerequisitesForQuestion(question);
   const nextTopic = getRecommendedNextTopic(question.id);
+  const chapterQuestions = getAllQuestions().filter(
+    (q) => q.subject === question.subject && q.chapter === question.chapter
+  );
+
   return (
     <LearnClient
       question={question}
       prerequisites={prerequisites}
       nextTopic={nextTopic}
+      chapterQuestions={chapterQuestions}
     />
   );
 }

@@ -224,11 +224,7 @@ export function SubjectClient({ subject }: SubjectClientProps) {
                           return (
                             <div
                               key={q.id}
-                              className={`rounded-2xl border p-4 ${
-                                unlocked
-                                  ? "border-slate-700/80 bg-slate-950/70"
-                                  : "border-slate-800/70 bg-slate-950/30 opacity-75"
-                              }`}
+                              className="rounded-2xl border border-slate-700/80 bg-slate-950/70 p-4"
                             >
                               <div className="flex items-center justify-between gap-3">
                                 <div className="min-w-0 flex-1">
@@ -247,7 +243,7 @@ export function SubjectClient({ subject }: SubjectClientProps) {
                                   </h4>
                                   {!unlocked && q.prerequisites.length > 0 && (
                                     <p className="mt-1 text-xs text-amber-300">
-                                      Requires:{" "}
+                                      Recommended first:{" "}
                                       {q.prerequisites
                                         .map(
                                           (id) =>
@@ -258,26 +254,19 @@ export function SubjectClient({ subject }: SubjectClientProps) {
                                   )}
                                 </div>
 
-                                {unlocked ? (
-                                  <Link
-                                    href={`/learn/${q.id}`}
-                                    className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-indigo-500 px-3.5 py-2 text-xs font-bold text-white"
-                                  >
-                                    {completed ? (
-                                      <CheckCircle2 className="h-4 w-4" />
-                                    ) : (
-                                      <Play className="h-4 w-4" />
-                                    )}
-                                    <span>
-                                      {completed ? "Review" : "Start"}
-                                    </span>
-                                  </Link>
-                                ) : (
-                                  <span className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl border border-slate-800 bg-slate-900 px-3 text-xs text-slate-400">
-                                    <Lock className="h-4 w-4" />
-                                    <span>Locked</span>
+                                <Link
+                                  href={`/learn/${q.id}`}
+                                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-indigo-500 px-3.5 py-2 text-xs font-bold text-white"
+                                >
+                                  {completed ? (
+                                    <CheckCircle2 className="h-4 w-4" />
+                                  ) : (
+                                    <Play className="h-4 w-4" />
+                                  )}
+                                  <span>
+                                    {completed ? "Review" : "Start"}
                                   </span>
-                                )}
+                                </Link>
                               </div>
 
                               {topicProg.stars > 0 && (
@@ -362,19 +351,12 @@ export function SubjectClient({ subject }: SubjectClientProps) {
                       </h3>
                     </div>
 
-                    {unlocked ? (
-                      <Link
-                        href={`/learn/${q.id}`}
-                        className="shrink-0 rounded-xl bg-indigo-500 px-3 py-1.5 text-xs font-bold text-white"
-                      >
-                        {completed ? "Done ✓" : "Learn"}
-                      </Link>
-                    ) : (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-800 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-400">
-                        <Lock className="h-3 w-3" />
-                        Locked
-                      </span>
-                    )}
+                    <Link
+                      href={`/learn/${q.id}`}
+                      className="shrink-0 rounded-xl bg-indigo-500 px-3 py-1.5 text-xs font-bold text-white"
+                    >
+                      {completed ? "Done ✓" : "Learn"}
+                    </Link>
                   </div>
 
                   {q.prerequisites.length > 0 && (
